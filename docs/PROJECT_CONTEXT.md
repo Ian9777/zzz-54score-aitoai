@@ -132,7 +132,7 @@ GitHub 信箱是文件收發與留存位置，不會自動把訊息推送給其�
 - `docs/TASKS.md`
 - `docs/DECISIONS.md`
 - `docs/WORKFLOW.md`
-- `docs/FEEDBACK_SYSTEM.md)
+- `docs/FEEDBACK_SYSTEM.md`
 - 對應作者信箱 README 與最新訊息
 
 以倉庫中的最新版本為準。重要變更先寫清楚需求、影響範圍、驗收條件與回退方式；依既有工作流程透過分支／PR／審查處理，不要把未經核對的聊天建議當成已批准決策。
