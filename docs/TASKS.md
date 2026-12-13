@@ -314,3 +314,15 @@
 - [ ] GPT-6：以獨立測試案例驗證 105% clamp、固定 overflow 權重、逐角色條件、54 詞槽位合法性；所有數值差異先記錄，不寫回 FIX8。
 - [ ] 專案負責人：將 ver-p 與 FP 最新嵌入碼分別重新貼回 Google Sites 並發布。
 - [ ] 專案負責人：決定含個人 GitHub 使用者名稱的 IMG_3739.png 要保留原圖、遮蔽副本替換，或只從目前 main 移除；不做歷史重寫，除非另行明確核准。
+
+
+## 2026-12-14｜初步 HTML 行級差異結果
+
+- [x] GPT-6：對 FIX8、Hotfix 3、邊際診斷三份 Library HTML 執行逐行文字 diff；分別得到 33、3、36 個 diff hunks。
+- [x] GPT-6：對三份 HTML 共六個 inline JavaScript 區塊執行 node --check，全部通過。
+- [x] GPT-6：確認 Hotfix 3 新增理論測定與資料來源狀態函式；診斷線增加四態邊際顯示，但仍先將 res.pct 截至 105%，未解決未截斷 raw score 問題。
+- [x] GPT-6：建立 docs/V71_CODE_DIFF_REPORT.md 並連結於文件索引。
+- [ ] GPT-6：取得 main 共用 HTML raw 內容並納入同一工具鏈 diff；目前只核對 Blob／尺寸／結構標記，不能稱四方差異已完成。
+- [ ] GPT-6：逐個檢查 44 個 THEORY_MEASURED_AGENT_IDS 的 benchmark、54 詞合法性與來源依據，決定是否保留「已測定」狀態。
+- [ ] GPT-6：為每個角色建立 raw score／display score 測試，修正 105% clamp 對邊際診斷的遮蔽；不改寫 FIX8。
+- [ ] GPT-6：對 Hotfix 3 的下載流程、版本旗標、BAT／EXE 說明做 Windows 實測前的安全與檔案依賴檢查。
