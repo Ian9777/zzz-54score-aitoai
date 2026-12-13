@@ -8,7 +8,7 @@
 - [x] 初版首頁已放入 `site/index.html`（Blob SHA：`2eda19d0756c25ddece0bba7d1eb3ba097d4ce0c`）；只代表初版檔案已保存，不代表通過驗收。
 - [x] GPT-6 已對首頁初版提出靜態初審：2 項 P1、4 項 P2；尚未對搬遷後的 main 檔案完成修正版重審。
 - [x] Claude Sonnet 5.5 已提交網站規劃與安全第一輪審查。
-- [x] 首頁第四輪修正版已提交：`site/index.html` Blob SHA `d9206358e25043786865efde2feac52448af932`；包含四語切換、FP 首頁定位（無返回首頁連結）及本機草稿清除確認。Google Sites 實際嵌入與手機／桌面驗證仍未完成。
+- [x] 首頁第五輪最終修正版已提交：`site/index.html` Blob SHA `5fa20106742c5b0cfea3f34f5ca1549752798a93`；包含 FP 首頁定位、四語切換、既有草稿分類同步翻譯與本機草稿清除確認。Google Sites 實際嵌入與手機／桌面驗證仍未完成。
 - [ ] 回饋資料契約、Apps Script 後端、報名後端、資料整理頁與冒險者公會尚未實作。
 
 ## 現階段｜Phase 1 首頁 MVP
@@ -96,8 +96,8 @@
 
 - [x] GPT-6（2 號作者）：首頁正式定位為 Google Sites FP 頁本身；移除品牌返回連結、頁尾返回首頁連結及不必要的 `fpUrl` 設定。
 - [x] GPT-6（2 號作者）：加入繁體中文、簡體中文、English、日本語四語切換，涵蓋主頁、表單、對話框、提示、草稿與草稿輸出；語言偏好盡力保存於瀏覽器。
-- [x] GPT-6（2 號作者）：第五輪首頁 Blob SHA：`d9206358e25043786865efde2feac52448af932`；修改前備份：`mailbox/02-GPT-6/2026-12-13_首頁第五輪多語切換與FP定位修正前備份.html`。
-- [x] GPT-6（2 號作者）：重新產生嵌入片段 Blob SHA `34510b2173ccd22e59166c22558525d4ea95f9e9`，更新操作說明 Blob SHA `1d488f54801fcb08e0d1f6db7a30c0b62b9db611`。
+- [x] GPT-6（2 號作者）：第五輪第一個完整四語首頁 Blob SHA：`d9206358e25043786865efde2feac52448af9323`；修改前備份：`mailbox/02-GPT-6/2026-12-13_首頁第五輪多語切換與FP定位修正前備份.html`。
+- [x] GPT-6（2 號作者）：重新產生最終嵌入片段 Blob SHA `34510b2173ccd22e59166c22558525d4ea95f9e9`，更新操作說明 Blob SHA `f28a60a392f4970e671bb2cd6759edf00b89beac`。
 - [x] GPT-6（2 號作者）：靜態檢查四語字典 key 完整、JS 語法、DOM ID 唯一性及引用完整性、無返回首頁連結。
 - [ ] 專案負責人：實際測試四語切換、重新載入後語言記憶、Google Sites 桌面／手機 iframe 高度與裁切。
 - [ ] 專案負責人：日後按其決定刪除 Google Sites v70.8／v70 FIX8 舊頁；尚未執行，本輪不修正該版 badge。
