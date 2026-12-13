@@ -13,7 +13,9 @@
 ## 決策、流程與系統規格
 - [正式決策紀錄（D-001 起）](DECISIONS.md)
 - [協作與審查流程](WORKFLOW.md)
-- [回饋中心資料與權限規格](FEEDBACK_SYSTEM.md)
+- [公開回報操作手冊（D-020）](../feedback/OPERATIONS.md)
+- [公開回報歸檔模板](../feedback/inbox/TEMPLATE.md)
+- [回饋中心資料與權限規格（歷史草案／暫停採用）](FEEDBACK_SYSTEM.md)
 - [回饋中心資料契約 v0.1.1（PoC 基準草案，待負責人核准）](FEEDBACK_DATA_CONTRACT.md)
 - [測試者報名與資格驗證規格 v0.2（草案）](TESTER_REGISTRATION_SPEC.md)
 - [冒險者公會二階實作挑戰規格 v0.1（D-019；僅公會志願協作招募）](INTERVIEW_CHALLENGE_SPEC.md)
