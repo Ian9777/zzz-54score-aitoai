@@ -49,7 +49,7 @@
 | Cases | 私人原始案件與最新處理狀態 | case_id、created_at、category、module、target、related_version、detail、internal_status、public_status、public_message、lookup_token_hash、lookup_token_revoked_at、publish_consent、notice_version |
 | CaseMessages | 投稿者補充及站長對外回覆；只保存必要文字 | message_id、case_id、sender_type、message_text、created_at |
 | CaseEvents | 追蹤狀態、核准、撤銷憑證等操作 | event_id、case_id、actor_id、action、from_status、to_status、created_at、result_code |
-| Idempotency | 防止重複提交 | request_id、case_id、created_at |
+| Idempotency | 防止重複提交 | request_id、payload_digest、case_id、created_at |
 
 稽核紀錄採只新增、不覆寫的應用程式規則；這不等於 Google Sheets 本身具有不可竄改保證。檔案分享權限、後端寫入限制、備份與必要的人工檢查仍須保留。
 
@@ -147,7 +147,8 @@ v0.1 建議不收集：
 | contractVersion | 是 | 固定 0.1.1；不支援時拒絕並回報版本錯誤 |
 | action | 是 | 固定 feedback.submit |
 | requestId | 是 | 前端每次新提交產生；同一提交重試時必須沿用，用於冪等去重，不是身份憑證 |
-| lookupToken | 是 | 前端用 Web Crypto `crypto.getRandomValues()` 產生 32 bytes（256-bit），轉成無 padding Base64URL；同一次提交重試必須沿用同一值。無安全亂數 API 時 fail-closed，不得降級 Math.random／UUID |\n| privacyNoticeVersion | 是 | 必須是後端目前接受的告知版本 |
+| lookupToken | 是 | 前端用 Web Crypto `crypto.getRandomValues()` 產生 32 bytes（256-bit），轉成無 padding Base64URL；同一次提交重試必須沿用同一值。無安全亂數 API 時 fail-closed，不得降級 Math.random／UUID |
+| privacyNoticeVersion | 是 | 必須是後端目前接受的告知版本 |
 | acceptedPrivacyNotice | 是 | 必須為 true |
 | allowPublicSummary | 是 | 預設 false；只有投稿者主動勾選才可為 true |
 | data.category | 是 | 僅接受上表六種代碼 |
@@ -158,7 +159,7 @@ v0.1 建議不收集：
 
 伺服器自行產生 case_id、created_at、初始狀態；查詢憑證由前端在 HTTPS 頁面使用 Web Crypto 產生 32 bytes（256-bit），隨 POST Body 傳送。後端驗證其 Base64URL 格式與解碼長度，計算 SHA-256／HMAC 後只保存雜湊，不保存明文。不得信任前端提供的時間、狀態、公開 ID、操作者、指派人或權限欄位。查詢憑證不是 requestId，二者用途不可混用。
 
-v0.1 不接受 contact、attachment、uid、email、userAgent、ip 等額外欄位；出現未知欄位時應拒絕整筆請求，只記錄錯誤代碼與必要的診斷資訊，不記錄未知欄位內容，不得默默擴大保存範圍。現有首頁的聯絡方式欄位尚屬本機草稿 UI，正式接入後端前須移除其伺服器送出用途，或另行取得專案負責人核准及清楚的獨立告知。
+v0.1.1 不接受 contact、attachment、uid、email、userAgent、ip 等額外欄位；出現未知欄位時應拒絕整筆請求，只記錄錯誤代碼與必要的診斷資訊，不記錄未知欄位內容，不得默默擴大保存範圍。現有首頁的聯絡方式欄位尚屬本機草稿 UI，正式接入後端前須移除其伺服器送出用途，或另行取得專案負責人核准及清楚的獨立告知。
 
 ### 4.3 成功回應
 
@@ -315,7 +316,7 @@ Apps Script 官方文件指出，網頁應用程式可選擇以部署者或存�
 
 - 公開頁、投稿者查詢頁、站長端均以純文字呈現玩家輸入。
 - DOM 使用 textContent 或等效的安全文字節點；不得把未信任內容串接到 innerHTML、HTML 模板或屬性。
-- 如未來確實需要富文字，必須另有白名單式消毒與獨立安全審查；v0.1 不接受 HTML／Markdown 主動格式化。
+- 如未來確實需要富文字，必須另有白名單式消毒與獨立安全審查；v0.1.1 不接受 HTML／Markdown 主動格式化。
 - 不在 log、Email 通知或錯誤訊息中寫入完整原始描述、查詢憑證或私人資料。
 
 ### 8.3 查詢憑證
@@ -376,7 +377,6 @@ Apps Script 傳輸層的 HTTP 狀態碼與跨網域行為需由 PoC 驗證；本
 | ACTION_NOT_ALLOWED | 目前案件狀態不允許該操作 | 顯示可採取的下一步 |
 | UNAUTHENTICATED／FORBIDDEN | 管理身份或權限驗證失敗 | 不顯示私人資料，拒絕操作 |
 | SERVICE_UNAVAILABLE | LockService 取得鎖逾時／失敗、暫時性 Google 服務錯誤或配額造成的暫時不可用 | 保留原 requestId 與完整 payload，提供安全重試；不可顯示送件成功 |
-| IDEMPOTENCY_CONFLICT | 同一 requestId 對應到不同 payload／lookupToken | 停止自動重試，不建立第二筆；顯示需處理的錯誤 |
 
 任何寫入失敗、身份驗證失敗或明確配額上限觸發，都不可先產生案件成功畫面或假查詢憑證。明確設定的每日收件上限回 DAILY_CAP_REACHED；短時間全域限流回 RATE_LIMITED；LockService 逾時及暫時性配額／服務故障回 SERVICE_UNAVAILABLE。未知欄位、型別錯誤及格式錯誤統一回 VALIDATION_ERROR。
 
@@ -447,7 +447,7 @@ Apps Script 傳輸層的 HTTP 狀態碼與跨網域行為需由 PoC 驗證；本
 - Google Apps Script Session：getActiveUser().getEmail() 在特定執行情境可能是空字串。https://developers.google.com/apps-script/reference/base/session
 - Google Apps Script Quotas：服務配額、同時執行限制及其可能變動。https://developers.google.com/apps-script/guides/services/quotas
 
-此 v0.1 完成後，下一步是 1 號作者 Gemini Hydrogen 進行前端可串接性複核，以及以虛構資料做 Apps Script 身份／嵌入 PoC；不是直接建立正式資料表或公開部署。
+此 v0.1.1 已納入 1 號作者的有條件複核意見；下一步是專案負責人審閱資料政策，並以虛構資料進行 Apps Script 身份／嵌入 PoC。未通過前不建立正式資料表或公開部署。
 
 
 ## 16. v0.1.1 複核修訂紀錄（2026-12-13）
