@@ -2,13 +2,14 @@
 
 此目錄提供 Google Sites 可嵌入的版本資訊索引頁。
 
-- 完整獨立頁面來源：[`index.html`](index.html)（Blob SHA：`9b77dce9d24ab292ac141964e4cf94ca283efb71`）
-- Google Sites 嵌入片段：[`GOOGLE_SITES_EMBED_CODE.html`](GOOGLE_SITES_EMBED_CODE.html)
+- 完整獨立頁面來源：[`index.html`](index.html)（Blob SHA：`98b268ceb59c887edc1a8a5697c3c9f1dafe3a44`）
+- Google Sites 嵌入片段：[`GOOGLE_SITES_EMBED_CODE.html`](GOOGLE_SITES_EMBED_CODE.html)（Blob SHA：`e028dc775b52399c1c0522ff8d7ce81e095fe906`）
 - 嵌入片段內的來源 SHA 註記必須與 `index.html` 一致；首頁或版本頁來源有修改時，需重新產生／同步嵌入片段。
 
 ## 目前已核實的資訊
 
-- v70.15：Repository 內有穩定版本 HTML 快照與版本說明；Google Sites 對應頁面已由專案截圖核對：<https://sites.google.com/view/zzz-54score-all/v70-15>。
+- v70.15：**不完整留存版**，不屬於完整穩定版。HTML 快照與版本說明位於 `shared/releases/incomplete/v70.15/`；Google Sites 舊頁仍可查閱，但頁面存在不代表內容完整：<https://sites.google.com/view/zzz-54score-all/v70-15>。
+- 目前沒有可宣稱為「完整穩定版」的工具版本。只有完成當期驗收並經專案負責人核准的快照，才可放入 `shared/releases/stable/`。v63 是專案負責人放在 `mailbox/00-Shared/未整理/` 的舊版本，不是本頁推薦或正式備援版。
 - Windows 桌面版：目前 Repository 沒有已核實的正式 EXE／安裝包發布檔；GitHub Releases 目前為空。
 - Preview／開發分支：不列入一般玩家下載入口，不得標成正式版本。
 - 版本導覽仍依 D-013，以 Google Sites 側邊欄當下的正式入口為準；本頁不宣告永久最新版。
@@ -29,7 +30,7 @@
 
 ## GitHub 來源連結呈現原則
 
-- 一般訪客首先只看到已核實的 Google Sites 版本頁入口。
+- 一般訪客首先只看到已核實的 Google Sites 留存頁入口；對不完整版本必須在主畫面明確標示不完整。
 - GitHub 版本說明與 HTML 原始檔保留在「進階資訊（GitHub）」展開區內，供想追溯來源的使用者主動查看；一般使用不需要開啟 GitHub。
 - GitHub 連結採唯讀公開頁面，不要求訪客授權 Repository、不要求登入、不包含 Token，也不會因點擊而修改 Repository。
 - 此呈現方式可降低一般玩家誤入 GitHub 或不必要地暴露專案維護細節的機會；公開 Repository 本身仍然是公開資料，無法藉由收合按鈕變成私人資料。
