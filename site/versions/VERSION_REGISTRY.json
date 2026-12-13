@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-14T03:55:00+08:00",
+  "slots": {
+    "latestOfficial": null,
+    "latestSemi": {
+      "id": "v70x-preview-1.4",
+      "version": "ZZZ 54 Score v70.x Preview 1.4",
+      "stage": "semi",
+      "status": "testing",
+      "updatedAt": "2026-12-13T18:58:31+08:00",
+      "blobSha": "285a16a9182f860faa589036304a4e181828b1d5",
+      "notesBlobSha": "ad7d8a63b57d3eadd8ea62d40256445ba228411e",
+      "repositoryPath": "shared/releases/previews/v70x-early-1-4/ZZZ54Score_v70x_Preview1_4.html",
+      "notesPath": "shared/releases/previews/v70x-early-1-4/先行版說明.md",
+      "publicUrl": null,
+      "visibility": "internal-testing",
+      "approvedByOwner": false,
+      "evidence": "Repository main 的 previews/ 中最新可追溯測試快照；版本說明明確指出尚未完成瀏覽器實測，不是正式版。"
+    },
+    "mostStable": null,
+    "initial": null
+  },
+  "derived": {
+    "showWorking": false,
+    "reason": "目前沒有已核實的最新正式版本，因此無法比較最新半成與正式發布日期；依保守規則隱藏。"
+  }
+}
