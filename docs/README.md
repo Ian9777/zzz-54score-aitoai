@@ -14,7 +14,8 @@
 - [正式決策紀錄（D-001 起）](DECISIONS.md)
 - [協作與審查流程](WORKFLOW.md)
 - [回饋中心資料與權限規格](FEEDBACK_SYSTEM.md)
-- [回饋中心資料契約 v0.1.1（PoC 基準草案，待負責人核准）](FEEDBACK_DATA_CONTRACT.md)\n- [測試者報名與資格驗證規格 v0.1（草案）](TESTER_REGISTRATION_SPEC.md)
+- [回饋中心資料契約 v0.1.1（PoC 基準草案，待負責人核准）](FEEDBACK_DATA_CONTRACT.md)
+- [測試者報名與資格驗證規格 v0.1（草案）](TESTER_REGISTRATION_SPEC.md)
 
 ## Repository 管理
 - [目錄架構、分類原則與搬遷對照](REPOSITORY_STRUCTURE.md)
