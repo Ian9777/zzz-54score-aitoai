@@ -7,8 +7,8 @@
 
 ## 1. 全倉庫總覽
 
-- `main` 遞迴樹：114 個追蹤檔案、40 個資料夾。
-- 檔案類型：73 份 Markdown、23 份 HTML、12 張 PNG；其餘為 YML、TXT、PY、GS、gitignore 及無副檔名檔案。
+- `main` 遞迴樹：116 個追蹤檔案、40 個資料夾。
+- 檔案類型：75 份 Markdown、23 份 HTML、12 張 PNG；其餘為 YML、TXT、PY、GS、gitignore 及無副檔名檔案。
 - 分支：11 條（`main` 加 10 條歷史／開發分支）。
 - 開啟中的 Pull Request：0。
 - 本次沒有刪除任何檔案、合併分支、刪除分支或改寫 Git 歷史。
@@ -124,7 +124,7 @@ Repository 原始碼更新不會自動推送到 Google Sites。仍需分開處�
 ## 附錄 A｜main 完整追蹤檔案清單（盤點時 Blob SHA）
 
 - Git Tree SHA：`f13f0d4491f29685d1172941b354ebe775189d34`
-- 以下列出 114 個追蹤檔案的完整路徑、bytes 與 Git Blob SHA；SHA 用於定位當時版本，不代表目前所有檔案都已逐行人工審閱。
+- 以下列出 116 個追蹤檔案的完整路徑、bytes 與 Git Blob SHA；SHA 用於定位當時版本，不代表目前所有檔案都已逐行人工審閱。
 
 - `.github/ISSUE_TEMPLATE/config.yml` — 27 bytes — `0086358db1eb971c0cfa8739c27518bbc18a5ff4`
 - `archive/legacy-placeholders/2026-12-13_專案負責人_確認啟用AI作者信箱.md` — 1 bytes — `8b137891791fe96927ad78e64b0aad7bded08bdc`
@@ -240,3 +240,11 @@ Repository 原始碼更新不會自動推送到 Google Sites。仍需分開處�
 - `site/versions/GOOGLE_SITES_EMBED_CODE.html` — 16575 bytes — `78c42a8a09f6a33f698e0f109e7a9535d9cb9357`
 - `site/versions/index.html` — 16751 bytes — `8dc647a782608ca63a6095df9f072b739413b3cd`
 - `site/versions/README.md` — 2950 bytes — `cf11c5528f672eb5cb2864bede708172e209de89`
+
+
+## 附錄 B｜新增的 v71 整合文件（2026-12-14 最後補充盤點）
+
+- 最後補充盤點 main HEAD：96ae94f7ebb8f1382d51a592d2bdc946841fe985
+- main 現況：116 個追蹤檔案、40 個資料夾、75 份 Markdown、23 份 HTML、12 張 PNG，其餘 6 個檔案為 YML、gitignore、TXT、PY、GS 與無副檔名檔案。
+- docs/V71_INTEGRATION_PLAN.md — 11,765 bytes — 1b749ce5f53ebde8f28716a82a02ad1f6be82b8b
+- docs/V71_CODE_DIFF_REPORT.md — 6,685 bytes — 930ca15d0ab195a28b4eb294b5e2970c59942b46
