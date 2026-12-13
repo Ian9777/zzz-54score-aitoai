@@ -757,3 +757,13 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - `site/versions/VERSION_REGISTRY.json` 已建立，Blob SHA：`b18112c0ae3a4a67d64c4f029c61041098e08b76`。
 - 最新半成候選目前登錄為 Preview 1.4（HTML Blob SHA `285a16a9182f860faa589036304a4e181828b1d5`；最後提交時間 2026-12-13 18:58:31 Asia/Taipei）。這是目前 `shared/releases/previews/` 中最新可追溯測試快照，不代表已通過瀏覽器實測或可公開下載。
 - 最新正式、最穩定、最初維持 null；「正在趕工中」依條件規則隱藏。v71 仍屬整合工程工作線，不自動冒充可交付 Preview。
+
+
+## 2026-12-14 追加｜Ver-P 五類版本入口已完成 Repository 前端交付
+
+- site/versions/index.html 已更新為五槽位版本中心，Blob SHA：edc341f492ea307da72f232db1db4017905ce52a。
+- site/versions/GOOGLE_SITES_EMBED_CODE.html 已同步，Blob SHA：0b59e0696ab8bdf153774477921041f6d26f7008；檔案內來源 SHA 註記指向上述 source Blob。
+- VERSION_REGISTRY.json 目前最新半成仍是 Preview 1.4；最新正式、最穩定、最初為 null，因此最新半成以外的版本槽位保持空狀態；「正在趕工中」隱藏。
+- 已完成靜態核對：五個槽位存在、四語文案鍵存在、日期比較為嚴格大於、缺少正式版時工作卡隱藏、embed fragment 與 source fragment 完全一致。
+- 尚未完成 JavaScript 語法工具檢查、真實瀏覽器互動測試及 Google Sites 實際發布；不得宣稱已線上更新或已通過手機／桌面實測。
+- 下一步由專案負責人將最新 embed 完整貼回 ver-p 並發布；發布後只需針對五卡內容、四語切換、手機排版及「正在趕工中」預設隱藏作抽查。
