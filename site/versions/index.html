@@ -52,7 +52,8 @@
     #zzz54-versions .zv-slot-version{font-size:16px;font-weight:850;margin:10px 0 5px;overflow-wrap:anywhere}
     #zzz54-versions .zv-slot-meta{font-size:11px;color:var(--zv-muted);margin:8px 0 0}
     #zzz54-versions .zv-tag-neutral{border-color:var(--zv-line);background:#f6f7f9;color:#596273}
-    #zzz54-versions .zv-working{border-color:#efc8a8;background:#fffaf6}
+    #zzz54-versions .zv-working{border-color:#e4e8ef;background:#f8f9fb}
+    #zzz54-versions .zv-working-only{display:inline-flex;align-items:center;border:1px solid #d9dee7;border-radius:999px;padding:4px 11px;background:#f3f5f8;color:#596273;font-size:12px;font-weight:700}
     #zzz54-versions .zv-working[hidden]{display:none}
     @media(max-width:620px){#zzz54-versions .zv-five{grid-template-columns:1fr}}
     #zzz54-versions a:focus-visible,#zzz54-versions button:focus-visible{outline:3px solid rgba(223,107,40,.3);outline-offset:2px}
@@ -82,7 +83,7 @@
     <section class="zv-grid zv-five" id="zv-slots" aria-live="polite">
       <article class="zv-card zv-slot" id="slot-official">
         <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotOfficialLabel">最新正式</div><h2 data-i18n="slotOfficialTitle">最新正式版本</h2></div><span class="zv-tag zv-tag-neutral" data-i18n="slotOfficialBadge">正式發布</span></div>
-        <p class="zv-muted" data-i18n="slotOfficialPublicDesc">v63 是目前指定的最新正式版，可從此卡進入對應版本頁。此版本定位依專案負責人確認。</p>
+        
         <div class="zv-links" id="zv-official-links" hidden>
           <a class="zv-link" id="zv-official-link" href="" target="_blank" rel="noopener noreferrer" data-i18n="slotOfficialLink">開啟 v63 正式頁面</a>
         </div>
@@ -90,30 +91,27 @@
       <article class="zv-card zv-slot" id="slot-semi">
         <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotSemiLabel">最新半成</div><h2 data-i18n="slotSemiTitle">最新測試快照</h2></div><span class="zv-tag" data-i18n="slotTestingBadge">半成・不完整</span></div>
         <p class="zv-slot-version" id="zv-semi-version"></p>
-        <p class="zv-muted" data-i18n="slotSemiDesc">v70.15 是站長指定的最新半成版本；仍屬不完整留存快照，由 Preview 1.4 更名而來，尚未通過完整功能驗收。</p>
-        <p class="zv-slot-meta" id="zv-semi-meta"></p>
+        
         <div class="zv-links" id="zv-semi-links" hidden>
           <a class="zv-link" id="zv-semi-link" href="" target="_blank" rel="noopener noreferrer" data-i18n="slotSemiLink">查看 v70.15 留存頁（不完整）</a>
         </div>
       </article>
       <article class="zv-card zv-slot" id="slot-stable">
         <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotStableLabel">最穩定</div><h2 data-i18n="slotStableTitle">最穩定且完整版本</h2></div><span class="zv-tag zv-tag-neutral" data-i18n="slotReviewBadge">人工核定</span></div>
-        <p class="zv-muted" data-i18n="slotStablePublicDesc">v63 是目前指定的最穩定且完整版本，供一般玩家優先使用。</p>
+        
         <div class="zv-links" id="zv-stable-links" hidden>
           <a class="zv-link" id="zv-stable-link" href="" target="_blank" rel="noopener noreferrer" data-i18n="slotStableLink">開啟 v63 穩定版頁面</a>
         </div>
       </article>
       <article class="zv-card zv-slot" id="slot-initial">
         <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotInitialLabel">最初</div><h2 data-i18n="slotInitialTitle">最初可追溯版本</h2></div><span class="zv-tag zv-tag-neutral" data-i18n="slotHistoryBadge">歷史基準</span></div>
-        <p class="zv-muted" data-i18n="slotInitialPublicDesc">v1 為專案最初版本，保留作為早期版本參考；原始檔案來源仍待進一步核對。</p>
+        
         <div class="zv-links" id="zv-initial-links" hidden>
           <a class="zv-link" id="zv-initial-link" href="" target="_blank" rel="noopener noreferrer" data-i18n="slotInitialLink">開啟 v1 歷史頁面</a>
         </div>
       </article>
       <article class="zv-card zv-slot zv-working" id="slot-working" hidden>
-        <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotWorkingLabel">正在趕工中</div><h2 data-i18n="slotWorkingTitle">目前開發進度</h2></div><span class="zv-tag" data-i18n="slotWorkingBadge">開發中</span></div>
-        <p class="zv-slot-version" id="zv-working-version" data-i18n="workingVersion">ZZZ 54 Score v71｜整合與驗收中</p>
-        <p class="zv-muted" data-i18n="slotWorkingDesc">v71 正在進行版本整合、54 詞與計分邏輯檢查、存檔安全及 Windows 桌面驗收；此卡只表示工作進行中，不代表已完成或可正式下載。</p>
+        <span class="zv-working-only" data-i18n="slotWorkingLabel">正在趕工中</span>
       </article>
     </section>
     <section class="zv-grid">
@@ -203,29 +201,11 @@
         bindPublicLink(initial,"#zv-initial-links","#zv-initial-link");
         if(semi){
           const version=root.querySelector("#zv-semi-version");
-          const meta=root.querySelector("#zv-semi-meta");
           if(version)version.textContent=semi.version||"";
-          if(meta){
-            const date=semi.updatedAt&&Number.isFinite(Date.parse(semi.updatedAt))
-              ?new Intl.DateTimeFormat("zh-TW",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Taipei"}).format(new Date(semi.updatedAt)):"";
-            meta.textContent=(date?date+" · ":"")+"Blob "+(semi.blobSha||"");
-          }
           const links=root.querySelector("#zv-semi-links");
           const link=root.querySelector("#zv-semi-link");
           if(link&&semi.publicUrl){link.href=semi.publicUrl;link.hidden=false;if(links)links.hidden=false;}
           else if(links)links.hidden=true;
-        }
-        if(official){
-          const card=root.querySelector("#slot-official");
-          if(card){const h=card.querySelector("h2");if(h)h.textContent=official.version||"";}
-        }
-        if(stable){
-          const card=root.querySelector("#slot-stable");
-          if(card){const h=card.querySelector("h2");if(h)h.textContent=stable.version||"";}
-        }
-        if(initial){
-          const card=root.querySelector("#slot-initial");
-          if(card){const h=card.querySelector("h2");if(h)h.textContent=initial.version||"";}
         }
         const validSemi=!!(semi&&semi.updatedAt&&Number.isFinite(Date.parse(semi.updatedAt)));
         const validOfficial=!!(official&&official.releaseDate&&Number.isFinite(Date.parse(official.releaseDate)));
