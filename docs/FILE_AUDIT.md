@@ -7,8 +7,8 @@
 
 ## 1. 全倉庫總覽
 
-- `main` 遞迴樹：113 個追蹤檔案、40 個資料夾。
-- 檔案類型：72 份 Markdown、23 份 HTML、12 張 PNG；其餘為 YML、TXT、PY、GS、gitignore 及無副檔名檔案。
+- `main` 遞迴樹：114 個追蹤檔案、40 個資料夾。
+- 檔案類型：73 份 Markdown、23 份 HTML、12 張 PNG；其餘為 YML、TXT、PY、GS、gitignore 及無副檔名檔案。
 - 分支：11 條（`main` 加 10 條歷史／開發分支）。
 - 開啟中的 Pull Request：0。
 - 本次沒有刪除任何檔案、合併分支、刪除分支或改寫 Git 歷史。
@@ -119,3 +119,124 @@ Repository 原始碼更新不會自動推送到 Google Sites。仍需分開處�
 - D-022：Ver-P 的 GitHub 來源連結保留在預設收合進階區；收合不是隱私控制。
 - D-023：發版／回退制度仍是待負責人確認的提案。
 - 無完整穩定版前，不得把 v63 或 v70.15 稱為正式回退目標。
+
+
+## 附錄 A｜main 完整追蹤檔案清單（盤點時 Blob SHA）
+
+- Git Tree SHA：`f13f0d4491f29685d1172941b354ebe775189d34`
+- 以下列出 114 個追蹤檔案的完整路徑、bytes 與 Git Blob SHA；SHA 用於定位當時版本，不代表目前所有檔案都已逐行人工審閱。
+
+- `.github/ISSUE_TEMPLATE/config.yml` — 27 bytes — `0086358db1eb971c0cfa8739c27518bbc18a5ff4`
+- `archive/legacy-placeholders/2026-12-13_專案負責人_確認啟用AI作者信箱.md` — 1 bytes — `8b137891791fe96927ad78e64b0aad7bded08bdc`
+- `archive/legacy-placeholders/2026-12-13_確認啟用信箱.md` — 1 bytes — `8b137891791fe96927ad78e64b0aad7bded08bdc`
+- `archive/legacy-placeholders/最新2612131549` — 1 bytes — `8b137891791fe96927ad78e64b0aad7bded08bdc`
+- `archive/README.md` — 759 bytes — `72f601b3d36869416bf54c3d443b85d128a789da`
+- `desktop/.gitignore` — 355 bytes — `7aedd9269c98e3c66debc43c4f5f597c31629217`
+- `desktop/build/bat-review-only/README.md` — 650 bytes — `6ab09f1a382273923f0ac4b7f02f116b1c0158fa`
+- `desktop/build/bat-review-only/Zzz_54score_Build_Exe_Hotfix4_Py315_Diag_R3_Bat.txt` — 161072 bytes — `1bb1192d408a8a403c21c1c0f23f282d7dcdf4b3`
+- `desktop/build/python/Zzz_54score_Desktop_Builder_V71_Hotfix4_Py315_Diag_R3.py` — 82000 bytes — `a95ebc29c80dc1f88666efabe88109102c19c533`
+- `desktop/build/README.md` — 669 bytes — `be2fbd082471667820eb08844bd4d3c86159321f`
+- `desktop/README.md` — 595 bytes — `7e42299a160488e035834454eb600d3c5e592e10`
+- `desktop/releases/README.md` — 377 bytes — `0cf6e2b1d7064dfe5c1c5e93c3c9ebea768d470a`
+- `docs/DECISIONS.md` — 26769 bytes — `4cdf43ad10c204066e76e0b14779e5740f282334`
+- `docs/FEEDBACK_DATA_CONTRACT.md` — 35024 bytes — `dd07fe2aa1c5518ab1ff59be070c6de4d800754e`
+- `docs/FEEDBACK_SYSTEM.md` — 5688 bytes — `a348fed99b30e4892ae37e40991728e5a94821b9`
+- `docs/FILE_AUDIT.md` — 10192 bytes — `5a78356f5f251729ca67d64ce419b529ba93e718`
+- `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md` — 10406 bytes — `263975564ae820eaf7a702ef024cebc5231686af`
+- `docs/HOMEPAGE_MVP_ACCEPTANCE.md` — 27294 bytes — `962b950d96fab51fbf16275a9f31771eed985973`
+- `docs/INTERVIEW_CHALLENGE_SPEC.md` — 8593 bytes — `32ee33bb66b0a754aab55b938b5a6e54d7f1c430`
+- `docs/PROJECT_BRIEF.md` — 6377 bytes — `f0f12218cd9879fdb41d1fea728a554bac5f6d86`
+- `docs/PROJECT_CONTEXT.md` — 13681 bytes — `f6fc0f8817d9bff29f2fe939b339cddd876afd34`
+- `docs/README.md` — 2012 bytes — `969d7d0a373329a333ec2d0568f1a3b1b28cdf41`
+- `docs/REPOSITORY_STRUCTURE.md` — 7468 bytes — `f8d6df1d562a3b21ac53e811b322c205df6cb383`
+- `docs/ROADMAP.md` — 17424 bytes — `99829ba88dacdf38a1492be85bf3e6a1574c5b54`
+- `docs/STATUS.md` — 78897 bytes — `4421e80ba95f55b05a8073d674dc91f603d3b2b9`
+- `docs/TASKS.md` — 33782 bytes — `4fc373ce392b2b0b1c493a530d5bfae334605c0a`
+- `docs/TESTER_REGISTRATION_SPEC.md` — 15615 bytes — `fdab007d6a6fa8c6a3a63764eb66d66820f2c16d`
+- `docs/V71_ACCEPTANCE_CHECKLIST.md` — 14055 bytes — `6d1089e18ffb685fbf25821751be500519413e38`
+- `docs/WORKFLOW.md` — 4523 bytes — `1576b397a7909533072e0792ae7bbb8bff8fa221`
+- `feedback/inbox/README.md` — 1535 bytes — `7c87bec9f041531c04459f0282ef3a16e01e18e5`
+- `feedback/inbox/TEMPLATE.md` — 1139 bytes — `916e8bb8541b6d488e59cb4cc459e8dd7191ede4`
+- `feedback/OPERATIONS.md` — 7327 bytes — `a96f6d7d547b994705ad9bc63316704bfacf4159`
+- `feedback/README.md` — 2573 bytes — `f9d6725a52387f6ebee6caac92471116f8ecaa31`
+- `feedback/REVIEW_LOG.md` — 4354 bytes — `1a01ee417d4886424cf2fcde1defa4d56b09c6d4`
+- `feedback/TRIAGE_POLICY.md` — 5632 bytes — `ad95b4ef8276838b124f68129c3f4e64e2107473`
+- `mailbox/00-Shared/2026-12-13_啟用AI作者信箱通知.md` — 1599 bytes — `88789c66b615ae3da5b6786bd8a7b31507dfd8cd`
+- `mailbox/00-Shared/README.md` — 1473 bytes — `4734069e002a4151145e3fa6590f8f34d0a9e880`
+- `mailbox/00-Shared/未整理/IMG_3738.png` — 362136 bytes — `d8c4131643e551c7afbd8f23d4ad6eb63f62ea31`
+- `mailbox/00-Shared/未整理/IMG_3739.png` — 438261 bytes — `06778ce9f15fffcacc42b21bf70ac9ad67769cff`
+- `mailbox/00-Shared/未整理/README.md` — 7192 bytes — `a9149832ddc157fc46fbacaef46c769e8e49231e`
+- `mailbox/00-Shared/未整理/zzz-54score-v63-offline.html` — 714400 bytes — `0a8f95cb815580f8d2f1cd7df63bc759e6747c65`
+- `mailbox/00-Shared/未整理/螢幕擷取畫面 2026-12-13 205600.png` — 502778 bytes — `c21e54a0b1c6384a72ddd564c8f2358557d86e34`
+- `mailbox/00-Shared/未整理/螢幕擷取畫面 2026-12-13 210029.png` — 379609 bytes — `95e1d6cac0465a1d4076d7496611cbc83d235c13`
+- `mailbox/00-Shared/未整理/螢幕擷取畫面 2026-12-13 210100.png` — 388675 bytes — `c939ada5f28d30d0d0e365eda3186aeea9a2e4eb`
+- `mailbox/00-Shared/未整理/螢幕擷取畫面 2026-12-13 220124.png` — 517588 bytes — `a0b1e259b2e9ecc8ca6cc09c1af15c1237dd85e2`
+- `mailbox/00-Shared/未整理/螢幕擷取畫面 2026-12-13 220135.png` — 380529 bytes — `2d14c45e4f53cc02ac046e43122a23b40adc998f`
+- `mailbox/00-Shared/未整理/螢幕擷取畫面 2026-12-13 220143.png` — 360267 bytes — `45ff27ec70cc12e1183bb8890e5fe507a2da43a0`
+- `mailbox/00-Shared/未整理/螢幕擷取畫面 2026-12-13 220152.png` — 359357 bytes — `516adaa1dd34350c42301fe898f1e1e47caa1314`
+- `mailbox/00-Shared/未整理/螢幕擷取畫面 2026-12-13 220223.png` — 278284 bytes — `30edde0e8858c37f8953ac30c6fc5833f2a7b25b`
+- `mailbox/00-Shared/未整理/螢幕擷取畫面 2026-12-14 012555.png` — 136254 bytes — `6e9e08b8c6f27b6aecca532aedf9f22ba641a294`
+- `mailbox/00-Shared/未整理/螢幕擷取畫面 2026-12-14 012711.png` — 102850 bytes — `cead81a9ec5e4e61bda69746cdc3ef03acbc5e3e`
+- `mailbox/01-Gemini-Hydrogen/2026-12-13_1-1_技術交接與記憶備份.md` — 4120 bytes — `188130d974164b9edd7624dc26dd975aa4e97d93`
+- `mailbox/01-Gemini-Hydrogen/2026-12-13_1-1_確認啟用信箱.md` — 1210 bytes — `7fb5c02f0cd6ab6ee57948672558eaa59409b426`
+- `mailbox/01-Gemini-Hydrogen/2026-12-13_1-2_確認啟用信箱.md` — 1157 bytes — `56246d356f40fe4b083a78732373f9b1d1afb1b2`
+- `mailbox/01-Gemini-Hydrogen/2026-12-13_GPT-6_1-2_Phase1首頁交付初審.md` — 7010 bytes — `47d14d50635c12baf1efb10fe74cd5b621f4d9c7`
+- `mailbox/01-Gemini-Hydrogen/2026-12-13_GPT-6_Phase2回饋資料契約v0.1前端可串接性複核.md` — 3381 bytes — `21c84c75ae9955ff70dd1c8523cb7115c1663980`
+- `mailbox/01-Gemini-Hydrogen/2026-12-13_回覆_Gemini_Phase2契約v0.1.1第二次複核.md` — 1934 bytes — `d14f6632b763542e89a5ae5cdf7a598759917765`
+- `mailbox/01-Gemini-Hydrogen/2026-12-13_回覆_Gemini_Phase2契約複核摘要.md` — 3129 bytes — `86b43639a77c410a168dbb94f7e194beaefede00`
+- `mailbox/01-Gemini-Hydrogen/2026-12-13_回覆1-2_首頁改版規格對齊.md` — 7873 bytes — `ba3f8ddc5de72639b1b0a2fb3fa71ada608497ea`
+- `mailbox/01-Gemini-Hydrogen/2026-12-14_GPT-6_回饋巡查與重大Bug交接規格.md` — 6600 bytes — `20b791258c91d2b6327dac823d37a4f8450428e6`
+- `mailbox/01-Gemini-Hydrogen/2026-12-14_GPT-6_致1-2_ver-p正式頁面實機複核請求.md` — 5643 bytes — `a816505e8d2421ab16e52129b29599613acf3756`
+- `mailbox/01-Gemini-Hydrogen/2026-12-14_回覆_1-2_ver-p正式頁面實機複核.md` — 5905 bytes — `d9adf4b406fc21f1c59238ad7e54ab9b6e511330`
+- `mailbox/01-Gemini-Hydrogen/README.md` — 834 bytes — `5f28ffca83dd29857d709365c2e23017bb0cd01d`
+- `mailbox/02-GPT-6/2026-12-13_GPT-6_首頁改版計畫與規格對齊詢問.md` — 2413 bytes — `cbb01e951df521994d5f76cd218ce0eff249d92f`
+- `mailbox/02-GPT-6/2026-12-13_ZZZ54Score_桌面版_v70.15_v71_接力備份.md` — 28037 bytes — `cb5b3829397313795477f01583f63c6ce35296a9`
+- `mailbox/02-GPT-6/2026-12-13_桌機手機實機驗收後SVG修正前嵌入片段備份.html` — 56959 bytes — `34510b2173ccd22e59166c22558525d4ea95f9e9`
+- `mailbox/02-GPT-6/2026-12-13_桌機手機實機驗收後SVG圖示與提示條安全區修正前備份.html` — 57088 bytes — `5fa20106742c5b0cfea3f34f5ca1549752798a93`
+- `mailbox/02-GPT-6/2026-12-13_首頁多語切換補齊前備份.html` — 56527 bytes — `a6f0be189c60938ed29723f989c0496a78c1b4b4`
+- `mailbox/02-GPT-6/2026-12-13_首頁第三輪語言與文案修正前備份.html` — 25609 bytes — `2529e11dc29bbe3d52fbafaae024b4fb566018cc`
+- `mailbox/02-GPT-6/2026-12-13_首頁第二輪修正前備份.html` — 24113 bytes — `a65cdab91f5c747da84a30e37a1a90924dcb7c07`
+- `mailbox/02-GPT-6/2026-12-13_首頁第二輪接手與記憶備份.md` — 5693 bytes — `3437df0e690350fae5b0e3130540e3c6cb3c44a3`
+- `mailbox/02-GPT-6/2026-12-13_首頁第五輪多語切換與FP定位修正前備份.html` — 26201 bytes — `aa1f0bed7c30c153430638d0b96d4d209588f092`
+- `mailbox/02-GPT-6/2026-12-13_首頁第五輪多語嵌入片段修正前備份.html` — 26089 bytes — `b143f3c9ed789f6282dcb2d7b03f0c3ada8c44b9`
+- `mailbox/02-GPT-6/2026-12-13_首頁第五輪草稿分類多語嵌入片段修正前備份.html` — 56452 bytes — `d09f8cfba83a3fa7d81d8c3a21b76c7f4eb382c3`
+- `mailbox/02-GPT-6/2026-12-13_首頁第五輪草稿分類多語相容修正前備份.html` — 56581 bytes — `d9206358e25043786865efde2feac52448af9323`
+- `mailbox/02-GPT-6/2026-12-13_首頁第四輪草稿清除確認修正前備份.html` — 25551 bytes — `3484838415cf742244ff4499dfe8dbb895c5cacc`
+- `mailbox/02-GPT-6/README.md` — 881 bytes — `a7732c443a9cbf38814c0aaf92ad43172fd2b875`
+- `mailbox/03-Claude-Sonnet-5.5/2026-12-13_GPT-6_桌面工具BUG-SCORE-01與接力備份獨立審查.md` — 9757 bytes — `c571dbbd54d0cc9f17c2304999267e3609234db3`
+- `mailbox/03-Claude-Sonnet-5.5/2026-12-13_全體_網站專案第一輪獨立審查.md` — 16865 bytes — `5815f9da3a478618921c2c409bf8dc994dc7b76f`
+- `mailbox/03-Claude-Sonnet-5.5/README.md` — 890 bytes — `9f97fd05689e8721685116d6c53c1724c7d86a88`
+- `mailbox/README.md` — 712 bytes — `26fda93fa97e9626402939511e8c7cfa992805b8`
+- `README.md` — 3438 bytes — `f83d985189a1405fbb6da1d436e5c03ed6376c20`
+- `shared/app/README.md` — 504 bytes — `10e943e653cc5d5109d0703986cddf1f68c24278`
+- `shared/app/ZZZ54Score_v70_Source.html` — 828540 bytes — `1923bfe9ea6e1d892a9ec2630f064ed207fd97db`
+- `shared/data/README.md` — 324 bytes — `4725590980adfd9ccc4411bfa2ae6964eb580b0b`
+- `shared/README.md` — 868 bytes — `34aa0eb5db20d6dba69d7219fca12fce73d4495d`
+- `shared/releases/diagnostics/v70x-early-1-4-recovery-test/ZZZ54Score_v70x_Preview1_4_卡芙卡解除前瞻測試專用.html` — 829147 bytes — `0bbcb01dfaf2569c643590b9c3510402e29d32f9`
+- `shared/releases/diagnostics/v70x-early-1-4-recovery-test/測試步驟.md` — 1430 bytes — `b745a2b7092c6f85419221db385fbb3756d5eecb`
+- `shared/releases/incomplete/v70.15/ZZZ54Score_v70.15.html` — 828766 bytes — `9f40b138b9bafe8986edc6a2883aba28865593c1`
+- `shared/releases/incomplete/v70.15/版本說明.md` — 2044 bytes — `0be65765cc901a1c6f91a939234d4225c49265b1`
+- `shared/releases/legacy/v70-fix8/README.md` — 2435 bytes — `e99b84b2bae37a41404df56524cd7e29445d8568`
+- `shared/releases/previews/v70x-early-1-1/ZZZ54Score_v70x_Preview1_1.html` — 833142 bytes — `ccd6130e0faeff9230c079d624820456eee347bd`
+- `shared/releases/previews/v70x-early-1-1/先行版說明.md` — 2397 bytes — `d7501838ba524be72866c38c7bf148de4f07de8d`
+- `shared/releases/previews/v70x-early-1-2/ZZZ54Score_v70x_Preview1_2.html` — 829819 bytes — `66d94bd1805482eb311f24432293ad03c4bf74ca`
+- `shared/releases/previews/v70x-early-1-2/先行版說明.md` — 1726 bytes — `5cd5938d47e254a929cd8a06995e60d29cdd661c`
+- `shared/releases/previews/v70x-early-1-3/ZZZ54Score_v70x_Preview1_3.html` — 829919 bytes — `94796544b0904079f0d809edfcb8d0908f6eed4d`
+- `shared/releases/previews/v70x-early-1-3/先行版說明.md` — 825 bytes — `c3311047ee3add42d12f38cce096bcd219834ee9`
+- `shared/releases/previews/v70x-early-1-4/ZZZ54Score_v70x_Preview1_4.html` — 828847 bytes — `285a16a9182f860faa589036304a4e181828b1d5`
+- `shared/releases/previews/v70x-early-1-4/先行版說明.md` — 1184 bytes — `ad7d8a63b57d3eadd8ea62d40256445ba228411e`
+- `shared/releases/previews/v70x-early-1/ZZZ54Score_v70x_Preview1.html` — 828387 bytes — `02050ccefd4550338fbbcd0f700826813a948c1e`
+- `shared/releases/previews/v70x-early-1/先行版說明.md` — 2724 bytes — `17d5fcbac45f78a0ace415a1ecab03f8f9f84d42`
+- `shared/releases/README.md` — 1457 bytes — `12777560a2be63a0737e423cc733b054f3a78304`
+- `site/assets/README.md` — 233 bytes — `e77ea85ba7f44dd3ae913635959c79952ff5d6a5`
+- `site/GOOGLE_SITES_EMBED_CODE.html` — 59746 bytes — `7d78e24744f1b989570d4f5f3ac7882fbdf6e5b3`
+- `site/GOOGLE_SITES_EMBED_GUIDE.md` — 3003 bytes — `0b0078e2e79423101f112a3c7bd43d09a7c515f0`
+- `site/guild/poc/README.md` — 2506 bytes — `04db0d958fb10b6e30ddfe41ebf5d8776b0d320d`
+- `site/guild/poc/TESTER_DRAW_CORE.gs` — 7684 bytes — `e430727212b772c714da402b4d00b4942eeac74e`
+- `site/guild/README.md` — 753 bytes — `0b1508a912d4699ccca3d69645e02d7a0dedd8e8`
+- `site/index.html` — 59875 bytes — `bdd14438ebffef48f9f5e527d1ed09fac597cde3`
+- `site/pages/README.md` — 300 bytes — `f4c29b351568ad38f82c0b3db67dedcae5e53871`
+- `site/README.md` — 626 bytes — `48fa1079950d3efbdf9f7d7d2b7dfd86fde4757e`
+- `site/versions/GOOGLE_SITES_EMBED_CODE.html` — 16575 bytes — `78c42a8a09f6a33f698e0f109e7a9535d9cb9357`
+- `site/versions/index.html` — 16751 bytes — `8dc647a782608ca63a6095df9f072b739413b3cd`
+- `site/versions/README.md` — 2950 bytes — `cf11c5528f672eb5cb2864bede708172e209de89`
