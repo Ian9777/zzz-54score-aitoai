@@ -1,14 +1,20 @@
-# v70 FIX8｜來源檔案登錄（正本尚未歸檔）
+# v70 FIX8｜來源檔案登錄（檔案庫正本已驗真，尚未歸檔至 Repository）
 
 - Google Sites 側邊欄項目：`v70.8`
 - Google Sites 頁面：https://sites.google.com/view/zzz-54score-all/v70-8
 - 對應來源檔名：`51_s_8_a_box_v70_FIX8.html`
-- 來源檔目前位置：專案負責人的 ChatGPT 檔案庫；尚未在此 Repository 保存可驗證的原始位元組副本。
+- 來源檔目前位置：專案負責人的 ChatGPT 檔案庫；2026-12-14 已重新 materialize 原始位元組並核對 SHA-256 相符；尚未在此 Repository 保存可驗證的原始位元組副本。
 - 原始檔大小：735,315 bytes
 - 原始檔 SHA-256（從檔案庫 materialized raw file 計算）：`26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a`
 - 原始碼行數：8,752
 - 內部版本／更新旗標：`v70-fix8`；內嵌建置指南稱為 `v70 FIX8`。
 - 原始檔四語系 `badge_top` 目前仍顯示 `ZZZ 3.4 (v70)`；頁面 badge 未帶 FIX8。
+
+## 2026-12-14 原始檔重新驗證
+
+- 檔案庫搜尋找到 `51_s_8_a_box_v70_FIX8.html`，以 raw_file 方式取回至工作容器。
+- 實際大小：735,315 bytes；實際 SHA-256：`26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a`，與本登錄及 v71 Baseline Lock manifest 一致。
+- 本次只完成來源存在性與位元組完整性核驗，未修改原檔、未上傳公開 Repository、未以它覆蓋 `shared/app/ZZZ54Score_v70_Source.html`。
 
 ## 完整性警告
 
