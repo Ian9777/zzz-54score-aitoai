@@ -203,7 +203,7 @@ function testerDrawCoreSelfTest_() {
 
   testerAssertThrows_(function () { testerDrawFromSeed_([], context, 'SYNTHETIC-TEST-SEED-EMPTY'); }, 'INVALID_CANDIDATE_LIST');
   testerAssertThrows_(function () { testerDrawFromSeed_(['miyabi', 'miyabi'], context, 'SYNTHETIC-TEST-SEED-DUP'); }, 'DUPLICATE_AGENT_ID');
-  testerAssertThrows_(function () { testerDrawFromSeed_(['miyabi'], context, 'SYNTHETIC-TEST-SEED-SHORT'); }, 'INVALID_DRAW_SEED');
+  testerAssertThrows_(function () { testerDrawFromSeed_(['miyabi'], context, 'short'); }, 'INVALID_DRAW_SEED');
 
   return {
     ok: true,
