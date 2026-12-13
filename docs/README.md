@@ -7,6 +7,7 @@
 - [近期任務清單](TASKS.md)
 - [網站現況盤點與進度判定](STATUS.md)
 - [首頁 MVP 驗收規格與執行清單](HOMEPAGE_MVP_ACCEPTANCE.md)
+- [Google Sites 側邊欄與首頁畫面參考](GOOGLE_SITES_SIDEBAR_REFERENCE.md)
 
 ## 決策、流程與系統規格
 - [正式決策紀錄（D-001 起）](DECISIONS.md)
