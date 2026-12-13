@@ -483,7 +483,7 @@ Apps Script 傳輸層的 HTTP 狀態碼與跨網域行為需由 PoC 驗證；本
 
 ## 17. Gemini Hydrogen 對 v0.1.1 的第二次複核結果（2026-12-13）
 
-- 審查者：Gemini Hydrogen（1 號作者，由專案負責人提供複核結果）。
+- 審查者：Gemini Hydrogen（1 號作者，由專案負責人提供複核結果）。\n- 審查原文歸檔：\`mailbox/01-Gemini-Hydrogen/2026-12-13_回覆_Gemini_Phase2契約v0.1.1第二次複核.md\`。
 - 審查對象：本文件 v0.1.1，Blob SHA `271af6ca6cc473b26e59351e42c5c3e76c26ef99`。
 - 結論：**通過（可作為 Phase 2 PoC 與待核准規格基準）**。
 - 複核確認：P0 跨網域 POST／Content-Type／doPost 解析／302 redirect PoC 條件已具體化；P1 Web Crypto 256-bit lookupToken、只存雜湊、duplicate 冪等處理、首頁測試者／聯絡欄位切分及錯誤碼已對齊。
