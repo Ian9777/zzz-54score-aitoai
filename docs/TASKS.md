@@ -150,7 +150,7 @@
 
 - [x] GPT-6（2 號作者）：完成 v0.1 原審查版；Blob SHA：c832874c6aef2719ee7b0e0aae3176a7bc317e99。
 - [x] Gemini Hydrogen（1 號作者）：完成 v0.1 前端可串接性複核，結論為有條件通過；審查摘要已歸檔於 mailbox/01-Gemini-Hydrogen/2026-12-13_回覆_Gemini_Phase2契約複核摘要.md。
-- [x] GPT-6（2 號作者）：完成 v0.1.1 修訂版；目前 Blob SHA：271af6ca6cc473b26e59351e42c5c3e76c26ef99。
+- [x] GPT-6（2 號作者）：完成送審版 v0.1.1；Gemini 實際審查基準 Blob SHA：271af6ca6cc473b26e59351e42c5c3e76c26ef99。後續追加複核紀錄後，現行文件 Blob SHA 另見 GitHub 最新檔案版本。
 - [x] GPT-6（2 號作者）：更新 FEEDBACK_SYSTEM 與 docs 文件索引，並將原審查意見轉為 v0.1.1 修改紀錄。
 - [ ] 專案負責人：核准／修訂資料收集、公開同意、查詢憑證遺失風險、保存期限與部署方向。
 - [ ] 以虛構資料執行 Apps Script fetch POST 與直接嵌入 Web App 比較 PoC；核對 CORS、302 redirect、授權提示及四種瀏覽器。
