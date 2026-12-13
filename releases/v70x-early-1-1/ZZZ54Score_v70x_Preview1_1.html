@@ -5301,6 +5301,7 @@
           renderStageAndLazyUI(curA, curV);
           renderInputs();
           updateScore();
+          schedulePrefsSave();
         };
       });
       const lazyBox = document.getElementById('lazy-mode-box');
@@ -5381,6 +5382,7 @@
           applyLazyToValues(curA, curV);
           renderInputs();
           updateScore();
+          schedulePrefsSave();
         };
       });
       const slider = document.getElementById('lz-subs-slider');
@@ -5394,6 +5396,7 @@
         applyLazyToValues(curA, curV);
         renderInputs();
         updateScore();
+        schedulePrefsSave();
       };
     }
 
@@ -7119,11 +7122,11 @@
     document.getElementById('mindscape-select').addEventListener('change', (e) => selectAgent(state.agent, parseInt(e.target.value, 10), 'max'));
     document.getElementById('btn-fill-max').addEventListener('click', () => {
       getVariant().fields.forEach(f => { state.values[f.key] = f.maxVal; });
-      renderInputs(); updateScore();
+      renderInputs(); updateScore(); schedulePrefsSave();
     });
     document.getElementById('btn-clear').addEventListener('click', () => {
       getVariant().fields.forEach(f => { state.values[f.key] = 0; });
-      renderInputs(); updateScore();
+      renderInputs(); updateScore(); schedulePrefsSave();
     });
     document.getElementById('btn-save-box').addEventListener('click', () => {
       const prevBox = userBox[state.agent] || {}; userBox[state.agent] = { owned: true, pct: lastComputedPct, m: state.raterM ?? prevBox.m ?? 0, w: state.raterW ?? prevBox.w ?? 1 };
@@ -8728,6 +8731,7 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
           const mainInp = document.getElementById('in-' + fk);
           if (mainInp) mainInp.value = e.target.value;
           updateScore();
+          schedulePrefsSave();
         };
       });
       panel.querySelectorAll('[data-mini-pick]').forEach(btn => {
