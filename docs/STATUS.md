@@ -255,3 +255,13 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - 專案負責人澄清：v70.8 截圖上的紅色手寫註記所指的是此頁對應來源檔 `51_s_8_a_box_v70_FIX8.html`，應辨識為 `v70 FIX8`。
 - 先前 GPT-6 將該手寫註記誤讀為「加上 v1.8」，此解讀錯誤，已撤回並在版本對照紀錄中更正；不得再把此頁誤記為 v1.8。
 - v70.8 Google Sites 頁面網址仍為 `https://sites.google.com/view/zzz-54score-all/v70-8`。截圖中的 badge 當下顯示 `ZZZ 3.4 (v70)`；來源檔標示為 `v70_FIX8`，建議未來頁面版本 badge 能明確對應為 `v70 FIX8`，但本次只修正文檔紀錄，未修改線上頁面或來源 HTML。
+
+
+## 16. v70 FIX8 原始來源檔已在 ChatGPT 檔案庫找到（2026-12-13）
+
+- 已找到並讀取 `51_s_8_a_box_v70_FIX8.html`，位於專案負責人的 ChatGPT 檔案庫，不在 GitHub Repository。
+- 檔案大小：735,315 bytes；8,752 行；SHA-256：`26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a`。
+- 原始碼顯示四語系 `badge_top` 均為 `ZZZ 3.4 (v70)`；桌面／離線更新標記為 `v70-fix8`；內嵌建置指南明確把此 HTML 稱為「v70 FIX8 HTML」並稱為網站主程式／原始來源。
+- 因此版本名稱須分層記錄：Google Sites 側邊欄／頁面名稱是 `v70.8`；頁面對應 HTML 修正版為 `v70 FIX8`；截圖當下程式 badge 仍只顯示 `v70`。這不是 v1.8。
+- GitHub main 及所檢查的歷史分支均未保存同名 HTML。現有 `shared/app/ZZZ54Score_v70_Source.html` 為 828,540 bytes，與這份 FIX8 原始檔大小不同，不應互換或覆蓋。
+- 目前已完成原始檔定位與 SHA-256 記錄；尚未把原始檔複製到 GitHub，也未修改 Google Sites 上線頁面。後續應先安全審查，再獨立歸檔至 `shared/releases/legacy/v70-fix8/`（建議路徑），並另行核准是否修改四語系 badge。
