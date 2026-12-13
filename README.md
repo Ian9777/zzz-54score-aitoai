@@ -38,6 +38,8 @@
 
 ## 文件入口
 
+- [全 Repository 檔案盤點](docs/FILE_AUDIT.md)
+- [v71 程式線整合計畫](docs/V71_INTEGRATION_PLAN.md)
 - [文件索引](docs/README.md)
 - [專案簡介](docs/PROJECT_BRIEF.md)
 - [開發路線圖](docs/ROADMAP.md)
