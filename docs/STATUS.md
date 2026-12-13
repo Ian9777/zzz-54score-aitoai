@@ -356,7 +356,7 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 
 - 已在公開 Repository `mailbox/00-Shared/未整理/` 確認五個 PNG 的檔名、Blob SHA 與檔案大小，並同步登錄於 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md` 及該目錄 README。
 - 本輪 GitHub 檔案讀取介面無法讀取 PNG 像素；因此僅確認已收件，沒有聲稱已視覺檢視，也沒有根據檔名判定圖片用途。
-- 五圖目前標記為「待視覺判讀」，尚未影響首頁設計或驗收結論。
+- 歷史快照（已於 2026-12-14 後續更新）：當時曾標記五圖待視覺判讀；後續已逐張檢視 12 張 PNG，具體結果見本文件第 51 節與 docs/FILE_AUDIT.md。
 
 ## 25. v70.8／v70 FIX8 後續刪除意向
 
