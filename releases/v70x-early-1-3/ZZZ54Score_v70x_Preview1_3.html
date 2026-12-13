@@ -6705,7 +6705,7 @@
       const factions = [...new Set(ORDER_KEYS.map(k => getAgentFactionBase(k)).filter(Boolean))]
         .sort((a, b) => a.localeCompare(b, 'zh-Hant'));
       return factions.map(faction => {
-        const names = ORDER_KEYS.filter(k => getAgentFactionBase(k) === faction).map(k => getAgentName(k));
+        const names = ORDER_KEYS.filter(k => !PREVIEW_AGENTS[k] && getAgentFactionBase(k) === faction).map(k => getAgentName(k));
         const i18n = FACTION_I18N[faction] || {};
         return {
           group: 'faction',
