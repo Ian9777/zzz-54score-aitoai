@@ -797,8 +797,8 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 已新增記憶備份：`mailbox/02-GPT-6/2026-12-14_GPT-6_記憶備份_版本沿革與版本中心更正.md`。
 - 已新增 D-025：`docs/DECISIONS.md`，修正五槽位和 v63 暫存原因。
 - 已更新 `docs/VERSION_CENTER_SPEC.md`、`site/versions/VERSION_REGISTRY.json`、`site/versions/README.md`、`shared/releases/README.md`、`mailbox/00-Shared/未整理/README.md` 與 `docs/FILE_AUDIT.md`。
-- Ver-P source：`site/versions/index.html` Blob SHA `f0adfb6982e7d6053bd3fa85d0083b0edf123793`。
-- Ver-P embed：`site/versions/GOOGLE_SITES_EMBED_CODE.html` Blob SHA `b7cc9e1a6425d2e2644ec868649f934d215cec51`。嵌入片段內來源 SHA 已指向上述 source SHA。
+- Ver-P source：`site/versions/index.html` Blob SHA `70f0006ebed9ff546a570d60c35a3553f4480248`。
+- Ver-P embed：`site/versions/GOOGLE_SITES_EMBED_CODE.html` Blob SHA `4a71ea9b7b3f56963cfbaa75889b89023953e1b8`。嵌入片段內來源 SHA 已指向上述 source SHA。
 - 靜態驗證：inline JavaScript 語法解析通過；五個槽位 ID、四種語言、v70.15 已核實入口、工作卡人工覆寫及 source/embed 片段一致性通過。
 - 日期欄位：v63 正式發布日及 v70.15 原始快照更新日尚未核實，登錄為 null；「正在趕工中」採站長覆寫，不偽造日期比較結果。
 - v63／v1 對應 Google Sites 頁 URL 未核實，不提供猜測連結；v63 原始檔本輪未搬移。
