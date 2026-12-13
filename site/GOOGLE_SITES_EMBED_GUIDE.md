@@ -2,7 +2,7 @@
 
 - 正式來源：`site/index.html`
 - 嵌入片段：`site/GOOGLE_SITES_EMBED_CODE.html`
-- 片段來源 Blob SHA：`d9206358e25043786865efde2feac52448af9323`
+- 片段來源 Blob SHA：`fc16afdb90f65317f2178a42a67ac75dccb278d5`
 - 此片段由正式首頁產生，包含內嵌 CSS、HTML 與 JavaScript，不是另一份獨立首頁。首頁更新後必須重新產生。
 
 ## 插入方式
