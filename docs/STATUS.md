@@ -32,7 +32,7 @@
 | 目標區塊 | Repository 現況 | 判定 |
 |---|---|---|
 | 首頁 | `site/index.html` SHA `bdd14438ebffef48f9f5e527d1ed09fac597cde3`；嵌入片段 SHA `7d78e24744f1b989570d4f5f3ac7882fbdf6e5b3` | **D-020 四語公開告知已更新至 Repository；最新碼待重新嵌入 Google Sites。上一輪 Modal 桌面／手機實測不自動代表這次公開告知已上線** |
-| 版本區 | `site/versions/index.html` SHA `9b77dce9d24ab292ac141964e4cf94ca283efb71`；嵌入片段 SHA `5f2c36054862cab26b769a59abd4447a32e0cc97`；1-2 已回報 ver-p 一般訪客桌面實機與四語切換通過 | **ver-p 桌面端有條件通過；手機實機待補，線上頁面與 main SHA 的直接部署對應仍無法證明** |
+| 版本區 | `site/versions/index.html` SHA `98b268ceb59c887edc1a8a5697c3c9f1dafe3a44`；嵌入片段 SHA `e028dc775b52399c1c0522ff8d7ce81e095fe906`；v70.15 已標示不完整留存版，GitHub 來源連結收合至進階區 | **Repository 已修正；Google Sites ver-p 仍待重新嵌入及確認，不再把 v70.15 列為完整穩定版** |
 | 報名 | 首頁已移除測試者申請按鈕、分類選項及事件監聽器；D-018 規格與 PoC 保留 | **暫時關閉，不收件** |
 | 資料整理頁 | `site/pages/` 目前只有 README；共用資料仍部分嵌在大型評分 HTML，`shared/data/` 只有預留說明 | **尚未實作** |
 | 冒險者公會 | `site/guild/` 只有規劃說明；公開大廳、委託板、受邀工作台與登入／授權後端均未實作 | **目前是規格，不是網站** |
@@ -68,11 +68,11 @@
 
 ### C．共用評分工具
 
-- 目前整理進 main 的穩定版本快照：`shared/releases/stable/v70.15/`。
-- 最新先行版快照：`shared/releases/previews/v70x-early-1-4/`。
-- 卡芙卡解除前瞻標記測試副本：`shared/releases/diagnostics/v70x-early-1-4-recovery-test/`。
-- 共用來源 HTML：`shared/app/ZZZ54Score_v70_Source.html`。
-- v70.15 版本說明把它定位為 v70 維護基線；v71 是另一條下一代桌面整合工作線，不能把 v71 交接文件當成網站已完成。
+- v70.15 已由專案負責人確認不完整，原 HTML 保留並移至 `shared/releases/incomplete/v70.15/`（HTML Blob SHA 不變：`9f40b138b9bafe8986edc6a2883aba28865593c1`）。不得將其宣稱為完整穩定版。
+- `shared/releases/stable/` 目前不應列出任何未完成驗收的版本；此時尚無可宣稱為完整穩定發布的網頁工具版本。
+- v63 舊 HTML 仍在 `mailbox/00-Shared/未整理/`，依專案負責人分類為舊版本；不代表推薦版或正式備援版。
+- 最新先行版快照：`shared/releases/previews/v70x-early-1-4/`；卡芙卡解除前瞻標記測試副本：`shared/releases/diagnostics/v70x-early-1-4-recovery-test/`。
+- 共用來源 HTML：`shared/app/ZZZ54Score_v70_Source.html`。v71 桌面整合是獨立工作線，尚非已發布正式版本。
 
 使用者過去回報 Preview 1 的主要功能曾通過首頁／角色清單、角色評分、Box、JSON 備份還原、分享卡片與離線使用；「重新開啟與存檔」當時尚未完成。使用者亦回報卡芙卡解除前瞻標記的恢復測試副本運作正常。這些是指定版本與指定情境的使用者回報，不代表本次重新實測，也不代表網站功能已通過。
 
@@ -206,7 +206,7 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 ### 百分比判定補充
 
 - **首頁 MVP 50%**：現行原始 HTML 與嵌入片段已更新；2026-12-14 的手機／桌面截圖顯示公開回報預覽及 GitHub 標題／內文預填，Issue #3 實際建立成功。仍需核對發布頁與改名後的目前嵌入碼一致，並完成四語、未勾公開同意、草稿複製／下載、儲存失敗及鍵盤焦點等專項回歸。
-- **版本區 40%**：版本索引完整 HTML 與 Google Sites 嵌入片段已提交；依 1-2 轉交的實機回報，ver-p 一般訪客桌面端（1280×937）、四語切換、v70.15 頁面／版本說明／HTML 原始檔三個連結均通過，版面無水平溢出、雙層捲軸或裁切。GPT-6 另核對 main 的來源 Blob SHA `9b77dce9d24ab292ac141964e4cf94ca283efb71`、嵌入片段 SHA `5f2c36054862cab26b769a59abd4447a32e0cc97` 及片段來源註記一致，且完整頁面 body 與嵌入片段內容相同；但此檢查只能證明 Repository 兩檔一致，不能直接證明已發布 ver-p 使用該 SHA。手機實機仍待補測；目前無正式 EXE／安裝包 Release，不提供桌面下載按鈕。
+- **版本區 40%**：ver-p 桌面實機與四語切換依 1-2 回報通過；專案負責人回報手機版按鈕換行、卡片間距、側欄入口及頁尾通過。v70.15 已更正為不完整留存版，GitHub 資訊收合至進階區。最新版 Repository 來源 Blob SHA `98b268ceb59c887edc1a8a5697c3c9f1dafe3a44`、嵌入片段 SHA `e028dc775b52399c1c0522ff8d7ce81e095fe906` 的來源註記一致；仍待專案負責人將新版片段重新貼回 Google Sites，並確認進階區收合。無完整穩定版可供宣稱；目前無正式 EXE／安裝包 Release，不提供桌面下載按鈕。
 - **報名／回饋 70%**：已完成 D-020 公開回報操作手冊、標籤對照、回覆範本、Issue 開／關原則與歸檔模板；手機／桌面預填及 Issue #3 已驗證。首頁 Repository 四語告知已更新，仍待正式 Sites 重新嵌入與回歸，以及第一筆真實回報的完整人工處理演練。測試者申請、私人資料庫及自動化後端明確暫停，不計入現行 MVP。
 - **資料整理頁 10%**：共用工具內已有部分角色資料，且已提出來源狀態原則；但尚無獨立資料 schema、資料頁、來源追溯介面及核對工作流。
 - **冒險者公會 10%**：公開大廳與受邀工作台的需求、分工及安全原則已寫入文件；但沒有可使用介面，也沒有經驗證的身份驗證與後端授權機制。
@@ -500,7 +500,7 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 
 ## 33. 測試者資格規格 v0.2 與 v70.15 基準核對（2026-12-14）
 
-- 讀取正式穩定快照 `shared/releases/stable/v70.15/ZZZ54Score_v70.15.html`，Blob SHA `9f40b138b9bafe8986edc6a2883aba28865593c1`。
+- 當時讀取的 v70.15 HTML Blob SHA 為 `9f40b138b9bafe8986edc6a2883aba28865593c1`；本次確認該版本不完整，現已移至 `shared/releases/incomplete/v70.15/`，本節只視為歷史核對結果。
 - 從 `THEORY_MEASURED_AGENT_IDS` 解析出 44 個已測定角色 ID；規格以原始登記順序記錄，正式實作仍應讀取該版本 registry，不可另維護未同步副本。
 - 確認 Box `updateBoxAnalytics()` 的正式畢業數統計使用 `pct >= 85`，所有角色一致；另一個 `getAgentGradThreshold()` 的 A 級 75% 僅用於副本需求／刷本分流，不能當作招募資格線。已測定名單包含 A 級真斗（`manato`），其測試者資格仍使用 ≥85%。
 - v0.2 增加遊戲內完整角色清單截圖與 Box 分享快照的交叉核對、伺服端隨機抽選、SHA-256/rejection sampling、LockService 互斥、同批次去重／不可重抽及抽中角色證明要求。
@@ -680,3 +680,19 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - 專案負責人回報：手機版除 GitHub 外部連結需降低一般顯著性外，其餘測試項目均通過。GitHub 連結現已收納於進階區；手機上的主要 Google Sites 入口仍應能正常使用。
 - SHA 部署對應屬內部追溯紀錄，不再列為一般玩家驗收阻擋項目。若未來要追查 Google Sites 是否引用指定 Blob，才另行比對編輯器嵌入內容或保留部署證據。
 - [ ] 專案負責人：將最新版本區嵌入片段重新貼回 ver-p，確認「進階資訊（GitHub）」預設收合，主入口清楚可見；無需重做已通過項目。
+
+
+## 47. 2026-12-14｜Repository 全面盤點與版本狀態更正
+
+- 盤點範圍：`main` 分支遞迴樹；共 112 個追蹤檔案（Markdown 71、HTML 23、PNG 12，其餘含 YML／TXT／PY／GS／gitignore 等）；另盤點 11 個分支。完整分類與未完成項目另見後續檔案稽核紀錄。
+- v70.15 原本位於 `shared/releases/stable/v70.15/`，與專案負責人確認的「不完整」狀態矛盾。已原子式移至 `shared/releases/incomplete/v70.15/`；原 HTML Blob SHA 保持 `9f40b138b9bafe8986edc6a2883aba28865593c1`，只重寫版本說明並修正分類，未修改評分 HTML。
+- v70.15 Google Sites 舊頁仍可讀取，但網站頁存在不等於內容完整；版本索引已更新為「不完整留存版」，四語均提示不應視為完整工具。新嵌入碼尚未貼回 Google Sites。
+- v63 依專案負責人指示留在 `mailbox/00-Shared/未整理/`，已補上舊版本用途說明；不移入 stable、不宣稱推薦或正式備援。
+- Preview 1.2、1.3、1.4 HTML 的 `<title>` 原先錯標為 1.1；已只更正標題版號，評分程式內容未改。
+- 公開 BAT .txt 檢查副本已移除機器專用絕對路徑 fallback；重新檢查未留絕對磁碟路徑，所有 goto 目標存在。它仍是純文字檢查副本，不得改名或執行。
+- 歷史備份、Preview、診斷副本、三個空白佔位檔及 12 張 PNG 均保留；不因名稱舊、檔案重複或未整理就刪除。PNG 本次僅盤點檔案與大小，沒有逐張重新檢視像素內容。
+- 發現 11 個歷史／開發分支與 main 大幅落後或分歧；本次沒有合併、刪除或強推任何分支。待確認分支內容用途後再決定封存。
+- [ ] 專案負責人：將新版 `site/versions/GOOGLE_SITES_EMBED_CODE.html` 重新貼回 ver-p 並發布；檢查 v70.15 顯示不完整、進階 GitHub 區預設收合。
+- [ ] 專案負責人：首頁 D-020 公開告知版 `site/GOOGLE_SITES_EMBED_CODE.html` 仍待重新貼回 FP；這是另一個獨立嵌入任務。
+- [ ] 待專案負責人確認 D-023 發版／回退流程提案後，才將其定為正式決策。
+- [ ] 逐張檢視 12 張 PNG，決定哪些可正式歸檔、哪些保留未整理；目前不刪除任何圖片。
