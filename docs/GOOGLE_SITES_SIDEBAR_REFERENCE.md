@@ -66,7 +66,8 @@ FP 頁面上方可見文字：
 - [x] 已由對應截圖與網址列確認 v70.8 → `/v70-8`。
 - [x] 已由專案負責人澄清：紅色手寫註記指向此頁對應的來源檔 `51_s_8_a_box_v70_FIX8.html`，應辨識為 `v70 FIX8`，不是 v1.8。
 - [x] 已在 ChatGPT 檔案庫找到並檢視 v70 FIX8 原始 HTML；程式內建置標記為 `v70-fix8`，多語言 badge 目前仍顯示 `v70`。
-- [ ] 討論是否將網站 badge（四種語言）改為 `v70 FIX8`，並將已找到的原始檔歸檔至公開 Repository 的歷史版本目錄；不得覆蓋 `shared/app/ZZZ54Score_v70_Source.html`。
+- [ ] 將來源正本以原始位元組歸檔到 `shared/releases/legacy/v70-fix8/`；目前該目錄只留來源登錄 README，文字重建副本因 SHA-256 不一致已撤下。
+- [ ] 討論是否將網站 badge（四種語言）改為 `v70 FIX8`；不得在未取得 hash 相符正本前修改／重新發布來源 HTML。
 - [ ] 補充 v63、v1 對應頁面截圖／網址，並核對頁面標示與下載位置。
 - [ ] 確認側邊欄最上方項目是否始終代表目前最新版入口。
 - [ ] 確認 HoYoLAB 指定評論區目前仍可用，並確認人工回饋如何由管理者接收。
@@ -116,4 +117,4 @@ FP 頁面上方可見文字：
 - 本機核算 SHA-256：`26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a`。
 - 原始碼第 579 行的頁面 badge 與 zh-TW／zh-CN／en／ja 四語系 `badge_top` 都寫 `ZZZ 3.4 (v70)`；第 7,351 行寫入 `v70-fix8` 更新標記，並且內嵌建置指南將來源 HTML 稱為 v70 FIX8。
 - GitHub `main`、目前保留的 release／preview／handover 分支，以及原始重整前 commit 的檔案樹都沒有同名 `51_s_8_a_box_v70_FIX8.html`。GitHub 主線的 `shared/app/ZZZ54Score_v70_Source.html` 為 828,540 bytes，與檔案庫原始檔大小不同，不能直接當成同一份來源或用來覆蓋。
-- 原始檔目前仍在專案負責人的 ChatGPT 檔案庫，不等於已保存於公開 GitHub Repository。後續如需歸檔，應新增獨立歷史版本路徑，並保留 SHA-256，不可覆蓋其他版本。
+- 原始檔目前仍在專案負責人的 ChatGPT 檔案庫，不等於已保存於公開 GitHub Repository。`shared/releases/legacy/v70-fix8/README.md` 只登錄來源與 SHA-256；文字重建副本因 SHA-256 不符已撤下。取得原始位元組副本後才可歸檔，不可覆蓋其他版本。
