@@ -8,7 +8,7 @@
 - [x] 初版首頁已放入 `site/index.html`（Blob SHA：`2eda19d0756c25ddece0bba7d1eb3ba097d4ce0c`）；只代表初版檔案已保存，不代表通過驗收。
 - [x] GPT-6 已對首頁初版提出靜態初審：2 項 P1、4 項 P2；尚未對搬遷後的 main 檔案完成修正版重審。
 - [x] Claude Sonnet 5.5 已提交網站規劃與安全第一輪審查。
-- [ ] 1-2 修正版首頁尚未提交；Google Sites 實際嵌入與手機／桌面驗證尚未完成。
+- [x] 首頁第二輪修正版已提交：`site/index.html` Blob SHA `2529e11dc29bbe3d52fbafaae024b4fb566018cc`；Google Sites 實際嵌入與手機／桌面驗證仍未完成。
 - [ ] 回饋資料契約、Apps Script 後端、報名後端、資料整理頁與冒險者公會尚未實作。
 
 ## 現階段｜Phase 1 首頁 MVP
@@ -20,10 +20,11 @@
 - [x] GPT-6（2 號作者）：已直接提交新版至 main；新版 Blob SHA：`a65cdab91f5c747da84a30e37a1a90924dcb7c07`。
 - [x] GPT-6（2 號作者）：已對 main 新版完成靜態檢查：JS 語法編譯通過、DOM ID 唯一且程式引用完整、無 CDN／外部字型依賴、P1 儲存錯誤處理及 P2 Blob／資料驗證／Escape／焦點邏輯已落實。
 - [ ] GPT-6（2 號作者）：仍須實際瀏覽器執行與回歸測試；靜態編譯不等於互動驗收。
-- [ ] Claude Sonnet 5.5（3 號作者）：取得同一修正版進行獨立審查；網站規劃審查不等於程式碼審查。
+- [x] 3 號作者 Claude Sonnet 5.5：專案負責人回報其目前無法繼續本輪工作，已解除本輪獨立程式審查任務；既有第一輪安全審查保留，不再列為本輪阻塞依賴。
 - [ ] 專案負責人：在 Google Sites 預覽／發布環境檢查 iframe 高度、桌面與手機版；不需要自行撰寫 HTML。
 - [x] 專案負責人提供正式公開 FP 首頁網址：https://sites.google.com/view/zzz-54score-all/fp，已登錄為 D-012，且與首頁 SITE_CONFIG.fpUrl 一致。
-- [ ] GPT-6（2 號作者）：核對工具、資料、版本、報名及回饋入口的獨立 URL；未確認的項目維持未啟用。
+- [x] GPT-6（2 號作者）：建立 `SITE_CONFIG` 集中管理首頁 URL；已核實 FP URL，其餘工具／資料／管理站／人工回饋／Apps Script URL 維持空白，不產生未核實外連。
+- [ ] 專案負責人：重新確認舊 HoYoLAB 文章是否仍為指定人工回饋管道；確認前 `manualFeedbackUrl` 保持空白。
 - [x] D-004 已決定：首頁以「開啟評分工具」為第一主入口，意見回饋作為醒目且緊鄰的第二主要入口；手機版工具先、回饋緊接其後。
 - [x] D-013 已決定：版本會持續更新，最新版與歷史版本入口以 Google Sites 側邊欄的現行導覽為準；首頁不硬編碼最新版本號。
 - [x] 建立公開截圖暫存目錄 `mailbox/00-Shared/未整理/`，供專案負責人放入可公開的側邊欄與網站畫面。
@@ -60,5 +61,8 @@
 每項實作任務應包含：負責者、輸入版本／檔案、預期成果、驗收條件、未完成事項及測試證據。未實測項目標記「未驗證」，聊天中的程式碼預覽不等於已提交或已部署。
 
 
-- [ ] 3 號作者 Claude Sonnet 5.5：對目前 `site/index.html` Blob `a65cdab91f5c747da84a30e37a1a90924dcb7c07` 進行獨立程式審查。
-- [ ] 1 號作者 Gemini Hydrogen（1-2）：對同一 Blob 進行交叉檢查，特別核對首頁導航能否符合現有 Google Sites 側欄使用方式。
+- [x] GPT-6（2 號作者）：已備份第二輪修正前 HTML 至 `mailbox/02-GPT-6/2026-12-13_首頁第二輪修正前備份.html`（來源 Blob SHA：`a65cdab91f5c747da84a30e37a1a90924dcb7c07`）。
+- [x] GPT-6（2 號作者）：已採納 Gemini 1-1／1-2 有效技術意見：補 `SITE_CONFIG`、保留空白 `APPS_SCRIPT_URL`、未確認人工回饋連結不啟用、版本 placeholder 改成動態描述；依現行 D-004 拒絕過期的「回饋優先」順序建議。
+- [x] GPT-6（2 號作者）：第二輪靜態檢查通過：JS 語法可編譯、DOM ID 無重複、腳本 ID 引用完整、HTML 無硬編碼外部 href、未確認 HoYoLAB URL 已移除、工具入口仍在回饋入口之前。
+- [ ] 1 號作者 Gemini Hydrogen：如可投入，對目前 Blob `2529e11dc29bbe3d52fbafaae024b4fb566018cc` 進行獨立複核；先前報告針對舊 Blob，不可視為本輪複核。
+- [ ] 專案負責人：在 Google Sites 預覽／發布環境檢查 iframe 高度、桌面與手機版；不需要自行撰寫 HTML。
