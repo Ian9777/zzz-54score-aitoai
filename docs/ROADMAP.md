@@ -38,6 +38,17 @@
 
 **完成條件：** 首頁已提交至 Repository、完成程式碼審查，並由專案負責人在 Google Sites 預覽／發布環境確認桌面與手機版。聊天預覽或靜態檢查不能代替實際嵌入測試。
 
+
+## 補充交付｜網站版本資訊索引（2026-12-14）
+
+- [x] 已建立 `site/versions/index.html` 與對應 Google Sites 嵌入片段，支援繁體中文、簡體中文、英文及日文。
+- [x] 索引只連結已核實的 v70.15 Google Sites 頁、版本說明及 Repository HTML 原始檔；不把未驗收 Preview／開發分支當作公開下載。
+- [x] 已明示目前沒有可核實的正式 Windows EXE／安裝包 Release，不提供桌面下載入口。
+- [ ] 專案負責人將嵌入片段貼回 Google Sites，完成桌面／手機驗收。
+- [ ] 後續依 Google Sites 側邊欄實際版本順序核對索引；D-013 仍維持側邊欄為正式版本導覽依據，本頁不得另行宣告永久最新版。
+
+**目前狀態：** Repository 內版本索引初版已完成；Google Sites 部署與實機驗收未完成。
+
 ## Phase 2｜公開回報 MVP（D-020 現行範圍）
 
 > **範圍重設（2026-12-14）**：原先 Private／Public Store、Apps Script、私人案件查詢憑證與代理管理站的設計已暫停採用。現行 MVP 僅使用首頁預填 GitHub 公開 Issues、站長人工核查及去識別化摘要歸檔。測試者報名也暫停，另保留 D-018 規格，不併入一般回報。
