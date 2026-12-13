@@ -1,4 +1,4 @@
-<!-- Generated from site/versions/index.html; source Blob SHA: 8dc647a782608ca63a6095df9f072b739413b3cd -->
+<!-- Generated from site/versions/index.html; source Blob SHA: edc341f492ea307da72f232db1db4017905ce52a -->
 <!-- Google Sites: Insert > Embed > Embed code; paste this entire fragment. -->
 
 <!-- ZZZ 54 Score｜版本資訊嵌入片段 -->
@@ -39,6 +39,14 @@
     #zzz54-versions .zv-small{padding:17px}
     #zzz54-versions .zv-small p{font-size:13px;color:var(--zv-muted);margin:0}
     #zzz54-versions .zv-foot{font-size:11px;color:var(--zv-muted);padding:12px 2px 3px}
+    #zzz54-versions .zv-five{grid-template-columns:1fr 1fr}
+    #zzz54-versions .zv-slot{min-width:0}
+    #zzz54-versions .zv-slot-version{font-size:16px;font-weight:850;margin:10px 0 5px;overflow-wrap:anywhere}
+    #zzz54-versions .zv-slot-meta{font-size:11px;color:var(--zv-muted);margin:8px 0 0}
+    #zzz54-versions .zv-tag-neutral{border-color:var(--zv-line);background:#f6f7f9;color:#596273}
+    #zzz54-versions .zv-working{border-color:#efc8a8;background:#fffaf6}
+    #zzz54-versions .zv-working[hidden]{display:none}
+    @media(max-width:620px){#zzz54-versions .zv-five{grid-template-columns:1fr}}
     #zzz54-versions a:focus-visible,#zzz54-versions button:focus-visible{outline:3px solid rgba(223,107,40,.3);outline-offset:2px}
     @media(max-width:620px){#zzz54-versions .zv-shell{padding:15px 10px}#zzz54-versions .zv-top{align-items:flex-start;flex-direction:column}#zzz54-versions .zv-langs{justify-content:flex-start}#zzz54-versions .zv-hero{padding:22px 18px;border-radius:17px}#zzz54-versions .zv-card{padding:17px;border-radius:16px}#zzz54-versions .zv-grid{grid-template-columns:1fr}#zzz54-versions .zv-links{display:grid;grid-template-columns:1fr}#zzz54-versions .zv-link{width:100%}}
   </style>
@@ -62,31 +70,33 @@
       <p data-i18n="intro">集中查看已核實的工具版本、版本說明與可用入口。版本導覽仍以 Google Sites 側邊欄為準。</p>
     </section>
 
-    <p class="zv-note" data-i18n="navNote">版本會持續更新；本頁不自行宣告哪個項目是永久最新版。請以 Google Sites 側邊欄目前最上方的正式版本入口為準。</p>
 
-    <section class="zv-card" aria-labelledby="zv-v7015-title">
-      <div class="zv-cardhead">
-        <div>
-          <div class="zv-muted" data-i18n="stableLabel">不完整留存快照</div>
-          <h2 id="zv-v7015-title">ZZZ 54 Score v70.15</h2>
-        </div>
-        <span class="zv-tag" data-i18n="stableTag">不完整留存版</span>
-      </div>
-      <p class="zv-muted" data-i18n="v7015Desc">此版本目前不完整，僅供追溯與舊資料查閱；不代表完整正式版，也不建議作為新玩家的完整工具。v71 仍是獨立的整合與驗收工作。</p>
-      <div class="zv-links">
-        <a class="zv-link primary" href="https://sites.google.com/view/zzz-54score-all/v70-15" target="_blank" rel="noopener noreferrer" data-i18n="openSite">查看 v70.15 留存頁（不完整）</a>
-      </div>
-      <details class="zv-advanced">
-        <summary data-i18n="advancedTitle">進階資訊（GitHub）</summary>
-        <p class="zv-advanced-note" data-i18n="advancedNote">以下是給想追溯資料來源的進階使用者；一般使用不需要開啟 GitHub。</p>
-        <div class="zv-links">
-          <a class="zv-link" href="https://github.com/SRVSZiwei/zzz-54score-aitoai/blob/main/shared/releases/incomplete/v70.15/版本說明.md" target="_blank" rel="noopener noreferrer" data-i18n="readNotes">查看版本說明</a>
-          <a class="zv-link" href="https://github.com/SRVSZiwei/zzz-54score-aitoai/blob/main/shared/releases/incomplete/v70.15/ZZZ54Score_v70.15.html" target="_blank" rel="noopener noreferrer" data-i18n="viewSource">檢視 HTML 原始檔</a>
-        </div>
-      </details>
+    <section class="zv-grid zv-five" id="zv-slots" aria-live="polite">
+      <article class="zv-card zv-slot" id="slot-official">
+        <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotOfficialLabel">最新正式</div><h2 data-i18n="slotOfficialTitle">最新正式版本</h2></div><span class="zv-tag zv-tag-neutral" data-i18n="slotOfficialBadge">正式發布</span></div>
+        <p class="zv-muted" data-i18n="slotOfficialEmpty">目前沒有已完成驗收、經站長核准並正式發布的版本。</p>
+      </article>
+      <article class="zv-card zv-slot" id="slot-semi">
+        <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotSemiLabel">最新半成</div><h2 data-i18n="slotSemiTitle">最新測試快照</h2></div><span class="zv-tag" data-i18n="slotTestingBadge">內部測試</span></div>
+        <p class="zv-slot-version" id="zv-semi-version"></p>
+        <p class="zv-muted" data-i18n="slotSemiDesc">此版本仍在測試，不是正式版，也不提供一般玩家公開下載。</p>
+        <p class="zv-slot-meta" id="zv-semi-meta"></p>
+      </article>
+      <article class="zv-card zv-slot" id="slot-stable">
+        <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotStableLabel">最穩定</div><h2 data-i18n="slotStableTitle">穩定推薦版本</h2></div><span class="zv-tag zv-tag-neutral" data-i18n="slotReviewBadge">人工核定</span></div>
+        <p class="zv-muted" data-i18n="slotStableEmpty">尚無足夠的長期使用與驗收證據，暫不指定穩定推薦版。</p>
+      </article>
+      <article class="zv-card zv-slot" id="slot-initial">
+        <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotInitialLabel">最初</div><h2 data-i18n="slotInitialTitle">最初可追溯版本</h2></div><span class="zv-tag zv-tag-neutral" data-i18n="slotHistoryBadge">歷史基準</span></div>
+        <p class="zv-muted" data-i18n="slotInitialEmpty">最初版本的實際檔案、身分與來源尚未核實；目前不指定版本。</p>
+      </article>
+      <article class="zv-card zv-slot zv-working" id="slot-working" hidden>
+        <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotWorkingLabel">正在趕工中</div><h2 data-i18n="slotWorkingTitle">目前開發進度</h2></div><span class="zv-tag" data-i18n="slotWorkingBadge">開發中</span></div>
+        <p class="zv-slot-version" id="zv-working-version"></p>
+        <p class="zv-muted" data-i18n="slotWorkingDesc">此卡片只代表開發進度，不代表已完成或可正式使用。</p>
+      </article>
     </section>
-
-    <div class="zv-grid">
+    <section class="zv-grid">
       <section class="zv-card zv-small">
         <h3 data-i18n="desktopTitle">Windows 桌面版</h3>
         <p data-i18n="desktopDesc">目前 Repository 沒有已核實的正式 EXE／安裝包發布檔。請勿把測試建置檔或私人測試檔當作正式下載。</p>
@@ -95,8 +105,7 @@
         <h3 data-i18n="previewTitle">測試版本與開發分支</h3>
         <p data-i18n="previewDesc">未完成驗收的 Preview／開發分支不列入一般玩家下載入口，也不視為正式發布版本。</p>
       </section>
-    </div>
-
+    </section>
     <footer class="zv-foot" data-i18n="footer">資料核對基準：Repository 的穩定版本快照、版本說明與已確認的 Google Sites 頁面對應。若本頁與 Google Sites 側邊欄不一致，以側邊欄正式入口為準。</footer>
   </div>
   <script>
@@ -104,8 +113,10 @@
       const root=document.getElementById("zzz54-versions");
       if(!root||root.dataset.ready==="1")return;
       root.dataset.ready="1";
+      const registry={"schemaVersion":"1.0","updatedAt":"2026-12-14T03:55:00+08:00","slots":{"latestOfficial":null,"latestSemi":{"id":"v70x-preview-1.4","version":"ZZZ 54 Score v70.x Preview 1.4","stage":"semi","status":"testing","updatedAt":"2026-12-13T18:58:31+08:00","blobSha":"285a16a9182f860faa589036304a4e181828b1d5","notesBlobSha":"ad7d8a63b57d3eadd8ea62d40256445ba228411e","repositoryPath":"shared/releases/previews/v70x-early-1-4/ZZZ54Score_v70x_Preview1_4.html","notesPath":"shared/releases/previews/v70x-early-1-4/先行版說明.md","publicUrl":null,"visibility":"internal-testing","approvedByOwner":false,"evidence":"Repository main 的 previews/ 中最新可追溯測試快照；版本說明明確指出尚未完成瀏覽器實測，不是正式版。"},"mostStable":null,"initial":null},"derived":{"showWorking":false,"reason":"目前沒有已核實的最新正式版本，因此無法比較最新半成與正式發布日期；依保守規則隱藏。"}};
       const copy={
         "zh-TW":{
+          slotOfficialLabel:"最新正式",slotOfficialTitle:"最新正式版本",slotOfficialBadge:"正式發布",slotOfficialEmpty:"目前沒有已完成驗收、經站長核准並正式發布的版本。",slotSemiLabel:"最新半成",slotSemiTitle:"最新測試快照",slotTestingBadge:"內部測試",slotSemiDesc:"此版本仍在測試，不是正式版，也不提供一般玩家公開下載。",slotStableLabel:"最穩定",slotStableTitle:"穩定推薦版本",slotReviewBadge:"人工核定",slotStableEmpty:"尚無足夠的長期使用與驗收證據，暫不指定穩定推薦版。",slotInitialLabel:"最初",slotInitialTitle:"最初可追溯版本",slotHistoryBadge:"歷史基準",slotInitialEmpty:"最初版本的實際檔案、身分與來源尚未核實；目前不指定版本。",slotWorkingLabel:"正在趕工中",slotWorkingTitle:"目前開發進度",slotWorkingBadge:"開發中",slotWorkingDesc:"此卡片只代表開發進度，不代表已完成或可正式使用。",
           brandSub:"版本資訊與下載入口",kicker:"VERSION CENTER",title:"版本與下載",
           intro:"集中查看可追溯的版本快照、版本說明與可用入口。版本導覽仍以 Google Sites 側邊欄為準。",
           navNote:"版本會持續更新；本頁不自行宣告哪個項目是永久最新版。請以 Google Sites 側邊欄目前最上方的正式版本入口為準。",
@@ -117,6 +128,7 @@
           footer:"正式穩定版本只會在完成驗收並經專案負責人核准後列出；目前不宣稱 v70.15 或 v63 為完整穩定版。版本導覽仍以 Google Sites 側邊欄為準。"
         },
         "zh-CN":{
+          slotOfficialLabel:"最新正式",slotOfficialTitle:"最新正式版本",slotOfficialBadge:"正式发布",slotOfficialEmpty:"目前没有已完成验收、经站长批准并正式发布的版本。",slotSemiLabel:"最新半成",slotSemiTitle:"最新测试快照",slotTestingBadge:"内部测试",slotSemiDesc:"此版本仍在测试，不是正式版，也不提供普通玩家公开下载。",slotStableLabel:"最稳定",slotStableTitle:"稳定推荐版本",slotReviewBadge:"人工核定",slotStableEmpty:"尚无足够的长期使用与验收证据，暂不指定稳定推荐版。",slotInitialLabel:"最初",slotInitialTitle:"最初可追溯版本",slotHistoryBadge:"历史基准",slotInitialEmpty:"最初版本的实际文件、身份与来源尚未核实；目前不指定版本。",slotWorkingLabel:"正在赶工中",slotWorkingTitle:"目前开发进度",slotWorkingBadge:"开发中",slotWorkingDesc:"此卡片只代表开发进度，不代表已完成或可正式使用。",
           brandSub:"版本信息与下载入口",kicker:"VERSION CENTER",title:"版本与下载",
           intro:"集中查看已核实的工具版本、版本说明与可用入口。版本导航仍以 Google Sites 侧边栏为准。",
           navNote:"版本会持续更新；本页不自行宣告哪个项目是永久最新版。请以 Google Sites 侧边栏目前最上方的正式版本入口为准。",
@@ -128,6 +140,7 @@
           footer:"正式稳定版本只有在完成验收并经项目负责人批准后才会列出；目前不宣称 v70.15 或 v63 是完整稳定版。版本导航仍以 Google Sites 侧边栏为准。"
         },
         "en":{
+          slotOfficialLabel:"Latest official",slotOfficialTitle:"Latest official release",slotOfficialBadge:"Released",slotOfficialEmpty:"No version has completed acceptance, received owner approval, and been officially released yet.",slotSemiLabel:"Latest preview",slotSemiTitle:"Latest test snapshot",slotTestingBadge:"Internal testing",slotSemiDesc:"This snapshot is still under testing. It is not an official release and is not available as a public player download.",slotStableLabel:"Most stable",slotStableTitle:"Stable recommendation",slotReviewBadge:"Manual approval",slotStableEmpty:"There is not enough long-term usage and acceptance evidence to recommend a stable version yet.",slotInitialLabel:"Initial",slotInitialTitle:"Earliest traceable version",slotHistoryBadge:"Historical baseline",slotInitialEmpty:"The original file, identity, and provenance have not been verified. No version is assigned yet.",slotWorkingLabel:"In progress",slotWorkingTitle:"Current development",slotWorkingBadge:"In development",slotWorkingDesc:"This card indicates development activity only; it does not mean the build is complete or ready for official use.",
           brandSub:"Version information and access",kicker:"VERSION CENTER",title:"Versions & downloads",
           intro:"Find verified tool versions, release notes, and available entry points. The Google Sites sidebar remains the source for version navigation.",
           navNote:"Versions may change over time. This page does not declare a permanent latest version. Use the current official version entry at the top of the Google Sites sidebar.",
@@ -139,6 +152,7 @@
           footer:"A stable release will be listed only after full acceptance and approval by the project owner. Neither v70.15 nor v63 is currently presented as a complete stable release. Use the Google Sites sidebar for version navigation."
         },
         "ja":{
+          slotOfficialLabel:"最新正式版",slotOfficialTitle:"最新正式リリース",slotOfficialBadge:"正式公開",slotOfficialEmpty:"検証完了・責任者承認・正式公開をすべて満たすバージョンはまだありません。",slotSemiLabel:"最新プレビュー",slotSemiTitle:"最新テストスナップショット",slotTestingBadge:"内部テスト",slotSemiDesc:"このスナップショットは検証中です。正式版ではなく、一般プレイヤー向けの公開ダウンロードもありません。",slotStableLabel:"最も安定",slotStableTitle:"安定版の推奨",slotReviewBadge:"手動承認",slotStableEmpty:"長期使用と検証の十分な証拠がないため、現時点では安定版を推奨しません。",slotInitialLabel:"最初",slotInitialTitle:"最初の追跡可能な版",slotHistoryBadge:"歴史的基準",slotInitialEmpty:"最初のファイル・バージョンの身元・出典は未確認のため、まだ指定しません。",slotWorkingLabel:"開発中",slotWorkingTitle:"現在の開発状況",slotWorkingBadge:"開発中",slotWorkingDesc:"このカードは開発状況のみを示し、完成または正式利用可能であることを意味しません。",
           brandSub:"バージョン情報とダウンロード",kicker:"VERSION CENTER",title:"バージョンとダウンロード",
           intro:"確認済みのツールバージョン、更新内容、利用可能な入口をまとめています。バージョンの案内は引き続き Google Sites のサイドバーを基準にしてください。",
           navNote:"バージョンは更新されます。このページでは恒久的な最新版を宣言しません。Google Sites のサイドバー最上部にある現在の正式版入口を利用してください。",
@@ -150,6 +164,38 @@
           footer:"完全な安定版は、全項目の検証とプロジェクト責任者の承認後にのみ掲載します。現在、v70.15 と v63 を完全な安定版として案内していません。バージョン案内は Google Sites のサイドバーを優先してください。"
         }
       };
+      function renderRegistry(){
+        const slots=registry.slots||{};
+        const semi=slots.latestSemi, official=slots.latestOfficial, stable=slots.mostStable, initial=slots.initial;
+        if(semi){
+          const version=root.querySelector("#zv-semi-version");
+          const meta=root.querySelector("#zv-semi-meta");
+          if(version)version.textContent=semi.version||"";
+          if(meta){
+            const date=semi.updatedAt&&Number.isFinite(Date.parse(semi.updatedAt))
+              ?new Intl.DateTimeFormat("zh-TW",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Taipei"}).format(new Date(semi.updatedAt)):"";
+            meta.textContent=(date?date+" · ":"")+"Blob "+(semi.blobSha||"");
+          }
+        }
+        if(official){
+          const card=root.querySelector("#slot-official");
+          if(card){card.querySelector("h2").textContent=official.version||"";card.querySelector("p").textContent=official.releaseDate||"";}
+        }
+        if(stable){
+          const card=root.querySelector("#slot-stable");
+          if(card){card.querySelector("h2").textContent=stable.version||"";card.querySelector("p").textContent=stable.evidence||"";}
+        }
+        if(initial){
+          const card=root.querySelector("#slot-initial");
+          if(card){card.querySelector("h2").textContent=initial.version||"";card.querySelector("p").textContent=initial.evidence||"";}
+        }
+        const validSemi=!!(semi&&semi.updatedAt&&Number.isFinite(Date.parse(semi.updatedAt)));
+        const validOfficial=!!(official&&official.releaseDate&&Number.isFinite(Date.parse(official.releaseDate)));
+        const showWorking=validSemi&&validOfficial&&Date.parse(semi.updatedAt)>Date.parse(official.releaseDate);
+        const working=root.querySelector("#slot-working");
+        if(working)working.hidden=!showWorking;
+        if(showWorking){const v=root.querySelector("#zv-working-version");if(v)v.textContent=semi.version||"";}
+      }
       function setLanguage(lang){
         const selected=copy[lang]?lang:"zh-TW";
         root.lang=selected;
@@ -164,6 +210,7 @@
       root.querySelectorAll("[data-lang]").forEach(btn=>{
         btn.addEventListener("click",()=>setLanguage(btn.getAttribute("data-lang")));
       });
+      renderRegistry();
       setLanguage("zh-TW");
     })();
   </script>
