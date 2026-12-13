@@ -168,3 +168,15 @@
 - `feedback/inbox/` 只用於管理者核對後的可公開摘要與處理紀錄；不得複製個資或未核准內容。首頁不內嵌 GitHub Token，靜態前端不得直接取得 Repository 寫入權限。
 - 已新增 `feedback/README.md`、`feedback/inbox/README.md` 及 `.github/ISSUE_TEMPLATE/config.yml`（允許空白 Issue 以接收首頁預填內容）。
 - 此為暫行流程；未來若要自動寫入資料夾，必須另行提出安全後端方案並獲專案負責人同意。
+
+
+## D-021｜每週公開回饋巡查與重大 Bug 雙作者交接
+
+- 狀態：已決定並已調整 GPT-6 既有排程；Gemini 自身排程由專案負責人另行安裝。
+- 原「公會招募觀察」排程因 D-020 暫停測試者報名，不再執行招募觀察；改為每週巡查 Repository 的公開 GitHub Issues，沿用原本每週一下午、Asia/Taipei 的彈性排程，不另建立重複任務。
+- 巡查範圍：讀取新建／更新的公開 Issues，補查尚未分級的開啟案件；排除 Pull Requests、Issue #3 首頁流程測試及 Issue #1／#2 倉庫維護事項。
+- 每筆實質回報依 `feedback/TRIAGE_POLICY.md` 標示 Severity S0–S4、Priority P0–P3、10 分制及證據信心 C0–C3；巡查游標與去重紀錄存放在 `feedback/REVIEW_LOG.md`。
+- S0／S1 或 P0／P1 重大 Bug，須建立可追溯的交接文件至 `mailbox/01-Gemini-Hydrogen/`，並在排程結果中通知專案負責人；一般 P2／P3 回報列入每週摘要，不自動交給 Gemini。
+- GPT-6 負責巡查與初步分級；Gemini Hydrogen 負責重大 Bug 的獨立技術複核；專案負責人保留最終派工、修正、公開回覆與發版決定。
+- Gemini 排程的交接規格與可直接使用的指令見 `mailbox/01-Gemini-Hydrogen/2026-12-14_GPT-6_回饋巡查與重大Bug交接規格.md`。本決策不代表已替 Gemini 建立排程。
+- 排程不得自行留言、套用標籤、關閉 Issue、修改程式碼、恢復測試者申請或建立私人資料後端；若 GitHub 無法讀取，必須回報巡查失敗，不得宣稱沒有新回報。
