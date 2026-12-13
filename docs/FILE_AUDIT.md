@@ -267,4 +267,12 @@ Repository 原始碼更新不會自動推送到 Google Sites。仍需分開處�
 - 「正在趕工中」由站長明確指定 TRUE，前端採 `owner-override` 顯示 v71 整合與驗收中。v63 正式發布日期與 v70.15 快照更新時間未核實，因此不宣稱通過 D-024 日期比較。
 - D-025 與完整歷史說明見 `docs/DECISIONS.md`、`docs/VERSION_CENTER_SPEC.md` 及 `mailbox/02-GPT-6/2026-12-14_GPT-6_記憶備份_版本沿革與版本中心更正.md`。
 - 以上更正覆蓋本檔較早段落中「v63 不推薦／不穩定／不是正式版本」以及「因 v64–v70 品質不佳而放進未整理」等錯誤敘述；它們不得繼續作為現行判斷。
-- 最新 Ver-P source Blob SHA：`70f0006ebed9ff546a570d60c35a3553f4480248`；Google Sites embed Blob SHA：`4a71ea9b7b3f56963cfbaa75889b89023953e1b8`。已通過 JavaScript 語法解析、五個槽位 ID、四語鍵、來源 SHA 註記與 embed 主體一致性檢查；未做本輪真實瀏覽器／Google Sites 實機驗收，未重新發布線上頁面。
+- 最新 Ver-P source Blob SHA：`31bbf7f767eccd3beb89d34a505a7a3500ec6047`；Google Sites embed Blob SHA：`02798e9bbea959ec07e2509fb2f3b58097608b81`。已通過 JavaScript 語法解析、五個槽位 ID、四語鍵、來源 SHA 註記與 embed 主體一致性檢查；未做本輪真實瀏覽器／Google Sites 實機驗收，未重新發布線上頁面。
+
+## 12. 2026-12-14｜D-026 Google Sites 五頁網址與檢驗委派規則
+
+- 專案負責人直接提供目前五個正式頁面網址：FP `/fp`、ver-p `/ver-p`、v70.15 `/v70-15`、v63 `/v63`、v1 `/v1`；完整 HTTPS URL 已記錄於 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md`。
+- v63 與 v1 的頁面網址現在已有負責人提供的依據；此前檔案中「尚未取得 URL」的內容均屬當時歷史狀態，由 D-026 補充更新。
+- Ver-P source：`31bbf7f767eccd3beb89d34a505a7a3500ec6047`；embed：`02798e9bbea959ec07e2509fb2f3b58097608b81`。目前前端已為 v63 的兩個槽位與 v1 槽位提供已確認的站點頁面連結。
+- 未來如 GPT-6 需要測試 Google Sites 線上網站，必須先投遞具體測試交接信給 1-2，並立即告知專案負責人；1-2 回覆後再由 GPT-6 複核，不能靜默安排或把未測項目標為通過。
+- 本次沒有執行線上頁面檢驗，也沒有向 1-2 寄出測試請求；本輪靜態檢查結果不代表網站實機驗收。
