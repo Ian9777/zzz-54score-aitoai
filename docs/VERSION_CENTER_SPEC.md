@@ -136,3 +136,32 @@ v63 放在 `mailbox/00-Shared/未整理/`，是因專案負責人當時不確定
 2. 不宣稱已發布頁與 main source/embed SHA 相符。
 3. 不直接刪除或改寫 D-025 決策；先取得目前已發布版的真實 source/embed，再由專案負責人確認是否將四類狀態盤點升格為新的正式版本登錄決策。
 4. Ver-P 桌面／四語已通過項目不要求重測；日期格式和手機項目分別保留為低優先修正／未測項目。
+
+## 9. 2026-12-14｜五卡版重新驗收及多語公開文案修正
+
+專案負責人提供新版 Ver-P 五卡版桌面實機回報，最新指定仍依 D-025：v63 最新正式／最穩定、v70.15 最新半成、v1 最初、v71 開發中。此回報取代第 8 節所記錄的較早四類狀態畫面作為目前線上頁面觀察；歷史測試紀錄保留，不刪除。
+
+### 實機結果與缺陷
+
+- 一般訪客未登入可存取；側邊欄 FP／Ver-P／v70.15／v63／v1 完整。
+- 桌面固定視窗 1280×937 無水平溢出、雙層捲軸或文字裁切，頁尾與 (i) 按鈕留白安全。
+- 四語切換發現 4 處殘留：卡片 1（最新正式 v63）、卡片 3（最穩定 v63）、卡片 4（最初 v1）內文，以及卡片 5（v71 開發中）副標。此問題列 S2／P1。
+- 卡片 1／3／4 曾把暫存路徑、作者協作及本輪未檢查等內部內容當成公開文案；列 S3／P2，改用玩家向摘要。
+- 手機真機／窄視窗及 v63、v70.15、v1 三顆卡片按鈕尚未實測。
+
+### 前端實作規則
+
+- evidence 是追溯與稽核資料，不得由 renderRegistry() 直接覆寫到公開卡片。
+- 公開卡片應使用明確的玩家向文案及四語字典；語言切換必須覆蓋動態生成的文字，包括 v71 工作卡副標。
+- 暫存路徑、內部協作過程、未執行檢查等不應作為玩家向卡片說明。必要的稽核細節保留於 Repository 文件。
+- source 與 Google Sites embed 必須同步產生，embed 首行必須指向 source 的實際 Blob SHA；獨立 VERSION_REGISTRY.json 與 inline registry 必須一致。
+- Repository PR／合併不等於 Google Sites 已部署；更新後仍需線上四語複測。手機與三個外部頁面按鈕在完成實測前維持未測狀態。
+
+### 修正分支
+
+- 工作分支：fix/ver-p-localization-2026-12-14。
+- source：site/versions/index.html Blob 81f3095754963e6607a43629b0fb1a9e0746693f。
+- embed：site/versions/GOOGLE_SITES_EMBED_CODE.html Blob 32ce577ee5274dfdd6c9cb997fba661dbaa2915f。
+- registry：site/versions/VERSION_REGISTRY.json Blob d769153ec2b9fcd4947c4a262bb44116651de29d。
+- 上述只表示工作分支已完成修正，不表示已合併或已更新線上 Google Sites。
+
