@@ -272,3 +272,17 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - 為防止其他作者誤用非 byte-identical 檔案，已將該 HTML 從 main 移除；刪除 commit：`9d29c6cd168a488d05f8346054d7167134429c28`。
 - `shared/releases/legacy/v70-fix8/README.md` 目前只保留來源檔名、原始大小、原始 SHA-256、網站對應與歸檔要求，不包含可供發布／建置的 HTML。
 - 因此，v70 FIX8 正本目前仍只在專案負責人的 ChatGPT 檔案庫。此輪完成了來源辨識與版本文件，未完成 byte-exact GitHub 歸檔；不得宣稱已將正本上傳至 Repository。
+
+
+## 18. 首頁 MVP 已完成第一版重做（2026-12-13）
+
+- `site/index.html` 已由 GPT-6 直接更新至 main；初版 SHA `2eda19d0756c25ddece0bba7d1eb3ba097d4ce0c` 已替換為新版 Blob SHA `a65cdab91f5c747da84a30e37a1a90924dcb7c07`。
+- 新版捨棄 Tailwind Play CDN 與外部字型，改為內嵌 CSS，適合單檔嵌入 Google Sites；響應式版面在桌面兩欄、窄螢幕單欄。
+- 首頁主要入口已落實 D-004：評分工具第一、意見回饋緊鄰第二；報名測試者放在回饋入口內。
+- 版本導覽已落實 D-013：首頁不顯示固定最新版號，明確指引從 Google Sites 側欄的 FP 下方最上方版本項目選擇；手機提示先展開網站導覽。
+- 回饋流程保留純前端格式整理、複製、下載、本機暫存；明確標示無自動後端。提供 FP 現有 HoYoLAB 文章的連結作為人工評論入口，不宣稱自動送件。
+- 資料整理頁尚未建立，因此首頁只顯示整理中狀態，不製造不存在的資料庫連結。
+- 修正程式問題：草稿資料根節點與欄位驗證、寫入後回讀、失敗提示、Blob URL 延遲釋放、Escape 關閉、焦點移入／循環／返回；動態草稿內容使用 DOM `textContent`，不插入未經消毒的 HTML。
+- 靜態驗證已完成：JavaScript 可編譯；DOM ID 無重複，腳本所引用的 20 個 ID 全部存在；無 Tailwind CDN、無外部字型；沒有硬編碼 v70.15／v70.8；工具入口與回饋入口順序正確。
+- 未完成：尚未以真實瀏覽器執行互動測試、沒有進入 Google Sites 實測 iframe，也尚未由 Gemini Hydrogen／Claude Sonnet 5.5 審查同一 Blob。不得宣稱首頁 MVP 已正式驗收或上線。
+- 進度估值調整：首頁 MVP 由 25% 調整為 **35%**，理由是已有新版實際程式交付及靜態驗證；仍需作者審查與 Google Sites 桌面／手機驗收。其他四階段百分比不變。
