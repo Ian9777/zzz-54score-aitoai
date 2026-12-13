@@ -2,9 +2,9 @@
 
 - 建立日期：2026-12-13
 - 目前目標檔：`site/index.html`
-- 目前基準 Blob SHA：`2eda19d0756c25ddece0bba7d1eb3ba097d4ce0c`
+- 目前驗收基準 Blob SHA：`2529e11dc29bbe3d52fbafaae024b4fb566018cc`（第二輪修正；第一輪版本見第 9 節）
 - 所屬階段：第 1 階段－首頁 MVP
-- 狀態：驗收條件已整理；尚未代表程式修正、部署或 Google Sites 實測完成。
+- 狀態：第二輪前端修正已提交並完成靜態檢查；仍未完成真實瀏覽器互動與 Google Sites 桌面／手機 iframe 驗收。
 
 ## 1. 本階段交付目標
 
@@ -77,16 +77,16 @@
 
 正式公開 FP 首頁入口已由專案負責人確認：https://sites.google.com/view/zzz-54score-all/fp。它是 Google Sites 對外入口，不代表工具、資料頁或後端服務已存在。
 
-目前程式設定中的 toolsUrl、dataUrl、adminSiteUrl、manualFeedbackUrl 與 APPS_SCRIPT_URL 仍未填入已核實值。
+`SITE_CONFIG` 已集中管理 `fpUrl`、`toolsUrl`、`dataUrl`、`adminSiteUrl`、`manualFeedbackUrl` 與 `APPS_SCRIPT_URL`。目前只有 `fpUrl` 填入專案負責人確認的正式 FP 網址；其餘均刻意留空，未確認前不產生可點擊外連，也不代表 Apps Script 已部署。
 
-- [x] 記錄正式 Google Sites FP 首頁網址，並確認 SITE_CONFIG.fpUrl 與之相同。
-- [ ] 逐一核實工具、資料、管理站、人工回饋及 Apps Script 的獨立網址。
+- [x] 記錄正式 Google Sites FP 首頁網址，並確認 `SITE_CONFIG.fpUrl` 與之相同。
+- [ ] 逐一核實工具、資料、管理站、人工回饋及 Apps Script 的獨立網址；未核實前對應設定維持空字串。
 - [x] 工具入口改為穩定的版本導覽引導：請由 Google Sites 側欄選擇 FP 下方最上方的版本入口。
 - [x] 首頁不硬編碼最新版本號或單版下載 URL，保留既有 Google Sites 側欄及舊版頁面路徑。
 - [ ] 資料入口在資料頁尚未上線前，必須明確顯示規劃中或暫不提供，不得製造可用假象。
-- [x] 回饋入口明確說明目前只是本機整理、複製、下載／暫存；提供現有 HoYoLAB 原回饋文章連結，不宣稱自動送件。
+- [x] 回饋入口明確說明目前只是本機整理、複製、下載／暫存；舊 HoYoLAB 連結仍待確認是否為指定管道，因此已從可點擊頁面移除。
 - [ ] 報名入口在正式收件流程尚未上線前，不得宣稱已成功報名。
-- [ ] 不把 Apps Script URL 留空的表單描述成線上提交。
+- [x] `APPS_SCRIPT_URL` 留空時，首頁不會送出線上請求或聲稱已提交。
 
 ## 6. 驗收測試清單
 
@@ -116,8 +116,9 @@
 - [ ] 提交完整的 `site/index.html` 與必要的本地 CSS／資產檔。
 - [ ] 記錄修改前後檔案與版本識別。
 - [ ] 作者提供測試環境、測試項目、結果及未驗證事項。
-- [ ] GPT-6 完成第二輪靜態審查。
-- [ ] Claude Sonnet 5.5 完成同版本獨立程式審查。
+- [x] GPT-6 完成第二輪靜態審查，基準為本文件目前 Blob SHA。
+- [ ] 1 號作者 Gemini Hydrogen 如可投入，對本輪 Blob 進行獨立複核；其先前 1-1／1-2 報告是針對第一輪 Blob，不可當成本輪審查完成。
+- [x] 3 號作者 Claude Sonnet 5.5 本輪獨立審查任務已解除：專案負責人回報其目前無法繼續參與；既有第一輪安全審查紀錄保留，不作為本輪阻塞依賴。
 - [ ] 專案負責人提供 Google Sites 桌面與手機實測結果。
 
 ## 7. 完成判定
@@ -126,7 +127,7 @@
 
 1. 修正版已提交到 Repository，且可辨識唯一驗收版本。
 2. P1 問題已修正，P2 問題已修正或有明確核准的延期理由。
-3. GPT-6 與 Claude 對同一版本完成程式審查，沒有未處理的阻擋級問題。
+3. GPT-6 完成本輪程式／靜態審查；其他作者對本輪 Blob 的意見如有提供，須記錄其確切版本與結果。Claude 本輪不再列為必要審查人。
 4. Google Sites 桌面與手機嵌入測試通過。
 5. 正式入口、未啟用功能與本機資料限制均表述正確。
 
@@ -151,11 +152,24 @@
 - 圖片先收件、不預先分類；由協作者檢視後再決定正式歸檔位置。
 
 
-## 9. 首頁新版交付紀錄（2026-12-13）
+## 9. 首頁第一輪交付紀錄（2026-12-13）
 
 - GPT-6 已直接更新 `site/index.html`，以自訂內嵌 CSS 重做首頁 MVP 初版，不再使用 Tailwind Play CDN 或外部字型載入。
 - 主要入口已依 D-004 調整為「開啟評分工具」第一、「意見回饋」第二；測試者報名放在回饋入口內。
 - 工具入口不硬編碼某一版本頁，而是引導訪客使用 Google Sites 側欄 FP 下方最上方的版本項目，符合 D-013。
 - 已保留本機回饋整理、複製、下載及草稿功能；無後端時清楚標示尚未送達。
 - 靜態檢查：JavaScript 可編譯；20 個程式引用的 DOM ID 均存在；沒有重複 ID；沒有 Tailwind CDN 或外部 Google Fonts；不含固定 v70.15／v70.8 版本號；localStorage 寫入有回讀驗證；Blob URL 延遲釋放；對話框具 Escape 與焦點循環邏輯。
-- 尚未完成：實際瀏覽器互動、Google Sites 桌面／手機 iframe、作者獨立審查及發布驗收。
+- 尚未完成：真實瀏覽器互動、Google Sites 桌面／手機 iframe、1 號作者對本輪 Blob 的獨立複核（如可投入）及最終發布驗收。
+
+## 10. 首頁第二輪修正與接手紀錄（2026-12-13）
+
+- 專案負責人回報 3 號作者 Claude Sonnet 5.5 目前已無法繼續本輪工作；本輪獨立程式審查任務解除。既有 Claude 第一輪網站安全審查保留，尤其代理身份／Apps Script 權限、公開資料隔離、公式注入與 Stored XSS 仍是後端階段必須處理的風險。
+- GPT-6（2 號作者）接手首頁第二輪修正與文件維護。1 號作者 Gemini Hydrogen 提供的 1-1／1-2 審查意見已讀取並逐項分流：1-2 對 D-004「回饋優先」的判斷沿用舊規格，與現行已核准 D-004 不符，因此不調換主要入口順序。
+- 已先備份第二輪修正前的完整 HTML：`mailbox/02-GPT-6/2026-12-13_首頁第二輪修正前備份.html`。其來源 Blob SHA：`a65cdab91f5c747da84a30e37a1a90924dcb7c07`。
+- 第二輪正式 HTML：`site/index.html`，Blob SHA：`2529e11dc29bbe3d52fbafaae024b4fb566018cc`。
+- 新增 `SITE_CONFIG`，集中管理 `fpUrl`、`toolsUrl`、`dataUrl`、`adminSiteUrl`、`manualFeedbackUrl`、`APPS_SCRIPT_URL`。正式 FP 網址有已確認值；其餘維持空字串。外連函式只接受 HTTPS；設定空白時不輸出可點擊連結。
+- 原先 HoYoLAB 文章 URL 暫不視為目前正式回饋管道，已從首頁連結移除；待專案負責人重新確認後，才填入 `manualFeedbackUrl`。
+- 相關版本欄位 placeholder 改為「例如：側邊欄顯示的版本名稱」，不再出現固定的 v70 FIX8 示範。
+- 靜態驗證通過：JavaScript 語法編譯；無重複 DOM ID；腳本所引用的 DOM ID 全存在；HTML 中無硬編碼外部 href；有中央設定及空白 Apps Script；舊 HoYoLAB URL 不再出現在頁面；工具入口仍先於回饋入口。
+- 尚未完成：真實瀏覽器互動、Google Sites 桌面／手機 iframe、手機導覽與實際高度裁切驗收。靜態檢查不可替代上述實測。
+- 階段進度仍維持 35%；第二輪修正本身不構成正式驗收或上線證據。
