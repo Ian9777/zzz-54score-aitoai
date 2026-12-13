@@ -63,7 +63,7 @@
 ## 測試者報名資格規格
 
 - [x] 專案負責人已確認採固定欄位、不設選擇題／長篇簡答考卷，改以隨機抽選申請者完整 Box 中的一名已測定角色，並核對抽中角色是否達到該版本畢業面板門檻。
-- [x] GPT-6（2 號作者）：建立 `docs/TESTER_REGISTRATION_SPEC.md` v0.2 與 D-018；核對 v70.15 正式快照含 44 名理論已測定角色，Box 整體畢業線為所有角色 ≥85%；副本推薦的 A 級 75% 不作招募門檻。
+- [x] GPT-6（2 號作者）：建立 `docs/TESTER_REGISTRATION_SPEC.md` v0.2 與 D-018；當時的 v70.15 歷史快照記錄 44 名理論已測定角色及 Box 整體 ≥85% 門檻。v70.15 現已確認不完整，該 44 名名單僅供歷史追溯，不可直接用於未來招募。
 - [ ] 建立版本鎖定的理論測定名單／整體畢業門檻資料介面；避免複製第二份不同步的角色資料。
 - [x] GPT-6（2 號作者）：建立不連資料庫的純抽選核心 PoC `site/guild/poc/TESTER_DRAW_CORE.gs`；本地 V8 模擬自測 192 個確定性案例與 3 個輸入驗證案例通過。
 - [ ] 在真實 Apps Script V8 執行 `Utilities.getUuid()`／`computeDigest()` 測試，並整合 LockService、候選快照凍結、同批次去重、資料持久化及不可重抽紀錄。
@@ -243,7 +243,7 @@
 
 ## 2026-12-14｜版本資訊索引初版
 
-- [x] GPT-6（2 號作者）：新增 `site/versions/index.html` 完整獨立頁面，採四語切換，只顯示已核實的 v70.15 Google Sites 入口、版本說明與 HTML 原始檔。
+- [x] GPT-6（2 號作者）：新增 `site/versions/index.html` 完整獨立頁面，採四語切換；v70.15 當時曾以正式入口呈現，後依專案負責人更正為不完整留存版。
 - [x] GPT-6（2 號作者）：新增 `site/versions/GOOGLE_SITES_EMBED_CODE.html`；來源 Blob SHA `9b77dce9d24ab292ac141964e4cf94ca283efb71` 與嵌入檔內註記一致。
 - [x] GPT-6（2 號作者）：更新 `site/versions/README.md`，明確記錄版本入口核實規則、嵌入方式與未核實下載不得公開的限制。
 - [x] GPT-6（2 號作者）：靜態結構檢查未發現重複 ID；四語切換按鈕、script 標籤及來源 SHA 註記均通過檢查。
@@ -266,7 +266,23 @@
 ## 2026-12-14｜GitHub 來源連結顯示層級調整（D-022）
 
 - [x] 專案負責人採納 GPT-6 建議：保留 GitHub 版本說明與 HTML 原始碼連結，但將其收納於預設收合的「進階資訊（GitHub）」。
-- [x] GPT-6（2 號作者）：更新 `site/versions/index.html`，四語均顯示進階區標題與說明；主要入口只保留 v70.15 Google Sites 正式頁面。
+- [x] GPT-6（2 號作者）：更新 `site/versions/index.html`，四語均顯示進階區標題與說明；主要入口只保留 v70.15 Google Sites 留存頁，且明確標示不完整。
 - [x] GPT-6（2 號作者）：重新產生 `site/versions/GOOGLE_SITES_EMBED_CODE.html`，來源 SHA 與目前完整頁面一致。
 - [x] GPT-6（2 號作者）：更新 `site/versions/README.md` 及 D-022，說明公開唯讀、無 Token、不要求授權的安全界線；收合不等於保密。
 - [ ] 專案負責人：重新嵌入最新版本區片段，確認進階區預設收合、展開後兩個 GitHub 連結可用；不需重做已通過的整套手機測試。
+
+
+## 2026-12-14｜全 Repository 清理與版本狀態更正
+
+- [x] GPT-6（2 號作者）：盤點 main 共 112 個追蹤檔案與 11 個分支；讀取主要規格、協作、回饋、版本、網站及桌面建置文件。
+- [x] GPT-6（2 號作者）：將 v70.15 從 `shared/releases/stable/` 改列至 `shared/releases/incomplete/`；原始 HTML Blob SHA 不變，版本說明改為不完整留存版。
+- [x] GPT-6（2 號作者）：同步更正 Ver-P 四語文字、GitHub 進階連結路徑、版本索引 README 與共用版本目錄規則。
+- [x] GPT-6（2 號作者）：在未整理 README 記錄 v63 為專案負責人指定的舊版本；不移動、不推薦、不自動列入正式版本入口。
+- [x] GPT-6（2 號作者）：修正 Preview 1.2／1.3／1.4 HTML title 中錯誤沿用 1.1 的標籤；只更動 title metadata。
+- [x] GPT-6（2 號作者）：從 BAT .txt 檢查副本移除機器專用絕對路徑，重新檢查 goto 標籤。
+- [x] GPT-6（2 號作者）：將 v70.15 的 44 名測定角色資格資料改註為歷史基準；未來測試者招募須以新通過驗收的版本重建清單。
+- [x] GPT-6（2 號作者）：將三個相同空白 placeholder 保留原因寫入 archive README，未刪除原檔。
+- [ ] 專案負責人：將新的版本區嵌入碼重新貼回 ver-p，確認「不完整留存版」與 GitHub 進階區。
+- [ ] 專案負責人：將首頁最新版嵌入碼重新貼回 FP。
+- [ ] 專案負責人：確認 D-023 正式發版／回退流程提案；確認前不做自動發版或刪除舊分支。
+- [ ] GPT-6：檢查完其餘 Markdown 與 HTML 歷史備份，完成分支保留／封存建議；PNG 需另做視覺盤點。
