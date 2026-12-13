@@ -4,6 +4,9 @@
 
 ## 目前狀態
 
+- **版本狀態：目前沒有可宣稱為完整穩定版的工具版本。** v70.15 已確認不完整，保存在 [`shared/releases/incomplete/v70.15/`](shared/releases/incomplete/v70.15/)；v63 仍在 [`mailbox/00-Shared/未整理/`](mailbox/00-Shared/未整理/) 作為舊版本留存，不代表推薦或正式備援。
+- 版本索引：[`site/versions/index.html`](site/versions/index.html)；最新 Google Sites 嵌入片段待專案負責人手動重新發布。
+
 - 網站首頁草稿：[`site/index.html`](site/index.html)
 - 共用評分工具 HTML：[`shared/app/ZZZ54Score_v70_Source.html`](shared/app/ZZZ54Score_v70_Source.html)
 - 桌面版 Python Builder：[`desktop/build/python/`](desktop/build/python/)
