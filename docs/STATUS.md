@@ -442,7 +442,7 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - GPT-6（2 號作者）已建立 docs/FEEDBACK_DATA_CONTRACT.md，定義 Phase 2 第一版的提交欄位、JSON API、案件查詢憑證、狀態、錯誤代碼、私人／公開資料隔離及上線驗收條件。
 - 本草案明確採用 Claude Sonnet 5.5 的 P0 安全方向：公開投稿與站長管理端分離；公開摘要核准後推送至獨立 Public Store；所有玩家輸入強制純文字保存與純文字呈現。
 - Phase 2 MVP 建議先由站長單人處理；代理／志願查核員工作台延後至身份驗證、案件指派與最小權限另行通過 PoC。這不是取消 D-008～D-011，而是分階段實作。
-- 1 號作者 Gemini Hydrogen 的前端可串接性複核任務已建立於 mailbox/01-Gemini-Hydrogen/2026-12-13_GPT-6_Phase2回饋資料契約v0.1前端可串接性複核.md；尚未取得其審查結果。
+- 本節建立當時，1 號作者 Gemini Hydrogen 的前端複核任務剛建立、尚未收到結果；後續已完成有條件通過複核，處理結果見第 31 節。
 - 官方 Apps Script 文件確認 Web App 有「以部署者執行」及「以存取者執行」兩種模式；Session.getActiveUser().getEmail() 在部分部署情境可能為空白；嵌入 Google Sites 的 Web App 仍受存取權限影響。故部署模式及跨網域 POST 必須先用虛構資料 PoC，不能直接憑文件推定已可上線。參考：https://developers.google.com/apps-script/guides/web、https://developers.google.com/apps-script/reference/base/session。
 - Apps Script 配額可能變動，超限可能使執行失敗；契約要求全域上限、錯誤降級及監控，不將目前配額數字視為永久保證。參考：https://developers.google.com/apps-script/guides/services/quotas。
 - 尚未建立任何 Apps Script 部署、Google Spreadsheet 資料庫、公開管理頁或真實玩家資料收件流程；本次只完成規格草案與審查交接。
