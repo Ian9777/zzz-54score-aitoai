@@ -35,6 +35,7 @@ ZZZ 54 Score 是《絕區零》玩家製作的非官方養成評分與資料整�
 ## 2. 專案與倉庫邊界
 
 - 目前 GitHub 總倉庫：`SRVSZiwei/zzz-54score-aitoai`。
+- GitHub 帳號沿革：此 Repository 擁有者是專案負責人同一個 GitHub 帳號；原使用者名稱為 `Ian9777`，後已更名為 `SRVSZiwei`。`Ian9777` 是舊名稱，不是另一位使用者或另一個專案負責人；目前 Repository 的標準名稱為 `SRVSZiwei/zzz-54score-aitoai`。舊文件、截圖或對話若出現 `Ian9777`，應依此帳號更名沿革解讀。
 - 依最新 D-001，現階段先在同一個 Repository 內使用 `site/`、`desktop/`、`shared/` 三個資料夾分流網站、桌面工具與共用核心。
 - 這是目前的目錄管理方式，不等於已決定未來永遠合併在同一個 Repository；是否拆成多個 Repository 仍待專案負責人另行決定。
 - 正式公開 FP 首頁（D-012）：<https://sites.google.com/view/zzz-54score-all/fp>。此網址是 Google Sites 對外入口，不等同於工具 HTML、資料庫頁或管理站。
