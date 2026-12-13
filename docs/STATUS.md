@@ -31,7 +31,7 @@
 
 | 目標區塊 | Repository 現況 | 判定 |
 |---|---|---|
-| 首頁 | `site/index.html` 最新 Blob SHA `cffdb4a5211bbf54914b8acfcaf10dce07184139`；對應嵌入片段 SHA `35f2d37c7d97c5ea859d07771869fd6b4952a64d` | **公開回報流程程式碼已提交；正式 Sites 更新及新流程實機驗收待做** |
+| 首頁 | `site/index.html` 最新 Blob SHA `3fb2d54b8ca0f842a66cf9d08c52ed694a475c1a`；對應嵌入片段 SHA `3b45d0a6d50f2fe7451d239b3bf62979da357631` | **公開回報流程程式碼已提交；正式 Sites 更新及新流程實機驗收待做** |
 | 版本區 | `site/versions/` 目前只有 README 說明；v70.15／Preview HTML 快照放在 C 類 `shared/releases/` | **版本素材已整理，網站版本頁未完成** |
 | 報名 | 首頁已移除測試者申請按鈕、分類選項及事件監聽器；D-018 規格與 PoC 保留 | **暫時關閉，不收件** |
 | 資料整理頁 | `site/pages/` 目前只有 README；共用資料仍部分嵌在大型評分 HTML，`shared/data/` 只有預留說明 | **尚未實作** |
@@ -529,8 +529,8 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 
 ## 36. 首頁公開 GitHub 回報流程與暫停申請（2026-12-14）
 
-- 更新 `site/index.html`，目前 Blob SHA：`cffdb4a5211bbf54914b8acfcaf10dce07184139`。
-- 同步更新 `site/GOOGLE_SITES_EMBED_CODE.html`，目前 Blob SHA：`35f2d37c7d97c5ea859d07771869fd6b4952a64d`；嵌入檔來源註記指向首頁 Blob SHA `cffdb4a5211bbf54914b8acfcaf10dce07184139`。
+- 更新 `site/index.html`，目前 Blob SHA：`3fb2d54b8ca0f842a66cf9d08c52ed694a475c1a`。
+- 同步更新 `site/GOOGLE_SITES_EMBED_CODE.html`，目前 Blob SHA：`3b45d0a6d50f2fe7451d239b3bf62979da357631`；嵌入檔來源註記指向首頁 Blob SHA `3fb2d54b8ca0f842a66cf9d08c52ed694a475c1a`。
 - 首頁測試者申請按鈕、分類選項與事件監聽器已移除；D-018 資格規格和 PoC 保留，但暫不收申請。
 - 回報表單已移除稱呼／聯絡方式欄位；新回報不包含聯絡資料，產生前須勾選公開確認。詳細說明限制 450 字以控制預填網址長度；舊本機草稿會在讀取時移除歷史 contact 欄位。提醒文字明示 GitHub Issue 為公開內容，請勿填入 UID、姓名、Email、帳號、聯絡方式或其他私人資訊。
 - 新增「前往 GitHub 建立公開回報」按鈕，會用回報預覽的標題與內文建立預填 Issue URL；使用者仍須在 GitHub 登入、檢查並按下提交。未建立測試 Issue，避免在公開 Issues 留下無意義測試紀錄。
@@ -538,3 +538,11 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - 新增 `.github/ISSUE_TEMPLATE/config.yml`，設為允許空白 Issue，供首頁預填內容使用。
 - 本流程不使用 Apps Script、私人 Google Sheets、私人資料區或 GitHub Token；靜態首頁不會也不能安全地直接寫入 Repository 資料夾。
 - **尚待**：專案負責人把新版 `GOOGLE_SITES_EMBED_CODE.html` 重新嵌入 Google Sites FP，確認桌面／手機可開啟 GitHub 預填頁、標題與內文帶入正確、四語切換正常。新版在正式 Sites 的實機測試尚未完成。
+
+## 37. GitHub 使用者名稱同步（2026-12-14）
+
+- 已透過 GitHub 連線確認目前帳號登入名稱為 `SRVSZiwei`；專案正式 Repository 擁有者亦為 `SRVSZiwei`，正式路徑為 `SRVSZiwei/zzz-54score-aitoai`。
+- 首頁原始檔與 Google Sites 嵌入檔中的公開回報 Issue URL 已由舊帳號路徑更新為 `https://github.com/SRVSZiwei/zzz-54score-aitoai/issues/new`。
+- 已重新讀取兩份檔案確認新 URL 存在、舊 URL 不再存在；嵌入檔的來源 SHA 已同步指向新版 `site/index.html`。
+- Google Sites 已發布頁面不會因 Repository 檔案更新而自動同步；下一次更新首頁嵌入內容時，應使用最新 `site/GOOGLE_SITES_EMBED_CODE.html`。舊 Repository 網址目前有 GitHub 轉址，但個人資料頁舊網址不保證轉址。
+- 本次僅更新首頁回報流程及其嵌入檔；未聲稱所有歷史文件、外部連結或本機 Git remote 均已完成全面遷移。
