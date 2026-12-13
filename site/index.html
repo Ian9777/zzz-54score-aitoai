@@ -53,7 +53,7 @@
 <div class="actions"><button class="btn feedback-btn" type="submit">產生回饋草稿</button><button class="btn soft-btn" type="button" data-close>取消</button></div></form>
 <div class="result" id="feedback-result" hidden><p class="hint" id="feedback-result-hint"><strong>回饋草稿已整理，但尚未送出。</strong>請複製或下載保存；目前沒有已確認的外部回饋入口。</p><pre id="feedback-preview"></pre><div class="actions"><button class="btn primary-btn" id="btn-copy-feedback" type="button">複製回饋</button><button class="btn soft-btn" id="btn-download-feedback" type="button">下載 .txt</button><button class="btn soft-btn" id="btn-save-draft" type="button">暫存本機</button><a class="btn feedback-btn" id="result-manual-link" target="_blank" rel="noopener noreferrer" hidden>前往已確認的人工回饋管道 ↗</a></div></div>
 </div></section></div>
-<div class="backdrop" id="modal-drafts" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="drafts-title" tabindex="-1"><div class="dialog-head"><div><h2 id="drafts-title">本機回饋草稿</h2><p>只保存在目前瀏覽器，不會同步到管理者或其他裝置。</p></div><button class="close" type="button" data-close aria-label="關閉">✕</button></div><div class="dialog-body"><div class="actions" style="padding-top:0;margin-bottom:14px"><button class="btn soft-btn" id="btn-clear-drafts" type="button">清除全部草稿</button></div><div class="draft-list" id="draft-list"></div></div></section></div>
+<div class="backdrop" id="modal-drafts" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="drafts-title" tabindex="-1"><div class="dialog-head"><div><h2 id="drafts-title">本機回饋草稿</h2><p>只保存在目前瀏覽器，不會同步到管理者或其他裝置。</p></div><button class="close" type="button" data-close aria-label="關閉">✕</button></div><div class="dialog-body"><div class="actions" style="padding-top:0;margin-bottom:14px"><button class="btn soft-btn" id="btn-clear-drafts" type="button">清除全部草稿</button></div><div class="notice" id="clear-confirm" role="alert" hidden><p>確定要清除目前瀏覽器中的全部回饋草稿？此動作無法復原。</p><div class="actions"><button class="btn feedback-btn" id="btn-confirm-clear" type="button">確認清除</button><button class="btn soft-btn" id="btn-cancel-clear" type="button">取消</button></div></div><div class="draft-list" id="draft-list"></div></div></section></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script>
 (function(){
@@ -112,13 +112,15 @@ function render(){const list=$('draft-list');list.replaceChildren();const items=
 $('btn-open-tools').addEventListener('click',()=>open('modal-tools'));
 $('btn-open-feedback').addEventListener('click',()=>{$('fb-category').value='資料錯誤／勘誤';$('feedback-result').hidden=true;open('modal-feedback');});
 $('btn-quick-tester').addEventListener('click',()=>{$('fb-category').value='測試者報名';$('feedback-result').hidden=true;open('modal-feedback');});
-$('btn-open-drafts').addEventListener('click',()=>{render();open('modal-drafts');});
+$('btn-open-drafts').addEventListener('click',()=>{$('clear-confirm').hidden=true;render();open('modal-drafts');});
 $('feedback-form').addEventListener('submit',e=>{e.preventDefault();const detail=$('fb-detail').value.trim();if(!detail){$('fb-detail').focus();return;}latest={category:$('fb-category').value,module:$('fb-module').value,target:$('fb-target').value.trim(),version:$('fb-version').value.trim(),detail,contact:$('fb-contact').value.trim(),createdAt:new Date().toLocaleString('zh-TW',{hour12:false})};$('feedback-preview').textContent=report(latest);$('feedback-result').hidden=false;toast('已整理回饋草稿；尚未送出');$('feedback-result').scrollIntoView({behavior:'smooth',block:'nearest'});});
 $('btn-copy-feedback').addEventListener('click',()=>{if(latest)copy(report(latest));});
 $('btn-download-feedback').addEventListener('click',()=>{if(latest)download('zzz54-feedback-'+new Date().toISOString().slice(0,10)+'.txt',report(latest));});
 $('btn-save-draft').addEventListener('click',()=>{if(!latest)return;const items=load();items.unshift(latest);if(save(items)){render();toast('已暫存於目前瀏覽器');}else toast('本機暫存失敗；請改用複製或下載備份');});
 $('draft-list').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const items=load(),item=items[Number(b.dataset.index)];if(!item)return;if(b.dataset.action==='copy')copy(report(item));else if(b.dataset.action==='download')download('zzz54-feedback-draft.txt',report(item));else if(b.dataset.action==='delete'){items.splice(Number(b.dataset.index),1);if(save(items)){render();toast('已從本機移除草稿');}else toast('刪除失敗；本機儲存狀態未變更');}});
-$('btn-clear-drafts').addEventListener('click',()=>{if(save([])){render();toast('已清除本機草稿');}else toast('清除失敗；本機儲存狀態未變更');});
+$('btn-clear-drafts').addEventListener('click',()=>{$('clear-confirm').hidden=false;$('btn-confirm-clear').focus();});
+$('btn-confirm-clear').addEventListener('click',()=>{if(save([])){$('clear-confirm').hidden=true;render();toast('已清除本機草稿');}else toast('清除失敗；本機儲存狀態未變更');});
+$('btn-cancel-clear').addEventListener('click',()=>{$('clear-confirm').hidden=true;$('btn-clear-drafts').focus();});
 render();
 })();
 </script>
