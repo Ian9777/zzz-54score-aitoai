@@ -723,3 +723,14 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - 主線 R3 Builder 為 Python 3.15.3 Preview 診斷建置器，且預設所需 HTML 不在 main；桌面 README 已明確標示非正式玩家建置工具。
 - Google Sites 側欄參考文件已關閉五張歷史截圖待視覺判讀項目；專案負責人先前回報手機側欄入口已通過。
 - 尚未合併任何 HTML、尚未修改 FIX8、尚未執行 BAT／Builder、尚未編譯或啟動 EXE。
+
+
+## 53. 2026-12-14｜三份 v70 衍生 HTML 初步行級比對
+
+- 新增 docs/V71_CODE_DIFF_REPORT.md：記錄 FIX8、Hotfix 3、邊際診斷線三份實際 HTML 的尺寸／SHA、行數、diff hunk、具名函式及 JS 語法結果。
+- FIX8→Hotfix 3：33 個 diff hunks；除 UI／下載文案及包裝調整，新增 getTheoryMeasurementStatus、getAgentDataSourceStatus 兩個具名函式與理論測定／資料來源兩種分類。
+- FIX8→邊際診斷：3 個 diff hunks；加上 v71 badge、marginal-value-box 與四態診斷。六個 inline JS 區塊（每檔 2 個）均通過 node --check。
+- Hotfix 3→邊際診斷：36 個 diff hunks，證明兩者不是可直接互換或整份覆蓋的版本。
+- 確認邊際診斷雖使用四態，但在計算前仍將 res.pct 截至 105%；共用 score() 亦有 Math.min(105, ...)；因此 105% 以上收益仍可能被遮蔽，需要模型回傳 raw score 與 display score 分離。
+- main 的 shared/app/ZZZ54Score_v70_Source.html（Blob 1923bfe9ea6e1d892a9ec2630f064ed207fd97db，828,540 bytes）尚未取得到同一容器進行完整 raw diff；因此本輪差異報告範圍明確標為初步，不宣稱四方 diff 完成。
+- 尚未合併任何候選 HTML、尚未修改 FIX8、尚未建立整合分支或部署 v71。
