@@ -248,3 +248,10 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - 圖片 Blob：v70.15 `95e1d6cac0465a1d4076d7496611cbc83d235c13`；v70.8 `c939ada5f28d30d0d0e365eda3186aeea9a2e4eb`。原圖留在 `mailbox/00-Shared/未整理/`。
 - 詳細對照已更新至 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md`；D-013 已補上精確網址對應。
 - v63、v1 目前仍只有側邊欄項目截圖，未取得相應頁面畫面／網址；不推測其 URL。
+
+
+## 15. 更正 v70.8 截圖手寫註記辨識（2026-12-13）
+
+- 專案負責人澄清：v70.8 截圖上的紅色手寫註記所指的是此頁對應來源檔 `51_s_8_a_box_v70_FIX8.html`，應辨識為 `v70 FIX8`。
+- 先前 GPT-6 將該手寫註記誤讀為「加上 v1.8」，此解讀錯誤，已撤回並在版本對照紀錄中更正；不得再把此頁誤記為 v1.8。
+- v70.8 Google Sites 頁面網址仍為 `https://sites.google.com/view/zzz-54score-all/v70-8`。截圖中的 badge 當下顯示 `ZZZ 3.4 (v70)`；來源檔標示為 `v70_FIX8`，建議未來頁面版本 badge 能明確對應為 `v70 FIX8`，但本次只修正文檔紀錄，未修改線上頁面或來源 HTML。
