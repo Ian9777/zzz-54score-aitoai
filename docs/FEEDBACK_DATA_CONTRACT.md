@@ -446,6 +446,9 @@ Apps Script 傳輸層的 HTTP 狀態碼與跨網域行為需由 PoC 驗證；本
 - Google Apps Script Web Apps：部署者／存取者執行模式、doPost(e)、Sites 嵌入與授權提示。https://developers.google.com/apps-script/guides/web
 - Google Apps Script Session：getActiveUser().getEmail() 在特定執行情境可能是空字串。https://developers.google.com/apps-script/reference/base/session
 - Google Apps Script Quotas：服務配額、同時執行限制及其可能變動。https://developers.google.com/apps-script/guides/services/quotas
+- Google Apps Script Content Service：回應會重新導向一次性 script.googleusercontent.com URL，客戶端應跟隨重新導向。https://developers.google.com/apps-script/guides/content
+- MDN CORS-safelisted request header：text/plain 是允許的 Content-Type MIME type，可在符合其他限制時避免預檢。https://developer.mozilla.org/en-US/docs/Glossary/CORS-safelisted_request_header
+- MDN Crypto.getRandomValues()：可產生適用於密碼學用途的亂數值。https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues
 
 此 v0.1.1 已納入 1 號作者的有條件複核意見；下一步是專案負責人審閱資料政策，並以虛構資料進行 Apps Script 身份／嵌入 PoC。未通過前不建立正式資料表或公開部署。
 
