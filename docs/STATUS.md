@@ -32,7 +32,7 @@
 | 目標區塊 | Repository 現況 | 判定 |
 |---|---|---|
 | 首頁 | `site/index.html` SHA `bdd14438ebffef48f9f5e527d1ed09fac597cde3`；嵌入片段 SHA `7d78e24744f1b989570d4f5f3ac7882fbdf6e5b3` | **D-020 四語公開告知已更新至 Repository；最新碼待重新嵌入 Google Sites。上一輪 Modal 桌面／手機實測不自動代表這次公開告知已上線** |
-| 版本區 | `site/versions/index.html` SHA `f0adfb6982e7d6053bd3fa85d0083b0edf123793`；嵌入片段 SHA `b7cc9e1a6425d2e2644ec868649f934d215cec51`；v70.15 已標示不完整留存版，GitHub 來源連結收合至進階區 | **Repository 已修正；Google Sites ver-p 仍待重新嵌入及確認，不再把 v70.15 列為完整穩定版** |
+| 版本區 | `site/versions/index.html` SHA `70f0006ebed9ff546a570d60c35a3553f4480248`；嵌入片段 SHA `4a71ea9b7b3f56963cfbaa75889b89023953e1b8`；v70.15 已標示不完整留存版，GitHub 來源連結收合至進階區 | **Repository 已修正；Google Sites ver-p 仍待重新嵌入及確認，不再把 v70.15 列為完整穩定版** |
 | 報名 | 首頁已移除測試者申請按鈕、分類選項及事件監聽器；D-018 規格與 PoC 保留 | **暫時關閉，不收件** |
 | 資料整理頁 | `site/pages/` 目前只有 README；共用資料仍部分嵌在大型評分 HTML，`shared/data/` 只有預留說明 | **尚未實作** |
 | 冒險者公會 | `site/guild/` 只有規劃說明；公開大廳、委託板、受邀工作台與登入／授權後端均未實作 | **目前是規格，不是網站** |
