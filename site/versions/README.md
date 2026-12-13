@@ -2,8 +2,8 @@
 
 此目錄提供 Google Sites 可嵌入的版本資訊索引頁，以及五類版本入口的登錄資料。
 
-- 完整獨立頁面來源：[`index.html`](index.html)（Blob SHA：`70f0006ebed9ff546a570d60c35a3553f4480248`）
-- Google Sites 嵌入片段：[`GOOGLE_SITES_EMBED_CODE.html`](GOOGLE_SITES_EMBED_CODE.html)（Blob SHA：`4a71ea9b7b3f56963cfbaa75889b89023953e1b8`）
+- 完整獨立頁面來源：[`index.html`](index.html)（Blob SHA：`31bbf7f767eccd3beb89d34a505a7a3500ec6047`）
+- Google Sites 嵌入片段：[`GOOGLE_SITES_EMBED_CODE.html`](GOOGLE_SITES_EMBED_CODE.html)（Blob SHA：`02798e9bbea959ec07e2509fb2f3b58097608b81`）
 - 嵌入片段內的來源 SHA 註記必須與 `index.html` 一致；首頁或版本頁來源有修改時，需重新產生／同步嵌入片段。
 
 - 五類入口規格：[`docs/VERSION_CENTER_SPEC.md`](../../docs/VERSION_CENTER_SPEC.md)。
@@ -46,3 +46,11 @@
 - v63 顯示為最新正式及最穩定且完整版本；v1 顯示為最初版本。v63／v1 的原始頁面 URL 未核實前不提供下載連結。
 - 「正在趕工中」依 D-025 人工指定 TRUE 顯示 v71 整合與驗收工作；此為負責人覆寫，不宣稱自動日期比較已通過。
 - 前端及嵌入片段已同步至目前 Blob SHA；尚待站長重新嵌入及發布 Google Sites。
+
+- FP：<https://sites.google.com/view/zzz-54score-all/fp>
+- ver-p：<https://sites.google.com/view/zzz-54score-all/ver-p>
+- v70.15：<https://sites.google.com/view/zzz-54score-all/v70-15>
+- v63：<https://sites.google.com/view/zzz-54score-all/v63>
+- v1：<https://sites.google.com/view/zzz-54score-all/v1>
+- Ver-P 最新正式與最穩定槽位的 v63 連結，以及最初槽位的 v1 連結，已由 `VERSION_REGISTRY.json` 提供給四語前端。
+- 網址由站長提供，不等於本輪已完成頁面內容／嵌入 SHA／裝置檢驗；需要線上網站檢驗時依 D-026 先交接給 1-2 並告知站長。
