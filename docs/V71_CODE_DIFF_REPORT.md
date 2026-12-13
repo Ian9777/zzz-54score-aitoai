@@ -100,3 +100,45 @@ ID 靜態掃描有一筆字串 \u0024{k} 被 regex 當成重複 ID；這是模�
 - 先解決 105% raw score 與顯示 score 分離。
 
 這只是最安全的候選整合路線，不是已建立或已合併的 v71 主程式。
+
+## 8. 2026-12-14 補充核對｜main 共用來源與 Preview 1.4 分支
+
+本節是針對先前「main 共用來源尚未取得 raw 內容」的補充。GPT-6 已透過 Repository 讀取完整 `shared/app/ZZZ54Score_v70_Source.html`，並與 Library 中三份候選檔的已知大小／SHA 及 Preview 1.4 分支的具名區塊交叉核對。這仍是靜態程式檢查，不是瀏覽器、遊戲或 Windows 實測。
+
+### 8.1 105% clamp：四條主要候選線都沒有真正解決
+
+| 檔案／分支 | 識別 | `Math.min(105,` 出現次數 | `updateScore()` 使用方式 | 結論 |
+|---|---|---:|---|---|
+| v70 FIX8 Library 原件 | 735,315 bytes；SHA-256 `26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a` | 36 | `res.pct` 先被限制到 0–105，再寫入 `lastComputedPct` | 未提供未封頂模型值 |
+| Hotfix 3 主程式 | 748,942 bytes；SHA-256 `7f57573cf82096490e8d16de93ac7235f8dda3f5d4d9286bdd0b38943afd50f0` | 36 | 同樣先限制到 105 | 未提供未封頂模型值 |
+| 邊際診斷線 | 738,938 bytes；SHA-256 `4a73c486fb70029d9b9b726e8f2de7bdcca2c766152cec5650813b6e0a64c882` | 36 | 診斷前取得的 `res.pct` 已受模型／顯示上限限制 | 四態診斷不能可靠判斷 105% 以上的公式變化 |
+| main 共用來源 | `shared/app/ZZZ54Score_v70_Source.html`；Blob `1923bfe9ea6e1d892a9ec2630f064ed207fd97db` | 36 | 第 5357–5360 行先呼叫 `v.score`，再以 `Math.min(105, Math.max(0, res.pct))` 限制，之後才寫入 `lastComputedPct` | 問題仍在 |
+| Preview 1.4 | `preview/v70x-early-1-4-recovery-test` 分支檔案；Blob `315ea81fdb879f2e08e592186004bbf26d6b3eed` | 36 | 第 5439–5442 行同樣先限制 `res.pct` | 亦未解決 |
+
+**必要修正層級：** 不能只改 `updateScore()` 的顯示行。多個角色 variant 的 `score()` 本身已含 105 上限；必須在模型介面提供未封頂結果（例如 `rawPct`）與顯示值（例如 `displayPct`），再讓畫面沿用既有上限，而邊際診斷只使用未封頂值。所有角色 variant 都要經過測試，不能只修單一角色。
+
+最低合成測試：104.9%、105.0%、105.1%、110% 及公式回傳非有限值；須證明 UI 仍受限於既有顯示政策，但診斷可以正確分辨模型增減、平坦、封頂及錯誤。FIX8 保持唯讀，不把修正寫回基準。
+
+### 8.2 卡芙卡前瞻排除：Preview 1.4 已有可移植實作，main 共用來源尚未同步
+
+- main 共用來源的 `PREVIEW_AGENTS` 在第 3458 行將 `kafka` 標記為前瞻。
+- main 的固定 `SEARCH_CATEGORY_PRESETS` 中，8 個陣營 predicate（第 6789–6850 行）沒有統一加上 `!PREVIEW_AGENTS[k]`。計數由第 6888 行的 `ORDER_KEYS.filter(k => item.test(k, AGENTS[k])).length` 計算。這種寫法容易在新增相應陣營分類或調整成員清單時，把前瞻角色帶入分類結果。
+- Preview 1.4 分支（Blob `315ea81fdb879f2e08e592186004bbf26d6b3eed`）已有 `buildFactionSearchPresets()`，第 6703–6721 行分別在陣營集合、成員名稱及 predicate 三處排除 `PREVIEW_AGENTS)。這是目前已找到的可移植修正。
+- Preview 1.4 的獨立 recovery-test 副本把 `PREVIEW_AGENTS = {}`，只用來模擬正式實裝後解除前瞻標記；不得把這個測試副本當作正式資料，也不得因此提前恢復卡芙卡。
+- 可移植到 v71 的驗收條件：前瞻角色不出現在一般角色清單、未測定列表、來源分類列表、陣營集合、陣營成員名稱、陣營人數、T 度榜及其他統計；解除前瞻標記的測試副本才恢復正常。正式資料仍保留 Kafka 的前瞻旗標，直到正式實裝資訊有可核實依據。
+
+### 8.3 狀態與來源資訊
+
+- main 共用來源的 `THEORY_MEASURED_AGENT_IDS` 有 44 個 ID；這只能說明程式有一份標記清單，不代表本輪已逐角色重算 54 詞合法性、公式與來源。
+- `AGENT_DATA_SOURCE_STATUS` 目前是空的 `Object.freeze({})`，未知角色預設為 `unverified`。理論測定狀態與來源狀態分離的程式架構值得保留，但 44 個「已測定」ID 仍需逐項審查。
+- main 共用來源的本機儲存仍使用 `zzz_v34_box_v1` 等 v70 系列鍵，未見獨立 schema version；候選 v71 工具已使用獨立 `zzz_v71_box_v1`／boxStore 概念。存檔相容與遷移仍是獨立阻擋，不得直接假設兩者相容。
+
+### 8.4 下一個工程交付（不動正式基準）
+
+1. 鎖定 v71 整合工作副本的來源組合與 manifest；先不把任一整份候選 HTML 覆蓋到 main。
+2. 以 Preview 1.4 的 `buildFactionSearchPresets()` 作為 Kafka 前瞻排除的可移植依據，建立一般／前瞻解除旗標兩組回歸測試。
+3. 設計並實作模型層 `rawPct`／`displayPct` 分離，盤點所有角色 variant 中 105 上限的位置，逐個驗證。
+4. 再整合 Hotfix 3 的資料狀態／UI 功能與邊際診斷；完成後才決定 canonical source 並更新 manifest。
+
+**本節完成範圍：** 已完成 main 完整原始碼讀取、105% 限制定位、Preview 1.4 陣營排除實作定位，以及候選檔雜湊／尺寸核對。尚未修改任何產品 HTML、建立整合分支、合併功能、完成角色公式全量審計、執行瀏覽器／Windows 測試或發布 v71。
+
