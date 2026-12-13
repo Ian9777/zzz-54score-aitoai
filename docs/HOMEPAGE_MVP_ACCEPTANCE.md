@@ -2,7 +2,7 @@
 
 - 建立日期：2026-12-13
 - 目前目標檔：`site/index.html`
-- 目前驗收基準 Blob SHA：`d9206358e25043786865efde2feac52448af932`（第五輪：FP 首頁定位與四語切換；歷輪版本見後續紀錄）
+- 目前驗收基準 Blob SHA：`5fa20106742c5b0cfea3f34f5ca1549752798a93`（第五輪：FP 首頁定位與四語切換；歷輪版本見後續紀錄）
 - 所屬階段：第 1 階段－首頁 MVP
 - 狀態：第五輪已完成四語切換、取消返回 FP 首頁連結，並更新嵌入片段；仍未完成真實瀏覽器互動與 Google Sites 桌面／手機 iframe 驗收。
 
@@ -202,7 +202,7 @@
 
 ## 13. Google Sites 嵌入片段已備妥（尚未部署）
 
-- 已新增並於第五輪重新產生 `site/GOOGLE_SITES_EMBED_CODE.html`，來源為目前正式首頁 `site/index.html`（Blob SHA `d9206358e25043786865efde2feac52448af932`），嵌入片段 Blob SHA `34510b2173ccd22e59166c22558525d4ea95f9e9`；包含必要的 `<style>`、頁面標記與 `<script>`，不含完整文件外殼。
+- 已新增並於第五輪重新產生 `site/GOOGLE_SITES_EMBED_CODE.html`，來源為目前正式首頁 `site/index.html`（Blob SHA `5fa20106742c5b0cfea3f34f5ca1549752798a93`），嵌入片段 Blob SHA `34510b2173ccd22e59166c22558525d4ea95f9e9`；包含必要的 `<style>`、頁面標記與 `<script>`，不含完整文件外殼。
 - `site/GOOGLE_SITES_EMBED_GUIDE.md` 已更新，Blob SHA `1d488f54801fcb08e0d1f6db7a30c0b62b9db611`，提供 Google Sites「插入 → 嵌入 → 嵌入程式碼」操作步驟，並說明本頁就是 FP、四語切換及儲存限制。
 - 嵌入片段是由正式來源產生的交付副本，不可獨立編輯；未來首頁有變更時必須重新產生。
 - Google Sites 實際插入、預覽、iframe 高度、手機版排版、彈窗與 localStorage 均尚未測試；目前沒有宣稱已部署或已發布。
@@ -211,8 +211,8 @@
 ## 14. 第五輪：FP 首頁定位與四語切換（2026-12-13）
 
 - 第五輪修正前完整備份：`mailbox/02-GPT-6/2026-12-13_首頁第五輪多語切換與FP定位修正前備份.html`，來源為第四輪 Blob SHA `aa1f0bed7c30c153430638d0b96d4d209588f092`。
-- 最後補齊無障礙標籤前的版本另備份於 `mailbox/02-GPT-6/2026-12-13_首頁多語切換補齊前備份.html`，其來源 Blob SHA 為 `a6f0be189c60938ed29723f989c0496a78c1b4b4`。
-- 目前首頁 Blob SHA：`d9206358e25043786865efde2feac52448af932`。
+- 最後補齊無障礙標籤前的版本另備份於 `mailbox/02-GPT-6/2026-12-13_首頁多語切換補齊前備份.html`，來源 Blob SHA 為 `a6f0be189c60938ed29723f989c0496a78c1b4b4`。
+- 第五輪第一個完整四語版本 Blob SHA：`d9206358e25043786865efde2feac52448af9323`；隨後已補強既有草稿分類標籤，最終首頁 Blob SHA：`5fa20106742c5b0cfea3f34f5ca1549752798a93`。
 - 頁面即正式 Google Sites FP 首頁，不提供返回 FP／首頁連結；頂端品牌標誌改為非連結識別。
 - 語言選單提供 zh-TW、zh-CN、en、ja 四種語言；翻譯涵蓋首頁內容、表單、對話框、動態提示、草稿管理及輸出草稿。語言偏好使用 localStorage 盡力保存；若 iframe／瀏覽器封鎖儲存，當次仍可切換，重新載入後可能回到預設繁體中文。
 - 首頁不再將 `fpUrl` 放入 `SITE_CONFIG`；正式 FP URL 是 Google Sites 外層承載頁，不需要同頁返回連結。
