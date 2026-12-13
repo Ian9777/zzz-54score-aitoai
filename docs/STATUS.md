@@ -4,7 +4,7 @@
 - 基準分支：`main`
 - 盤點起始 Commit：`e8aceeb30ee217a65884d34169a695bfbe43c1`
 - 五階段進度表紀錄 Commit：`9521fcd463812cc6e27de30a3d43a3bdab6b2378`
-- 首頁第四輪本機草稿清除確認已提交；第三輪繁體中文文案修正已保留。本文件仍分開標示尚未完成的瀏覽器／Google Sites 實測。
+- 首頁第四輪本機草稿清除確認已提交；第三輪繁體中文文案修正已保留，並已產生 Google Sites 嵌入片段與操作說明。本文件仍分開標示尚未完成的實測。
 - 本文件用途：核對網站目標、作者可追溯交付、現有程式與實際進度；3 號作者本輪暫停參與，既有審查紀錄仍保留。
 - 狀態原則：文件寫了 ≠ 功能已實作；程式存在 ≠ 已通過測試；歷史版本存在 ≠ 已對外發佈。
 
@@ -35,7 +35,7 @@
 | 資料整理頁 | `site/pages/` 目前只有 README；共用資料仍部分嵌在大型評分 HTML，`shared/data/` 只有預留說明 | **尚未實作** |
 | 冒險者公會 | `site/guild/` 只有規劃說明；公開大廳、委託板、受邀工作台與登入／授權後端均未實作 | **目前是規格，不是網站** |
 | 正式回饋中心 | 首頁能整理文字、複製／下載及本機暫存；`APPS_SCRIPT_URL` 為空，沒有 Apps Script 原始碼、正式 API 或資料庫串接 | **尚未能真正送達管理者** |
-| Google Sites 嵌入 | 有已知 FP 網址及嵌入規劃；本次沒有可核對的預覽／發布實測證據 | **未驗證** |
+| Google Sites 嵌入 | 已建立 `site/GOOGLE_SITES_EMBED_CODE.html` 與操作說明；尚未在 Sites 編輯器插入或預覽 | **已備妥片段，未實測** |
 
 ### 首頁第二輪程式現況（歷史基準，已由第三輪取代）
 
@@ -329,3 +329,12 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - 未採用瀏覽器原生 confirm 對話框，以降低 Google Sites iframe 環境中的不一致性。
 - 靜態檢查通過：JavaScript 語法、DOM ID 唯一性、程式引用完整性及清空確認事件順序。
 - 真實瀏覽器互動與儲存失敗測試仍未完成；首頁 MVP 仍維持 35%，沒有因本輪小幅安全改善而上調。
+
+
+## 22. Google Sites 嵌入片段準備（2026-12-13）
+
+- 已由首頁來源 Blob SHA `aa1f0bed7c30c153430638d0b96d4d209588f092` 產生 `site/GOOGLE_SITES_EMBED_CODE.html`，提供 HTML 片段、內嵌 CSS 與 JavaScript。
+- 已建立 `site/GOOGLE_SITES_EMBED_GUIDE.md`，列出 Sites 編輯器插入步驟與測試注意事項。
+- 參照 Google 官方 Sites 說明：可使用「插入 → 嵌入 → 嵌入程式碼」加入 HTML、CSS、JavaScript；CSS 應放在 `<style>`，JavaScript 應放在 `<script>`。參考：<https://support.google.com/sites/answer/90569>。
+- 本輪只準備嵌入片段，不代表已進入使用者的 Google Sites 編輯器，也不代表已插入或發布。
+- 待專案負責人完成桌面／手機預覽，檢查 iframe 高度、內容裁切、側欄導覽、彈窗、草稿儲存與按鈕操作。
