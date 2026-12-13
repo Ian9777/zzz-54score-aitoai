@@ -120,3 +120,6 @@
 - Builder／BAT／EXE 的版本與檔案依賴。
 
 每個差異都標記「保留基準」「可移植功能」「需重新推導」「未驗證／阻擋」。差異表通過後，才建立 v71 整合工作分支；在此之前不覆蓋 main 的共用 HTML、不動 FIX8 原件、不從 Preview 升格。
+
+
+程式差異初步報告：docs/V71_CODE_DIFF_REPORT.md。三份可取得 Library HTML 已完成逐行文字 diff 與六個 inline JS block 的 Node 語法檢查；main 共用來源仍待 raw 檔比對。
