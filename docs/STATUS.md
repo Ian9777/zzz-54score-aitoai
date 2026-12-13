@@ -32,7 +32,7 @@
 | 目標區塊 | Repository 現況 | 判定 |
 |---|---|---|
 | 首頁 | `site/index.html` SHA `bdd14438ebffef48f9f5e527d1ed09fac597cde3`；嵌入片段 SHA `7d78e24744f1b989570d4f5f3ac7882fbdf6e5b3` | **D-020 四語公開告知已更新至 Repository；最新碼待重新嵌入 Google Sites。上一輪 Modal 桌面／手機實測不自動代表這次公開告知已上線** |
-| 版本區 | `site/versions/index.html` SHA `98b268ceb59c887edc1a8a5697c3c9f1dafe3a44`；嵌入片段 SHA `e028dc775b52399c1c0522ff8d7ce81e095fe906`；v70.15 已標示不完整留存版，GitHub 來源連結收合至進階區 | **Repository 已修正；Google Sites ver-p 仍待重新嵌入及確認，不再把 v70.15 列為完整穩定版** |
+| 版本區 | `site/versions/index.html` SHA `f0adfb6982e7d6053bd3fa85d0083b0edf123793`；嵌入片段 SHA `b7cc9e1a6425d2e2644ec868649f934d215cec51`；v70.15 已標示不完整留存版，GitHub 來源連結收合至進階區 | **Repository 已修正；Google Sites ver-p 仍待重新嵌入及確認，不再把 v70.15 列為完整穩定版** |
 | 報名 | 首頁已移除測試者申請按鈕、分類選項及事件監聽器；D-018 規格與 PoC 保留 | **暫時關閉，不收件** |
 | 資料整理頁 | `site/pages/` 目前只有 README；共用資料仍部分嵌在大型評分 HTML，`shared/data/` 只有預留說明 | **尚未實作** |
 | 冒險者公會 | `site/guild/` 只有規劃說明；公開大廳、委託板、受邀工作台與登入／授權後端均未實作 | **目前是規格，不是網站** |
@@ -70,7 +70,7 @@
 
 - v70.15 已由專案負責人確認不完整，原 HTML 保留並移至 `shared/releases/incomplete/v70.15/`（HTML Blob SHA 不變：`9f40b138b9bafe8986edc6a2883aba28865593c1`）。不得將其宣稱為完整穩定版。
 - `shared/releases/stable/` 目前不應列出任何未完成驗收的版本；此時尚無可宣稱為完整穩定發布的網頁工具版本。
-- v63 舊 HTML 仍在 `mailbox/00-Shared/未整理/`，依專案負責人分類為舊版本；不代表推薦版或正式備援版。
+- v63 HTML 仍在 `mailbox/00-Shared/未整理/`。依 D-025，專案負責人已指定 v63 為最新正式及最穩定且完整版本；該暫存位置只因當時不確定歸檔資料夾、先提供 GPT-6 檢視，不代表版本品質或狀態。
 - 最新先行版快照：`shared/releases/previews/v70x-early-1-4/`；卡芙卡解除前瞻標記測試副本：`shared/releases/diagnostics/v70x-early-1-4-recovery-test/`。
 - 共用來源 HTML：`shared/app/ZZZ54Score_v70_Source.html`。v71 桌面整合是獨立工作線，尚非已發布正式版本。
 
@@ -775,3 +775,38 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - embed：682025c932ee1d76da6a0d4b8cb76862c824e10c。
 - 修正已填入版本槽位在切換語言時會被空狀態翻譯覆蓋的潛在問題；資料槽位有內容時移除該段空狀態翻譯鍵。
 - 最終 inline JavaScript 語法解析通過；embed source SHA 與主體完全一致。尚未進行瀏覽器／Google Sites 實機驗收。
+
+## 55. 2026-12-14｜D-025 記憶備份與 Ver-P 版本槽位更新
+
+### 專案負責人已確認的現行指定
+
+| Ver-P 槽位 | 指定 | 證據與限制 |
+|---|---|---|
+| 最新正式 | v63 | 站長明確指定；原始 HTML Blob SHA `0a8f95cb815580f8d2f1cd7df63bc759e6747c65`。精確正式發布日與 Google Sites URL 未核實，不造日期／連結。 |
+| 最新半成 | v70.15 | 站長明確指定；仍是不完整留存快照。HTML SHA `9f40b138b9bafe8986edc6a2883aba28865593c1`；說明 SHA `0be65765cc901a1c6f91a939234d4225c49265b1`；留存頁 <https://sites.google.com/view/zzz-54score-all/v70-15>。 |
+| 最穩定且完整 | v63 | 站長明確指定；與最新正式槽位共用同一個原始 HTML。 |
+| 最初 | v1 | 站長明確確認；原始檔及頁面 URL 尚待核實，暫不提供下載。 |
+| 正在趕工中 | TRUE | 站長明確指定；採人工覆寫顯示 v71 整合與驗收中。 |
+
+### v63 暫存位置原因更正
+
+v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定應放哪個資料夾，所以先暫放並提供給 GPT-6 檢視。該路徑不代表 v63 是有問題的舊版、不完整、不穩定或非正式版。GPT-6 先前自行推論其有特殊意義，並把它與 v64–v70 品質連結，均已撤回。檔案本輪不移動、不改寫。
+
+### 已完成的 Repository 更新
+
+- 已新增記憶備份：`mailbox/02-GPT-6/2026-12-14_GPT-6_記憶備份_版本沿革與版本中心更正.md`。
+- 已新增 D-025：`docs/DECISIONS.md`，修正五槽位和 v63 暫存原因。
+- 已更新 `docs/VERSION_CENTER_SPEC.md`、`site/versions/VERSION_REGISTRY.json`、`site/versions/README.md`、`shared/releases/README.md`、`mailbox/00-Shared/未整理/README.md` 與 `docs/FILE_AUDIT.md`。
+- Ver-P source：`site/versions/index.html` Blob SHA `f0adfb6982e7d6053bd3fa85d0083b0edf123793`。
+- Ver-P embed：`site/versions/GOOGLE_SITES_EMBED_CODE.html` Blob SHA `b7cc9e1a6425d2e2644ec868649f934d215cec51`。嵌入片段內來源 SHA 已指向上述 source SHA。
+- 靜態驗證：inline JavaScript 語法解析通過；五個槽位 ID、四種語言、v70.15 已核實入口、工作卡人工覆寫及 source/embed 片段一致性通過。
+- 日期欄位：v63 正式發布日及 v70.15 原始快照更新日尚未核實，登錄為 null；「正在趕工中」採站長覆寫，不偽造日期比較結果。
+- v63／v1 對應 Google Sites 頁 URL 未核實，不提供猜測連結；v63 原始檔本輪未搬移。
+- v70.15 繼續標示不完整，沒有被標成最穩定或正式版。
+
+### 尚未完成／部署界線
+
+- [ ] 專案負責人將最新完整 `site/versions/GOOGLE_SITES_EMBED_CODE.html` 貼回 Google Sites `ver-p` 並發布。
+- [ ] 發布後抽查五個槽位的實際顯示、四語切換、v70.15 留存頁連結及「正在趕工中」卡片。
+- [ ] 後續找回 v63、v1 對應頁面 URL／原始來源時，再補足連結與日期；不得先猜。
+- 本輪只完成 GitHub main 的檔案與文件更新；**不代表 Google Sites 線上頁已更新，也不代表本輪已完成瀏覽器或手機實機驗收**。
