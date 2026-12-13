@@ -16,6 +16,7 @@
 - [回饋中心資料與權限規格](FEEDBACK_SYSTEM.md)
 - [回饋中心資料契約 v0.1.1（PoC 基準草案，待負責人核准）](FEEDBACK_DATA_CONTRACT.md)
 - [測試者報名與資格驗證規格 v0.2（草案）](TESTER_REGISTRATION_SPEC.md)
+- [冒險者公會二階實作挑戰規格 v0.1（D-019；僅公會志願協作招募）](INTERVIEW_CHALLENGE_SPEC.md)
 
 ## Repository 管理
 - [目錄架構、分類原則與搬遷對照](REPOSITORY_STRUCTURE.md)
