@@ -29,7 +29,7 @@
 - [x] 已取得並檢視側邊欄截圖；當時可見 FP、v70.15、v70.8、v63、v1，已建立 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md` 保存畫面觀察與來源。
 - [x] 已取得 v70.15、v70.8 對應頁面截圖，確認網址分別為 `/v70-15`、`/v70-8`，並更新版本對照紀錄。
 - [x] 專案負責人已澄清 v70.8 紅色註記：它指向來源檔 `51_s_8_a_box_v70_FIX8.html`，應辨識為 `v70 FIX8`，不是 v1.8；已在 ChatGPT 檔案庫找到原始檔並檢查 `v70-fix8` 內部標記。
-- [ ] 將 `51_s_8_a_box_v70_FIX8.html` 以獨立歷史版本快照歸檔至 GitHub（不得覆蓋 `shared/app/ZZZ54Score_v70_Source.html`）；歸檔前檢查公開檔案安全並保留 SHA-256。
+- [ ] 將檔案庫中的 `51_s_8_a_box_v70_FIX8.html` 原始位元組安全歸檔到 `shared/releases/legacy/v70-fix8/`；目前 GitHub 只保留來源登錄 README，非 byte-identical 重建副本已移除。歸檔後必須驗證 SHA-256 等於 `26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a`，不得覆蓋 `shared/app/ZZZ54Score_v70_Source.html`。
 - [ ] 核准後將 v70.8 頁面 badge 的 v70 改為 v70 FIX8，包含四種語言，並檢查更新後的 Sites 頁面。
 - [ ] 補充 v63、v1 對應頁面截圖／網址；手機側邊欄另行實測。
 
