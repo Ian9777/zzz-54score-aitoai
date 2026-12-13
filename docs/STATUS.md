@@ -31,7 +31,7 @@
 
 | 目標區塊 | Repository 現況 | 判定 |
 |---|---|---|
-| 首頁 | `site/index.html` 最新 Blob SHA `7d1cd9e34fe58d98281e543c652d6bf54558e18e`；對應嵌入片段 SHA `4ccd5aac8f86bbb582c0143dc59dd952572c35a8` | **公開回報流程程式碼已提交；正式 Sites 更新及新流程實機驗收待做** |
+| 首頁 | `site/index.html` 最新 Blob SHA `cffdb4a5211bbf54914b8acfcaf10dce07184139`；對應嵌入片段 SHA `35f2d37c7d97c5ea859d07771869fd6b4952a64d` | **公開回報流程程式碼已提交；正式 Sites 更新及新流程實機驗收待做** |
 | 版本區 | `site/versions/` 目前只有 README 說明；v70.15／Preview HTML 快照放在 C 類 `shared/releases/` | **版本素材已整理，網站版本頁未完成** |
 | 報名 | 首頁已移除測試者申請按鈕、分類選項及事件監聽器；D-018 規格與 PoC 保留 | **暫時關閉，不收件** |
 | 資料整理頁 | `site/pages/` 目前只有 README；共用資料仍部分嵌在大型評分 HTML，`shared/data/` 只有預留說明 | **尚未實作** |
@@ -529,10 +529,10 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 
 ## 36. 首頁公開 GitHub 回報流程與暫停申請（2026-12-14）
 
-- 更新 `site/index.html`，目前 Blob SHA：`7d1cd9e34fe58d98281e543c652d6bf54558e18e`。
-- 同步更新 `site/GOOGLE_SITES_EMBED_CODE.html`，目前 Blob SHA：`4ccd5aac8f86bbb582c0143dc59dd952572c35a8`；嵌入檔來源註記指向首頁 Blob SHA `7d1cd9e34fe58d98281e543c652d6bf54558e18e`。
+- 更新 `site/index.html`，目前 Blob SHA：`cffdb4a5211bbf54914b8acfcaf10dce07184139`。
+- 同步更新 `site/GOOGLE_SITES_EMBED_CODE.html`，目前 Blob SHA：`35f2d37c7d97c5ea859d07771869fd6b4952a64d`；嵌入檔來源註記指向首頁 Blob SHA `cffdb4a5211bbf54914b8acfcaf10dce07184139`。
 - 首頁測試者申請按鈕、分類選項與事件監聽器已移除；D-018 資格規格和 PoC 保留，但暫不收申請。
-- 回報表單已移除稱呼／聯絡方式欄位；新回報不包含聯絡資料，產生前須勾選公開確認。提醒文字明示 GitHub Issue 為公開內容，請勿填入 UID、姓名、Email、帳號、聯絡方式或其他私人資訊。
+- 回報表單已移除稱呼／聯絡方式欄位；新回報不包含聯絡資料，產生前須勾選公開確認。詳細說明限制 450 字以控制預填網址長度；舊本機草稿會在讀取時移除歷史 contact 欄位。提醒文字明示 GitHub Issue 為公開內容，請勿填入 UID、姓名、Email、帳號、聯絡方式或其他私人資訊。
 - 新增「前往 GitHub 建立公開回報」按鈕，會用回報預覽的標題與內文建立預填 Issue URL；使用者仍須在 GitHub 登入、檢查並按下提交。未建立測試 Issue，避免在公開 Issues 留下無意義測試紀錄。
 - 新增 `feedback/README.md`、`feedback/inbox/README.md`，說明公開 Issues 收件、管理者核對後才將去識別化摘要歸檔至 inbox。
 - 新增 `.github/ISSUE_TEMPLATE/config.yml`，設為允許空白 Issue，供首頁預填內容使用。
