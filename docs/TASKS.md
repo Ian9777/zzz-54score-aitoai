@@ -414,3 +414,13 @@
 - [ ] GPT-6：修正 EN／日本語仍固定顯示中文日期格式（S3／P2，不阻擋使用）；完成前保留已發布頁的其他版面。
 - [ ] 手機真機：卡片堆疊、四語按鈕換行、導覽選單尚未測；只補測未測項目，不重做桌面／四語已通過項目。
 - **狀態：** Ver-P 已有條件通過的桌面／四語驗收回報；無需重新貼 embed。Repository source/embed 與已發布頁目前呈現不同版型，先同步真實來源，不重新部署舊碼。
+
+## 2026-12-14｜v71 整合基底更正：在既有主程式上修，不另造平行 HTML
+
+- [x] GPT-6：核對 main 的 shared/app/ZZZ54Score_v70_Source.html 與 handover/v71-desktop-relaunch-2026-12-13 根目錄主程式的 Blob SHA 相同，均為 1923bfe9ea6e1d892a9ec2630f064ed207fd97db。
+- [x] GPT-6：確認 handover 分支的 R3 Builder 是 Python 3.15.3 Preview 診斷線，Build ID v71-py315-diag-r3-20261213；它預設需要的 ZZZ54Score_v71_Hotfix4_Py315_Preview.html 不在該分支 Repository tree，不能當成完整 v71 主程式。
+- [x] GPT-6：更正整合策略措辭：不另造一份平行產品 HTML；以現有 shared/app/ZZZ54Score_v70_Source.html 為唯一產品主程式基底，在版本控制工作分支上逐項移植與修正。工作分支只提供回退與審查，不是第二條產品線。
+- [ ] GPT-6：在既有主程式上整合 Preview 1.4 Kafka 排除邏輯、Hotfix 3 資料狀態／下載 UI、邊際診斷四態；逐區塊合併，不整份覆蓋。
+- [ ] GPT-6：在既有角色 score variant 模型層分離 rawPct／displayPct，執行 104.9／105.0／105.1／110 邊界回歸，保持 FIX8 唯讀。
+- [ ] GPT-6：在同一主程式解決 v71 Box 寫入、重新開啟、JSON roundtrip、v70→v71 遷移與失敗回退；不以小型 0.4.x 實驗原型代替完整產品。
+- [ ] GPT-6：最後從同一 canonical source 產出網站／離線 HTML／BAT／EXE 來源，建立 manifest／SHA；R3 在補齊指定 HTML及 Windows 驗收前只維持診斷線。
