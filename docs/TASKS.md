@@ -372,3 +372,9 @@
 - [ ] GPT-6／專案負責人：發布後以桌面及手機檢查五槽位、四語切換、v70.15 留存頁連結與 v71 工作卡。
 - [ ] 後續補證：確認 v63、v1 的 Google Sites 頁面網址與原始檔來源；在有證據前不新增猜測 URL／下載。
 - [ ] 後續評估：如要將 v63 從暫存區移至正式歸檔位置，先核對依賴並另行記錄，不在本輪擅自搬動。
+
+### Ver-P D-025 最終 Blob SHA（2026-12-14）
+
+- source：`site/versions/index.html` — `70f0006ebed9ff546a570d60c35a3553f4480248`。
+- embed：`site/versions/GOOGLE_SITES_EMBED_CODE.html` — `4a71ea9b7b3f56963cfbaa75889b89023953e1b8`。
+- embed 首行來源 SHA 與 source 一致；獨立登錄資料與 inline registry 相同。
