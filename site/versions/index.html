@@ -82,7 +82,10 @@
     <section class="zv-grid zv-five" id="zv-slots" aria-live="polite">
       <article class="zv-card zv-slot" id="slot-official">
         <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotOfficialLabel">最新正式</div><h2 data-i18n="slotOfficialTitle">最新正式版本</h2></div><span class="zv-tag zv-tag-neutral" data-i18n="slotOfficialBadge">正式發布</span></div>
-        <p class="zv-muted" data-i18n="slotOfficialEmpty">目前沒有已完成驗收、經站長核准並正式發布的版本。</p>
+        <p class="zv-muted" data-i18n="slotOfficialEmpty">站長已指定 v63 為最新正式版本。</p>
+        <div class="zv-links" id="zv-official-links" hidden>
+          <a class="zv-link" id="zv-official-link" href="" target="_blank" rel="noopener noreferrer" data-i18n="slotOfficialLink">開啟 v63 正式頁面</a>
+        </div>
       </article>
       <article class="zv-card zv-slot" id="slot-semi">
         <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotSemiLabel">最新半成</div><h2 data-i18n="slotSemiTitle">最新測試快照</h2></div><span class="zv-tag" data-i18n="slotTestingBadge">半成・不完整</span></div>
@@ -96,10 +99,16 @@
       <article class="zv-card zv-slot" id="slot-stable">
         <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotStableLabel">最穩定</div><h2 data-i18n="slotStableTitle">最穩定且完整版本</h2></div><span class="zv-tag zv-tag-neutral" data-i18n="slotReviewBadge">人工核定</span></div>
         <p class="zv-muted" data-i18n="slotStableEmpty">站長已指定 v63 為最穩定且完整版本。</p>
+        <div class="zv-links" id="zv-stable-links" hidden>
+          <a class="zv-link" id="zv-stable-link" href="" target="_blank" rel="noopener noreferrer" data-i18n="slotStableLink">開啟 v63 穩定版頁面</a>
+        </div>
       </article>
       <article class="zv-card zv-slot" id="slot-initial">
         <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotInitialLabel">最初</div><h2 data-i18n="slotInitialTitle">最初可追溯版本</h2></div><span class="zv-tag zv-tag-neutral" data-i18n="slotHistoryBadge">歷史基準</span></div>
-        <p class="zv-muted" data-i18n="slotInitialEmpty">站長已確認 v1 為最初版本；原始檔與公開頁面尚待核對，因此暫不提供下載。</p>
+        <p class="zv-muted" data-i18n="slotInitialEmpty">站長已確認 v1 為最初版本；原始 HTML 檔案仍待核實。</p>
+        <div class="zv-links" id="zv-initial-links" hidden>
+          <a class="zv-link" id="zv-initial-link" href="" target="_blank" rel="noopener noreferrer" data-i18n="slotInitialLink">開啟 v1 歷史頁面</a>
+        </div>
       </article>
       <article class="zv-card zv-slot zv-working" id="slot-working" hidden>
         <div class="zv-cardhead"><div><div class="zv-muted" data-i18n="slotWorkingLabel">正在趕工中</div><h2 data-i18n="slotWorkingTitle">目前開發進度</h2></div><span class="zv-tag" data-i18n="slotWorkingBadge">開發中</span></div>
@@ -127,7 +136,7 @@
       const registry={"schemaVersion":"1.0","updatedAt":"2026-12-14","slots":{"latestOfficial":{"id":"v63","version":"ZZZ 54 Score v63","stage":"official","status":"released","releaseDate":null,"updatedAt":null,"blobSha":"0a8f95cb815580f8d2f1cd7df63bc759e6747c65","repositoryPath":"mailbox/00-Shared/未整理/zzz-54score-v63-offline.html","publicUrl":null,"visibility":"source-only","approvedByOwner":true,"evidence":"專案負責人於 2026-12-14 明確指定 v63 為最新正式版。可追溯 HTML 位於 mailbox/00-Shared/未整理/zzz-54score-v63-offline.html（Git Blob SHA 0a8f95cb815580f8d2f1cd7df63bc759e6747c65，714400 bytes）。該暫存位置是因負責人當時不確定應放置哪裡，先提供 GPT-6 檢視；不代表版本品質或狀態。精確正式發布日期及 Google Sites 對應頁 URL 尚未核實；不猜測日期或連結。"},"latestSemi":{"id":"v70.15","version":"ZZZ 54 Score v70.15","stage":"semi","status":"incomplete","updatedAt":null,"blobSha":"9f40b138b9bafe8986edc6a2883aba28865593c1","notesBlobSha":"0be65765cc901a1c6f91a939234d4225c49265b1","repositoryPath":"shared/releases/incomplete/v70.15/ZZZ54Score_v70.15.html","notesPath":"shared/releases/incomplete/v70.15/版本說明.md","publicUrl":"https://sites.google.com/view/zzz-54score-all/v70-15","visibility":"public-archive","approvedByOwner":true,"evidence":"專案負責人於 2026-12-14 指定 v70.15 為最新半成。此快照仍依既有版本說明標示為不完整留存版；由 v70.x Preview 1.4 更名而來，更名不代表完整驗收。HTML Blob SHA 9f40b138b9bafe8986edc6a2883aba28865593c1；版本說明 Blob SHA 0be65765cc901a1c6f91a939234d4225c49265b1。Google Sites 留存頁已由歷史截圖／網址記錄確認。精確更新時間未核實。"},"mostStable":{"id":"v63","version":"ZZZ 54 Score v63","stage":"official","status":"released","blobSha":"0a8f95cb815580f8d2f1cd7df63bc759e6747c65","repositoryPath":"mailbox/00-Shared/未整理/zzz-54score-v63-offline.html","publicUrl":null,"approvedByOwner":true,"evidence":"專案負責人於 2026-12-14 明確指定 v63 為最穩定且完整版本；此欄位可與最新正式指向同一版本。原始檔目前仍放在暫存路徑，是因當時不確定資料夾歸屬並先提供 GPT-6 檢視，不代表它未完成或品質不佳。Google Sites 對應頁 URL 尚未核實。"},"initial":{"id":"v1","version":"ZZZ 54 Score v1","stage":"initial","status":"historical-reference","blobSha":null,"repositoryPath":null,"publicUrl":null,"visibility":"reference-only","approvedByOwner":true,"sourceVerified":false,"evidence":"專案負責人於 2026-12-14 確認 v1 為版本中心的最初版本。此定位不等於專案在 v1 之前不存在內部草稿／開發紀錄。v1 原始檔、完整來源及 Google Sites 對應頁 URL 尚待核實，暫不提供下載或猜測連結。"}},"derived":{"showWorking":true,"mode":"owner-override","workingVersion":"ZZZ 54 Score v71｜整合與驗收中","reason":"專案負責人於 2026-12-14 明確指定顯示。因 v63 正式發布日期與 v70.15 快照更新時間未核實，本欄採負責人覆寫，不宣稱已通過 D-024 的日期自動比較。"}};
       const copy={
         "zh-TW":{
-          slotOfficialLabel:"最新正式",slotOfficialTitle:"最新正式版本",slotOfficialBadge:"正式發布",slotOfficialEmpty:"站長已指定 v63 為最新正式版；正式發布日期與 Google Sites 對應頁仍待核對。",slotSemiLabel:"最新半成",slotSemiTitle:"最新測試快照",slotTestingBadge:"半成・不完整",slotSemiDesc:"v70.15 是站長指定的最新半成版本；仍屬不完整留存快照，由 Preview 1.4 更名而來，尚未通過完整功能驗收。",slotSemiLink:"查看 v70.15 留存頁（不完整）",slotStableLabel:"最穩定",slotStableTitle:"最穩定且完整版本",slotReviewBadge:"人工核定",slotStableEmpty:"站長已指定 v63 為最穩定且完整版本。",slotInitialLabel:"最初",slotInitialTitle:"最初可追溯版本",slotHistoryBadge:"歷史基準",slotInitialEmpty:"站長已確認 v1 為最初版本；原始檔與公開頁面尚待核對，因此暫不提供下載。",slotWorkingLabel:"正在趕工中",slotWorkingTitle:"目前開發進度",slotWorkingBadge:"開發中",slotWorkingDesc:"v71 正在進行版本整合、54 詞與計分邏輯檢查、存檔安全及 Windows 桌面驗收；此卡只表示工作進行中，不代表已完成或可正式下載。",
+          slotOfficialLabel:"最新正式",slotOfficialTitle:"最新正式版本",slotOfficialBadge:"正式發布",slotOfficialEmpty:"站長已指定 v63 為最新正式版。",slotOfficialLink:"開啟 v63 正式頁面",slotSemiLabel:"最新半成",slotSemiTitle:"最新測試快照",slotTestingBadge:"半成・不完整",slotSemiDesc:"v70.15 是站長指定的最新半成版本；仍屬不完整留存快照，由 Preview 1.4 更名而來，尚未通過完整功能驗收。",slotSemiLink:"查看 v70.15 留存頁（不完整）",slotStableLabel:"最穩定",slotStableTitle:"最穩定且完整版本",slotReviewBadge:"人工核定",slotStableEmpty:"站長已指定 v63 為最穩定且完整版本。",slotStableLink:"開啟 v63 穩定版頁面",slotInitialLabel:"最初",slotInitialTitle:"最初可追溯版本",slotHistoryBadge:"歷史基準",slotInitialEmpty:"站長已確認 v1 為最初版本；原始 HTML 檔案仍待核實。",slotInitialLink:"開啟 v1 歷史頁面",slotWorkingLabel:"正在趕工中",slotWorkingTitle:"目前開發進度",slotWorkingBadge:"開發中",slotWorkingDesc:"v71 正在進行版本整合、54 詞與計分邏輯檢查、存檔安全及 Windows 桌面驗收；此卡只表示工作進行中，不代表已完成或可正式下載。",
           brandSub:"版本資訊與下載入口",kicker:"VERSION CENTER",title:"版本與下載",
           intro:"集中查看可追溯的版本快照、版本說明與可用入口。版本導覽仍以 Google Sites 側邊欄為準。",
           navNote:"版本會持續更新；本頁不自行宣告哪個項目是永久最新版。請以 Google Sites 側邊欄目前最上方的正式版本入口為準。",
@@ -139,7 +148,7 @@
           footer:"目前版本定位依站長確認：v63 為最新正式且最穩定完整版本，v70.15 為最新半成，v1 為最初版本；v71 仍在整合及驗收中。v63／v1 的對應頁面尚未核實時，本頁不猜測連結。"
         },
         "zh-CN":{
-          slotOfficialLabel:"最新正式",slotOfficialTitle:"最新正式版本",slotOfficialBadge:"正式发布",slotOfficialEmpty:"站长已指定 v63 为最新正式版；正式发布日期与 Google Sites 对应页面仍待核对。",slotSemiLabel:"最新半成",slotSemiTitle:"最新测试快照",slotTestingBadge:"半成・不完整",slotSemiDesc:"v70.15 是站长指定的最新半成版本；仍属不完整留存快照，由 Preview 1.4 更名而来，尚未通过完整功能验收。",slotSemiLink:"查看 v70.15 留存页（不完整）",slotStableLabel:"最稳定",slotStableTitle:"最稳定且完整版本",slotReviewBadge:"人工核定",slotStableEmpty:"站长已指定 v63 为最稳定且完整版本。",slotInitialLabel:"最初",slotInitialTitle:"最初可追溯版本",slotHistoryBadge:"历史基准",slotInitialEmpty:"站长已确认 v1 为最初版本；原始文件与公开页面尚待核对，因此暂不提供下载。",slotWorkingLabel:"正在赶工中",slotWorkingTitle:"目前开发进度",slotWorkingBadge:"开发中",slotWorkingDesc:"v71 正在进行版本整合、54 词与计分逻辑检查、存档安全及 Windows 桌面验收；此卡只表示工作进行中，不代表已完成或可正式下载。",
+          slotOfficialLabel:"最新正式",slotOfficialTitle:"最新正式版本",slotOfficialBadge:"正式发布",slotOfficialEmpty:"站长已指定 v63 为最新正式版。",slotOfficialLink:"打开 v63 正式页面",slotSemiLabel:"最新半成",slotSemiTitle:"最新测试快照",slotTestingBadge:"半成・不完整",slotSemiDesc:"v70.15 是站长指定的最新半成版本；仍属不完整留存快照，由 Preview 1.4 更名而来，尚未通过完整功能验收。",slotSemiLink:"查看 v70.15 留存页（不完整）",slotStableLabel:"最稳定",slotStableTitle:"最稳定且完整版本",slotReviewBadge:"人工核定",slotStableEmpty:"站长已指定 v63 为最稳定且完整版本。",slotStableLink:"打开 v63 稳定版页面",slotInitialLabel:"最初",slotInitialTitle:"最初可追溯版本",slotHistoryBadge:"历史基准",slotInitialEmpty:"站长已确认 v1 为最初版本；原始 HTML 文件仍待核实。",slotInitialLink:"打开 v1 历史页面",slotWorkingLabel:"正在赶工中",slotWorkingTitle:"目前开发进度",slotWorkingBadge:"开发中",slotWorkingDesc:"v71 正在进行版本整合、54 词与计分逻辑检查、存档安全及 Windows 桌面验收；此卡只表示工作进行中，不代表已完成或可正式下载。",
           brandSub:"版本信息与下载入口",kicker:"VERSION CENTER",title:"版本与下载",
           intro:"集中查看已核实的工具版本、版本说明与可用入口。版本导航仍以 Google Sites 侧边栏为准。",
           navNote:"版本会持续更新；本页不自行宣告哪个项目是永久最新版。请以 Google Sites 侧边栏目前最上方的正式版本入口为准。",
@@ -151,7 +160,7 @@
           footer:"当前版本定位依站长确认：v63 为最新正式且最稳定完整版本，v70.15 为最新半成，v1 为最初版本；v71 仍在整合及验收中。v63／v1 的对应页面尚未核实前，本页不猜测链接。"
         },
         "en":{
-          slotOfficialLabel:"Latest official",slotOfficialTitle:"Latest official release",slotOfficialBadge:"Released",slotOfficialEmpty:"The project owner designates v63 as the latest official version; its exact release date and Google Sites page are still being verified.",slotSemiLabel:"Latest preview",slotSemiTitle:"Latest test snapshot",slotTestingBadge:"Semi-finished · incomplete",slotSemiDesc:"The project owner designates v70.15 as the latest semi-finished version. It remains an incomplete retained snapshot renamed from Preview 1.4 and has not passed full functional acceptance.",slotSemiLink:"View retained v70.15 page (incomplete)",slotStableLabel:"Most stable",slotStableTitle:"Most stable and complete",slotReviewBadge:"Manual approval",slotStableEmpty:"The project owner designates v63 as the most stable and complete version.",slotInitialLabel:"Initial",slotInitialTitle:"Earliest traceable version",slotHistoryBadge:"Historical baseline",slotInitialEmpty:"The project owner confirms v1 as the initial version; its source file and public page are still being verified, so no download is shown.",slotWorkingLabel:"In progress",slotWorkingTitle:"Current development",slotWorkingBadge:"In development",slotWorkingDesc:"v71 integration, 54-stat and scoring review, save-data safety, and Windows desktop acceptance are in progress. This card does not mean v71 is complete or available for download.",
+          slotOfficialLabel:"Latest official",slotOfficialTitle:"Latest official release",slotOfficialBadge:"Released",slotOfficialEmpty:"The project owner designates v63 as the latest official version.",slotOfficialLink:"Open v63 official page",slotSemiLabel:"Latest preview",slotSemiTitle:"Latest test snapshot",slotTestingBadge:"Semi-finished · incomplete",slotSemiDesc:"The project owner designates v70.15 as the latest semi-finished version. It remains an incomplete retained snapshot renamed from Preview 1.4 and has not passed full functional acceptance.",slotSemiLink:"View retained v70.15 page (incomplete)",slotStableLabel:"Most stable",slotStableTitle:"Most stable and complete",slotReviewBadge:"Manual approval",slotStableEmpty:"The project owner designates v63 as the most stable and complete version.",slotStableLink:"Open v63 stable page",slotInitialLabel:"Initial",slotInitialTitle:"Earliest traceable version",slotHistoryBadge:"Historical baseline",slotInitialEmpty:"The project owner confirms v1 as the initial version; its original HTML source is still being verified.",slotInitialLink:"Open v1 historical page",slotWorkingLabel:"In progress",slotWorkingTitle:"Current development",slotWorkingBadge:"In development",slotWorkingDesc:"v71 integration, 54-stat and scoring review, save-data safety, and Windows desktop acceptance are in progress. This card does not mean v71 is complete or available for download.",
           brandSub:"Version information and access",kicker:"VERSION CENTER",title:"Versions & downloads",
           intro:"Find verified tool versions, release notes, and available entry points. The Google Sites sidebar remains the source for version navigation.",
           navNote:"Versions may change over time. This page does not declare a permanent latest version. Use the current official version entry at the top of the Google Sites sidebar.",
@@ -163,7 +172,7 @@
           footer:"The owner-confirmed assignments are v63 as latest official and most stable complete, v70.15 as latest semi-finished, and v1 as the initial version. v71 integration and acceptance are still in progress. No unverified v63 or v1 page links are guessed."
         },
         "ja":{
-          slotOfficialLabel:"最新正式版",slotOfficialTitle:"最新正式リリース",slotOfficialBadge:"正式公開",slotOfficialEmpty:"責任者は v63 を最新正式版に指定しています。正式公開日と Google Sites の対応ページは確認中です。",slotSemiLabel:"最新プレビュー",slotSemiTitle:"最新テストスナップショット",slotTestingBadge:"未完成・保存版",slotSemiDesc:"責任者は v70.15 を最新の半成版に指定しています。Preview 1.4 から名称変更された不完全な保存スナップショットで、完全な機能検証は未完了です。",slotSemiLink:"保存版 v70.15 を確認（未完成）",slotStableLabel:"最も安定",slotStableTitle:"最も安定・完全な版",slotReviewBadge:"手動承認",slotStableEmpty:"責任者は v63 を最も安定した完全版として指定しています。",slotInitialLabel:"最初",slotInitialTitle:"最初の追跡可能な版",slotHistoryBadge:"歴史的基準",slotInitialEmpty:"責任者は v1 を最初のバージョンとして確認しています。原本と公開ページを確認中のため、ダウンロードは表示しません。",slotWorkingLabel:"開発中",slotWorkingTitle:"現在の開発状況",slotWorkingBadge:"開発中",slotWorkingDesc:"v71 の統合、54項目とスコア計算の確認、保存データの安全性、Windows デスクトップ検証を進めています。完成やダウンロード可能を意味しません。",
+          slotOfficialLabel:"最新正式版",slotOfficialTitle:"最新正式リリース",slotOfficialBadge:"正式公開",slotOfficialEmpty:"責任者は v63 を最新正式版に指定しています。",slotOfficialLink:"v63 正式ページを開く",slotSemiLabel:"最新プレビュー",slotSemiTitle:"最新テストスナップショット",slotTestingBadge:"未完成・保存版",slotSemiDesc:"責任者は v70.15 を最新の半成版に指定しています。Preview 1.4 から名称変更された不完全な保存スナップショットで、完全な機能検証は未完了です。",slotSemiLink:"保存版 v70.15 を確認（未完成）",slotStableLabel:"最も安定",slotStableTitle:"最も安定・完全な版",slotReviewBadge:"手動承認",slotStableEmpty:"責任者は v63 を最も安定した完全版として指定しています。",slotStableLink:"v63 安定版ページを開く",slotInitialLabel:"最初",slotInitialTitle:"最初の追跡可能な版",slotHistoryBadge:"歴史的基準",slotInitialEmpty:"責任者は v1 を最初のバージョンとして確認しています。元の HTML ファイルは確認中です。",slotInitialLink:"v1 の履歴ページを開く",slotWorkingLabel:"開発中",slotWorkingTitle:"現在の開発状況",slotWorkingBadge:"開発中",slotWorkingDesc:"v71 の統合、54項目とスコア計算の確認、保存データの安全性、Windows デスクトップ検証を進めています。完成やダウンロード可能を意味しません。",
           brandSub:"バージョン情報とダウンロード",kicker:"VERSION CENTER",title:"バージョンとダウンロード",
           intro:"確認済みのツールバージョン、更新内容、利用可能な入口をまとめています。バージョンの案内は引き続き Google Sites のサイドバーを基準にしてください。",
           navNote:"バージョンは更新されます。このページでは恒久的な最新版を宣言しません。Google Sites のサイドバー最上部にある現在の正式版入口を利用してください。",
@@ -175,9 +184,23 @@
           footer:"責任者の指定により、v63 は最新正式版かつ最も安定した完全版、v70.15 は最新の半成版、v1 は最初の版です。v71 は統合・検証中です。v63／v1 の未確認リンクは推測で掲載しません。"
         }
       };
+      function bindPublicLink(slot,linksSelector,linkSelector){
+        const links=root.querySelector(linksSelector);
+        const link=root.querySelector(linkSelector);
+        if(link&&slot&&slot.publicUrl){
+          link.href=slot.publicUrl;
+          link.hidden=false;
+          if(links)links.hidden=false;
+        }else if(links){
+          links.hidden=true;
+        }
+      }
       function renderRegistry(){
         const slots=registry.slots||{};
         const semi=slots.latestSemi, official=slots.latestOfficial, stable=slots.mostStable, initial=slots.initial;
+        bindPublicLink(official,"#zv-official-links","#zv-official-link");
+        bindPublicLink(stable,"#zv-stable-links","#zv-stable-link");
+        bindPublicLink(initial,"#zv-initial-links","#zv-initial-link");
         if(semi){
           const version=root.querySelector("#zv-semi-version");
           const meta=root.querySelector("#zv-semi-meta");
