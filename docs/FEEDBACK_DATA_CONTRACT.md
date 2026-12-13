@@ -478,7 +478,7 @@ Apps Script 傳輸層的 HTTP 狀態碼與跨網域行為需由 PoC 驗證；本
 - 前端產生 lookupToken 後，在同一頁面記憶體內保留 pending payload，讓暫時網路失敗可以使用相同 requestId 與 token 重試。若玩家在收到成功回應前重整／關閉頁面，記憶體中的 token 可能遺失；v0.1.1 不收聯絡方式，因此無可靠人工找回保證，UI 必須明確告知此限制。
 - CORS safelisted Content-Type 只表示可避免特定 OPTIONS 預檢；不保證 Apps Script Content Service 重新導向後的回應一定可供跨網域 JavaScript 讀取。四種瀏覽器與 Google Sites sandbox PoC 未通過前，不得採此方案上線。
 - Apps Script 的 `Utilities.getUuid()` 官方文件只描述 UUID 用途，不能把它當作 256-bit 查詢秘密；本版改採瀏覽器 Web Crypto。官方依據：https://developers.google.com/apps-script/reference/utilities/utilities、https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues。
-- v0.1.1 仍是設計草案，等待專案負責人核准；沒有建立 Apps Script、Google Sheets、真實資料庫或正式送件流程。
+- 本項為 2026-12-13 第二次複核前的歷史狀態；後續複核結果與目前待核准項目見 §17。沒有建立 Apps Script、Google Sheets、真實資料庫或正式送件流程。
 
 
 ## 17. Gemini Hydrogen 對 v0.1.1 的第二次複核結果（2026-12-13）
