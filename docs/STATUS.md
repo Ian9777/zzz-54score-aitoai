@@ -834,7 +834,7 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - THEORY 狀態：main 有 44 個理論測定 ID；來源登錄物件目前為空，未知來源預設 `unverified`。未逐項核實前，不把 44 個 ID 當成已完成本輪獨立審核。
 - 已完成：main 原始碼讀取、105% clamp 定位、Preview 1.4 Kafka 陣營排除實作定位、三份 Library HTML 的 bytes／SHA 與 clamp 次數核對。
 - 未完成：未修改產品 HTML、未建立整合分支、未合併任何候選、未完成全部角色公式與 54 詞合法性驗證、未做瀏覽器／Windows 實測、未發布 v71。
-- **下一個交付：** 建立隔離 v71 整合副本及 source manifest；先移植並測試 Kafka 前瞻排除，再於所有 score variant 實作 rawPct／displayPct 分離與邊界回歸。FIX8 維持唯讀。
+- **下一個交付：** 在既有主程式上建立可回退工作分支及 source manifest；先移植並測試 Kafka 前瞻排除，再於所有 score variant 實作 rawPct／displayPct 分離與邊界回歸。FIX8 維持唯讀。
 
 ## 58. 2026-12-14｜Ver-P 最新四類狀態盤點版實機回報（取代較早畫面狀態）
 
