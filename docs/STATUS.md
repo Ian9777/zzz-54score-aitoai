@@ -713,3 +713,13 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - [ ] 專案負責人：決定 `IMG_3739.png` 的公開留存處理方式。
 - [ ] GPT-6：以已驗真的 v70 FIX8 為唯讀回歸基準，與 `shared/app/ZZZ54Score_v70_Source.html` 及可用 v71 診斷／候選檔產生差異表；未完成前不修改 FIX8、不覆蓋現有共用 HTML、不宣稱 v71 正式完成。
 - [ ] 專案負責人：確認 D-023 正式發版／回退流程提案後，再升格為正式決策。
+
+
+## 52. 2026-12-14｜v71 整合計畫與基準保護包驗證
+
+- 新增 `docs/V71_INTEGRATION_PLAN.md`：明確區分 FIX8 唯讀基準、main v70 Source、邊際診斷線、Hotfix 3 主／離線檔、0.4.8 局部實驗、0.4.9 基準保護包與 Py3.15.3 Preview Builder。
+- 已 materialize 0.4.9 Baseline Lock ZIP，實際執行內附 tools/verify_baseline.py，exit code 0，輸出 RESULT: PASS - baseline unchanged；包內 FIX8 仍為 735,315 bytes，SHA-256 與 Library 原件完全一致。
+- 進一步釐清：0.4.8 的 37/37 Chromium 互動測試不等於 localStorage 寫入／重開、全角色公式、遊戲實測或 Windows 實測通過；其局部技能派生指標尚未納入 Pareto 排序。
+- 主線 R3 Builder 為 Python 3.15.3 Preview 診斷建置器，且預設所需 HTML 不在 main；桌面 README 已明確標示非正式玩家建置工具。
+- Google Sites 側欄參考文件已關閉五張歷史截圖待視覺判讀項目；專案負責人先前回報手機側欄入口已通過。
+- 尚未合併任何 HTML、尚未修改 FIX8、尚未執行 BAT／Builder、尚未編譯或啟動 EXE。
