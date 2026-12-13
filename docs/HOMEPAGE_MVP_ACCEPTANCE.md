@@ -100,6 +100,7 @@
 - [ ] 本機草稿新增、讀取、刪除、清空均正確；清空必須先二次確認，模擬儲存失敗時不顯示成功。
 - [ ] 所有對話框可用滑鼠與鍵盤開啟／關閉。
 - [ ] 使用者輸入內容以安全方式呈現，不可形成 Stored／DOM XSS。
+- [x] 已由正式首頁產生 Google Sites 嵌入片段與操作說明；片段仍須由專案負責人在 Sites 編輯器實際插入、預覽及驗收。
 - [ ] 不會把私人回饋內容寫入公開頁面或公開 Repository。
 
 ### B. Google Sites 實際嵌入（專案負責人執行）
@@ -196,3 +197,11 @@
 - 確認區使用頁面內 HTML，不依賴瀏覽器原生 confirm 視窗，避免嵌入式 iframe 對原生確認視窗支援不一致。
 - 靜態檢查：JavaScript 語法可編譯；新增 DOM ID 唯一且腳本引用完整；清空事件只有在確認按鈕觸發後才執行；取消事件存在且會恢復焦點。
 - 仍須在真實瀏覽器測試滑鼠／鍵盤操作與 localStorage 失敗情境；靜態檢查不等於互動驗收。
+
+
+## 13. Google Sites 嵌入片段已備妥（尚未部署）
+
+- 已新增 `site/GOOGLE_SITES_EMBED_CODE.html`，由目前正式首頁 `site/index.html`（Blob SHA `aa1f0bed7c30c153430638d0b96d4d209588f092`）擷取必要的 `<style>`、頁面標記與 `<script>`，不含完整文件外殼。
+- 已新增 `site/GOOGLE_SITES_EMBED_GUIDE.md`，提供 Google Sites「插入 → 嵌入 → 嵌入程式碼」操作步驟。
+- 嵌入片段是由正式來源產生的交付副本，不可獨立編輯；未來首頁有變更時必須重新產生。
+- Google Sites 實際插入、預覽、iframe 高度、手機版排版、彈窗與 localStorage 均尚未測試；目前沒有宣稱已部署或已發布。
