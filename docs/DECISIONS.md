@@ -239,3 +239,21 @@
 - v63 與 v1 的 Google Sites 對應頁 URL 尚未核實；版本中心只顯示版本名稱與來源證據，不得自行猜測 `/v63` 或 `/v1`。
 - 本決策僅修正版本分類與版本中心呈現，不代表 v71 已完成，也不代表 Google Sites 已重新嵌入／發布；發版、回退及檔案搬遷仍依各自驗收與授權流程辦理。
 - 本決策取代 D-024 中「v63 不得指派正式／穩定」、「v63 的未整理位置可作版本品質判斷」及「工作卡必須只依日期比較」等與本決策衝突的初始判定；D-024 的資料完整性、防止假連結及日期不明不造假的原則仍保留。
+
+## D-026｜Google Sites 網址對照與網站檢驗交接給 1-2
+
+- 日期：2026-12-14
+- 狀態：**已決定**
+- 專案負責人於 2026-12-14 直接提供並確認目前 Google Sites 五個正式頁面網址：
+  - FP：<https://sites.google.com/view/zzz-54score-all/fp>
+  - ver-p：<https://sites.google.com/view/zzz-54score-all/ver-p>
+  - v70.15：<https://sites.google.com/view/zzz-54score-all/v70-15>
+  - v63：<https://sites.google.com/view/zzz-54score-all/v63>
+  - v1：<https://sites.google.com/view/zzz-54score-all/v1>
+- 上述網址以專案負責人提供為來源；網址確認不等於 GPT-6 已實際檢查頁面內容、訪客權限、桌面／手機、iframe 嵌入內容或發布 SHA。各項檢驗仍需個別證據。
+- **凡 GPT-6 需要進行 Google Sites 線上網站檢驗，必須先寄交接信給 1-2（Gemini Hydrogen），並在目前對話告知專案負責人。**
+- 交接信新增於 `mailbox/01-Gemini-Hydrogen/`，檔名採 `YYYY-MM-DD_收件對象_主旨.md`。內容至少包括目標網址、測試環境／裝置、測試項目、通過標準、回傳證據及未測項目界線。
+- 交接信投遞後，GPT-6 必須告知專案負責人已發出、提供信件連結與測試摘要；不得靜默委派。
+- 1-2 回覆後，GPT-6 負責獨立核對結果並更新 STATUS／TASKS；不得將未執行或未回報項目標示通過。
+- 純文件／程式靜態檢查不自動要求發信。本次只記錄網址與交接規則，未執行線上網站檢驗，也未向 1-2 發出測試請求。
+- 完整網址對照與操作細節見 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md`。
