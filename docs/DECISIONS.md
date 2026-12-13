@@ -173,7 +173,7 @@
 ## D-021｜每週公開回饋巡查與重大 Bug 雙作者交接
 
 - 狀態：已決定並已調整 GPT-6 既有排程；Gemini 自身排程由專案負責人另行安裝。
-- 原「公會招募觀察」排程因 D-020 暫停測試者報名，不再執行招募觀察；改為每週巡查 Repository 的公開 GitHub Issues，沿用原本每週一下午、Asia/Taipei 的彈性排程，不另建立重複任務。
+- 原「公會招募觀察」排程因 D-020 暫停測試者報名，不再執行招募觀察；改為每週巡查 Repository 的公開 GitHub Issues。專案負責人於 2026-12-14 將執行時間調整為每週日 16:00（Asia/Taipei，彈性時間，不保證精確分鐘）；以現行排程設定為準，不另建立重複任務。
 - 巡查範圍：讀取新建／更新的公開 Issues，補查尚未分級的開啟案件；排除 Pull Requests、Issue #3 首頁流程測試及 Issue #1／#2 倉庫維護事項。
 - 每筆實質回報依 `feedback/TRIAGE_POLICY.md` 標示 Severity S0–S4、Priority P0–P3、10 分制及證據信心 C0–C3；巡查游標與去重紀錄存放在 `feedback/REVIEW_LOG.md`。
 - S0／S1 或 P0／P1 重大 Bug，須建立可追溯的交接文件至 `mailbox/01-Gemini-Hydrogen/`，並在排程結果中通知專案負責人；一般 P2／P3 回報列入每週摘要，不自動交給 Gemini。
