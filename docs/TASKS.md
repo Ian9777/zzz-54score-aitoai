@@ -1,6 +1,6 @@
 # 任務清單
 
-> 本清單只追蹤近期可執行事項；中長期候選功能見 docs/ROADMAP.md。最新證據與整體判定見 [docs/STATUS.md](STATUS.md)。
+> 本清單只追蹤近期可執行事項；中長期候選功能見 docs/ROADMAP.md。最新證據與整體判定見 [docs/STATUS.md](STATUS.md)。首頁驗收門檻見 [docs/HOMEPAGE_MVP_ACCEPTANCE.md](HOMEPAGE_MVP_ACCEPTANCE.md)。
 
 ## 現況基線（2026-12-13）
 
@@ -12,6 +12,8 @@
 - [ ] 回饋資料契約、Apps Script 後端、報名後端、資料整理頁與冒險者公會尚未實作。
 
 ## 現階段｜Phase 1 首頁 MVP
+
+- [x] GPT-6（2 號作者）：已讀取五階段最新版本與目標，建立首頁 MVP 驗收規格，明確列出範圍、阻擋決策、程式修正項目、URL 狀態及 Google Sites 桌面／手機驗收條件。此項是規格交付，不代表首頁程式已修正或實測通過。
 
 - [ ] Gemini Hydrogen（1-2）：以目前 `site/index.html` 為基準修正 P1-1（移除正式頁面對 Tailwind Play CDN 的依賴）及 P1-2（本機儲存失敗不得顯示成功）。
 - [ ] Gemini Hydrogen（1-2）：建議一併處理 P2 回饋分類、Blob URL 釋放時機、本機草稿資料格式驗證、對話框 Escape 與焦點管理。
