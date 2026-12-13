@@ -91,3 +91,8 @@
 - BAT .txt 檢查副本含有機器專用的 Python 絕對路徑 fallback。此搬遷只保留原內容；在再分發或改成交付用 BAT 前，應另案移除機器專用路徑並審查。
 - 網站首頁目前仍是前端草稿，包含 Tailwind Play CDN 依賴與 localStorage 草稿流程；搬遷不代表已修復既有初審問題或完成 Google Sites 實際嵌入驗證。
 - 共用 HTML 的網站／桌面／診斷模式切換仍是決策規格，尚未實作。
+
+
+## 8. 歷史來源檔登錄區
+
+`shared/releases/legacy/` 用於保留不再作為目前共用來源、但仍需追溯的歷史來源檔。新增檔案必須保留原始檔名、來源、版本映射及 SHA-256；只有確認 byte-exact 後才可標記為正本。若目前只能取得文字抽取／重建副本，應明確標記為 review-only，不得當成可發布或建置的正本。v70 FIX8 目前只在 `shared/releases/legacy/v70-fix8/README.md` 留有來源登錄，原始 HTML 尚未 byte-exact 歸檔。
