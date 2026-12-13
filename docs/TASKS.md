@@ -354,3 +354,6 @@
 - [x] GPT-6：重新產生 Google Sites embed；已核對 embed 來源 SHA 指向最新 index.html，且嵌入 fragment 與來源頁中的主體完全一致。
 - [ ] GPT-6：進一步執行 JavaScript 語法檢查與實際瀏覽器互動測試；目前完成的是來源／嵌入一致性及靜態條件檢查，不能宣稱瀏覽器驗收通過。
 - [ ] 專案負責人：將新版嵌入碼貼回 Google Sites ver-p 並發布；Repository 更新不會自動更新線上頁面。
+
+
+- [x] GPT-6：Ver-P 最終修正後 SHA 更新：source 942119e68e1d183794848193e9d4143540edda18；embed 682025c932ee1d76da6a0d4b8cb76862c824e10c。已通過 inline JavaScript 語法解析及 source/embed 主體一致性複核。
