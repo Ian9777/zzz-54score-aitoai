@@ -433,7 +433,7 @@
 - [x] GPT-6：在可回退分支新增卡片 1／3／4 四語公開說明及 v71 四語副標；不再把內部 evidence 渲染到卡片。
 - [x] GPT-6：精簡前端與 VERSION_REGISTRY.json 的證據摘要，避免卡片／前端證據原文包含暫存路徑及 GPT-6 協作過程。
 - [x] GPT-6：重新產生 Ver-P embed；首行來源 SHA 與 site/versions/index.html 一致，embed 主體與 source 片段一致。
-- [ ] GPT-6：完成分支整體差異與 inline registry／獨立 JSON 同步複核，提交 PR 供專案負責人檢視。
+- [x] GPT-6：完成分支整體差異與 inline registry／獨立 JSON 同步複核，已建立 Draft PR #4（https://github.com/SRVSZiwei/zzz-54score-aitoai/pull/4）供專案負責人檢視。
 - [ ] 專案負責人：核准並合併後，將新 embed 更新至 Google Sites Ver-P；Repository 更新本身不代表線上頁已更新。
 - [ ] 1-2：修正版上線後，複測繁中／简中／EN／日本語四語，以及卡片 1／3／4 內文和卡片 5 副標。
 - [ ] 1-2／專案負責人：補測手機真機／窄視窗排版，並實際點擊 v63、v70.15、v1 三顆卡片按鈕，核對目標頁與內容。
