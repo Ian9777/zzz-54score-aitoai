@@ -1,6 +1,6 @@
 # 回饋中心資料契約 v0.1.1（Gemini 前端複核修訂版）
 
-- 狀態：**設計草案 v0.1.1；已完成 1 號作者有條件複核及 2 號作者修訂，待專案負責人審核；未核准實作**
+- 狀態：**v0.1.1 已由 1 號作者複核通過，可作為 Phase 2 PoC 與待核准規格基準；O-01～O-09、保存期限／隱私告知仍待專案負責人核准；未授權正式實作**
 - 修訂基準：原審查版 v0.1 Blob SHA `c832874c6aef2719ee7b0e0aae3176a7bc317e99`。
 - 建立日期：2026-12-13
 - 所屬工作：Phase 2｜回饋中心 MVP 的前置資料與 API 契約
@@ -479,3 +479,14 @@ Apps Script 傳輸層的 HTTP 狀態碼與跨網域行為需由 PoC 驗證；本
 - CORS safelisted Content-Type 只表示可避免特定 OPTIONS 預檢；不保證 Apps Script Content Service 重新導向後的回應一定可供跨網域 JavaScript 讀取。四種瀏覽器與 Google Sites sandbox PoC 未通過前，不得採此方案上線。
 - Apps Script 的 `Utilities.getUuid()` 官方文件只描述 UUID 用途，不能把它當作 256-bit 查詢秘密；本版改採瀏覽器 Web Crypto。官方依據：https://developers.google.com/apps-script/reference/utilities/utilities、https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues。
 - v0.1.1 仍是設計草案，等待專案負責人核准；沒有建立 Apps Script、Google Sheets、真實資料庫或正式送件流程。
+
+
+## 17. Gemini Hydrogen 對 v0.1.1 的第二次複核結果（2026-12-13）
+
+- 審查者：Gemini Hydrogen（1 號作者，由專案負責人提供複核結果）。
+- 審查對象：本文件 v0.1.1，Blob SHA `271af6ca6cc473b26e59351e42c5c3e76c26ef99`。
+- 結論：**通過（可作為 Phase 2 PoC 與待核准規格基準）**。
+- 複核確認：P0 跨網域 POST／Content-Type／doPost 解析／302 redirect PoC 條件已具體化；P1 Web Crypto 256-bit lookupToken、只存雜湊、duplicate 冪等處理、首頁測試者／聯絡欄位切分及錯誤碼已對齊。
+- 尚存技術風險：Google Sites iframe 經 Apps Script Content Service 302 後的跨瀏覽器 JSON 可讀性仍須實測；成功回執前若頁面關閉或重整，記憶體中的 lookupToken 可能遺失。這兩項已明列為 PoC／產品限制，不視為契約內部矛盾。
+- 待核准：§14 O-01～O-09、保存期限、隱私告知文案及相關資料政策。此複核不等於專案負責人已核准所有選項，也不授權建立正式後端或接收真實玩家資料。
+- 下一步：待專案負責人完成必要核准後，以虛構資料依 §13 執行 PoC；未通過前不部署正式服務。
