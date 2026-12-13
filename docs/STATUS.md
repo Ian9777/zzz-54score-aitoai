@@ -5,7 +5,7 @@
 - 盤點起始 Commit：`e8aceeb30ee217a65884d34169a695bfbe43c1`
 - 五階段進度表紀錄 Commit：`9521fcd463812cc6e27de30a3d43a3bdab6b2378`
 - 首頁最新版已通過獨立程式碼審查；專案負責人回報正式 FP 頁面的桌面及手機新版回饋 Modal 實機測試均無問題。手機版填寫、產生草稿、內部捲動與關閉已確認通過。
-- Phase 2 回饋資料契約 v0.1.1（Blob SHA：271af6ca6cc473b26e59351e42c5c3e76c26ef99）已獲 Gemini Hydrogen 第二次複核通過，可作為 PoC 與待核准規格基準；§14 O-01～O-09、保存期限／隱私告知仍待專案負責人核准，虛構資料 PoC 尚未執行。尚未建立 Apps Script、Google Sheets 或正式收件後端。
+- Phase 2 回饋資料契約 v0.1.1 的送審基準 Blob SHA `271af6ca6cc473b26e59351e42c5c3e76c26ef99` 已獲 Gemini Hydrogen 第二次複核通過；複核紀錄已歸檔，可作為 PoC 與待核准規格基準；§14 O-01～O-09、保存期限／隱私告知仍待專案負責人核准，虛構資料 PoC 尚未執行。尚未建立 Apps Script、Google Sheets 或正式收件後端。
 - 測試者報名已另立 D-018 與獨立規格：隨機抽選完整 Box 快照中的一名已測定角色，以抽中角色實際純面板分數對照版本畢業門檻；報名表、抽選與證明核驗尚未實作。
 - 本文件用途：核對網站目標、作者可追溯交付、現有程式與實際進度；3 號作者本輪暫停參與，既有審查紀錄仍保留。
 - 狀態原則：文件寫了 ≠ 功能已實作；程式存在 ≠ 已通過測試；歷史版本存在 ≠ 已對外發佈。
@@ -483,7 +483,7 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 ## 32. Gemini v0.1.1 複核通過與測試者資格規格（2026-12-13）
 
 ### Phase 2 回饋契約複核
-- 專案負責人轉交 Gemini Hydrogen 對 v0.1.1（Blob SHA `271af6ca6cc473b26e59351e42c5c3e76c26ef99`）的第二次複核。
+- 專案負責人轉交 Gemini Hydrogen 對 v0.1.1 送審版（Blob SHA `271af6ca6cc473b26e59351e42c5c3e76c26ef99`）的第二次複核；原文歸檔於 `mailbox/01-Gemini-Hydrogen/2026-12-13_回覆_Gemini_Phase2契約v0.1.1第二次複核.md`。
 - 結論為**通過，可作為 Phase 2 PoC 與待核准規格基準**。
 - P0 跨網域傳輸及 P1 lookupToken／冪等／首頁欄位切分／錯誤碼問題已在契約中具體處理。
 - 尚未消除的技術風險是 Apps Script Content Service 302 後的跨瀏覽器 JSON 可讀性，以及成功回執前頁面關閉／重整造成 lookupToken 遺失；均須依契約 PoC 與 UI 限制處理。
