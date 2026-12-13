@@ -160,8 +160,8 @@ v63 放在 `mailbox/00-Shared/未整理/`，是因專案負責人當時不確定
 ### 修正分支
 
 - 工作分支：fix/ver-p-localization-2026-12-14。
-- source：site/versions/index.html Blob 81f3095754963e6607a43629b0fb1a9e0746693f。
-- embed：site/versions/GOOGLE_SITES_EMBED_CODE.html Blob 32ce577ee5274dfdd6c9cb997fba661dbaa2915f。
+- source：site/versions/index.html Blob 1432faac025175428c59c53a5d68a1b2d27c1081。
+- embed：site/versions/GOOGLE_SITES_EMBED_CODE.html Blob 7ed40acd65bdc77b895aabd2662d665ed477a985。
 - registry：site/versions/VERSION_REGISTRY.json Blob d769153ec2b9fcd4947c4a262bb44116651de29d。
 - 上述只表示工作分支已完成修正，不表示已合併或已更新線上 Google Sites。
 
@@ -179,7 +179,7 @@ v63 放在 `mailbox/00-Shared/未整理/`，是因專案負責人當時不確定
 
 ### 卡片 5「正在趕工中」
 
-- 唯一可見文字為「正在趕工中」（四語依目前語系翻譯）。
+- 唯一可見文字為「正在趕工中」（繁中）；簡中為「正在赶工中」、英文為「In progress」、日文為「作業中」。日文刻意不使用「開発中」，避免與刪除的徽章混淆。
 - 移除右側「開發中」badge。
 - 移除「目前開發進度」標題。
 - 移除「ZZZ 54 Score v71｜整合與驗收中」副標。
