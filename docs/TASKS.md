@@ -301,3 +301,16 @@
 - [ ] 專案負責人：決定 `IMG_3739.png` 是保留原圖、以遮蔽副本替換，或僅從目前 main 移除。刪除目前版本不會清除舊 Git commit；歷史重寫須另行評估與明確核准。
 - [ ] GPT-6：以已驗真的 FIX8 為唯讀基準，比對 `shared/app/ZZZ54Score_v70_Source.html` 與 v71 診斷／候選檔，先交付公式、資料、功能差異表；不覆蓋 FIX8 或共用 HTML。
 - [ ] 專案負責人：確認 D-023 正式發版／回退流程提案；確認前仍維持草案。
+
+
+## 2026-12-14｜v71 整合計畫後續（新增）
+
+- [x] GPT-6：新增 docs/V71_INTEGRATION_PLAN.md，列出 v70 FIX8、main 共用來源、Hotfix 3、邊際診斷線、0.4.8／0.4.9 與 R3 Builder 的差異及不可混淆事項。
+- [x] GPT-6：實際解壓並執行 0.4.9 Baseline Lock 內附 verify_baseline.py；結果 PASS，FIX8 的 bytes／SHA-256 與 Library 原件一致。
+- [x] GPT-6：補正 desktop/build、desktop、desktop/releases 文件，將 Python 3.15.3 Preview R3 Builder 明確限定為診斷預覽線；它預設需要的 HTML 不在 main，沒有正式 EXE。
+- [x] GPT-6：更新 Google Sites 截圖參考文件，完成五張歷史截圖視覺判讀狀態，補入手機側欄通過的專案負責人回報。
+- [ ] GPT-6：完成 FIX8／main v70 Source／Hotfix 3／邊際診斷線的函式級差異報告，並選定 v71 canonical source 前的依據；不得先合併整份 HTML。
+- [ ] GPT-6：對四條大型 HTML 做行級／AST 差異，檢視計分函式、角色 variant、狀態分類、Box／JSON／localStorage、模式切換與下載 UI。
+- [ ] GPT-6：以獨立測試案例驗證 105% clamp、固定 overflow 權重、逐角色條件、54 詞槽位合法性；所有數值差異先記錄，不寫回 FIX8。
+- [ ] 專案負責人：將 ver-p 與 FP 最新嵌入碼分別重新貼回 Google Sites 並發布。
+- [ ] 專案負責人：決定含個人 GitHub 使用者名稱的 IMG_3739.png 要保留原圖、遮蔽副本替換，或只從目前 main 移除；不做歷史重寫，除非另行明確核准。
