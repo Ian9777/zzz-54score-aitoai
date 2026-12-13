@@ -88,7 +88,7 @@
 - 用途：ZZZ 54 Score 專案的 Google Sites 公開 FP 首頁入口，作為一般訪客進入網站的正式網址。
 - 網站分工：此網址是 Google Sites 對外入口，不等同於 site/index.html 原始碼檔案網址，也不等同於評分工具 HTML、版本下載檔、資料庫頁、回饋管理站或 Apps Script API。
 - 嵌入原則：自製首頁 HTML 由此 Google Sites FP 頁面承載／嵌入；保留 Google Sites 原生側欄與既有版本導覽。實際嵌入設定及目前發布畫面仍須由瀏覽器實測確認。
-- 設定一致性：Repository 的 site/index.html 中 SITE_CONFIG.fpUrl 已使用相同網址；其他工具、資料、管理站及後端 URL 仍須逐一核實，不可由此網址自行推導。
+- 設定一致性：該 URL 是 Google Sites 外層 FP 承載頁；首頁 HTML 本身即為 FP 內容，不需要在 `SITE_CONFIG` 重複保存 `fpUrl` 或提供返回自身的連結。其他工具、資料、管理站及後端 URL 仍須逐一核實，不可由此網址自行推導。
 - 驗證界線：本網址由專案負責人提供，已作為正式專案入口紀錄；本次網頁檢視工具無法讀取 Google Sites 頁面內容，因此不據此宣稱目前發布內容、桌面顯示或手機嵌入已通過驗收。
 ## D-013｜版本資訊以 Google Sites 側邊欄的現行版本入口為準
 - 狀態：已決定（2026-12-13）
@@ -100,3 +100,19 @@
 - 2026-12-13 20:56 側邊欄截圖顯示項目依序為 FP、v70.15、v70.8、v63、v1；另兩張對應頁面截圖已核實 v70.15 → https://sites.google.com/view/zzz-54score-all/v70-15，v70.8 → https://sites.google.com/view/zzz-54score-all/v70-8。v70.15 內部標籤顯示 v70.15；v70.8 側邊欄頁對應來源 HTML `51_s_8_a_box_v70_FIX8.html`（v70 FIX8）。該原始檔的程式內部更新旗標為 `v70-fix8`，四語系 badge 目前只顯示 v70。專案負責人已澄清截圖紅色註記指的是 v70 FIX8，不是 v1.8；先前的 v1.8 記錄是誤讀。v63、v1 仍待對應頁面核實。原始 HTML 目前僅在專案負責人的 ChatGPT 檔案庫，尚未歸檔進 GitHub；不得以其覆蓋 `shared/app/ZZZ54Score_v70_Source.html`。
 - 截圖上的 FP 頁面亦展示 HoYoLAB 文章 https://www.hoyolab.com/article/47730645 作為「在置頂下方評論」的意見回饋入口。它只代表現有人工回饋路徑，不等於正式收件 API 或案件管理後端；後續採用前須確認目前仍為指定管道。
 - 詳細截圖盤點與待補證據見 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md`。
+
+## D-014｜FP 頁面本身即首頁，並提供四語切換
+
+- 狀態：已決定並已實作首頁前端（2026-12-13）；Google Sites 真實嵌入仍待驗收。
+- 正式公開入口仍為 D-012 的 Google Sites FP URL；該 Google Sites 頁面承載本專案的首頁內容。
+- 首頁不再設置「返回首頁／返回 FP」連結；頂端品牌標誌只作品牌識別，不可點擊跳轉到同一頁。
+- 首頁提供四種語言選擇：繁體中文（zh-TW）、簡體中文（zh-CN）、English（en）、日本語（ja），預設繁體中文。
+- 語言切換涵蓋首頁文字、入口、表單、對話框、提示、草稿管理及輸出草稿；語言偏好盡力寫入目前瀏覽器。若瀏覽器或 Sites iframe 封鎖儲存，當次切換仍可用，但重新載入後可能回到預設語言。
+- 本決策只要求首頁切換語言，不表示 Google Sites 側欄或各版本評分工具也已完成四語翻譯；版本工具語系需另案確認。
+- 驗收基準首頁 Blob SHA：`d9206358e25043786865efde2feac52448af932`；嵌入片段由該來源重新產生，Blob SHA：`d09f8cfba83a3fa7d81d8c3a21b76c7f4eb382c3`。
+
+## D-015｜v70.8／v70 FIX8 預計日後刪除，不修正 badge
+
+- 狀態：已記錄專案負責人意向；實際刪除待執行。
+- 專案負責人表示日後將刪除 Google Sites 上 v70.8／v70 FIX8 對應頁面，因此不再要求協作者修改該版 zh-TW／zh-CN／en／ja 四語系 badge。
+- 在專案負責人實際刪除前，現有頁面與檔案仍維持原狀；本決策不是立即刪除授權，也不代表本輪已刪除任何 GitHub 檔案或 Google Sites 頁面。
