@@ -244,7 +244,7 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 
 - 專案負責人補充上傳兩張對應版本頁截圖；已直接檢視，不再要求重複提供 v70.15／v70.8 頁面。
 - 側邊欄 `v70.15` 對應 `https://sites.google.com/view/zzz-54score-all/v70-15`；頁內工具 badge 可見 `ZZZ 3.4 (v70.15)`。
-- 側邊欄 `v70.8` 對應 `https://sites.google.com/view/zzz-54score-all/v70-8`；頁內工具 badge 可見 `ZZZ 3.4 (v70)`，截圖另有紅色手寫註記「加上 v1.8」指向 badge。這是待處理的版本標示一致性事項，不應未經確認就直接修改成某一字串。
+- 側邊欄 `v70.8` 對應 `https://sites.google.com/view/zzz-54score-all/v70-8`；頁內工具 badge 可見 `ZZZ 3.4 (v70)`。該截圖紅色手寫註記後經專案負責人澄清，實際指向來源檔 `51_s_8_a_box_v70_FIX8.html`（v70 FIX8），並非 v1.8；詳見本文件第 15、16 節。
 - 圖片 Blob：v70.15 `95e1d6cac0465a1d4076d7496611cbc83d235c13`；v70.8 `c939ada5f28d30d0d0e365eda3186aeea9a2e4eb`。原圖留在 `mailbox/00-Shared/未整理/`。
 - 詳細對照已更新至 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md`；D-013 已補上精確網址對應。
 - v63、v1 目前仍只有側邊欄項目截圖，未取得相應頁面畫面／網址；不推測其 URL。
