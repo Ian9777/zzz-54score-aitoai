@@ -123,3 +123,30 @@
 
 
 程式差異初步報告：docs/V71_CODE_DIFF_REPORT.md。三份可取得 Library HTML 已完成逐行文字 diff 與六個 inline JS block 的 Node 語法檢查；main 共用來源仍待 raw 檔比對。
+
+## 8. 整合方式更正｜沿用既有主程式，不另造平行產品 HTML（2026-12-14）
+
+### 8.1 已核實的既有工作線
+
+- main 的既有共用主程式：shared/app/ZZZ54Score_v70_Source.html，Blob SHA 1923bfe9ea6e1d892a9ec2630f064ed207fd97db，828,540 bytes。
+- handover/v71-desktop-relaunch-2026-12-13 分支中的根目錄主程式副本，Blob SHA 同為 1923bfe9ea6e1d892a9ec2630f064ed207fd97db；它不是另一份已整合完成的 v71 HTML，而是相同內容的既有主程式快照。
+- 同一 handover 分支包含 Desktop Builder R3，Blob SHA a95ebc29c80dc1f88666efabe88109102c19c533，Build ID v71-py315-diag-r3-20261213。它預設要求 ZZZ54Score_v71_Hotfix4_Py315_Preview.html；該 HTML 不在該分支 Repository tree，因此 Builder 本身不能視為完整可建置的 v71 產品線。
+- Preview 1.4 分支保存了 Kafka 前瞻排除修正；Hotfix 3 與邊際診斷 HTML 仍是可移植功能來源，不是要長期並存的兩份產品主程式。
+
+### 8.2 正確工作方式
+
+1. **唯一產品主程式仍沿用既有 shared/app/ZZZ54Score_v70_Source.html 作為整合基底。** 進行修改前先保留當前 Blob／SHA 與可回退快照；不另起一份來源不明的平行 HTML。
+2. 在版本控制的工作分支中，直接修改這份既有主程式；工作分支只是保護驗收，不是第二條產品線。每次變更都保留 diff、測試輸出及回退 commit。
+3. 從 Preview 1.4 移植 Kafka 排除邏輯；從 Hotfix 3 移植資料狀態／下載 UI；從邊際診斷線移植診斷區塊。逐區塊合併，不整份覆蓋。
+4. 在主程式的角色模型回傳層實作 rawPct／displayPct 分離，保留既有 UI 上限；診斷使用未截斷模型值。FIX8 仍只作唯讀回歸基準，不直接修改。
+5. 再於同一產品來源處理 v71 Box／localStorage／JSON／v70→v71 遷移與重新開啟問題；這些不是另做一個小型 0.4.x 新工具來代替完整產品。
+6. 瀏覽器／離線 HTML／BAT／EXE 必須由同一產品來源產生並以 manifest／SHA 核對。R3 Builder 僅是診斷工作線，不能在其缺少指定 HTML、未經 Windows 驗收前當正式 Builder。
+
+### 8.3 不可越過的驗收界線
+
+- 不覆寫 FIX8 原件，不把 FIX8 的 100% 基準靜默改成新數值。
+- 對每次模型變更比對鎖定角色的分數輸出；有差異須說明是公式修正、資料修正或顯示修正，不可混成一筆。
+- 先完成 raw/display 分離、Kafka 分類排除、54 詞合法性、Box roundtrip／重新開啟及舊資料遷移，再判定 canonical v71 候選是否可供獨立審查。
+- 不因使用工作分支而建立第二份長期維護 HTML；整合後仍維持一個 canonical HTML source。
+
+**本節更正先前「建立隔離 v71 整合副本」的用語：** 隔離只表示在既有來源上使用可回退工作分支及基準保護，不是複製一套新產品主程式。
