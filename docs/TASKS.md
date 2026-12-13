@@ -8,7 +8,7 @@
 - [x] 初版首頁已放入 `site/index.html`（Blob SHA：`2eda19d0756c25ddece0bba7d1eb3ba097d4ce0c`）；只代表初版檔案已保存，不代表通過驗收。
 - [x] GPT-6 已對首頁初版提出靜態初審：2 項 P1、4 項 P2；尚未對搬遷後的 main 檔案完成修正版重審。
 - [x] Claude Sonnet 5.5 已提交網站規劃與安全第一輪審查。
-- [x] 首頁第二輪修正版已提交：`site/index.html` Blob SHA `2529e11dc29bbe3d52fbafaae024b4fb566018cc`；Google Sites 實際嵌入與手機／桌面驗證仍未完成。
+- [x] 首頁第三輪語言與文案修正版已提交：`site/index.html` Blob SHA `3484838415cf742244ff4499dfe8dbb895c5cacc`；Google Sites 實際嵌入與手機／桌面驗證仍未完成。第二輪基準 SHA 保留於 Git 歷史與第三輪前備份。
 - [ ] 回饋資料契約、Apps Script 後端、報名後端、資料整理頁與冒險者公會尚未實作。
 
 ## 現階段｜Phase 1 首頁 MVP
@@ -32,7 +32,7 @@
 - [x] 已取得 v70.15、v70.8 對應頁面截圖，確認網址分別為 `/v70-15`、`/v70-8`，並更新版本對照紀錄。
 - [x] 專案負責人已澄清 v70.8 紅色註記：它指向來源檔 `51_s_8_a_box_v70_FIX8.html`，應辨識為 `v70 FIX8`，不是 v1.8；已在 ChatGPT 檔案庫找到原始檔並檢查 `v70-fix8` 內部標記。
 - [ ] 將檔案庫中的 `51_s_8_a_box_v70_FIX8.html` 原始位元組安全歸檔到 `shared/releases/legacy/v70-fix8/`；目前 GitHub 只保留來源登錄 README，非 byte-identical 重建副本已移除。歸檔後必須驗證 SHA-256 等於 `26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a`，不得覆蓋 `shared/app/ZZZ54Score_v70_Source.html`。
-- [ ] 核准後將 v70.8 頁面 badge 的 v70 改為 v70 FIX8，包含四種語言，並檢查更新後的 Sites 頁面。
+- [ ] v70 FIX8 四語系 badge（zh-TW／zh-CN／en／ja）：待取得 SHA-256 相符的原始位元組，並確認修改／重新發布授權後才進行；未達條件前不得修改不一致副本或覆蓋其他來源。
 - [ ] 補充 v63、v1 對應頁面截圖／網址；手機側邊欄另行實測。
 
 ## Phase 0／Phase 2｜架構與回饋契約
@@ -66,3 +66,13 @@
 - [x] GPT-6（2 號作者）：第二輪靜態檢查通過：JS 語法可編譯、DOM ID 無重複、腳本 ID 引用完整、HTML 無硬編碼外部 href、未確認 HoYoLAB URL 已移除、工具入口仍在回饋入口之前。
 - [ ] 1 號作者 Gemini Hydrogen：如可投入，對目前 Blob `2529e11dc29bbe3d52fbafaae024b4fb566018cc` 進行獨立複核；先前報告針對舊 Blob，不可視為本輪複核。
 - [ ] 專案負責人：在 Google Sites 預覽／發布環境檢查 iframe 高度、桌面與手機版；不需要自行撰寫 HTML。
+
+
+## 首頁第三輪語言修正（2026-12-13）
+
+- [x] GPT-6（2 號作者）：先備份第二輪 HTML 至 `mailbox/02-GPT-6/2026-12-13_首頁第三輪語言與文案修正前備份.html`，再更新首頁。
+- [x] GPT-6（2 號作者）：首頁採 `zh-Hant-TW` 語系標記，主要 UI 標籤改為台灣繁體中文；保留必要品牌／專有名稱。
+- [x] GPT-6（2 號作者）：修正回饋入口與「測試者報名」文案，確保不暗示外部回饋管道已確認或已完成正式報名。
+- [x] GPT-6（2 號作者）：第三輪靜態檢查通過；首頁 Blob SHA：`3484838415cf742244ff4499dfe8dbb895c5cacc`。
+- [ ] GPT-6（2 號作者）：進行真實瀏覽器互動測試及 Google Sites 桌面／手機 iframe 驗收。
+- [ ] v70 FIX8 四語系 badge（zh-TW／zh-CN／en／ja）仍是獨立待辦；必須取得 SHA-256 相符原始位元組並確認修改／發布授權後，才可修改版本來源。
