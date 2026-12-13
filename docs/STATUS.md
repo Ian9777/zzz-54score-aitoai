@@ -868,3 +868,19 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 狀態界線：修正目前只在工作分支，尚未合併 main、尚未替換 Google Sites 線上嵌入碼，也尚未完成修正後的線上四語複測。不得宣稱線上缺陷已修復。
 - 下一步：完成分支差異複核及登錄同步後提交 PR；合併及重新嵌入後，再由 1-2 依 D-026 進行四語與手機補測。不要重貼先前舊版 embed。
 
+## 60. 2026-12-14｜依兩張截圖執行 Ver-P 卡片紅線精簡
+
+- 專案負責人補充兩張標註截圖，紅叉代表移除、圈選與「only」註記代表保留。
+- 卡片 1（最新正式 v63）：移除整段內文；保留分類標籤、分類標題及「開啟 v63 正式頁面」按鈕。
+- 卡片 2（最新半成 v70.15）：移除說明段落與 Blob／日期 meta；保留分類標籤、標題、v70.15 版本名稱及原有留存頁按鈕。
+- 卡片 3（最穩定 v63）：移除整段內文；保留分類標籤、分類標題及「開啟 v63 穩定版頁面」按鈕。
+- 卡片 4（最初 v1）：移除整段內文；保留分類標籤、分類標題及「開啟 v1 歷史頁面」按鈕。
+- 卡片 5（v71）：只保留「正在趕工中」；移除右側「開發中」徽章、「目前開發進度」標題、v71 副標及說明文字。
+- 工作分支 fix/ver-p-localization-2026-12-14 的最新檔案：
+  - source site/versions/index.html Blob 19f0735f78ffc8c297a5995973f5d47aa616c49e。
+  - embed site/versions/GOOGLE_SITES_EMBED_CODE.html Blob 39170825289b24f74f0fa62cd1aaf65538db2b2b；首行來源 SHA 指向 source。
+  - registry site/versions/VERSION_REGISTRY.json Blob d769153ec2b9fcd4947c4a262bb44116651de29d。
+  - 專案協作記憶 docs/PROJECT_CONTEXT.md 已記錄 GitHub 帳號由 Ian9777 更名為 SRVSZiwei；兩者是同一帳號的前後名稱。
+- 靜態檢查：embed 主體與 source 片段一致；四語字典保留各卡分類標題、標籤及「正在趕工中」的翻譯；卡片 1／2／3／4 說明／meta DOM 已移除；v71 工作卡只有一個可見文字節點；JS 語法解析通過；inline registry 與獨立 JSON 相同。
+- PR #4 仍為 Draft，尚未合併 main。Google Sites 線上頁尚未更新，修正後實際四語切換、手機與三顆外部連結按鈕尚未實測。
+
