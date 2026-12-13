@@ -6699,41 +6699,6 @@
 
     // Event bindings
     document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
-    // Build faction search entries from normalized gameplay-faction data.
-    // Sub-groups remain descriptive metadata and are never emitted as separate factions.
-    function buildFactionSearchPresets() {
-      const factions = [...new Set(ORDER_KEYS.map(k => getAgentFactionBase(k)).filter(Boolean))]
-        .sort((a, b) => a.localeCompare(b, 'zh-Hant'));
-      return factions.map(faction => {
-        const names = ORDER_KEYS.filter(k => getAgentFactionBase(k) === faction).map(k => getAgentName(k));
-        const i18n = FACTION_I18N[faction] || {};
-        return {
-          group: 'faction',
-          q: { 'zh-TW': faction, 'zh-CN': i18n['zh-CN'] || faction, en: i18n.en || faction, ja: i18n.ja || faction },
-          sub: {
-            'zh-TW': '有效大陣營｜' + names.join('・'),
-            'zh-CN': '有效大阵营｜' + names.join('・'),
-            en: 'Gameplay faction · ' + names.join(' · '),
-            ja: '有効大陣営｜' + names.join('・')
-          },
-          icon: '<path d="M12 3l8 6v6l-8 6-8-6V9l8-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12h8" stroke="currentColor" stroke-width="1.8"/>',
-          badge: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/30',
-          test: k => getAgentFactionBase(k) === faction
-        };
-      });
-    }
-
-    function buildPreviewSearchPresets() {
-      return [{
-        group: 'theory',
-        q: { 'zh-TW': '前瞻預估', 'zh-CN': '前瞻预估', en: 'Preview', ja: '先行予測' },
-        sub: { 'zh-TW': '尚未正式實裝的前瞻代理人，獨立於測定與來源分類', 'zh-CN': '尚未正式实装的前瞻代理人，独立于测定与来源分类', en: 'Upcoming agents, separated from theory and source status', ja: '未実装の先行エージェント（測定・出典分類から独立）' },
-        icon: '<path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>',
-        badge: 'text-fuchsia-300 bg-fuchsia-500/15 border-fuchsia-500/30',
-        test: k => !!PREVIEW_AGENTS[k]
-      }];
-    }
-
     const SEARCH_CATEGORY_PRESETS = [
       {
         group: 'core',
@@ -6781,7 +6746,7 @@
         sub: { 'zh-TW': '已有明確副詞條分配、理論極限面板與計算公式', 'zh-CN': '已有明确副词条分配、理论极限面板与计算公式', en: 'Documented roll allocation, theoretical cap and formula', ja: '副ステータス配分・理論上限・計算式を整理済み' },
         icon: '<path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
         badge: 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30',
-        test: (k) => !PREVIEW_AGENTS[k] && getTheoryMeasurementStatus(k) === 'measured'
+        test: (k) => getTheoryMeasurementStatus(k) === 'measured'
       },
       {
         group: 'theory',
@@ -6789,7 +6754,7 @@
         sub: { 'zh-TW': '理論極限尚未完成推導；不是等待實戰測試', 'zh-CN': '理论极限尚未完成推导；不是等待实战测试', en: 'Theory cap not yet derived; not awaiting combat tests', ja: '理論上限の導出が未完了（実戦テスト待ちではありません）' },
         icon: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v5M12 16.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
         badge: 'text-amber-300 bg-amber-500/15 border-amber-500/30',
-        test: (k) => !PREVIEW_AGENTS[k] && getTheoryMeasurementStatus(k) === 'unmeasured'
+        test: (k) => getTheoryMeasurementStatus(k) === 'unmeasured'
       },
       {
         group: 'source',
@@ -6797,7 +6762,7 @@
         sub: { 'zh-TW': '可追溯的官方公告／遊戲內資料；不代表官方認可配裝基準', 'zh-CN': '可追溯的官方公告／游戏内资料；不代表官方认可配装基准', en: 'Traceable official facts; does not mean the build baseline is official', ja: '公式資料を追跡可能（配装基準が公式認定という意味ではありません）' },
         icon: '<path d="M4 20h16M6 17V7l6-3 6 3v10M9 9h.01M15 9h.01M9 13h.01M15 13h.01M11 20v-4h2v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
         badge: 'text-sky-300 bg-sky-500/15 border-sky-500/30',
-        test: (k) => !PREVIEW_AGENTS[k] && getAgentDataSourceStatus(k) === 'official_public'
+        test: (k) => getAgentDataSourceStatus(k) === 'official_public'
       },
       {
         group: 'source',
@@ -6805,7 +6770,7 @@
         sub: { 'zh-TW': '可追溯的玩家攻略、計算表或社群整理', 'zh-CN': '可追溯的玩家攻略、计算表或社群整理', en: 'Traceable community guides, calculation sheets or summaries', ja: '追跡可能な攻略・計算表・コミュニティ資料' },
         icon: '<path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M16.5 5.2a3 3 0 0 1 0 5.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
         badge: 'text-violet-300 bg-violet-500/15 border-violet-500/30',
-        test: (k) => !PREVIEW_AGENTS[k] && getAgentDataSourceStatus(k) === 'community_reference'
+        test: (k) => getAgentDataSourceStatus(k) === 'community_reference'
       },
       {
         group: 'source',
@@ -6813,7 +6778,7 @@
         sub: { 'zh-TW': '已標明由玩家建模、計算或推導的數值', 'zh-CN': '已标明由玩家建模、计算或推导的数值', en: 'Explicitly identified player calculations or derivations', ja: 'プレイヤーによるモデル化・計算・導出を明示' },
         icon: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/>',
         badge: 'text-amber-300 bg-amber-500/15 border-amber-500/30',
-        test: (k) => !PREVIEW_AGENTS[k] && getAgentDataSourceStatus(k) === 'player_derived'
+        test: (k) => getAgentDataSourceStatus(k) === 'player_derived'
       },
       {
         group: 'source',
@@ -6821,7 +6786,7 @@
         sub: { 'zh-TW': '尚未在資料欄位記錄可追溯來源；不等於理論未測定', 'zh-CN': '尚未在资料字段记录可追溯来源；不等于理论未测定', en: 'No traceable source recorded yet; separate from theory status', ja: '追跡可能な出典が未登録（理論計算状況とは別）' },
         icon: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v5M12 16.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
         badge: 'text-slate-300 bg-slate-700/40 border-slate-600/50',
-        test: (k) => !PREVIEW_AGENTS[k] && getAgentDataSourceStatus(k) === 'unverified'
+        test: (k) => getAgentDataSourceStatus(k) === 'unverified'
       },
       {
         group: 'tier',
@@ -6903,8 +6868,70 @@
         badge: 'text-fuchsia-300 bg-fuchsia-500/15 border-fuchsia-400/40',
         test: (k, a) => a.tag.split('・')[0] === '流明' && !PREVIEW_AGENTS[k]
       },
-      ...buildPreviewSearchPresets(),
-      ...buildFactionSearchPresets()
+      {
+        group: 'faction',
+        q: { 'zh-TW': '羅斯凱利法', 'zh-CN': '罗斯凯利法', en: 'Roskeliff', ja: 'ロスケリファ' },
+        sub: { 'zh-TW': '陣營｜挽晝・洛克茜・克拉蕾・希格莉德・諾姆・維琳娜', 'zh-CN': '阵营｜挽昼・洛克茜・克拉蕾・希格莉德・诺姆・维琳娜', en: 'Faction · Sunbringer, Roxy, Claret, Sigrid, Norma, Velina', ja: '陣営｜サングロウ・ロキシー・クラレット・シグリッド等' },
+        icon: '<path d="M12 3l8 6v10H4V9l8-6z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+        badge: 'text-amber-200 bg-amber-500/15 border-amber-500/30',
+        test: (k) => getAgentFactionBase(k) === '羅斯凱利法'
+      },
+      {
+        group: 'faction',
+        q: { 'zh-TW': '狡兔屋', 'zh-CN': '狡兔屋', en: 'Cunning Hares', ja: '邪兎屋' },
+        sub: { 'zh-TW': '陣營｜星徽比利・貓又・妮可', 'zh-CN': '阵营｜星徽比利・猫又・妮可', en: 'Faction · Starlight Billy, Nekomata, Nicole', ja: '陣営｜スターライトビリー・猫又・ニコ' },
+        icon: '<path d="M8 5l2 5m6-5l-2 5M6 12h12l-2 7H8l-2-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+        badge: 'text-rose-200 bg-rose-500/15 border-rose-500/30',
+        test: (k) => getAgentFactionBase(k) === '狡兔屋'
+      },
+      {
+        group: 'faction',
+        q: { 'zh-TW': '雲巋山', 'zh-CN': '云岿山', en: 'Yunkui Summit', ja: '雲巋山' },
+        sub: { 'zh-TW': '陣營｜儀玄・葉瞬光・橘福福・潘引壺', 'zh-CN': '阵营｜仪玄・叶瞬光・橘福福・潘引壶', en: 'Faction · Yixuan, Ye Shunguang, Jufufu, Pan Yinhu', ja: '陣営｜儀玄・葉瞬光・橘福福・潘引壺' },
+        icon: '<path d="M3 18l6-9 4 5 3-4 5 8H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+        badge: 'text-amber-300 bg-amber-500/15 border-amber-500/30',
+        test: (k) => getAgentFactionBase(k) === '雲巋山'
+      },
+      {
+        group: 'faction',
+        q: { 'zh-TW': '對空六課', 'zh-CN': '对空六课', en: 'Section 6', ja: '対空六課' },
+        sub: { 'zh-TW': '陣營｜星見雅・月城柳・淺羽悠真・蒼角', 'zh-CN': '阵营｜星见雅・月城柳・浅羽悠真・苍角', en: 'Faction · Miyabi, Yanagi, Harumasa, Soukaku', ja: '陣営｜星見雅・柳・悠真・蒼角' },
+        icon: '<path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+        badge: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/30',
+        test: (k) => getAgentFactionBase(k) === '對空六課'
+      },
+      {
+        group: 'faction',
+        q: { 'zh-TW': '坎卜斯黑枝', 'zh-CN': '坎卜斯黑枝', en: 'Krampus Compliance', ja: 'クランプスの黒枝' },
+        sub: { 'zh-TW': '陣營｜菲歐妮・普羅米婭・照・般岳・琉音', 'zh-CN': '阵营｜菲欧妮・普罗米娅・照・般岳・琉音', en: 'Faction · Phoenix, Promeia, Zhao, Banyue, Dialyn', ja: '陣営｜フィオナ・プロメア・照・般岳・ダイリン' },
+        icon: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12h6" stroke="currentColor" stroke-width="1.8"/>',
+        badge: 'text-red-300 bg-red-500/15 border-red-500/30',
+        test: (k) => getAgentFactionBase(k) === '坎卜斯黑枝'
+      },
+      {
+        group: 'faction',
+        q: { 'zh-TW': '怪啖屋', 'zh-CN': '怪啖屋', en: 'Spook Shack', ja: '怪啖屋' },
+        sub: { 'zh-TW': '陣營｜伊德海莉・狛野真斗・盧西婭・愛麗絲・浮波柚葉', 'zh-CN': '阵营｜伊德海莉・狛野真斗・卢西娅・爱丽丝・浮波柚叶', en: 'Faction · Yidhari, Manato, Lucia, Alice, Yuzuha', ja: '陣営｜イドハリ・狛野真斗・ルシア・アリス・柚葉' },
+        icon: '<path d="M12 3a7 7 0 0 0-7 7v8l2.5-2 2.5 2 2-2 2 2 2.5-2 2.5 2v-8a7 7 0 0 0-7-7z" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+        badge: 'text-purple-300 bg-purple-500/15 border-purple-500/30',
+        test: (k) => getAgentFactionBase(k) === '怪啖屋'
+      },
+      {
+        group: 'faction',
+        q: { 'zh-TW': '妄想天使', 'zh-CN': '妄想天使', en: 'Angels of Delusion', ja: '妄想エンジェル' },
+        sub: { 'zh-TW': '陣營｜南宮羽・愛芮・千夏', 'zh-CN': '阵营｜南宫羽・爱芮・千夏', en: 'Faction · Nangong Yu, Aria, Chinatsu', ja: '陣営｜南宮羽・アリア・千夏' },
+        icon: '<path d="M4 10c3-4 6-4 8 0 2-4 5-4 8 0-1 5-4 8-8 9-4-1-7-4-8-9z" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+        badge: 'text-pink-300 bg-pink-500/15 border-pink-500/30',
+        test: (k) => getAgentFactionBase(k) === '妄想天使'
+      },
+      {
+        group: 'faction',
+        q: { 'zh-TW': '卡呂冬之子', 'zh-CN': '卡吕冬之子', en: 'Sons of Calydon', ja: 'カリュドーンの子' },
+        sub: { 'zh-TW': '陣營｜凱撒・柏妮思・萊特・波可娜・露西・派派', 'zh-CN': '阵营｜凯撒・柏妮思・莱特・波可娜・露西・派派', en: 'Faction · Caesar, Burnice, Lighter, Pulchra, Lucy, Piper', ja: '陣営｜シーザー・バーニス・ライト・プルクラ・ルーシー・パイパー' },
+        icon: '<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5"/>',
+        badge: 'text-orange-300 bg-orange-500/15 border-orange-500/30',
+        test: (k) => getAgentFactionBase(k) === '卡呂冬之子'
+      }
     ];
 
     function updateSearchClearBtn() {
