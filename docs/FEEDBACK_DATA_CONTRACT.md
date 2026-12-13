@@ -1,6 +1,7 @@
-# 回饋中心資料契約 v0.1
+# 回饋中心資料契約 v0.1.1（Gemini 前端複核修訂版）
 
-- 狀態：**設計草案，待專案負責人審核；未核准實作**
+- 狀態：**設計草案 v0.1.1；已完成 1 號作者有條件複核及 2 號作者修訂，待專案負責人審核；未核准實作**
+- 修訂基準：原審查版 v0.1 Blob SHA `c832874c6aef2719ee7b0e0aae3176a7bc317e99`。
 - 建立日期：2026-12-13
 - 所屬工作：Phase 2｜回饋中心 MVP 的前置資料與 API 契約
 - 對應規格：docs/FEEDBACK_SYSTEM.md、docs/DECISIONS.md D-008～D-011、docs/ROADMAP.md
@@ -110,11 +111,22 @@ v0.1 建議不收集：
 
 方法：POST。秘密、案件查詢憑證及完整內容不得放在 URL query string。
 
+#### 跨網域傳輸規範（P0 修訂）
+
+- 前端以 `fetch` 呼叫 Apps Script Web App 時，請求方法固定為 `POST`，Body 為 `JSON.stringify(payload)`。
+- 跨網域請求的 `Content-Type` 固定使用 `text/plain;charset=utf-8`，讓此請求符合 CORS safelisted Content-Type 條件，避免因 `application/json` 觸發瀏覽器 `OPTIONS` 預檢。
+- 不加 `Authorization`、`X-Request-ID` 等自訂 Header；冪等鍵及查詢憑證都放在 JSON Body。不得使用 `mode: "no-cors"`，因為 opaque response 無法讀取案件結果。
+- fetch 設定建議為 `mode: "cors"`、`credentials: "omit"`、`redirect: "follow"`；實際 CORS 回應可讀性仍必須以 PoC 驗證，不得因避開預檢就宣稱跨網域已成功。
+- Apps Script `doPost(e)` 統一從 `e.postData.contents` 取出文字，再執行 `JSON.parse(...)`；檢查 `e.postData.type`、Body 大小與 JSON 格式，不接受格式錯誤或超長內容。
+- Google Apps Script Content Service 會將回應重新導向一次性 `script.googleusercontent.com` URL；客戶端必須跟隨重新導向並確認最後回應的 CORS 權限允許頁面讀取 JSON。此行為列為 PoC 必測。
+- Apps Script Web App 文件列出的 HTTP 入口為 `doGet(e)`／`doPost(e)`；本方案不依賴自訂 `OPTIONS` handler。若瀏覽器仍送出預檢或無法讀取重新導向後的回應，這條 fetch 路徑即判定 PoC 不通過，改評估直接嵌入 Web App 或其他受支援架構。
+
 ~~~json
 {
-  "contractVersion": "0.1",
+  "contractVersion": "0.1.1",
   "action": "feedback.submit",
   "requestId": "client-generated-uuid",
+  "lookupToken": "client-generated-256-bit-base64url-secret",
   "privacyNoticeVersion": "feedback-notice-v1",
   "acceptedPrivacyNotice": true,
   "allowPublicSummary": false,
@@ -132,10 +144,10 @@ v0.1 建議不收集：
 
 | 欄位 | 必填 | 限制／來源 |
 |---|---:|---|
-| contractVersion | 是 | 固定 0.1；不支援時拒絕並回報版本錯誤 |
+| contractVersion | 是 | 固定 0.1.1；不支援時拒絕並回報版本錯誤 |
 | action | 是 | 固定 feedback.submit |
 | requestId | 是 | 前端每次新提交產生；同一提交重試時必須沿用，用於冪等去重，不是身份憑證 |
-| privacyNoticeVersion | 是 | 必須是後端目前接受的告知版本 |
+| lookupToken | 是 | 前端用 Web Crypto `crypto.getRandomValues()` 產生 32 bytes（256-bit），轉成無 padding Base64URL；同一次提交重試必須沿用同一值。無安全亂數 API 時 fail-closed，不得降級 Math.random／UUID |\n| privacyNoticeVersion | 是 | 必須是後端目前接受的告知版本 |
 | acceptedPrivacyNotice | 是 | 必須為 true |
 | allowPublicSummary | 是 | 預設 false；只有投稿者主動勾選才可為 true |
 | data.category | 是 | 僅接受上表六種代碼 |
@@ -144,7 +156,7 @@ v0.1 建議不收集：
 | data.relatedVersion | 否 | 純文字，最多 60 字 |
 | data.detail | 是 | 純文字，去除首尾空白後不可為空，最多 2,000 字 |
 
-伺服器自行產生 case_id、created_at、初始狀態及查詢憑證。不得信任前端提供的時間、狀態、公開 ID、操作者、指派人或權限欄位。
+伺服器自行產生 case_id、created_at、初始狀態；查詢憑證由前端在 HTTPS 頁面使用 Web Crypto 產生 32 bytes（256-bit），隨 POST Body 傳送。後端驗證其 Base64URL 格式與解碼長度，計算 SHA-256／HMAC 後只保存雜湊，不保存明文。不得信任前端提供的時間、狀態、公開 ID、操作者、指派人或權限欄位。查詢憑證不是 requestId，二者用途不可混用。
 
 v0.1 不接受 contact、attachment、uid、email、userAgent、ip 等額外欄位；出現未知欄位時應拒絕整筆請求，只記錄錯誤代碼與必要的診斷資訊，不記錄未知欄位內容，不得默默擴大保存範圍。現有首頁的聯絡方式欄位尚屬本機草稿 UI，正式接入後端前須移除其伺服器送出用途，或另行取得專案負責人核准及清楚的獨立告知。
 
@@ -155,19 +167,37 @@ v0.1 不接受 contact、attachment、uid、email、userAgent、ip 等額外欄�
 ~~~json
 {
   "ok": true,
+  "duplicate": false,
   "caseId": "FB-202612-random",
-  "lookupToken": "one-time-secret-value",
   "status": "received",
-  "createdAt": "2026-12-13T00:00:00Z",
-  "tokenDisplay": "one_time_only"
+  "createdAt": "2026-12-13T00:00:00Z"
 }
 ~~~
 
 - caseId 是案件參照，不是秘密。
-- lookupToken 是投稿者唯一的案件查詢憑證，只能在成功建立案件時顯示一次；不能寫入前端草稿、自動化日誌、URL 或公開資料。
-- 後端只保存高熵查詢憑證的雜湊／HMAC，不保存明文。
-- 若使用者遺失查詢憑證，v0.1 不提供自動找回；撤銷與重發須走站長人工核驗流程，無法核實時不得重發。
-- 未收到 ok: true 前，前端不得顯示已送達、案件編號或查詢憑證。
+- lookupToken 由前端於送出前產生，暫存在目前頁面的記憶體中；API 成功後才顯示並提供使用者主動下載／複製憑證。後端永遠不回傳明文 lookupToken。
+- 後端只保存 lookupToken 的 SHA-256／HMAC，不保存明文；此憑證只存於前端目前提交流程的記憶體，成功後由玩家自行下載／保存，不自動寫入 localStorage。
+- 同一 requestId 的重試必須重送完全相同的 payload（包含同一 lookupToken）。若首次已建案但回應遺失，後端回傳既有 caseId 與 duplicate=true；前端仍持有原 lookupToken，可接續查詢。
+- 若使用者重整／關閉頁面導致 pending requestId 與 lookupToken 的記憶體狀態遺失，該次提交結果可能無法自助查詢；不得假裝可以人工核驗或找回。v0.1.1 不收聯絡方式，故在沒有其他已核准驗證管道前，此情況只能明確告知憑證無法恢復。
+- 未收到 ok: true 前，前端不得顯示已送達或案件編號；lookupToken 由前端持有，只有收到成功回應後才顯示給玩家。
+
+### 4.3.1 同一 requestId 的冪等重試（P1 修訂）
+
+同一 requestId 與同一完整請求內容（含 lookupToken）再次送達時，後端不得新增第二筆案件，回傳：
+
+~~~json
+{
+  "ok": true,
+  "duplicate": true,
+  "caseId": "FB-202612-random",
+  "status": "received",
+  "createdAt": "2026-12-13T00:00:00Z"
+}
+~~~
+
+- 重複回應不回傳 lookupToken；前端必須沿用仍在記憶體中的同一憑證。
+- Idempotency 至少保存 requestId、payload_digest、caseId 與 created_at。若 requestId 已存在但 payload_digest 或 lookupToken hash 不同，回傳 IDEMPOTENCY_CONFLICT，不可覆寫舊案件或另建案件。
+- 前端收到 duplicate=true 視為已建立案件；使用原 lookupToken 查詢。不可把 duplicate 當作失敗後改用新 requestId 重送。
 
 ### 4.4 查詢案件狀態
 
@@ -175,7 +205,7 @@ v0.1 不接受 contact、attachment、uid、email、userAgent、ip 等額外欄�
 
 ~~~json
 {
-  "contractVersion": "0.1",
+  "contractVersion": "0.1.1",
   "action": "case.getStatus",
   "caseId": "FB-202612-random",
   "lookupToken": "one-time-secret-value"
@@ -204,7 +234,7 @@ v0.1 不接受 contact、attachment、uid、email、userAgent、ip 等額外欄�
 
 ~~~json
 {
-  "contractVersion": "0.1",
+  "contractVersion": "0.1.1",
   "action": "case.reply",
   "caseId": "FB-202612-random",
   "lookupToken": "one-time-secret-value",
@@ -290,34 +320,35 @@ Apps Script 官方文件指出，網頁應用程式可選擇以部署者或存�
 
 ### 8.3 查詢憑證
 
-- 由後端使用經驗證的安全亂數來源產生至少 256-bit 高熵憑證；若 Apps Script 可用亂數來源無法通過 PoC，不可自行降低標準。
-- 私人資料只保存雜湊／HMAC；明文只在建立案件成功回應中顯示一次。
+- 由 HTTPS 前端使用 Web Crypto `crypto.getRandomValues()` 產生 32 bytes（256-bit）高熵憑證，Base64URL 編碼後放在 POST Body。Web Crypto 可提供具密碼學強度的亂數；若 API 不可用，必須停止提交，不得退回 Math.random 或低熵 UUID。此能力仍須在 Google Sites iframe 與目標瀏覽器 PoC 實測。
+- Apps Script 後端只保存 lookupToken 的 SHA-256／HMAC，不保存明文；後端不得在成功或重複回應中回傳 lookupToken。
 - 查詢時使用 POST body，不放在 URL、瀏覽器歷史或公開連結。
 - 支援撤銷；驗證失敗不得透露案件是否存在。
 
 ## 9. 防垃圾、並行與額度
 
 - 後端設定每筆 Body 大小、欄位長度、每日總量及短時間全域節流上限；超限時停止新收件並清楚顯示暫停通知。
-- 寫入與冪等檢查使用 Apps Script LockService 或經驗證的等效鎖，避免同時提交產生重複或覆寫。
+- 寫入與冪等檢查使用 Apps Script LockService 或經驗證的等效鎖，避免同時提交產生重複或覆寫。取得鎖逾時／失敗時回傳 SERVICE_UNAVAILABLE，標記可重試；前端保留同一 requestId 與完整 payload，採退避後重送，不得生成新的 requestId 或 lookupToken。
 - 不把 IP 限流當唯一或主要防線；不得因無法取得 IP 而失去全部濫用防護。
 - 不逐筆寄通知信；優先每日彙整或由站長查看管理清單，並設通知失敗時的降級方案。
 - Apps Script 有執行時間、同時執行數及每日服務配額限制；官方指出配額可能調整，超限會使執行失敗。上線前須設定上限、監控及失敗提示，不能把目前配額數字寫死為永久保證。參考：https://developers.google.com/apps-script/guides/services/quotas
 
 ## 10. 前端對接原則
 
-目前首頁 site/index.html 的回饋介面仍是本機草稿，欄位為分類、受影響項目、角色／頁面、相關版本、詳細說明、選填聯絡方式；目前不會建立正式案件。
+目前首頁 site/index.html 的回饋介面仍是本機草稿，欄位為分類、受影響項目、角色／頁面、相關版本、詳細說明、選填聯絡方式；目前不會建立正式案件。v0.1.1 的 Phase 2 串接版不得直接照搬所有現有欄位。
 
 正式串接前需調整：
 
-- 以穩定 API 代碼取代直接送出四語畫面文字。
+- 以穩定 API 代碼取代直接送出四語畫面文字；HTML option 的 value 必須是固定代碼，而不是翻譯後的文字。
 - 新增隱私告知版本與必要確認；公開摘要同意預設不勾選。
-- 移除聯絡方式的後端送出用途；若專案負責人決定保留，需另行核准欄位、用途、保存期限與同意文案。
-- 分離測試者報名，不可混入一般回饋提交端點。
-- 後端回傳成功後才顯示正式案件編號及一次性查詢憑證。
-- 清楚提示玩家保存查詢憑證；遺失可能無法自行找回。
+- Phase 2 串接版從提交表單移除 `#fb-contact`，並從 request payload、表單狀態及後端 schema 移除 contact；不得先收集再默默丟棄。
+- 隱藏／停用 `#btn-quick-tester`，移除其事件監聽器，並從一般回饋分類中移除 `catTester`；測試者報名未另立資料契約前，只能顯示四語一致的「尚未開放」提示，不可把第 7 個分類送進 feedback.submit。
+- 新提交時由前端產生 requestId 與 lookupToken；同一筆提交若遇到網路錯誤／SERVICE_UNAVAILABLE，保留原始 payload 並提供「重試」，不可重新產生 ID 或 token。
+- 後端回傳 ok:true 後才顯示正式案件編號及查詢憑證；成功後提供使用者主動下載／複製查詢憑證備份（包含 caseId 與 lookupToken），不要自動寫入 localStorage。
+- 在使用者尚未保存查詢憑證且準備關閉成功回執畫面時，顯示離開確認；說明憑證無法自動找回。
 - 不可在 API URL、GitHub 公開 Repository 或瀏覽器 log 中放入私人資料與秘密。
 
-Apps Script Web App 可透過 doPost(e) 收到 POST 內容，也可部署後嵌入 Google Sites；官方文件同時提醒嵌入 Web App 仍受部署權限影響，訪客可能遇到授權提示。因此「目前自製首頁以 fetch 呼叫跨網域 API」與「將 Apps Script Web App 直接嵌入 Sites」兩條路徑都必須用虛構資料做 PoC，未測前不選定。參考：https://developers.google.com/apps-script/guides/web
+Apps Script Web App 可透過 doPost(e) 收到 POST 內容；此契約指定以 text/plain;charset=utf-8 傳送 JSON 字串，後端讀取 e.postData.contents 再 JSON.parse。Google Content Service 會將回應重新導向 script.googleusercontent.com 一次性 URL，需跟隨 redirect；跨網域回應是否可由嵌入頁讀取仍要 PoC。Apps Script 亦可直接嵌入 Google Sites，但仍受部署權限影響。故 fetch 路徑與直接嵌入路徑都要以虛構資料比較測試，不可預設其中一條已可上線。參考：https://developers.google.com/apps-script/guides/web、https://developers.google.com/apps-script/guides/content、https://developer.mozilla.org/en-US/docs/Glossary/CORS-safelisted_request_header
 
 ## 11. 錯誤回應代碼
 
@@ -335,18 +366,19 @@ Apps Script 傳輸層的 HTTP 狀態碼與跨網域行為需由 PoC 驗證；本
 
 | 錯誤代碼 | 意義 | 前端處理 |
 |---|---|---|
-| VALIDATION_ERROR | 欄位或分類不合法 | 標出欄位，不清除玩家已輸入內容 |
+| VALIDATION_ERROR | 未知欄位、欄位型別／長度／枚舉錯誤、格式錯誤或必要欄位缺漏 | 標出欄位，不清除玩家已輸入內容；後端只回傳穩定 error.code，不回顯未信任內容 |
 | NOTICE_REQUIRED | 未接受目前隱私告知 | 提示閱讀並確認 |
 | UNSUPPORTED_VERSION | 契約版本不支援 | 顯示需要更新，不重複盲目送出 |
-| DUPLICATE_REQUEST | 同一 requestId 已處理 | 回傳既有結果，不建立第二筆 |
+| IDEMPOTENCY_CONFLICT | 同一 requestId 已存在，但 payload／憑證不一致 | 拒絕操作，不覆寫原案件；保留本機內容並顯示需人工處理的錯誤 |
 | RATE_LIMITED | 短時間操作過多 | 提示稍後再試 |
 | DAILY_CAP_REACHED | 當日收件上限已達 | 明確告知暫停收件 |
 | NOT_FOUND_OR_INVALID_CREDENTIAL | 案件不存在或憑證不正確 | 使用相同提示，不透露案件存在與否 |
 | ACTION_NOT_ALLOWED | 目前案件狀態不允許該操作 | 顯示可採取的下一步 |
 | UNAUTHENTICATED／FORBIDDEN | 管理身份或權限驗證失敗 | 不顯示私人資料，拒絕操作 |
-| SERVICE_UNAVAILABLE | 後端或 Google 服務暫時不可用 | 保留玩家輸入草稿，不顯示送件成功 |
+| SERVICE_UNAVAILABLE | LockService 取得鎖逾時／失敗、暫時性 Google 服務錯誤或配額造成的暫時不可用 | 保留原 requestId 與完整 payload，提供安全重試；不可顯示送件成功 |
+| IDEMPOTENCY_CONFLICT | 同一 requestId 對應到不同 payload／lookupToken | 停止自動重試，不建立第二筆；顯示需處理的錯誤 |
 
-任何寫入失敗、鎖定失敗、配額耗盡或身份驗證失敗，都不可先產生案件成功畫面或假查詢憑證。
+任何寫入失敗、身份驗證失敗或明確配額上限觸發，都不可先產生案件成功畫面或假查詢憑證。明確設定的每日收件上限回 DAILY_CAP_REACHED；短時間全域限流回 RATE_LIMITED；LockService 逾時及暫時性配額／服務故障回 SERVICE_UNAVAILABLE。未知欄位、型別錯誤及格式錯誤統一回 VALIDATION_ERROR。
 
 ## 12. 備份、保存與刪除
 
@@ -380,12 +412,16 @@ Apps Script 傳輸層的 HTTP 狀態碼與跨網域行為需由 PoC 驗證；本
 - [ ] =、+、-、@、Tab、換行等測試字串均以文字保存，沒有建立公式。
 - [ ] <script>、<img onerror>、HTML 標籤、事件屬性及一般標記只作文字顯示，不執行。
 - [ ] 所有端點驗證 schema、類型、長度、枚舉與必要同意，不相信前端驗證。
-- [ ] 查詢憑證至少 256-bit、只顯示一次、只存雜湊／HMAC、不可出現在 URL／log。
+- [ ] 前端於 HTTPS 頁面以 Web Crypto 產生 32-byte（256-bit）lookupToken；無安全亂數功能時 fail-closed。
+- [ ] 後端只保存 lookupToken hash；成功／duplicate 回應均不回傳 token；相同 requestId 重試需沿用原 token 與完全相同 payload。
+- [ ] 成功後提供使用者主動下載／複製含 caseId、lookupToken 的憑證備份；不自動寫入 localStorage。
 - [ ] 重複送出、並行寫入、錯誤憑證、撤銷憑證及錯誤狀態都已測試。
 
 ### D. 可用性與維運
 - [ ] 以虛構資料測試桌面、iOS Safari、Android Chrome、LINE 內建瀏覽器。
-- [ ] Google Sites 嵌入／跨網域 POST、授權提示、成功回應與錯誤回應均通過實測。
+- [ ] fetch POST 使用 text/plain;charset=utf-8，確認瀏覽器不送 OPTIONS 預檢；Apps Script doPost(e) 能解析 JSON Body。
+- [ ] Content Service 302 至 script.googleusercontent.com 後，桌面 Chrome／Edge、iOS Safari、Android Chrome、LINE 內建瀏覽器仍可讀取成功與錯誤 JSON。
+- [ ] Google Sites 嵌入／直接嵌入 Web App 的授權提示、回應、版面及錯誤處理比較測試通過。
 - [ ] 超限、配額耗盡、鎖定失敗與後端暫時不可用時，前端不會顯示假成功，並保留使用者內容。
 - [ ] 備份、還原、資料刪除及站長帳號交接流程有演練紀錄。
 
@@ -412,3 +448,31 @@ Apps Script 傳輸層的 HTTP 狀態碼與跨網域行為需由 PoC 驗證；本
 - Google Apps Script Quotas：服務配額、同時執行限制及其可能變動。https://developers.google.com/apps-script/guides/services/quotas
 
 此 v0.1 完成後，下一步是 1 號作者 Gemini Hydrogen 進行前端可串接性複核，以及以虛構資料做 Apps Script 身份／嵌入 PoC；不是直接建立正式資料表或公開部署。
+
+
+## 16. v0.1.1 複核修訂紀錄（2026-12-13）
+
+### 1 號作者 Gemini Hydrogen 複核結論
+
+- 審查對象：原 v0.1 Blob SHA `c832874c6aef2719ee7b0e0aae3176a7bc317e99`。
+- 結論：**有條件通過**。欄位映射、Private／Public Store 分檔、站長單人 MVP 邊界與安全原則可對接現有首頁；正式串接前須修正 Apps Script POST 跨網域傳輸 P0，以及 idempotency／lookupToken P1。
+- 本次複核未修改正式程式、未建立 Apps Script，也未部署後端。
+
+### 已採納修訂
+
+| Gemini 意見 | v0.1.1 處理 |
+|---|---|
+| P0：fetch POST Content-Type 與 CORS 預檢 | §4.2、§10、§13 增加 text/plain;charset=utf-8、JSON.stringify、doPost(e.postData.contents) 解析、避免自訂 Header／OPTIONS 預檢、redirect follow 與 CORS 回應可讀性 PoC |
+| P1：duplicate 回應與 token hash 矛盾 | lookupToken 改由前端 Web Crypto 產生；後端只存 hash。重試沿用相同 requestId、token、payload；duplicate=true 回傳既有 caseId，不回傳 token |
+| P1：測試者報名／聯絡欄位 | §10 明確要求串接版移除 #fb-contact、停用 #btn-quick-tester、移除 catTester 及其監聽器；報名另訂契約 |
+| P1：錯誤碼對應 | 未知欄位／型別／格式錯誤 → VALIDATION_ERROR；LockService 逾時／暫時服務故障 → SERVICE_UNAVAILABLE；不同 payload 重用 requestId → IDEMPOTENCY_CONFLICT |
+| P1：256-bit token 產生方式 | 改由前端 Web Crypto getRandomValues 產生 32 bytes；不可使用 Math.random 或 UUID 降級；無 API 時 fail-closed |
+| P2：查詢訊息歷史 | 先維持最小回應；若 MVP 實際需要，再增加投稿者可見、去識別化的歷史訊息摘要 |
+| P2：憑證保存 UX | 成功後提供使用者主動下載／複製查詢憑證備份；未保存就關閉時提示。明文不自動寫入 localStorage |
+
+### 剩餘限制與 PoC 阻擋項目
+
+- 前端產生 lookupToken 後，在同一頁面記憶體內保留 pending payload，讓暫時網路失敗可以使用相同 requestId 與 token 重試。若玩家在收到成功回應前重整／關閉頁面，記憶體中的 token 可能遺失；v0.1.1 不收聯絡方式，因此無可靠人工找回保證，UI 必須明確告知此限制。
+- CORS safelisted Content-Type 只表示可避免特定 OPTIONS 預檢；不保證 Apps Script Content Service 重新導向後的回應一定可供跨網域 JavaScript 讀取。四種瀏覽器與 Google Sites sandbox PoC 未通過前，不得採此方案上線。
+- Apps Script 的 `Utilities.getUuid()` 官方文件只描述 UUID 用途，不能把它當作 256-bit 查詢秘密；本版改採瀏覽器 Web Crypto。官方依據：https://developers.google.com/apps-script/reference/utilities/utilities、https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues。
+- v0.1.1 仍是設計草案，等待專案負責人核准；沒有建立 Apps Script、Google Sheets、真實資料庫或正式送件流程。
