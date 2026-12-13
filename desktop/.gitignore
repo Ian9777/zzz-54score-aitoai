@@ -1,7 +1,13 @@
-# Generated build output
+# Generated build output (keep source under desktop/build/)
 build-output/
 dist/
 output/
+build/python/.venv/
+build/python/.venv-*/
+build/python/__pycache__/
+build/python/_desktop_entry_*.py
+build/python/build_manifest_*.json
+build/python/*.spec
 *.exe
 *.log
 startup.log
