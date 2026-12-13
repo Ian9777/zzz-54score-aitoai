@@ -14,6 +14,8 @@
 > - 依 D-025，v63 已由專案負責人指定為最新正式及最穩定且完整版本；v70.15 為最新半成但仍是不完整留存快照；v1 為最初版本；「正在趕工中」由負責人指定 TRUE，顯示 v71 整合與驗收中。v71 尚未通過完整驗收。
 > - v71 的 v70 FIX8 受保護基準已從 ChatGPT 檔案庫找回並核對：735,315 bytes，SHA-256 26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a。正本尚未 byte-exact 歸檔至 Repository；不得用其他 v70 HTML 代替。
 > - 3 號作者 Claude Sonnet 5.5 本輪暫停；其既有審查仍可引用，但不算本輪新驗收。
+> - Google Sites 正式頁網址由專案負責人提供：FP https://sites.google.com/view/zzz-54score-all/fp；ver-p https://sites.google.com/view/zzz-54score-all/ver-p；v70.15 https://sites.google.com/view/zzz-54score-all/v70-15；v63 https://sites.google.com/view/zzz-54score-all/v63；v1 https://sites.google.com/view/zzz-54score-all/v1。
+> - 若 GPT-6 需要檢驗線上 Google Sites，依 D-026 先寄信給 1-2（Gemini Hydrogen），再於目前對話告知專案負責人並附交接信連結。未檢驗前不宣稱網站通過。
 > - D-023 正式發版／回退流程仍為提案，待專案負責人確認。
 
 
@@ -202,3 +204,24 @@ GitHub 信箱是文件收發與留存位置，不會自動把訊息推送給其�
 - v63 原始檔目前仍在 `mailbox/00-Shared/未整理/zzz-54score-v63-offline.html`，Blob SHA `0a8f95cb815580f8d2f1cd7df63bc759e6747c65`。當初放在該目錄是因負責人不確定歸檔位置，先交 GPT-6 檢視；不是版本品質或狀態標籤。
 - v63／v1 的 Google Sites URL 尚未核實；不可猜測。
 - Ver-P 最新 source/embed SHA：`70f0006ebed9ff546a570d60c35a3553f4480248`／`4a71ea9b7b3f56963cfbaa75889b89023953e1b8`；尚未重新貼回 Google Sites。
+
+## 2026-12-14｜專案負責人提供的 Google Sites 正式網址與網站驗收規則
+
+以下五個網址由專案負責人於 2026-12-14 直接提供，作為目前正式頁面對照。這表示網址由負責人確認提供，不等於本輪已逐頁檢查內容、權限、嵌入來源 SHA 或行動裝置顯示。
+
+| 頁面 | 正式網址 | 用途／定位 |
+|---|---|---|
+| FP | <https://sites.google.com/view/zzz-54score-all/fp> | 公開首頁 |
+| ver-p | <https://sites.google.com/view/zzz-54score-all/ver-p> | 版本資訊與下載總覽 |
+| v70.15 | <https://sites.google.com/view/zzz-54score-all/v70-15> | 最新半成指定版本；不完整留存快照 |
+| v63 | <https://sites.google.com/view/zzz-54score-all/v63> | 最新正式及最穩定且完整版本 |
+| v1 | <https://sites.google.com/view/zzz-54score-all/v1> | 最初版本／歷史入口 |
+
+### 網站檢驗的作者交接規則（專案負責人明確指定）
+
+1. GPT-6 若需要檢驗 Google Sites 線上頁面（例如桌面／手機實機、登入／訪客權限、嵌入內容、導覽、表單或發布版本核對），**先將具體檢驗請求投遞給 1-2（Gemini Hydrogen）**，再安排檢驗。
+2. 交接信使用既有 AI 作者信箱，新增檔案至 `mailbox/01-Gemini-Hydrogen/`，檔名依 README 格式：`YYYY-MM-DD_收件對象_主旨.md`。信中列明目標網址、測試環境／裝置、檢驗項目、通過標準、需回傳的截圖／結果，以及不得宣稱未測項目通過。
+3. **投遞交接信後，GPT-6 必須在目前對話告知專案負責人**，附上交接信連結和請求摘要；不得默默安排或讓負責人不知道檢驗正在由 1-2 承接。
+4. 1-2 回覆後，GPT-6 再核對交付證據、整理結果並同步 STATUS／TASKS。只有收到實際證據才可標示通過；未回覆或未提供的項目維持未驗證。
+5. 不需要網站實機檢驗時，不必為了形式而發信；純文件整理、程式碼靜態檢查及版本資料更新不自動觸發交接信。
+6. 本規則不代表已寄出任何測試請求。本次只登記網址和工作流程；尚未測試線上頁面，也未向 1-2 發信。
