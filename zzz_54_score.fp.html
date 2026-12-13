@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZZZ 54 Score — 讓角色養成有依據</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-subtle: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      border-color: #cbd5e1;
+    }
+
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="py-4 px-3 sm:py-8 sm:px-6">
+  <main class="w-full max-w-4xl mx-auto space-y-5">
+    <!-- Top Brand & Hero Container -->
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <!-- Top Bar -->
+      <div class="px-5 py-4 sm:px-8 sm:py-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-extrabold text-sm tracking-tight">54</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">ZZZ 54 Score</h1>
+          </div>
+          <p class="mt-1 text-sm text-slate-500 font-medium">非官方玩家製作 · 養成評分與資料整理</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            對應 3.4 全 S 角色面板
+          </span>
+          <button id="btn-open-drafts" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors cursor-pointer">
+            本機草稿 (<span id="draft-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Value Proposition -->
+      <div class="px-5 py-5 sm:px-8 sm:py-6 bg-gradient-to-br from-white via-white to-slate-50/80 border-b border-slate-100">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">讓角色養成有依據。</h2>
+        <p class="mt-1.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+          54 詞條評分、養成參考、玩家回饋與資料核對。
+        </p>
+      </div>
+
+      <!-- Primary Entry: Feedback Card -->
+      <div class="p-5 sm:p-8 bg-slate-50/50 space-y-5">
+        <div class="bg-white border-2 border-orange-200 rounded-2xl p-5 sm:p-7 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h3 class="text-xl font-bold text-slate-900">意見回饋</h3>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  首頁最重要入口
+                </span>
+                <span id="feedback-pipeline-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                  正式提交管道建置中
+                </span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                發現錯誤、提出建議，協助改善工具。目前可先填寫並複製標準回報格式或下載本機備份。
+              </p>
+              <div class="flex flex-wrap gap-2 pt-0.5 text-xs text-slate-500">
+                <span class="px-2 py-0.5 bg-slate-100 rounded-md">數值勘誤</span>
+                <span class="px-2 py-0.5 bg-slate-100 rounded-md">詞條／面板建議</span>
+                <span class="px-2 py-0.5 bg-slate-100 rounded-md">功能建議</span>
+                <span class="px-2 py-0.5 bg-slate-100 rounded-md">測試者報名</span>
+              </div>
+            </div>
+            <div class="flex-shrink-0 flex flex-col sm:flex-row md:flex-col gap-2.5">
+              <button id="btn-submit-feedback" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 active:bg-orange-800 text-white font-bold text-base shadow-md shadow-orange-600/20 transition-all cursor-pointer whitespace-nowrap">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                填寫意見回饋
+              </button>
+              <button id="btn-quick-tester" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap">
+                報名測試者
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Column Feature Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Card 1: 評分工具 -->
+          <div id="card-tools" class="card-hover bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Tools</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">評分工具</h3>
+              <p class="text-sm text-slate-600">網頁版與桌面版</p>
+              <p class="text-xs text-slate-500 leading-relaxed pt-0.5">
+                提供 54 詞條計算與面板評分，下載與歷史版本請由側欄版本頁進入。
+              </p>
+            </div>
+            <div class="pt-1 flex flex-wrap gap-2" id="tools-actions">
+              <button id="btn-open-tools" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+                查看工具與版本說明
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: 資料整理 -->
+          <div id="card-data" class="card-hover bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Database</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">資料整理</h3>
+              <p class="text-sm text-slate-600">角色、基準與核對紀錄</p>
+              <p class="text-xs text-slate-500 leading-relaxed pt-0.5">
+                收錄重視品質與驗證依據，不追求大量堆積，確保參考基準可追溯。
+              </p>
+            </div>
+            <div class="pt-1 flex flex-wrap gap-2" id="data-actions">
+              <button id="btn-open-data" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors cursor-pointer">
+                瀏覽基準與核對原則
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Note inside Main Card -->
+        <div class="pt-2 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+          <p class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            版本下載及歷史紀錄仍放在原本側欄。
+          </p>
+          <span class="text-slate-400">ZZZ 54 Score · 玩家社群協作專案</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-full max-w-4xl mx-auto mt-4 text-center text-xs text-slate-400">
+    非官方玩家製作的輔助網站，與 HoYoverse／《絕區零》官方無關，所有養成參考僅供社群交流使用。
+  </footer>
+
+  <!-- Modal: Feedback Formatter -->
+  <div id="modal-feedback" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-feedback-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-fade-in-up">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between flex-shrink-0">
+        <div>
+          <h3 id="modal-feedback-title" class="text-lg font-bold text-slate-900">整理意見回饋</h3>
+          <p class="text-xs text-slate-500">目前為純前端格式整理工具，尚未自動傳送至管理者</p>
+        </div>
+        <button type="button" data-close-modal="modal-feedback" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer" aria-label="關閉">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <form id="form-feedback" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="fb-category" class="block text-xs font-semibold text-slate-700 mb-1">回饋分類</label>
+              <select id="fb-category" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                <option value="錯誤回報">錯誤回報（數值／計算異常）</option>
+                <option value="面板建議">面板／詞條基準建議</option>
+                <option value="功能建議">工具功能改善建議</option>
+                <option value="測試者報名">徵求測試者報名</option>
+              </select>
+            </div>
+            <div>
+              <label for="fb-module" class="block text-xs font-semibold text-slate-700 mb-1">受影響角色／功能</label>
+              <select id="fb-module" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                <option value="54 詞條評分器（網頁版）">54 詞條評分器（網頁版）</option>
+                <option value="54 詞條評分器（桌面版）">54 詞條評分器（桌面版）</option>
+                <option value="3.4 全 S 角色養成面板">3.4 全 S 角色養成面板</option>
+                <option value="首頁與資料核對規範">首頁與資料核對規範</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="fb-target" class="block text-xs font-semibold text-slate-700 mb-1">相關角色／頁面（選填）</label>
+              <input id="fb-target" type="text" maxlength="80" placeholder="例如：雅、伊芙琳、FP 首頁" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+            <div>
+              <label for="fb-version" class="block text-xs font-semibold text-slate-700 mb-1">相關版本（選填）</label>
+              <input id="fb-version" type="text" maxlength="40" placeholder="例如：3.4 / 桌面版 v1.x" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+          </div>
+          <div>
+            <label for="fb-detail" class="block text-xs font-semibold text-slate-700 mb-1">詳細說明 <span class="text-orange-600">*</span></label>
+            <textarea id="fb-detail" rows="4" maxlength="1500" required placeholder="請描述發現的問題、計算依據或建議內容..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+          </div>
+          <div>
+            <label for="fb-contact" class="block text-xs font-semibold text-slate-700 mb-1">稱呼或聯絡方式（完全選填）</label>
+            <input id="fb-contact" type="text" maxlength="80" placeholder="選填，不填寫也可產生回饋內容" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <div class="pt-1 flex items-center justify-end gap-2">
+            <button type="button" data-close-modal="modal-feedback" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">取消</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold shadow-sm transition-colors cursor-pointer">產生回饋格式</button>
+          </div>
+        </form>
+
+        <!-- Honest Output Area (Shown after generating formatted text) -->
+        <div id="fb-result-box" class="hidden pt-4 border-t border-slate-200 space-y-3">
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+            <strong>提醒：內容尚未傳送到管理者或伺服器。</strong><br />
+            正式線上提交管道建置中，請複製下方內容或下載本機備份保存；不會產生正式伺服器案件編號。
+          </div>
+          <pre id="fb-preview-text" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 whitespace-pre-wrap font-mono max-h-40 overflow-y-auto"></pre>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-copy-result" type="button" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">複製回饋內容</button>
+            <button id="btn-download-result" type="button" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">下載本機備份 (.txt)</button>
+            <button id="btn-save-draft" type="button" class="px-3.5 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer">暫存至本機瀏覽器</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Local Drafts Only (No Fake Server Status) -->
+  <div id="modal-drafts" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-drafts-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden animate-fade-in-up">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between flex-shrink-0">
+        <div>
+          <h3 id="modal-drafts-title" class="text-lg font-bold text-slate-900">本機瀏覽器草稿備份</h3>
+          <p class="text-xs text-slate-500">僅存於目前瀏覽器，不會同步給管理者或其他訪客</p>
+        </div>
+        <button type="button" data-close-modal="modal-drafts" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer" aria-label="關閉">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span>這裡不是伺服器正式案件紀錄，更換裝置或清除瀏覽資料後會消失。</span>
+          <button id="btn-clear-drafts" type="button" class="text-red-600 hover:text-red-700 font-semibold whitespace-nowrap cursor-pointer text-left sm:text-right">清除全部本機草稿</button>
+        </div>
+        <div id="draft-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Tools Info -->
+  <div id="modal-tools" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-tools-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg overflow-hidden animate-fade-in-up">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="modal-tools-title" class="text-lg font-bold text-slate-900">評分工具：網頁版與桌面版</h3>
+        <button type="button" data-close-modal="modal-tools" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer" aria-label="關閉">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3.5 text-sm text-slate-600">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-900">網頁版 54 詞條評分器</span>
+            <span class="px-2 py-0.5 text-[11px] font-semibold bg-slate-200 text-slate-700 rounded-full">連結待補</span>
+          </div>
+          <p class="text-xs leading-relaxed">提供快速查表與驅動盤詞條權重計算；正式頁面連結待專案核實後填入設定。</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-900">桌面版與歷史版本</span>
+            <span class="px-2 py-0.5 text-[11px] font-semibold bg-slate-200 text-slate-700 rounded-full">見原本側欄</span>
+          </div>
+          <p class="text-xs leading-relaxed">版本下載及歷史更新紀錄仍保留在 Google Sites 原本側欄的版本頁，不塞滿首頁。</p>
+        </div>
+        <div class="flex justify-end pt-1">
+          <button type="button" data-close-modal="modal-tools" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Data & Verification Standards -->
+  <div id="modal-data" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-data-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg overflow-hidden animate-fade-in-up">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="modal-data-title" class="text-lg font-bold text-slate-900">資料整理：角色、基準與核對原則</h3>
+        <button type="button" data-close-modal="modal-data" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer" aria-label="關閉">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-sm text-slate-600">
+        <ul class="space-y-2.5 text-xs leading-relaxed">
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold flex-shrink-0">1</span>
+            <span><strong>重質不重量：</strong>玩家面板案例以驗證依據與實戰可用性為準，不追求大量收錄。</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold flex-shrink-0">2</span>
+            <span><strong>配置透明：</strong>推薦基準需附上音擎、影畫與驅動盤套裝條件，方便玩家對照自身資源。</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold flex-shrink-0">3</span>
+            <span><strong>資料可追溯：</strong>發現數值疑義可透過首頁「意見回饋」整理內容，供後續核對修正。</span>
+          </li>
+        </ul>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button id="btn-data-to-feedback" type="button" class="text-xs font-bold text-orange-600 hover:text-orange-700 cursor-pointer">整理勘誤回饋 →</button>
+          <button type="button" data-close-modal="modal-data" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-4 right-4 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 animate-fade-in-up">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    (function () {
+      /**
+       * 集中管理外部連結與後端設定（Phase 1：未核實網址留空，不可自行推定）
+       */
+      const SITE_CONFIG = {
+        fpUrl: 'https://sites.google.com/view/zzz-54score-all/fp',
+        toolsUrl: '',          // 待核實後填入：填入已核實的網頁版工具／版本頁網址
+        dataUrl: '',           // 待核實後填入：填入已核實的資料整理頁網址
+        adminSiteUrl: '',      // 待核實後填入：填入另一個 Google Sites 管理／公開追蹤站網址
+        manualFeedbackUrl: '', // 待核實後填入：若日後核准人工回饋管道（如 HoYoLAB 文章），填入於此
+        APPS_SCRIPT_URL: ''    // 待核實後填入：Phase 2 部署 Google Apps Script 後填入，目前不代表後端已存在
+      };
+
+      const DRAFT_STORAGE_KEY = 'zzz54_local_drafts_v1';
+      let lastGeneratedItem = null;
+
+      function loadDrafts() {
+        try {
+          const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveDrafts(items) {
+        try {
+          localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-message').textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 3200);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast('已複製到剪貼簿（尚未傳送至伺服器）'),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已複製到剪貼簿（尚未傳送至伺服器）');
+        } catch (e) {
+          showToast('無法自動複製，請手動選取文字複製');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function downloadTextFile(filename, text) {
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('已下載本機備份檔案（尚未傳送至伺服器）');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatReportText(item) {
+        const lines = [
+          `【ZZZ 54 Score 意見回饋草稿】`,
+          `分類：${item.category}`,
+          `模組：${item.module}`
+        ];
+        if (item.target) lines.push(`角色／頁面：${item.target}`);
+        if (item.version) lines.push(`相關版本：${item.version}`);
+        lines.push(`說明：\n${item.detail}`);
+        if (item.contact) lines.push(`稱呼／聯絡（選填）：${item.contact}`);
+        lines.push(`整理時間：${item.createdAt}`);
+        return lines.join('\n');
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      function renderDrafts() {
+        const items = loadDrafts();
+        document.getElementById('draft-count').textContent = String(items.length);
+
+        const listEl = document.getElementById('draft-list');
+        if (items.length === 0) {
+          listEl.innerHTML = `
+            <div class="text-center py-8 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200">
+              <p class="text-sm font-semibold text-slate-600">目前沒有本機草稿</p>
+              <p class="text-xs text-slate-400 mt-1">在「填寫意見回饋」產生內容後，可選擇暫存於此瀏覽器。</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = items.map((item, idx) => `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-xs font-semibold text-slate-700">${escapeHtml(item.category)}</span>
+                <span class="text-xs text-slate-500">${escapeHtml(item.module)}</span>
+              </div>
+              <span class="text-[11px] text-slate-400">僅存於本機</span>
+            </div>
+            ${item.target ? `<p class="text-xs text-slate-500">角色／頁面：${escapeHtml(item.target)}</p>` : ''}
+            <p class="text-sm text-slate-800 whitespace-pre-line">${escapeHtml(item.detail)}</p>
+            <div class="flex items-center justify-between pt-1 text-[11px] text-slate-400">
+              <span>${escapeHtml(item.createdAt)}</span>
+              <div class="flex items-center gap-3">
+                <button type="button" data-draft-action="copy" data-index="${idx}" class="text-slate-700 hover:text-slate-900 font-semibold cursor-pointer">複製內容</button>
+                <button type="button" data-draft-action="download" data-index="${idx}" class="text-slate-700 hover:text-slate-900 font-semibold cursor-pointer">下載 .txt</button>
+                <button type="button" data-draft-action="delete" data-index="${idx}" class="text-red-600 hover:text-red-700 font-semibold cursor-pointer">刪除</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function applyConfiguredLinks() {
+        if (SITE_CONFIG.toolsUrl) {
+          const box = document.getElementById('tools-actions');
+          const a = document.createElement('a');
+          a.href = SITE_CONFIG.toolsUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold transition-colors';
+          a.textContent = '前往工具頁';
+          box.prepend(a);
+        }
+        if (SITE_CONFIG.dataUrl) {
+          const box = document.getElementById('data-actions');
+          const a = document.createElement('a');
+          a.href = SITE_CONFIG.dataUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors';
+          a.textContent = '前往資料頁';
+          box.prepend(a);
+        }
+      }
+
+      // Close modal buttons & backdrops
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+
+      ['modal-feedback', 'modal-drafts', 'modal-tools', 'modal-data'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener('click', (e) => {
+          if (e.target === el) closeModal(id);
+        });
+      });
+
+      // Open modals
+      document.getElementById('btn-submit-feedback').addEventListener('click', () => {
+        document.getElementById('fb-category').value = '錯誤回報';
+        openModal('modal-feedback');
+      });
+
+      document.getElementById('btn-quick-tester').addEventListener('click', () => {
+        document.getElementById('fb-category').value = '測試者報名';
+        openModal('modal-feedback');
+      });
+
+      document.getElementById('btn-open-drafts').addEventListener('click', () => {
+        renderDrafts();
+        openModal('modal-drafts');
+      });
+
+      document.getElementById('btn-open-tools').addEventListener('click', () => openModal('modal-tools'));
+      document.getElementById('btn-open-data').addEventListener('click', () => openModal('modal-data'));
+
+      document.getElementById('btn-data-to-feedback').addEventListener('click', () => {
+        closeModal('modal-data');
+        document.getElementById('fb-category').value = '錯誤回報';
+        document.getElementById('fb-module').value = '3.4 全 S 角色養成面板';
+        openModal('modal-feedback');
+      });
+
+      // Feedback form formatting (Phase 1: honest local-only output)
+      document.getElementById('form-feedback').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const detail = document.getElementById('fb-detail').value.trim();
+        if (!detail) return;
+
+        lastGeneratedItem = {
+          category: document.getElementById('fb-category').value,
+          module: document.getElementById('fb-module').value,
+          target: document.getElementById('fb-target').value.trim(),
+          version: document.getElementById('fb-version').value.trim(),
+          detail,
+          contact: document.getElementById('fb-contact').value.trim(),
+          createdAt: new Date().toLocaleString('zh-TW', { hour12: false })
+        };
+
+        document.getElementById('fb-preview-text').textContent = formatReportText(lastGeneratedItem);
+        document.getElementById('fb-result-box').classList.remove('hidden');
+        showToast('已整理回饋格式（尚未傳送至伺服器）');
+      });
+
+      document.getElementById('btn-copy-result').addEventListener('click', () => {
+        if (!lastGeneratedItem) return;
+        copyText(formatReportText(lastGeneratedItem));
+      });
+
+      document.getElementById('btn-download-result').addEventListener('click', () => {
+        if (!lastGeneratedItem) return;
+        const stamp = new Date().toISOString().slice(0, 10);
+        downloadTextFile(`zzz54-feedback-${stamp}.txt`, formatReportText(lastGeneratedItem));
+      });
+
+      document.getElementById('btn-save-draft').addEventListener('click', () => {
+        if (!lastGeneratedItem) return;
+        const items = loadDrafts();
+        items.unshift(lastGeneratedItem);
+        saveDrafts(items);
+        renderDrafts();
+        showToast('已暫存至目前瀏覽器（非伺服器備份）');
+      });
+
+      // Draft list actions
+      document.getElementById('draft-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-draft-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-draft-action');
+        const idx = Number(btn.getAttribute('data-index'));
+        const items = loadDrafts();
+        const item = items[idx];
+        if (!item) return;
+
+        if (action === 'copy') {
+          copyText(formatReportText(item));
+        } else if (action === 'download') {
+          downloadTextFile('zzz54-feedback-draft.txt', formatReportText(item));
+        } else if (action === 'delete') {
+          items.splice(idx, 1);
+          saveDrafts(items);
+          renderDrafts();
+          showToast('已從本機瀏覽器移除該草稿');
+        }
+      });
+
+      document.getElementById('btn-clear-drafts').addEventListener('click', () => {
+        saveDrafts([]);
+        renderDrafts();
+        showToast('已清除全部本機瀏覽器草稿');
+      });
+
+      applyConfiguredLinks();
+      renderDrafts();
+    })();
+  </script>
+</body>
+</html>
