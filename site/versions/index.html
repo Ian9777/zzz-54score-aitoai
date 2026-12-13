@@ -186,15 +186,15 @@
         }
         if(official){
           const card=root.querySelector("#slot-official");
-          if(card){card.querySelector("h2").textContent=official.version||"";card.querySelector("p").textContent=official.releaseDate||"";}
+          if(card){card.querySelector("h2").textContent=official.version||"";const p=card.querySelector("p");p.removeAttribute("data-i18n");p.textContent=official.releaseDate||"";}
         }
         if(stable){
           const card=root.querySelector("#slot-stable");
-          if(card){card.querySelector("h2").textContent=stable.version||"";card.querySelector("p").textContent=stable.evidence||"";}
+          if(card){card.querySelector("h2").textContent=stable.version||"";const p=card.querySelector("p");p.removeAttribute("data-i18n");p.textContent=stable.evidence||"";}
         }
         if(initial){
           const card=root.querySelector("#slot-initial");
-          if(card){card.querySelector("h2").textContent=initial.version||"";card.querySelector("p").textContent=initial.evidence||"";}
+          if(card){card.querySelector("h2").textContent=initial.version||"";const p=card.querySelector("p");p.removeAttribute("data-i18n");p.textContent=initial.evidence||"";}
         }
         const validSemi=!!(semi&&semi.updatedAt&&Number.isFinite(Date.parse(semi.updatedAt)));
         const validOfficial=!!(official&&official.releaseDate&&Number.isFinite(Date.parse(official.releaseDate)));
