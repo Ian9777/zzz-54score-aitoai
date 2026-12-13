@@ -14,7 +14,7 @@
 - [正式決策紀錄（D-001 起）](DECISIONS.md)
 - [協作與審查流程](WORKFLOW.md)
 - [回饋中心資料與權限規格](FEEDBACK_SYSTEM.md)
-- [回饋中心資料契約 v0.1（待審草案）](FEEDBACK_DATA_CONTRACT.md)
+- [回饋中心資料契約 v0.1.1（待審草案）](FEEDBACK_DATA_CONTRACT.md)
 
 ## Repository 管理
 - [目錄架構、分類原則與搬遷對照](REPOSITORY_STRUCTURE.md)
