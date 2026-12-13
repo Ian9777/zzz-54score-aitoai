@@ -84,3 +84,10 @@
 - [x] GPT-6（2 號作者）：清空本機草稿需二次確認；取消會關閉確認區並恢復原按鈕焦點。
 - [x] GPT-6（2 號作者）：第四輪靜態檢查通過（JS 語法、DOM ID 唯一性／引用完整性、刪除確認流程檢查）；Blob SHA：`aa1f0bed7c30c153430638d0b96d4d209588f092`。
 - [ ] GPT-6（2 號作者）：在真實瀏覽器測試清空確認區、取消、確認清空及 localStorage 寫入失敗情境。
+
+
+## Google Sites 嵌入準備（2026-12-13）
+
+- [x] GPT-6（2 號作者）：從首頁來源 Blob `aa1f0bed7c30c153430638d0b96d4d209588f092` 產生 `site/GOOGLE_SITES_EMBED_CODE.html`；包含內嵌 CSS、頁面 HTML 與 JavaScript，不含完整文件外殼。
+- [x] GPT-6（2 號作者）：新增 `site/GOOGLE_SITES_EMBED_GUIDE.md`，說明 Google Sites Embed Code 操作與驗收注意事項。
+- [ ] 專案負責人：在 Google Sites FP 編輯器插入嵌入片段，完成桌面與手機預覽；未通過前不要發布新版首頁。
