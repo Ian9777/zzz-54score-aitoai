@@ -5,7 +5,7 @@
 - 盤點起始 Commit：`e8aceeb30ee217a65884d34169a695bfbe43c1`
 - 五階段進度表紀錄 Commit：`9521fcd463812cc6e27de30a3d43a3bdab6b2378`
 - 首頁最新版已通過獨立程式碼審查；專案負責人回報正式 FP 頁面的桌面及手機新版回饋 Modal 實機測試均無問題。手機版填寫、產生草稿、內部捲動與關閉已確認通過。
-- Phase 2 回饋資料契約已完成 Gemini v0.1 有條件複核，並提交 v0.1.1 修訂版（Blob SHA：77eac123308b35835c62a365bdefd968f589ce8c）；待專案負責人核准及虛構資料 PoC。尚未建立 Apps Script、Google Sheets 或正式收件後端。
+- Phase 2 回饋資料契約已完成 Gemini v0.1 有條件複核，並提交 v0.1.1 修訂版（Blob SHA：271af6ca6cc473b26e59351e42c5c3e76c26ef99）；待專案負責人核准及虛構資料 PoC。尚未建立 Apps Script、Google Sheets 或正式收件後端。
 - 本文件用途：核對網站目標、作者可追溯交付、現有程式與實際進度；3 號作者本輪暫停參與，既有審查紀錄仍保留。
 - 狀態原則：文件寫了 ≠ 功能已實作；程式存在 ≠ 已通過測試；歷史版本存在 ≠ 已對外發佈。
 
@@ -463,7 +463,7 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 
 ### 2 號作者修訂結果
 
-- 修訂文件：`docs/FEEDBACK_DATA_CONTRACT.md`，v0.1.1 Blob SHA `77eac123308b35835c62a365bdefd968f589ce8c`。
+- 修訂文件：`docs/FEEDBACK_DATA_CONTRACT.md`，v0.1.1 Blob SHA `271af6ca6cc473b26e59351e42c5c3e76c26ef99`。
 - 跨網域 POST：指定 `text/plain;charset=utf-8` 傳 JSON 字串，後端由 `e.postData.contents` 解析；不依賴自訂 OPTIONS handler；要求跟隨 Content Service redirect，並以 PoC 驗證最後 JSON 是否可被頁面讀取。
 - 冪等與查詢憑證：前端以 Web Crypto 產生 32-byte（256-bit）lookupToken，後端只存 hash；同一 requestId 重試沿用同一 token／payload；duplicate 回應只回既有案件資訊，不回傳 token。
 - 前端欄位：Phase 2 串接版移除 `#fb-contact`、停用 `#btn-quick-tester`、移除 `catTester` 與其事件監聽器；測試者報名另訂契約。
