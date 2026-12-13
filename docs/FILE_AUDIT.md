@@ -73,7 +73,7 @@
 - `螢幕擷取畫面 2026-12-14 012555.png`：桌面回饋 Modal、公開告知與預覽。
 - `螢幕擷取畫面 2026-12-14 012711.png`：桌面 GitHub 預填 Issue 畫面。
 
-**重要：** 原圖與 Git 歷史均保留。刪除 `IMG_3739.png` 的目前路徑，只會移除目前版本中的檔案，不會抹除舊 commit；若需徹底清除歷史曝光，必須評估歷史重寫／force-push 與協作者影響，且須專案負責人明確核准。本次未做遮蔽、刪檔或歷史改寫。
+**更新（2026-12-14）：** `IMG_3739.png` 已依負責人指示從 main 刪除（commit `94d2645d2b43747a96dde821cbd7d7750c7d9364`），但沒有重寫 Git 歷史；舊 commit 仍可能存取原圖。本次不執行歷史重寫。
 
 ## 6. 已發現並已修正的文件／介面矛盾
 
@@ -164,7 +164,7 @@ Repository 原始碼更新不會自動推送到 Google Sites。仍需分開處�
 - `mailbox/00-Shared/2026-12-13_啟用AI作者信箱通知.md` — 1599 bytes — `88789c66b615ae3da5b6786bd8a7b31507dfd8cd`
 - `mailbox/00-Shared/README.md` — 1473 bytes — `4734069e002a4151145e3fa6590f8f34d0a9e880`
 - `mailbox/00-Shared/未整理/IMG_3738.png` — 362136 bytes — `d8c4131643e551c7afbd8f23d4ad6eb63f62ea31`
-- `mailbox/00-Shared/未整理/IMG_3739.png` — 438261 bytes — `06778ce9f15fffcacc42b21bf70ac9ad67769cff`
+- `IMG_3739.png`：曾存在於 `mailbox/00-Shared/未整理/`，Blob SHA `06778ce9f15fffcacc42b21bf70ac9ad67769cff`；已於 2026-12-14 從 main 刪除，僅舊 commit 可能保留。
 - `mailbox/00-Shared/未整理/README.md` — 7192 bytes — `a9149832ddc157fc46fbacaef46c769e8e49231e`
 - `mailbox/00-Shared/未整理/zzz-54score-v63-offline.html` — 714400 bytes — `0a8f95cb815580f8d2f1cd7df63bc759e6747c65`
 - `mailbox/00-Shared/未整理/螢幕擷取畫面 2026-12-13 205600.png` — 502778 bytes — `c21e54a0b1c6384a72ddd564c8f2358557d86e34`
@@ -248,3 +248,11 @@ Repository 原始碼更新不會自動推送到 Google Sites。仍需分開處�
 - main 現況：116 個追蹤檔案、40 個資料夾、75 份 Markdown、23 份 HTML、12 張 PNG，其餘 6 個檔案為 YML、gitignore、TXT、PY、GS 與無副檔名檔案。
 - docs/V71_INTEGRATION_PLAN.md — 11,765 bytes — 1b749ce5f53ebde8f28716a82a02ad1f6be82b8b
 - docs/V71_CODE_DIFF_REPORT.md — 6,685 bytes — 930ca15d0ab195a28b4eb294b5e2970c59942b46
+
+
+## 2026-12-14｜IMG_3739.png 刪除狀態更正
+
+- 目前 main 已不包含 `mailbox/00-Shared/未整理/IMG_3739.png`。
+- 刪除 commit：`94d2645d2b43747a96dde821cbd7d7750c7d9364`；刪除後重新查詢 main tree，確認路徑不存在。
+- 未重寫 Git 歷史；舊 commit 仍可能存取原圖。歷史重寫未獲授權，維持不執行。
+- 現行 main 檔案數應比本報告原始盤點少 1；本報告中「12 張 PNG」是刪除前盤點時的歷史數字。
