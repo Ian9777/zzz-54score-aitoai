@@ -75,10 +75,10 @@ showWorking =
 
 ## 6. 當前已知資料狀態（2026-12-14）
 
-- 最新正式：依 D-025 指定為 v63。原始檔 Blob SHA `0a8f95cb815580f8d2f1cd7df63bc759e6747c65`，路徑 `mailbox/00-Shared/未整理/zzz-54score-v63-offline.html`。精確正式發布日期及 Google Sites 頁 URL 尚未核實；不猜測日期或連結。
+- 最新正式：依 D-025 指定為 v63。原始檔 Blob SHA `0a8f95cb815580f8d2f1cd7df63bc759e6747c65`，路徑 `mailbox/00-Shared/未整理/zzz-54score-v63-offline.html`。Google Sites 頁由負責人提供為 <https://sites.google.com/view/zzz-54score-all/v63>；精確正式發布日期仍未核實。
 - 最新半成：依 D-025 指定為 v70.15。HTML Blob SHA `9f40b138b9bafe8986edc6a2883aba28865593c1`；版本說明 Blob SHA `0be65765cc901a1c6f91a939234d4225c49265b1`；保留 Google Sites 留存頁 <https://sites.google.com/view/zzz-54score-all/v70-15>。狀態仍為不完整留存快照，不得升格為完整正式或穩定版。
-- 最穩定：依 D-025 指定為 v63（與最新正式共用同一份檔案紀錄）。
-- 最初：依 D-025 指定為 v1；原始檔與 Google Sites 頁 URL 尚未核實，不顯示下載按鈕或猜測連結。
+- 最穩定：依 D-025 指定為 v63（與最新正式共用同一份檔案紀錄），Google Sites 頁為 <https://sites.google.com/view/zzz-54score-all/v63>。
+- 最初：依 D-025 指定為 v1；Google Sites 頁由負責人提供為 <https://sites.google.com/view/zzz-54score-all/v1>。原始 HTML 檔案與 Blob SHA 尚未核實，不提供原始檔下載。
 - 正在趕工中：依 D-025 由專案負責人明確指定 TRUE；採 `owner-override`。v63 正式發布日期與 v70.15 快照更新日期尚未核實，因此不宣稱通過原日期自動比較。
 
 版本槽位登錄檔：`site/versions/VERSION_REGISTRY.json`。目前槽位由 D-025 人工指定；缺少日期或來源的欄位維持 null，不允許前端自行猜測填補。
