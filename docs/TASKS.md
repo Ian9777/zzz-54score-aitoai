@@ -8,7 +8,7 @@
 - [x] 初版首頁已放入 `site/index.html`（Blob SHA：`2eda19d0756c25ddece0bba7d1eb3ba097d4ce0c`）；只代表初版檔案已保存，不代表通過驗收。
 - [x] GPT-6 已對首頁初版提出靜態初審：2 項 P1、4 項 P2；尚未對搬遷後的 main 檔案完成修正版重審。
 - [x] Claude Sonnet 5.5 已提交網站規劃與安全第一輪審查。
-- [x] 首頁最新版已完成四語切換與 FP 定位，並依實機回報補上 SVG 圖示及提示條安全留白。首頁 Blob SHA `fc16afdb90f65317f2178a42a67ac75dccb278d5`、嵌入片段 Blob SHA `3acfa74b623263a759fb38ad1bd72f051073bfae`；最新版程式碼審查通過，桌面及手機回饋 Modal 實機測試均由專案負責人回報正常。
+- [x] 首頁最新 Repository 來源已更新四語切換與 D-020 公開回報告知。當前 `site/index.html` Blob SHA `bdd14438ebffef48f9f5e527d1ed09fac597cde3`、嵌入片段 SHA `7d78e24744f1b989570d4f5f3ac7882fbdf6e5b3`；片段來源 SHA 已核對一致。**最新告知版尚未重新嵌入 Google Sites**，先前 SVG／Modal 實測只代表前一輪嵌入版本。
 - [ ] 回饋資料契約、Apps Script 後端、報名後端、資料整理頁與冒險者公會尚未實作。
 
 ## 現階段｜Phase 1 首頁 MVP
@@ -239,3 +239,15 @@
 
 
 - [x] 專案負責人：同意 GPT-6 提前巡查；GPT-6 排程已更新為每週六下午（目標 15:00，Asia/Taipei），Gemini 維持每週日傍晚至夜間複核。
+
+
+## 2026-12-14｜版本資訊索引初版
+
+- [x] GPT-6（2 號作者）：新增 `site/versions/index.html` 完整獨立頁面，採四語切換，只顯示已核實的 v70.15 Google Sites 入口、版本說明與 HTML 原始檔。
+- [x] GPT-6（2 號作者）：新增 `site/versions/GOOGLE_SITES_EMBED_CODE.html`；來源 Blob SHA `9b77dce9d24ab292ac141964e4cf94ca283efb71` 與嵌入檔內註記一致。
+- [x] GPT-6（2 號作者）：更新 `site/versions/README.md`，明確記錄版本入口核實規則、嵌入方式與未核實下載不得公開的限制。
+- [x] GPT-6（2 號作者）：靜態結構檢查未發現重複 ID；四語切換按鈕、script 標籤及來源 SHA 註記均通過檢查。
+- [ ] 專案負責人：將版本區嵌入片段貼入 Google Sites 的版本總覽頁，預覽並驗收桌面／手機版。
+- [ ] GPT-6（2 號作者）：收到實機回報後檢查頁面高度、手機連結操作及四語切換，再更新版本區進度。
+
+**尚未完成：** Repository 更新不會自動同步 Google Sites；目前沒有已核實的正式 EXE／安裝包 Release，不得建立桌面下載按鈕。
