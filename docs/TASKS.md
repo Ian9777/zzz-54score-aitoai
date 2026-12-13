@@ -425,17 +425,19 @@
 - [ ] GPT-6：在同一主程式解決 v71 Box 寫入、重新開啟、JSON roundtrip、v70→v71 遷移與失敗回退；不以小型 0.4.x 實驗原型代替完整產品。
 - [ ] GPT-6：最後從同一 canonical source 產出網站／離線 HTML／BAT／EXE 來源，建立 manifest／SHA；R3 在補齊指定 HTML及 Windows 驗收前只維持診斷線。
 
-## 2026-12-14｜Ver-P 五卡版重新驗收與四語修正
+## 2026-12-14｜Ver-P 五卡版重新驗收與截圖紅線修正
 
 - [x] 專案負責人提供新版 Ver-P 桌面實機回報：免登入、五項側邊欄、1280×937 版面及五張版本卡定位通過。
 - [x] 記錄最新版本定位：v63 最新正式／最穩定、v70.15 最新半成、v1 最初、v71 開發中。
-- [x] GPT-6：定位四語殘留根因：renderRegistry() 把內部 evidence 寫入三張卡片並移除 data-i18n；v71 副標則由固定繁中資料動態覆寫。
-- [x] GPT-6：在可回退分支新增卡片 1／3／4 四語公開說明及 v71 四語副標；不再把內部 evidence 渲染到卡片。
-- [x] GPT-6：精簡前端與 VERSION_REGISTRY.json 的證據摘要，避免卡片／前端證據原文包含暫存路徑及 GPT-6 協作過程。
+- [x] GPT-6：定位四語殘留根因：動態 evidence 曾覆寫卡片內文並移除 data-i18n；v71 卡片含固定繁中副標。
+- [x] GPT-6：依專案負責人兩張截圖的紅叉／圈選標註，移除卡片 1／2／3／4 的說明段落；卡片 2 同時移除 Blob／日期 meta，保留版本名稱、狀態標籤與原有按鈕。
+- [x] GPT-6：依第二張截圖，v71 卡片只保留「正在趕工中」狀態文字；移除「開發中」徽章、「目前開發進度」標題、v71 副標與說明文字。
+- [x] GPT-6：動態卡片渲染不再把 internal evidence 寫入卡片，也不再以 registry 版本名稱覆蓋分類標題。
+- [x] GPT-6：精簡 VERSION_REGISTRY.json 的 evidence 摘要，避免暫存路徑及作者協作過程被誤用為公開卡片文案。
 - [x] GPT-6：重新產生 Ver-P embed；首行來源 SHA 與 site/versions/index.html 一致，embed 主體與 source 片段一致。
-- [x] GPT-6：完成分支整體差異與 inline registry／獨立 JSON 同步複核，已建立 Draft PR #4（https://github.com/SRVSZiwei/zzz-54score-aitoai/pull/4）供專案負責人檢視。
-- [ ] 專案負責人：核准並合併後，將新 embed 更新至 Google Sites Ver-P；Repository 更新本身不代表線上頁已更新。
-- [ ] 1-2：修正版上線後，複測繁中／简中／EN／日本語四語，以及卡片 1／3／4 內文和卡片 5 副標。
+- [x] GPT-6：完成 inline registry／獨立 JSON 同步、四語鍵存在性、JS 語法與五卡結構靜態檢查，並建立 Draft PR #4（https://github.com/SRVSZiwei/zzz-54score-aitoai/pull/4）。
+- [ ] 專案負責人：檢視 PR #4；核准並合併後，將新 embed 更新至 Google Sites Ver-P。Repository 更新本身不代表線上頁已更新。
+- [ ] 1-2：修正版上線後，複測四語卡片分類標題／狀態標籤、v70.15 版本名稱，以及 v71 唯一保留文字「正在趕工中」。
 - [ ] 1-2／專案負責人：補測手機真機／窄視窗排版，並實際點擊 v63、v70.15、v1 三顆卡片按鈕，核對目標頁與內容。
-- **狀態：** 桌面版五卡實機驗收有條件通過；四語缺陷已在工作分支修正，尚未部署及線上複測。手機與三顆卡片按鈕仍屬未測。
+- **狀態：** 截圖標註已在工作分支落實並完成靜態檢查；尚未合併、部署或線上複測。手機與三顆卡片按鈕仍屬未測。
 
