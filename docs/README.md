@@ -6,6 +6,7 @@
 - [開發路線圖](ROADMAP.md)
 - [近期任務清單](TASKS.md)
 - [網站現況盤點與進度判定](STATUS.md)
+- [首頁 MVP 驗收規格與執行清單](HOMEPAGE_MVP_ACCEPTANCE.md)
 
 ## 決策、流程與系統規格
 - [正式決策紀錄（D-001 起）](DECISIONS.md)
