@@ -123,7 +123,7 @@ ID 靜態掃描有一筆字串 \u0024{k} 被 regex 當成重複 ID；這是模�
 
 - main 共用來源的 `PREVIEW_AGENTS` 在第 3458 行將 `kafka` 標記為前瞻。
 - main 的固定 `SEARCH_CATEGORY_PRESETS` 中，8 個陣營 predicate（第 6789–6850 行）沒有統一加上 `!PREVIEW_AGENTS[k]`。計數由第 6888 行的 `ORDER_KEYS.filter(k => item.test(k, AGENTS[k])).length` 計算。這種寫法容易在新增相應陣營分類或調整成員清單時，把前瞻角色帶入分類結果。
-- Preview 1.4 分支（Blob `315ea81fdb879f2e08e592186004bbf26d6b3eed`）已有 `buildFactionSearchPresets()`，第 6703–6721 行分別在陣營集合、成員名稱及 predicate 三處排除 `PREVIEW_AGENTS)。這是目前已找到的可移植修正。
+- Preview 1.4 分支（Blob `315ea81fdb879f2e08e592186004bbf26d6b3eed`）已有 `buildFactionSearchPresets()`，第 6703–6721 行分別在陣營集合、成員名稱及 predicate 三處排除 `PREVIEW_AGENTS[k]`。這是目前已找到的可移植修正。
 - Preview 1.4 的獨立 recovery-test 副本把 `PREVIEW_AGENTS = {}`，只用來模擬正式實裝後解除前瞻標記；不得把這個測試副本當作正式資料，也不得因此提前恢復卡芙卡。
 - 可移植到 v71 的驗收條件：前瞻角色不出現在一般角色清單、未測定列表、來源分類列表、陣營集合、陣營成員名稱、陣營人數、T 度榜及其他統計；解除前瞻標記的測試副本才恢復正常。正式資料仍保留 Kafka 的前瞻旗標，直到正式實裝資訊有可核實依據。
 
