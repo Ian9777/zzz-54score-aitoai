@@ -267,4 +267,4 @@ Repository 原始碼更新不會自動推送到 Google Sites。仍需分開處�
 - 「正在趕工中」由站長明確指定 TRUE，前端採 `owner-override` 顯示 v71 整合與驗收中。v63 正式發布日期與 v70.15 快照更新時間未核實，因此不宣稱通過 D-024 日期比較。
 - D-025 與完整歷史說明見 `docs/DECISIONS.md`、`docs/VERSION_CENTER_SPEC.md` 及 `mailbox/02-GPT-6/2026-12-14_GPT-6_記憶備份_版本沿革與版本中心更正.md`。
 - 以上更正覆蓋本檔較早段落中「v63 不推薦／不穩定／不是正式版本」以及「因 v64–v70 品質不佳而放進未整理」等錯誤敘述；它們不得繼續作為現行判斷。
-- 最新 Ver-P source Blob SHA：`f0adfb6982e7d6053bd3fa85d0083b0edf123793`；Google Sites embed Blob SHA：`b7cc9e1a6425d2e2644ec868649f934d215cec51`。已通過 JavaScript 語法解析、五個槽位 ID、四語鍵、來源 SHA 註記與 embed 主體一致性檢查；未做本輪真實瀏覽器／Google Sites 實機驗收，未重新發布線上頁面。
+- 最新 Ver-P source Blob SHA：`70f0006ebed9ff546a570d60c35a3553f4480248`；Google Sites embed Blob SHA：`4a71ea9b7b3f56963cfbaa75889b89023953e1b8`。已通過 JavaScript 語法解析、五個槽位 ID、四語鍵、來源 SHA 註記與 embed 主體一致性檢查；未做本輪真實瀏覽器／Google Sites 實機驗收，未重新發布線上頁面。
