@@ -378,3 +378,16 @@
 - source：`site/versions/index.html` — `70f0006ebed9ff546a570d60c35a3553f4480248`。
 - embed：`site/versions/GOOGLE_SITES_EMBED_CODE.html` — `4a71ea9b7b3f56963cfbaa75889b89023953e1b8`。
 - embed 首行來源 SHA 與 source 一致；獨立登錄資料與 inline registry 相同。
+
+## 2026-12-14｜D-026 Google Sites 網址與網站驗收流程
+
+- [x] 專案負責人提供 FP、ver-p、v70.15、v63、v1 五個正式 Google Sites 網址。
+- [x] GPT-6：更新 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md`，補齊 v63／v1 網址並記錄五頁完整 URL map。
+- [x] GPT-6：新增 D-026，規定未來需要檢驗線上網站時先交接給 1-2（Gemini Hydrogen），並在目前對話告知專案負責人。
+- [x] GPT-6：更新 `VERSION_REGISTRY.json` 的 v63／v1 publicUrl。
+- [x] GPT-6：更新 Ver-P 四語介面，為最新正式 v63、最穩定 v63、最初 v1 加入 Google Sites 開啟連結。
+- [x] GPT-6：同步更新 source/embed，核對資料登錄與 inline registry 相同、source/embed 主體一致及來源 SHA。
+- [x] GPT-6：更新專案協作記憶、版本中心說明、網站稽核及本次記憶備份。
+- [ ] 專案負責人：將新版 Ver-P embed 完整貼回 Google Sites `ver-p` 並發布。
+- [ ] GPT-6：需要線上網站實機檢驗時，先寄交接信至 `mailbox/01-Gemini-Hydrogen/`，再告知專案負責人；尚未發出任何本次測試請求。
+- [ ] 1-2：收到具體交接後，依指定桌面／手機／訪客權限測試項目回傳結果與證據；未測項目需明列。
