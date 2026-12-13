@@ -97,6 +97,6 @@
 - 首頁的工具入口應採穩定導覽語意，例如「開啟評分工具」或「查看工具與版本」，並提醒玩家從 Google Sites 側邊欄的最新版入口選擇目前版本。
 - 版本區仍可建立整理後的版本索引／更新摘要，但必須與側邊欄既有網址一致；若兩者資訊有差異，以經專案負責人維護的 Google Sites 側邊欄現行入口為準，並修正版本索引，不要另造互相衝突的最新版標示。
 - 新版本發布時只需更新側邊欄所指向的版本頁／下載目標；首頁無須跟著改版本號。除非工具入口本身的穩定網址改變，否則首頁不應每次發版都修改。
-- 2026-12-13 20:56 側邊欄截圖顯示項目依序為 FP、v70.15、v70.8、v63、v1；另兩張對應頁面截圖已核實 v70.15 → https://sites.google.com/view/zzz-54score-all/v70-15，v70.8 → https://sites.google.com/view/zzz-54score-all/v70-8。v70.15 內部標籤顯示 v70.15；v70.8 頁對應來源檔 `51_s_8_a_box_v70_FIX8.html`，應辨識為 `v70 FIX8`。專案負責人已澄清截圖紅色註記並非 `v1.8`；先前的 `v1.8` 記錄是誤讀，已更正。v63、v1 仍待對應頁面核實。
+- 2026-12-13 20:56 側邊欄截圖顯示項目依序為 FP、v70.15、v70.8、v63、v1；另兩張對應頁面截圖已核實 v70.15 → https://sites.google.com/view/zzz-54score-all/v70-15，v70.8 → https://sites.google.com/view/zzz-54score-all/v70-8。v70.15 內部標籤顯示 v70.15；v70.8 側邊欄頁對應來源 HTML `51_s_8_a_box_v70_FIX8.html`（v70 FIX8）。該原始檔的程式內部更新旗標為 `v70-fix8`，四語系 badge 目前只顯示 v70。專案負責人已澄清截圖紅色註記指的是 v70 FIX8，不是 v1.8；先前的 v1.8 記錄是誤讀。v63、v1 仍待對應頁面核實。原始 HTML 目前僅在專案負責人的 ChatGPT 檔案庫，尚未歸檔進 GitHub；不得以其覆蓋 `shared/app/ZZZ54Score_v70_Source.html`。
 - 截圖上的 FP 頁面亦展示 HoYoLAB 文章 https://www.hoyolab.com/article/47730645 作為「在置頂下方評論」的意見回饋入口。它只代表現有人工回饋路徑，不等於正式收件 API 或案件管理後端；後續採用前須確認目前仍為指定管道。
 - 詳細截圖盤點與待補證據見 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md`。
