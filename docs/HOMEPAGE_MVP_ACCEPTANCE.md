@@ -2,9 +2,9 @@
 
 - 建立日期：2026-12-13
 - 目前目標檔：`site/index.html`
-- 目前驗收基準 Blob SHA：`aa1f0bed7c30c153430638d0b96d4d209588f092`（第三輪語言與文案修正；第二輪版本及第一輪版本見後續紀錄）
+- 目前驗收基準 Blob SHA：`d9206358e25043786865efde2feac52448af932`（第五輪：FP 首頁定位與四語切換；歷輪版本見後續紀錄）
 - 所屬階段：第 1 階段－首頁 MVP
-- 狀態：第四輪本機草稿清除確認已提交，並保留第三輪繁體中文文案修正；仍未完成真實瀏覽器互動與 Google Sites 桌面／手機 iframe 驗收。
+- 狀態：第五輪已完成四語切換、取消返回 FP 首頁連結，並更新嵌入片段；仍未完成真實瀏覽器互動與 Google Sites 桌面／手機 iframe 驗收。
 
 ## 1. 本階段交付目標
 
@@ -77,9 +77,9 @@
 
 正式公開 FP 首頁入口已由專案負責人確認：https://sites.google.com/view/zzz-54score-all/fp。它是 Google Sites 對外入口，不代表工具、資料頁或後端服務已存在。
 
-`SITE_CONFIG` 已集中管理 `fpUrl`、`toolsUrl`、`dataUrl`、`adminSiteUrl`、`manualFeedbackUrl` 與 `APPS_SCRIPT_URL`。目前只有 `fpUrl` 填入專案負責人確認的正式 FP 網址；其餘均刻意留空，未確認前不產生可點擊外連，也不代表 Apps Script 已部署。
+現行 `SITE_CONFIG` 管理 `toolsUrl`、`dataUrl`、`adminSiteUrl`、`manualFeedbackUrl` 與 `APPS_SCRIPT_URL`，均刻意留空。`fpUrl` 已移除，因為這份頁面本身就是正式 FP 首頁，不需要從首頁再連回首頁。正式 Google Sites 外層入口仍是專案負責人確認的 FP URL；工具、資料、管理站、人工回饋與 Apps Script 未確認前不產生可點擊外連，也不代表後端已部署。
 
-- [x] 記錄正式 Google Sites FP 首頁網址，並確認 `SITE_CONFIG.fpUrl` 與之相同。
+- [x] 記錄正式 Google Sites FP 首頁網址；首頁本身由該 FP 頁承載，無需在 `SITE_CONFIG` 再設定 `fpUrl` 或提供返回首頁連結。
 - [ ] 逐一核實工具、資料、管理站、人工回饋及 Apps Script 的獨立網址；未核實前對應設定維持空字串。
 - [x] 工具入口改為穩定的版本導覽引導：請由 Google Sites 側欄選擇 FP 下方最上方的版本入口。
 - [x] 首頁不硬編碼最新版本號或單版下載 URL，保留既有 Google Sites 側欄及舊版頁面路徑。
@@ -93,7 +93,8 @@
 ### A. 程式與功能檢查（作者執行）
 
 - [x] 無外部 CDN／外部字型執行期依賴；樣式以內嵌 CSS 提供。
-- [x] 首頁語系標記為 `zh-Hant-TW`；主要介面標籤採台灣繁體中文，英文只保留產品／品牌等專有名稱。
+- [x] 首頁提供繁體中文（zh-TW）、簡體中文（zh-CN）、英文（en）、日文（ja）四語切換；語言偏好嘗試保存在目前瀏覽器，儲存不可用時仍可在當次頁面切換。
+- [x] 四語切換涵蓋首頁主要文案、對話框、表單欄位／選項、提示訊息、草稿清單與輸出草稿文字；不代表 Google Sites 其他版本工具頁已同步完成多語系。
 - [ ] 首頁載入無未處理 JavaScript 錯誤。
 - [ ] 四類入口狀態與實際功能一致。
 - [ ] 回饋內容可產生、複製及下載；失敗時提示正確。
@@ -118,7 +119,7 @@
 - [ ] 提交完整的 `site/index.html` 與必要的本地 CSS／資產檔。
 - [ ] 記錄修改前後檔案與版本識別。
 - [ ] 作者提供測試環境、測試項目、結果及未驗證事項。
-- [x] GPT-6 完成第二輪靜態審查，基準為本文件目前 Blob SHA。
+- [x] GPT-6 完成第五輪靜態審查，基準為本文件目前 Blob SHA；四語字典及動態訊息 key 已逐一核對。
 - [ ] 1 號作者 Gemini Hydrogen 如可投入，對本輪 Blob 進行獨立複核；其先前 1-1／1-2 報告是針對第一輪 Blob，不可當成本輪審查完成。
 - [x] 3 號作者 Claude Sonnet 5.5 本輪獨立審查任務已解除：專案負責人回報其目前無法繼續參與；既有第一輪安全審查紀錄保留，不作為本輪阻塞依賴。
 - [ ] 專案負責人提供 Google Sites 桌面與手機實測結果。
@@ -186,7 +187,7 @@
 - 「報名測試者」次級操作改為「整理測試者報名」，避免在沒有正式收件流程時造成已完成報名的錯覺；表單仍只產生本機草稿。
 - 靜態檢查：JavaScript 語法可編譯；DOM ID 無重複；腳本引用 ID 全部存在；首頁語系標記正確；主要英文 UI 標籤已移除；不再出現誤導性的既有評論回饋文案。
 - 仍未完成真實瀏覽器操作、鍵盤／複製／下載／儲存失敗回歸，以及 Google Sites 桌面／手機 iframe 驗收。第三輪文案修正不代表首頁已正式驗收。
-- **多語系版本 badge 是另一項獨立工作**：v70.8 對應的 v70 FIX8 原始檔四語系（zh-TW／zh-CN／en／ja）badge 仍待處理。必須先取得 SHA-256 相符的原始位元組並確認修改／重新發布授權；不得以不同 SHA 的重建檔或 `shared/app/ZZZ54Score_v70_Source.html` 代替。
+- **v70.8／v70 FIX8 badge 修正已取消**：專案負責人表示該版本將於日後刪除，因此本輪不再修正其四語系 badge，也不再要求為 badge 修改去取得原始檔。刪除尚未執行，待專案負責人日後操作 Google Sites 版本頁面；本輪不刪除任何舊頁或來源檔。
 
 
 ## 12. 第四輪本機草稿清除確認（2026-12-13）
@@ -201,7 +202,25 @@
 
 ## 13. Google Sites 嵌入片段已備妥（尚未部署）
 
-- 已新增 `site/GOOGLE_SITES_EMBED_CODE.html`，由目前正式首頁 `site/index.html`（Blob SHA `aa1f0bed7c30c153430638d0b96d4d209588f092`）擷取必要的 `<style>`、頁面標記與 `<script>`，不含完整文件外殼。
-- 已新增 `site/GOOGLE_SITES_EMBED_GUIDE.md`，提供 Google Sites「插入 → 嵌入 → 嵌入程式碼」操作步驟。
+- 已新增並於第五輪重新產生 `site/GOOGLE_SITES_EMBED_CODE.html`，來源為目前正式首頁 `site/index.html`（Blob SHA `d9206358e25043786865efde2feac52448af932`），嵌入片段 Blob SHA `d09f8cfba83a3fa7d81d8c3a21b76c7f4eb382c3`；包含必要的 `<style>`、頁面標記與 `<script>`，不含完整文件外殼。
+- `site/GOOGLE_SITES_EMBED_GUIDE.md` 已更新，Blob SHA `1d488f54801fcb08e0d1f6db7a30c0b62b9db611`，提供 Google Sites「插入 → 嵌入 → 嵌入程式碼」操作步驟，並說明本頁就是 FP、四語切換及儲存限制。
 - 嵌入片段是由正式來源產生的交付副本，不可獨立編輯；未來首頁有變更時必須重新產生。
 - Google Sites 實際插入、預覽、iframe 高度、手機版排版、彈窗與 localStorage 均尚未測試；目前沒有宣稱已部署或已發布。
+
+
+## 14. 第五輪：FP 首頁定位與四語切換（2026-12-13）
+
+- 第五輪修正前完整備份：`mailbox/02-GPT-6/2026-12-13_首頁第五輪多語切換與FP定位修正前備份.html`，來源為第四輪 Blob SHA `aa1f0bed7c30c153430638d0b96d4d209588f092`。
+- 最後補齊無障礙標籤前的版本另備份於 `mailbox/02-GPT-6/2026-12-13_首頁多語切換補齊前備份.html`，其來源 Blob SHA 為 `a6f0be189c60938ed29723f989c0496a78c1b4b4`。
+- 目前首頁 Blob SHA：`d9206358e25043786865efde2feac52448af932`。
+- 頁面即正式 Google Sites FP 首頁，不提供返回 FP／首頁連結；頂端品牌標誌改為非連結識別。
+- 語言選單提供 zh-TW、zh-CN、en、ja 四種語言；翻譯涵蓋首頁內容、表單、對話框、動態提示、草稿管理及輸出草稿。語言偏好使用 localStorage 盡力保存；若 iframe／瀏覽器封鎖儲存，當次仍可切換，重新載入後可能回到預設繁體中文。
+- 首頁不再將 `fpUrl` 放入 `SITE_CONFIG`；正式 FP URL 是 Google Sites 外層承載頁，不需要同頁返回連結。
+- 靜態檢查：JavaScript 語法通過；四語系 80 個靜態翻譯 key 與所有動態 `t.key` 均有對應值；DOM ID 唯一、腳本引用 ID 完整；品牌不是連結，沒有返回首頁入口；四語選單與草稿清除二次確認均存在。
+- 仍未完成真實瀏覽器切換／持久化測試與 Google Sites 桌面、手機 iframe 驗收；不宣稱已部署或已發布。
+- `site/GOOGLE_SITES_EMBED_CODE.html` 已重新產生，來源為上述首頁 Blob；目前嵌入片段與操作說明已同步更新。
+
+## 15. v70.8／v70 FIX8 後續處理決定
+
+- 專案負責人表示將於日後刪除 v70.8／v70 FIX8 對應頁面，因此取消修正該頁四語系 badge 的工作。
+- 本輪沒有刪除 Google Sites 頁面、GitHub 來源檔或歷史紀錄；日後刪除待專案負責人自行操作與確認。
