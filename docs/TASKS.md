@@ -357,3 +357,18 @@
 
 
 - [x] GPT-6：Ver-P 最終修正後 SHA 更新：source 942119e68e1d183794848193e9d4143540edda18；embed 682025c932ee1d76da6a0d4b8cb76862c824e10c。已通過 inline JavaScript 語法解析及 source/embed 主體一致性複核。
+
+## 2026-12-14｜D-025 版本中心更正與下一步
+
+- [x] GPT-6：新增 `mailbox/02-GPT-6/2026-12-14_GPT-6_記憶備份_版本沿革與版本中心更正.md`，備份本輪版本沿革、v63 暫存原因、五槽位指定及證據界線。
+- [x] GPT-6：新增 D-025，確認最新正式 v63、最新半成 v70.15、最穩定且完整 v63、最初 v1、正在趕工中 TRUE。
+- [x] GPT-6：更正 v63 放在「未整理」的原因：負責人當時不確定應放哪個資料夾，先暫放並提供 GPT-6 檢視。撤回「因 v64–v70 品質不佳所以放入」等錯誤推論。
+- [x] GPT-6：保留 v63 原始檔原路徑與 Blob SHA，不擅自搬移。
+- [x] GPT-6：保留 v70.15 不完整留存狀態，同時依負責人指定列為最新半成；不再把「不完整」錯誤等同「不能列最新半成」。
+- [x] GPT-6：以 `owner-override` 更新「正在趕工中」邏輯，顯示 v71 整合與驗收中；不偽裝日期比較已通過。
+- [x] GPT-6：更新 `VERSION_REGISTRY.json`、Ver-P 四語 source／embed、版本中心規格、決策、README、稽核、STATUS。
+- [x] GPT-6：通過 inline JavaScript 語法解析、五槽位 DOM ID、四語文案鍵、來源 SHA 註記與 source/embed 主體一致性檢查。
+- [ ] 專案負責人：將新版 `site/versions/GOOGLE_SITES_EMBED_CODE.html` 完整貼回 Google Sites `ver-p` 並發布。
+- [ ] GPT-6／專案負責人：發布後以桌面及手機檢查五槽位、四語切換、v70.15 留存頁連結與 v71 工作卡。
+- [ ] 後續補證：確認 v63、v1 的 Google Sites 頁面網址與原始檔來源；在有證據前不新增猜測 URL／下載。
+- [ ] 後續評估：如要將 v63 從暫存區移至正式歸檔位置，先核對依賴並另行記錄，不在本輪擅自搬動。
