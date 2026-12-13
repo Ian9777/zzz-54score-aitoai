@@ -5,3 +5,10 @@
 編譯後的 EXE 或封裝檔優先透過 GitHub Releases 作為附件發佈，並在這裡維護版本索引；不要把 build／dist 產物或玩家本機資料混入原始碼目錄。
 
 目前此資料夾只有管理說明，沒有已驗證的 EXE 發行檔。
+
+
+## 目前發布狀態
+
+- 目前沒有已核實的正式 EXE／安裝包 Release。
+- Python 3.15.3 Preview 診斷 Builder 不是玩家下載項目，也不能當作 EXE 成品。
+- 任何將來的桌面發布都必須附帶對應核心 HTML、工具鏈版本、建置 manifest、SHA-256、Windows 版本／WebView2 實測紀錄、存檔遷移結果及回退方式。
