@@ -345,7 +345,7 @@ Apps Script 官方文件指出，網頁應用程式可選擇以部署者或存�
 - Phase 2 串接版從提交表單移除 `#fb-contact`，並從 request payload、表單狀態及後端 schema 移除 contact；不得先收集再默默丟棄。
 - 隱藏／停用 `#btn-quick-tester`，移除其事件監聽器，並從一般回饋分類中移除 `catTester`；測試者報名未另立資料契約前，只能顯示四語一致的「尚未開放」提示，不可把第 7 個分類送進 feedback.submit。
 - 新提交時由前端產生 requestId 與 lookupToken；同一筆提交若遇到網路錯誤／SERVICE_UNAVAILABLE，保留原始 payload 並提供「重試」，不可重新產生 ID 或 token。
-- 後端回傳 ok:true 後才顯示正式案件編號及查詢憑證；成功後提供使用者主動下載／複製查詢憑證備份（包含 caseId 與 lookupToken），不要自動寫入 localStorage。
+- 後端回傳 ok:true 後才顯示正式案件編號及查詢憑證；成功後提供「下載 .txt 憑證備份」（包含 caseId 與 lookupToken）及複製功能，並在尚未保存就準備關閉時提示；不要自動寫入 localStorage。
 - 在使用者尚未保存查詢憑證且準備關閉成功回執畫面時，顯示離開確認；說明憑證無法自動找回。
 - 不可在 API URL、GitHub 公開 Repository 或瀏覽器 log 中放入私人資料與秘密。
 
@@ -471,7 +471,7 @@ Apps Script 傳輸層的 HTTP 狀態碼與跨網域行為需由 PoC 驗證；本
 | P1：錯誤碼對應 | 未知欄位／型別／格式錯誤 → VALIDATION_ERROR；LockService 逾時／暫時服務故障 → SERVICE_UNAVAILABLE；不同 payload 重用 requestId → IDEMPOTENCY_CONFLICT |
 | P1：256-bit token 產生方式 | 改由前端 Web Crypto getRandomValues 產生 32 bytes；不可使用 Math.random 或 UUID 降級；無 API 時 fail-closed |
 | P2：查詢訊息歷史 | 先維持最小回應；若 MVP 實際需要，再增加投稿者可見、去識別化的歷史訊息摘要 |
-| P2：憑證保存 UX | 成功後提供使用者主動下載／複製查詢憑證備份；未保存就關閉時提示。明文不自動寫入 localStorage |
+| P2：憑證保存 UX | 成功後提供下載 .txt／複製查詢憑證備份；未保存就關閉時提示。明文不自動寫入 localStorage |
 
 ### 剩餘限制與 PoC 阻擋項目
 
