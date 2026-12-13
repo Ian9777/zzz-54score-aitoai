@@ -8,7 +8,7 @@
 - [x] 初版首頁已放入 `site/index.html`（Blob SHA：`2eda19d0756c25ddece0bba7d1eb3ba097d4ce0c`）；只代表初版檔案已保存，不代表通過驗收。
 - [x] GPT-6 已對首頁初版提出靜態初審：2 項 P1、4 項 P2；尚未對搬遷後的 main 檔案完成修正版重審。
 - [x] Claude Sonnet 5.5 已提交網站規劃與安全第一輪審查。
-- [x] 首頁第四輪修正版已提交：`site/index.html` Blob SHA `aa1f0bed7c30c153430638d0b96d4d209588f092`；包含第三輪繁體中文修正及第四輪本機草稿清除確認。Google Sites 實際嵌入與手機／桌面驗證仍未完成。
+- [x] 首頁第四輪修正版已提交：`site/index.html` Blob SHA `d9206358e25043786865efde2feac52448af932`；包含四語切換、FP 首頁定位（無返回首頁連結）及本機草稿清除確認。Google Sites 實際嵌入與手機／桌面驗證仍未完成。
 - [ ] 回饋資料契約、Apps Script 後端、報名後端、資料整理頁與冒險者公會尚未實作。
 
 ## 現階段｜Phase 1 首頁 MVP
@@ -22,8 +22,8 @@
 - [ ] GPT-6（2 號作者）：仍須實際瀏覽器執行與回歸測試；靜態編譯不等於互動驗收。
 - [x] 3 號作者 Claude Sonnet 5.5：專案負責人回報其目前無法繼續本輪工作，已解除本輪獨立程式審查任務；既有第一輪安全審查保留，不再列為本輪阻塞依賴。
 - [ ] 專案負責人：在 Google Sites 預覽／發布環境檢查 iframe 高度、桌面與手機版；不需要自行撰寫 HTML。
-- [x] 專案負責人提供正式公開 FP 首頁網址：https://sites.google.com/view/zzz-54score-all/fp，已登錄為 D-012，且與首頁 SITE_CONFIG.fpUrl 一致。
-- [x] GPT-6（2 號作者）：建立 `SITE_CONFIG` 集中管理首頁 URL；已核實 FP URL，其餘工具／資料／管理站／人工回饋／Apps Script URL 維持空白，不產生未核實外連。
+- [x] 專案負責人提供正式公開 FP 首頁網址：https://sites.google.com/view/zzz-54score-all/fp，已登錄為 D-012；自第五輪起首頁本身就是該 FP 頁內容，不再設置 fpUrl 或返回首頁連結。
+- [x] GPT-6（2 號作者）：`SITE_CONFIG` 集中管理工具／資料／管理站／人工回饋／Apps Script URL；上述未核實項目維持空白。FP URL 不放入設定，因為首頁本身即為 FP。
 - [ ] 專案負責人：重新確認舊 HoYoLAB 文章是否仍為指定人工回饋管道；確認前 `manualFeedbackUrl` 保持空白。
 - [x] D-004 已決定：首頁以「開啟評分工具」為第一主入口，意見回饋作為醒目且緊鄰的第二主要入口；手機版工具先、回饋緊接其後。
 - [x] D-013 已決定：版本會持續更新，最新版與歷史版本入口以 Google Sites 側邊欄的現行導覽為準；首頁不硬編碼最新版本號。
@@ -31,8 +31,7 @@
 - [x] 已取得並檢視側邊欄截圖；當時可見 FP、v70.15、v70.8、v63、v1，已建立 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md` 保存畫面觀察與來源。
 - [x] 已取得 v70.15、v70.8 對應頁面截圖，確認網址分別為 `/v70-15`、`/v70-8`，並更新版本對照紀錄。
 - [x] 專案負責人已澄清 v70.8 紅色註記：它指向來源檔 `51_s_8_a_box_v70_FIX8.html`，應辨識為 `v70 FIX8`，不是 v1.8；已在 ChatGPT 檔案庫找到原始檔並檢查 `v70-fix8` 內部標記。
-- [ ] 將檔案庫中的 `51_s_8_a_box_v70_FIX8.html` 原始位元組安全歸檔到 `shared/releases/legacy/v70-fix8/`；目前 GitHub 只保留來源登錄 README，非 byte-identical 重建副本已移除。歸檔後必須驗證 SHA-256 等於 `26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a`，不得覆蓋 `shared/app/ZZZ54Score_v70_Source.html`。
-- [ ] v70 FIX8 四語系 badge（zh-TW／zh-CN／en／ja）：待取得 SHA-256 相符的原始位元組，並確認修改／重新發布授權後才進行；未達條件前不得修改不一致副本或覆蓋其他來源。
+- [ ] 專案負責人日後依其決定刪除 Google Sites 上的 v70.8／v70 FIX8 頁面；刪除尚未執行。本專案協作者不修正該版四語系 badge，也不再把 FIX8 原始檔歸檔列為 badge 修正的前置工作。
 - [ ] 補充 v63、v1 對應頁面截圖／網址；手機側邊欄另行實測。
 
 ## Phase 0／Phase 2｜架構與回饋契約
@@ -75,7 +74,7 @@
 - [x] GPT-6（2 號作者）：修正回饋入口與「測試者報名」文案，確保不暗示外部回饋管道已確認或已完成正式報名。
 - [x] GPT-6（2 號作者）：第三輪靜態檢查通過；首頁 Blob SHA：`3484838415cf742244ff4499dfe8dbb895c5cacc`。
 - [ ] GPT-6（2 號作者）：進行真實瀏覽器互動測試及 Google Sites 桌面／手機 iframe 驗收。
-- [ ] v70 FIX8 四語系 badge（zh-TW／zh-CN／en／ja）仍是獨立待辦；必須取得 SHA-256 相符原始位元組並確認修改／發布授權後，才可修改版本來源。
+- [x] v70 FIX8 四語系 badge 修正需求已依專案負責人最新決定取消；該版預計日後刪除，不在本輪修改版本來源。
 
 
 ## 首頁第四輪本機草稿安全操作（2026-12-13）
@@ -91,3 +90,15 @@
 - [x] GPT-6（2 號作者）：從首頁來源 Blob `aa1f0bed7c30c153430638d0b96d4d209588f092` 產生 `site/GOOGLE_SITES_EMBED_CODE.html`；包含內嵌 CSS、頁面 HTML 與 JavaScript，不含完整文件外殼。
 - [x] GPT-6（2 號作者）：新增 `site/GOOGLE_SITES_EMBED_GUIDE.md`，說明 Google Sites Embed Code 操作與驗收注意事項。
 - [ ] 專案負責人：在 Google Sites FP 編輯器插入嵌入片段，完成桌面與手機預覽；未通過前不要發布新版首頁。
+
+
+## 首頁第五輪：FP 定位與四語切換（2026-12-13）
+
+- [x] GPT-6（2 號作者）：首頁正式定位為 Google Sites FP 頁本身；移除品牌返回連結、頁尾返回首頁連結及不必要的 `fpUrl` 設定。
+- [x] GPT-6（2 號作者）：加入繁體中文、簡體中文、English、日本語四語切換，涵蓋主頁、表單、對話框、提示、草稿與草稿輸出；語言偏好盡力保存於瀏覽器。
+- [x] GPT-6（2 號作者）：第五輪首頁 Blob SHA：`d9206358e25043786865efde2feac52448af932`；修改前備份：`mailbox/02-GPT-6/2026-12-13_首頁第五輪多語切換與FP定位修正前備份.html`。
+- [x] GPT-6（2 號作者）：重新產生嵌入片段 Blob SHA `d09f8cfba83a3fa7d81d8c3a21b76c7f4eb382c3`，更新操作說明 Blob SHA `1d488f54801fcb08e0d1f6db7a30c0b62b9db611`。
+- [x] GPT-6（2 號作者）：靜態檢查四語字典 key 完整、JS 語法、DOM ID 唯一性及引用完整性、無返回首頁連結。
+- [ ] 專案負責人：實際測試四語切換、重新載入後語言記憶、Google Sites 桌面／手機 iframe 高度與裁切。
+- [ ] 專案負責人：日後按其決定刪除 Google Sites v70.8／v70 FIX8 舊頁；尚未執行，本輪不修正該版 badge。
+- [ ] 待視覺判讀：2026-12-13 22:01:24 至 22:02:23 新增五張截圖；已核對檔案名與 Blob SHA，但本輪未能讀取 PNG 像素，尚不替圖片內容分類。
