@@ -5,7 +5,7 @@
 - 盤點起始 Commit：`e8aceeb30ee217a65884d34169a695bfbe43c1`
 - 五階段進度表紀錄 Commit：`9521fcd463812cc6e27de30a3d43a3bdab6b2378`
 - 首頁最新版已通過獨立程式碼審查；專案負責人回報正式 FP 頁面的桌面及手機新版回饋 Modal 實機測試均無問題。手機版填寫、產生草稿、內部捲動與關閉已確認通過。
-- Phase 2 回饋資料契約已完成 Gemini v0.1 有條件複核，並提交 v0.1.1 修訂版（Blob SHA：271af6ca6cc473b26e59351e42c5c3e76c26ef99）；待專案負責人核准及虛構資料 PoC。尚未建立 Apps Script、Google Sheets 或正式收件後端。
+- Phase 2 回饋資料契約 v0.1.1（Blob SHA：271af6ca6cc473b26e59351e42c5c3e76c26ef99）已獲 Gemini Hydrogen 第二次複核通過，可作為 PoC 與待核准規格基準；§14 O-01～O-09、保存期限／隱私告知仍待專案負責人核准，虛構資料 PoC 尚未執行。尚未建立 Apps Script、Google Sheets 或正式收件後端。\n- 測試者報名已另立 D-018 與獨立規格：隨機抽選完整 Box 快照中的一名已測定角色，以抽中角色實際純面板分數對照版本畢業門檻；報名表、抽選與證明核驗尚未實作。
 - 本文件用途：核對網站目標、作者可追溯交付、現有程式與實際進度；3 號作者本輪暫停參與，既有審查紀錄仍保留。
 - 狀態原則：文件寫了 ≠ 功能已實作；程式存在 ≠ 已通過測試；歷史版本存在 ≠ 已對外發佈。
 
@@ -477,3 +477,21 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - Apps Script 身份與部署 PoC；fetch POST 與直接嵌入 Web App 路徑比較；桌面 Chrome／Edge、iOS Safari、Android Chrome、LINE 內建瀏覽器驗證。
 - 公式注入、Stored XSS、並行提交、同 requestId 重試、錯誤回應與配額失敗測試。
 - 本次僅完成文件複核及契約修訂，沒有部署服務、建立真實資料表或接收玩家資料。
+
+
+## 32. Gemini v0.1.1 複核通過與測試者資格規格（2026-12-13）
+
+### Phase 2 回饋契約複核
+- 專案負責人轉交 Gemini Hydrogen 對 v0.1.1（Blob SHA `271af6ca6cc473b26e59351e42c5c3e76c26ef99`）的第二次複核。
+- 結論為**通過，可作為 Phase 2 PoC 與待核准規格基準**。
+- P0 跨網域傳輸及 P1 lookupToken／冪等／首頁欄位切分／錯誤碼問題已在契約中具體處理。
+- 尚未消除的技術風險是 Apps Script Content Service 302 後的跨瀏覽器 JSON 可讀性，以及成功回執前頁面關閉／重整造成 lookupToken 遺失；均須依契約 PoC 與 UI 限制處理。
+- §14 O-01～O-09、保存期限與隱私告知尚未取得專案負責人逐項核准；本次記錄不代表已批准這些選項。
+- 尚未建立 Apps Script、Google Sheets、資料庫、正式管理站或真實玩家收件服務。
+
+### 測試者資格
+- 專案負責人確認採用隨機抽選已測定角色的資格方向；已新增 D-018 與 `docs/TESTER_REGISTRATION_SPEC.md`。
+- 起草時檢查 `shared/app/ZZZ54Score_v70_Source.html`（Blob SHA `1923bfe9ea6e1d892a9ec2630f064ed207fd97db`）：理論測定狀態由 `getTheoryMeasurementStatus()`／`THEORY_MEASURED_AGENT_IDS` 維護；Box 畢業顯示為 ≥85%。
+- Box 分享快照含玩家可調整的 pct，不能單獨作為實際資格分數證明；規格要求抽中後以實際局外面板經同版本單人評分器重新計算。
+- 現有 Box 快照不能獨立證明玩家完整持有清單；需建立完整性聲明與低負擔交叉核對方式，不能聲稱完全防舞弊。
+- 以上均是文件規格；目前沒有報名後端、Tester Store、伺服端抽選器或正式測試者招募入口。
