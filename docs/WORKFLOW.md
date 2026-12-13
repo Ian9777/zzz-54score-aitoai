@@ -44,3 +44,16 @@ GitHub Repository 是共用紀錄，不代表 Gemini、Claude 或 ChatGPT 會自
 - 不在公開 issue 或 commit 放入使用者個資、憑證或私人回饋內容。
 - 使用虛構資料測試表單與資料庫。
 - Google Sheets 保護範圍僅作防誤編輯措施，不可當成機密資料的存取控制；授權必須由後端執行。
+
+## 現行公開回報流程（D-020）
+
+- 首頁只產生預填的公開 GitHub Issue；玩家需登入 GitHub、自行檢查並按下提交。這不是匿名投稿；提交者帳號名稱／公開個人資料與 Issue 內容可能公開。
+- 管理者巡查公開 Issues，依 feedback/TRIAGE_POLICY.md 初步分級；只有經核准的去識別化摘要才人工歸檔至 feedback/inbox/。
+- Issue #3 是首頁流程測試，排除 Bug 統計與重大交接；Issue #1／#2 是 Repository 維護事項。
+- 首頁不得收集 UID、姓名、Email、聯絡方式、帳號憑證或玩家存檔；不得把私人資料放進公開 Issue／Repository。
+- 靜態前端不含 GitHub Token，不具自動寫入 feedback/inbox/ 的能力；「產生預填內容」不等於已送達或已歸檔。
+
+## 暫停中的回饋／招募架構
+
+FEEDBACK_SYSTEM.md、FEEDBACK_DATA_CONTRACT.md、測試者報名與公會工作台中的 Private／Public Store、Apps Script、Google Sheets、私人查詢憑證及代理授權設計均屬歷史或未核准草案。依 D-020 暫停採用；除非專案負責人另行核准，不建立後端、不收申請、不分享私人試算表、不開放代理存取。
+
