@@ -391,3 +391,17 @@
 - [ ] 專案負責人：將新版 Ver-P embed 完整貼回 Google Sites `ver-p` 並發布。
 - [ ] GPT-6：需要線上網站實機檢驗時，先寄交接信至 `mailbox/01-Gemini-Hydrogen/`，再告知專案負責人；尚未發出任何本次測試請求。
 - [ ] 1-2：收到具體交接後，依指定桌面／手機／訪客權限測試項目回傳結果與證據；未測項目需明列。
+
+## 2026-12-14｜Ver-P 已發布確認與 v71 下一個工程關卡（狀態校正）
+
+- [x] 專案負責人已在對話確認 Ver-P 早已完成發布；此前 TASKS／STATUS 中要求再次貼回 Ver-P embed 的舊項目視為過期，不再要求專案負責人重做。日後只有出現新的 Ver-P source/embed 變更時，才建立新的部署任務。
+- [x] GPT-6：重新讀取 main 共用來源 `shared/app/ZZZ54Score_v70_Source.html`，確認 105% clamp 位於模型及顯示路徑；`updateScore()` 在寫入 `lastComputedPct` 前已限制為 105%。
+- [x] GPT-6：核對 FIX8、Hotfix 3、邊際診斷線三份 Library HTML，三者均有 36 個 `Math.min(105,`，均未真正提供可供診斷使用的未封頂分數。
+- [x] GPT-6：核對 Preview 1.4 的 Kafka 排除修正：動態陣營集合、成員名稱與 predicate 都排除 `PREVIEW_AGENTS`；此修正在 Preview 1.4 分支，尚未同步至 main 共用來源。
+- [x] GPT-6：將本輪證據及未完成界線補入 `docs/V71_CODE_DIFF_REPORT.md`。
+- [ ] GPT-6：建立隔離 v71 整合副本與 source manifest，明確鎖定來源／版本／SHA；不得覆寫 FIX8 或直接整份覆蓋 main 共用 HTML。
+- [ ] GPT-6：將 Preview 1.4 的 Kafka 前瞻排除邏輯移植至隔離副本，測試一般前瞻狀態與「解除旗標」的獨立測試副本。
+- [ ] GPT-6：逐個盤點角色 variant 的 105% clamp，實作 rawPct／displayPct 分離及 104.9／105.0／105.1／110% 邊界測試。
+- [ ] GPT-6：複核 44 個 THEORY_MEASURED_AGENT_IDS 的理論基準依據、54 詞合法性與資料來源；來源狀態不得因理論公式已完成而自動升格。
+- [ ] GPT-6：完成以上核心回歸後，再決定 canonical source 並整合 Hotfix 3 UI／資料狀態與四態診斷；未完成前不建立正式 v71 下載或穩定發布。
+
