@@ -1,28 +1,65 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-14T03:55:00+08:00",
+  "updatedAt": "2026-12-14",
   "slots": {
-    "latestOfficial": null,
-    "latestSemi": {
-      "id": "v70x-preview-1.4",
-      "version": "ZZZ 54 Score v70.x Preview 1.4",
-      "stage": "semi",
-      "status": "testing",
-      "updatedAt": "2026-12-13T18:58:31+08:00",
-      "blobSha": "285a16a9182f860faa589036304a4e181828b1d5",
-      "notesBlobSha": "ad7d8a63b57d3eadd8ea62d40256445ba228411e",
-      "repositoryPath": "shared/releases/previews/v70x-early-1-4/ZZZ54Score_v70x_Preview1_4.html",
-      "notesPath": "shared/releases/previews/v70x-early-1-4/先行版說明.md",
+    "latestOfficial": {
+      "id": "v63",
+      "version": "ZZZ 54 Score v63",
+      "stage": "official",
+      "status": "released",
+      "releaseDate": null,
+      "updatedAt": null,
+      "blobSha": "0a8f95cb815580f8d2f1cd7df63bc759e6747c65",
+      "repositoryPath": "mailbox/00-Shared/未整理/zzz-54score-v63-offline.html",
       "publicUrl": null,
-      "visibility": "internal-testing",
-      "approvedByOwner": false,
-      "evidence": "Repository main 的 previews/ 中最新可追溯測試快照；版本說明明確指出尚未完成瀏覽器實測，不是正式版。"
+      "visibility": "source-only",
+      "approvedByOwner": true,
+      "evidence": "專案負責人於 2026-12-14 明確指定 v63 為最新正式版。可追溯 HTML 位於 mailbox/00-Shared/未整理/zzz-54score-v63-offline.html（Git Blob SHA 0a8f95cb815580f8d2f1cd7df63bc759e6747c65，714400 bytes）。該暫存位置是因負責人當時不確定應放置哪裡，先提供 GPT-6 檢視；不代表版本品質或狀態。精確正式發布日期及 Google Sites 對應頁 URL 尚未核實；不猜測日期或連結。"
     },
-    "mostStable": null,
-    "initial": null
+    "latestSemi": {
+      "id": "v70.15",
+      "version": "ZZZ 54 Score v70.15",
+      "stage": "semi",
+      "status": "incomplete",
+      "updatedAt": null,
+      "blobSha": "9f40b138b9bafe8986edc6a2883aba28865593c1",
+      "notesBlobSha": "0be65765cc901a1c6f91a939234d4225c49265b1",
+      "repositoryPath": "shared/releases/incomplete/v70.15/ZZZ54Score_v70.15.html",
+      "notesPath": "shared/releases/incomplete/v70.15/版本說明.md",
+      "publicUrl": "https://sites.google.com/view/zzz-54score-all/v70-15",
+      "visibility": "public-archive",
+      "approvedByOwner": true,
+      "evidence": "專案負責人於 2026-12-14 指定 v70.15 為最新半成。此快照仍依既有版本說明標示為不完整留存版；由 v70.x Preview 1.4 更名而來，更名不代表完整驗收。HTML Blob SHA 9f40b138b9bafe8986edc6a2883aba28865593c1；版本說明 Blob SHA 0be65765cc901a1c6f91a939234d4225c49265b1。Google Sites 留存頁已由歷史截圖／網址記錄確認。精確更新時間未核實。"
+    },
+    "mostStable": {
+      "id": "v63",
+      "version": "ZZZ 54 Score v63",
+      "stage": "official",
+      "status": "released",
+      "blobSha": "0a8f95cb815580f8d2f1cd7df63bc759e6747c65",
+      "repositoryPath": "mailbox/00-Shared/未整理/zzz-54score-v63-offline.html",
+      "publicUrl": null,
+      "approvedByOwner": true,
+      "evidence": "專案負責人於 2026-12-14 明確指定 v63 為最穩定且完整版本；此欄位可與最新正式指向同一版本。原始檔目前仍放在暫存路徑，是因當時不確定資料夾歸屬並先提供 GPT-6 檢視，不代表它未完成或品質不佳。Google Sites 對應頁 URL 尚未核實。"
+    },
+    "initial": {
+      "id": "v1",
+      "version": "ZZZ 54 Score v1",
+      "stage": "initial",
+      "status": "historical-reference",
+      "blobSha": null,
+      "repositoryPath": null,
+      "publicUrl": null,
+      "visibility": "reference-only",
+      "approvedByOwner": true,
+      "sourceVerified": false,
+      "evidence": "專案負責人於 2026-12-14 確認 v1 為版本中心的最初版本。此定位不等於專案在 v1 之前不存在內部草稿／開發紀錄。v1 原始檔、完整來源及 Google Sites 對應頁 URL 尚待核實，暫不提供下載或猜測連結。"
+    }
   },
   "derived": {
-    "showWorking": false,
-    "reason": "目前沒有已核實的最新正式版本，因此無法比較最新半成與正式發布日期；依保守規則隱藏。"
+    "showWorking": true,
+    "mode": "owner-override",
+    "workingVersion": "ZZZ 54 Score v71｜整合與驗收中",
+    "reason": "專案負責人於 2026-12-14 明確指定顯示。因 v63 正式發布日期與 v70.15 快照更新時間未核實，本欄採負責人覆寫，不宣稱已通過 D-024 的日期自動比較。"
   }
 }
