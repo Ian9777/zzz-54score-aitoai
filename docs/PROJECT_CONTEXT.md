@@ -201,4 +201,4 @@ GitHub 信箱是文件收發與留存位置，不會自動把訊息推送給其�
 - 正在趕工中：TRUE（站長覆寫，顯示 v71 整合與驗收中）。
 - v63 原始檔目前仍在 `mailbox/00-Shared/未整理/zzz-54score-v63-offline.html`，Blob SHA `0a8f95cb815580f8d2f1cd7df63bc759e6747c65`。當初放在該目錄是因負責人不確定歸檔位置，先交 GPT-6 檢視；不是版本品質或狀態標籤。
 - v63／v1 的 Google Sites URL 尚未核實；不可猜測。
-- Ver-P 最新 source/embed SHA：`f0adfb6982e7d6053bd3fa85d0083b0edf123793`／`b7cc9e1a6425d2e2644ec868649f934d215cec51`；尚未重新貼回 Google Sites。
+- Ver-P 最新 source/embed SHA：`70f0006ebed9ff546a570d60c35a3553f4480248`／`4a71ea9b7b3f56963cfbaa75889b89023953e1b8`；尚未重新貼回 Google Sites。
