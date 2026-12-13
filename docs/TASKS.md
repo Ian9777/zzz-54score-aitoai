@@ -290,7 +290,7 @@
 
 ## 2026-12-14｜全 Repository 稽核後的現行任務（以本節覆蓋過期快照）
 
-- [x] GPT-6：核對 `main` 完整遞迴樹，共 113 個追蹤檔案、40 個資料夾；確認 11 個分支、0 個開啟中的 Pull Request。
+- [x] GPT-6：核對 `main` 完整遞迴樹，共 114 個追蹤檔案、40 個資料夾；確認 11 個分支、0 個開啟中的 Pull Request。
 - [x] GPT-6：讀取主要專案／系統／網站／桌面／回饋／版本文件，並實際開啟 `mailbox/00-Shared/未整理/` 中全部 12 張 PNG；完整盤點範圍及未做逐行程式審查的界線見 `docs/FILE_AUDIT.md`。
 - [x] GPT-6：從 ChatGPT 檔案庫找回 `51_s_8_a_box_v70_FIX8.html`，核對 735,315 bytes、SHA-256 `26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a`。來源已驗真，但正本尚未 byte-exact 上傳 GitHub。
 - [x] GPT-6：更新 v71 checklist，將 FIX8 原始檔來源與 hash 核驗標為通過；v71 canonical source 與 manifest 仍未完成 M0。
