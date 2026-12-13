@@ -156,7 +156,8 @@
 
 - 把 v70.15 角色測定名單及 85% 門檻建立成版本鎖定的讀取介面；現階段以來源 HTML 的正式快照為準，不在 `shared/data/` 複製第二份未同步資料。
 - 建立 Box 分享連結解析器與遊戲角色清單截圖核對流程。
-- 純抽選核心 PoC 已建立於 `site/guild/poc/TESTER_DRAW_CORE.gs`（Blob SHA `e430727212b772c714da402b4d00b4942eeac74e`）；已通過本地 V8 模擬自測 192 個確定性案例與 3 個輸入驗證案例。\n- 尚須在真實 Apps Script V8 編輯器測試 `Utilities.getUuid()`／`computeDigest()`，並整合 `LockService`、同批次去重、持久化及不可重抽紀錄。
+- 純抽選核心 PoC 已建立於 `site/guild/poc/TESTER_DRAW_CORE.gs`（Blob SHA `e430727212b772c714da402b4d00b4942eeac74e`）；已通過本地 V8 模擬自測 192 個確定性案例與 3 個輸入驗證案例。
+- 尚須在真實 Apps Script V8 編輯器測試 `Utilities.getUuid()`／`computeDigest()`，並整合 `LockService`、同批次去重、持久化及不可重抽紀錄。
 - 將單人面板評分的純計算邏輯抽離或建立可驗證的同版本伺服端計分方式；抽離前不得只信任客戶端分數。
 - 建立 Tester Store、圖片限制存取、資料保存期限／刪除方式與隱私告知。
 - 初版證據核對目前仍需要一次簡單的人工一致性比對；這不是主觀考試或站長閱卷。若要完全自動核驗圖片，需另行評估可用性與隱私風險。
