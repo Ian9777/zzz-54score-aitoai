@@ -24,9 +24,11 @@
 │  ├─ app/                     # 共用評分工具 HTML 正式來源
 │  ├─ data/                    # 未來抽離的共用角色／計算資料；不可先複製出第二份
 │  └─ releases/
-│     ├─ stable/               # 穩定版本快照
+│     ├─ stable/               # 目前沒有已核准完整穩定版
+│     ├─ incomplete/            # 不完整留存快照（v70.15）
 │     ├─ previews/             # 先行版快照
-│     └─ diagnostics/          # 特定問題的診斷／恢復測試副本
+│     ├─ diagnostics/          # 特定問題的診斷／恢復測試副本
+│     └─ legacy/               # 舊來源與校驗資料（v70 FIX8）
 ├─ docs/                       # 規格、決策、任務與架構文件
 ├─ mailbox/                    # AI 作者協作信箱
 └─ archive/                    # 已留存但不再作為現行入口的項目
@@ -96,4 +98,4 @@
 
 ## 8. 歷史來源檔登錄區
 
-`shared/releases/legacy/` 用於保留不再作為目前共用來源、但仍需追溯的歷史來源檔。新增檔案必須保留原始檔名、來源、版本映射及 SHA-256；只有確認 byte-exact 後才可標記為正本。若目前只能取得文字抽取／重建副本，應明確標記為 review-only，不得當成可發布或建置的正本。v70 FIX8 目前只在 `shared/releases/legacy/v70-fix8/README.md` 留有來源登錄，原始 HTML 尚未 byte-exact 歸檔。
+`shared/releases/legacy/` 用於保留不再作為目前共用來源、但仍需追溯的歷史來源檔。新增檔案必須保留原始檔名、來源、版本映射及 SHA-256；只有確認 byte-exact 後才可標記為正本。若目前只能取得文字抽取／重建副本，應明確標記為 review-only，不得當成可發布或建置的正本。v70 FIX8 原始 HTML 已從專案負責人的 ChatGPT 檔案庫取回並實際核驗大小與 SHA-256；但目前尚未 byte-exact 歸檔到 GitHub。`shared/releases/legacy/v70-fix8/README.md` 登錄了可重現的校驗值。
