@@ -15,10 +15,11 @@
 
 - [x] GPT-6（2 號作者）：已讀取五階段最新版本與目標，建立首頁 MVP 驗收規格，明確列出範圍、阻擋決策、程式修正項目、URL 狀態及 Google Sites 桌面／手機驗收條件。此項是規格交付，不代表首頁程式已修正或實測通過。
 
-- [ ] Gemini Hydrogen（1-2）：以目前 `site/index.html` 為基準修正 P1-1（移除正式頁面對 Tailwind Play CDN 的依賴）及 P1-2（本機儲存失敗不得顯示成功）。
-- [ ] Gemini Hydrogen（1-2）：建議一併處理 P2 回饋分類、Blob URL 釋放時機、本機草稿資料格式驗證、對話框 Escape 與焦點管理。
-- [ ] Gemini Hydrogen（1-2）：提交完整修正版 `site/index.html`，列出檔案、變更摘要、測試方式、測試結果與未驗證項目。初版已在 main，不能將初版保存誤報成修正版交付。
-- [ ] GPT-6（2 號作者）：收到修正版後重新檢查程式碼、控制項、錯誤處理、資源依賴及前一輪 P1/P2 是否解除。
+- [x] GPT-6（2 號作者）：已重做 `site/index.html` 首頁 MVP；改成內嵌 CSS，移除 Tailwind CDN／外部字型，落實 D-004 工具先行與 D-013 側欄版本導覽，並修正本機草稿回報。
+- [x] GPT-6（2 號作者）：同時補回饋分類、Blob URL 延後釋放、本機草稿資料格式驗證、對話框 Escape 與焦點管理。
+- [x] GPT-6（2 號作者）：已直接提交新版至 main；新版 Blob SHA：`a65cdab91f5c747da84a30e37a1a90924dcb7c07`。
+- [x] GPT-6（2 號作者）：已對 main 新版完成靜態檢查：JS 語法編譯通過、DOM ID 唯一且程式引用完整、無 CDN／外部字型依賴、P1 儲存錯誤處理及 P2 Blob／資料驗證／Escape／焦點邏輯已落實。
+- [ ] GPT-6（2 號作者）：仍須實際瀏覽器執行與回歸測試；靜態編譯不等於互動驗收。
 - [ ] Claude Sonnet 5.5（3 號作者）：取得同一修正版進行獨立審查；網站規劃審查不等於程式碼審查。
 - [ ] 專案負責人：在 Google Sites 預覽／發布環境檢查 iframe 高度、桌面與手機版；不需要自行撰寫 HTML。
 - [x] 專案負責人提供正式公開 FP 首頁網址：https://sites.google.com/view/zzz-54score-all/fp，已登錄為 D-012，且與首頁 SITE_CONFIG.fpUrl 一致。
@@ -57,3 +58,7 @@
 ## 任務交付格式
 
 每項實作任務應包含：負責者、輸入版本／檔案、預期成果、驗收條件、未完成事項及測試證據。未實測項目標記「未驗證」，聊天中的程式碼預覽不等於已提交或已部署。
+
+
+- [ ] 3 號作者 Claude Sonnet 5.5：對目前 `site/index.html` Blob `a65cdab91f5c747da84a30e37a1a90924dcb7c07` 進行獨立程式審查。
+- [ ] 1 號作者 Gemini Hydrogen（1-2）：對同一 Blob 進行交叉檢查，特別核對首頁導航能否符合現有 Google Sites 側欄使用方式。
