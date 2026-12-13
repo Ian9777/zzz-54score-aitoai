@@ -32,7 +32,7 @@
 | 目標區塊 | Repository 現況 | 判定 |
 |---|---|---|
 | 首頁 | `site/index.html` SHA `bdd14438ebffef48f9f5e527d1ed09fac597cde3`；嵌入片段 SHA `7d78e24744f1b989570d4f5f3ac7882fbdf6e5b3` | **D-020 四語公開告知已更新至 Repository；最新碼待重新嵌入 Google Sites。上一輪 Modal 桌面／手機實測不自動代表這次公開告知已上線** |
-| 版本區 | `site/versions/index.html` SHA `70f0006ebed9ff546a570d60c35a3553f4480248`；嵌入片段 SHA `4a71ea9b7b3f56963cfbaa75889b89023953e1b8`；v70.15 已標示不完整留存版，GitHub 來源連結收合至進階區 | **Repository 已修正；Google Sites ver-p 仍待重新嵌入及確認，不再把 v70.15 列為完整穩定版** |
+| 版本區 | `site/versions/index.html` SHA `31bbf7f767eccd3beb89d34a505a7a3500ec6047`；嵌入片段 SHA `02798e9bbea959ec07e2509fb2f3b58097608b81`；v70.15 已標示不完整留存版，GitHub 來源連結收合至進階區 | **Repository 已修正；Google Sites ver-p 仍待重新嵌入及確認，不再把 v70.15 列為完整穩定版** |
 | 報名 | 首頁已移除測試者申請按鈕、分類選項及事件監聽器；D-018 規格與 PoC 保留 | **暫時關閉，不收件** |
 | 資料整理頁 | `site/pages/` 目前只有 README；共用資料仍部分嵌在大型評分 HTML，`shared/data/` 只有預留說明 | **尚未實作** |
 | 冒險者公會 | `site/guild/` 只有規劃說明；公開大廳、委託板、受邀工作台與登入／授權後端均未實作 | **目前是規格，不是網站** |
@@ -810,3 +810,18 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - [ ] 發布後抽查五個槽位的實際顯示、四語切換、v70.15 留存頁連結及「正在趕工中」卡片。
 - [ ] 後續找回 v63、v1 對應頁面 URL／原始來源時，再補足連結與日期；不得先猜。
 - 本輪只完成 GitHub main 的檔案與文件更新；**不代表 Google Sites 線上頁已更新，也不代表本輪已完成瀏覽器或手機實機驗收**。
+
+## 56. 2026-12-14｜D-026 Google Sites 網址對照與網站檢驗交接
+
+- 專案負責人直接提供五個 Google Sites 網址並指定為目前對照：
+  - FP：<https://sites.google.com/view/zzz-54score-all/fp>
+  - ver-p：<https://sites.google.com/view/zzz-54score-all/ver-p>
+  - v70.15：<https://sites.google.com/view/zzz-54score-all/v70-15>
+  - v63：<https://sites.google.com/view/zzz-54score-all/v63>
+  - v1：<https://sites.google.com/view/zzz-54score-all/v1>
+- 這些網址已登錄至 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md`、`docs/PROJECT_CONTEXT.md` 及相關版本資料；來源為專案負責人直接提供，不代表 GPT-6 本輪已實測各頁。
+- Ver-P 已為 v63 最新正式／最穩定槽位及 v1 最初槽位加入對應 Google Sites 開啟連結。v63 兩槽位共用同一 URL；v1 原始 HTML 與 Blob SHA 仍未核實。
+- Ver-P 最新 source SHA：`31bbf7f767eccd3beb89d34a505a7a3500ec6047`；embed SHA：`02798e9bbea959ec07e2509fb2f3b58097608b81`。embed 首行來源 SHA 與 source 一致；獨立登錄與 inline registry 一致。
+- 靜態驗證通過：JS 語法、五個槽位、四語切換、v63／v1／v70.15 三組連結設定、source/embed 主體一致。
+- **網站實機檢驗流程已由 D-026 改為先交給 1-2（Gemini Hydrogen）**：需要檢驗線上 Google Sites 時，先新增信件至 `mailbox/01-Gemini-Hydrogen/`，投遞後告知專案負責人並附信件連結。收到 1-2 的實際測試證據後，GPT-6 再複核與更新狀態。
+- 本次僅登錄網址、更新 Repository 前端與記憶文件；未執行線上頁面測試，也未向 1-2 發出測試信件。
