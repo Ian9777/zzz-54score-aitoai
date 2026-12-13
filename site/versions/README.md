@@ -26,3 +26,10 @@
 - 共用工具 HTML 快照統一放在 `shared/releases/`；本目錄不重複存放核心檔案。
 - 桌面版 EXE／安裝包發布資訊放在 `desktop/releases/`；沒有已核實附件時不得顯示下載按鈕。
 - Google Sites Repository 更新不會自動同步已發布頁面；必須由專案負責人重新嵌入及發布。
+
+## GitHub 來源連結呈現原則
+
+- 一般訪客首先只看到已核實的 Google Sites 版本頁入口。
+- GitHub 版本說明與 HTML 原始檔保留在「進階資訊（GitHub）」展開區內，供想追溯來源的使用者主動查看；一般使用不需要開啟 GitHub。
+- GitHub 連結採唯讀公開頁面，不要求訪客授權 Repository、不要求登入、不包含 Token，也不會因點擊而修改 Repository。
+- 此呈現方式可降低一般玩家誤入 GitHub 或不必要地暴露專案維護細節的機會；公開 Repository 本身仍然是公開資料，無法藉由收合按鈕變成私人資料。
