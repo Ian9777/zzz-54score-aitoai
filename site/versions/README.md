@@ -2,8 +2,8 @@
 
 此目錄提供 Google Sites 可嵌入的版本資訊索引頁，以及五類版本入口的登錄資料。
 
-- 完整獨立頁面來源：[`index.html`](index.html)（Blob SHA：`f0adfb6982e7d6053bd3fa85d0083b0edf123793`）
-- Google Sites 嵌入片段：[`GOOGLE_SITES_EMBED_CODE.html`](GOOGLE_SITES_EMBED_CODE.html)（Blob SHA：`b7cc9e1a6425d2e2644ec868649f934d215cec51`）
+- 完整獨立頁面來源：[`index.html`](index.html)（Blob SHA：`70f0006ebed9ff546a570d60c35a3553f4480248`）
+- Google Sites 嵌入片段：[`GOOGLE_SITES_EMBED_CODE.html`](GOOGLE_SITES_EMBED_CODE.html)（Blob SHA：`4a71ea9b7b3f56963cfbaa75889b89023953e1b8`）
 - 嵌入片段內的來源 SHA 註記必須與 `index.html` 一致；首頁或版本頁來源有修改時，需重新產生／同步嵌入片段。
 
 - 五類入口規格：[`docs/VERSION_CENTER_SPEC.md`](../../docs/VERSION_CENTER_SPEC.md)。
