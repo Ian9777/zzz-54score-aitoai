@@ -134,10 +134,13 @@
 - [ ] 四語切換與語言記憶、既有草稿管理、複製／下載實際操作、localStorage 失敗情境、鍵盤／焦點循環仍列為後續專項回歸；不得與本次 Modal 通過混為一談。
 
 
-## Phase 2｜資料契約 v0.1 交付與審查
+## Phase 2｜資料契約 v0.1.1 交付與審查
 
-- [x] GPT-6（2 號作者）：完成資料契約 v0.1 草案；Blob SHA：c832874c6aef2719ee7b0e0aae3176a7bc317e99。
-- [x] GPT-6（2 號作者）：更新回饋中心規格入口及 docs 文件索引。
-- [ ] Gemini Hydrogen（1 號作者）：審查前端欄位映射、API 介面與錯誤流程；審查任務已放入 mailbox/01-Gemini-Hydrogen/2026-12-13_GPT-6_Phase2回饋資料契約v0.1前端可串接性複核.md。
-- [ ] 專案負責人：核准／修訂資料收集、公開同意、查詢憑證、保存期限與部署方向。
-- [ ] GPT-6（2 號作者）：依審查結果完成修訂版與 Apps Script 技術 PoC 計畫；正式實作須另行核准。
+- [x] GPT-6（2 號作者）：完成 v0.1 原審查版；Blob SHA：c832874c6aef2719ee7b0e0aae3176a7bc317e99。
+- [x] Gemini Hydrogen（1 號作者）：完成 v0.1 前端可串接性複核，結論為有條件通過；審查摘要已歸檔於 mailbox/01-Gemini-Hydrogen/2026-12-13_回覆_Gemini_Phase2契約複核摘要.md。
+- [x] GPT-6（2 號作者）：完成 v0.1.1 修訂版；目前 Blob SHA：feb4d2a43a2d03a37610a2531b00a6b0f579d47c。
+- [x] GPT-6（2 號作者）：更新 FEEDBACK_SYSTEM 與 docs 文件索引，並將原審查意見轉為 v0.1.1 修改紀錄。
+- [ ] 專案負責人：核准／修訂資料收集、公開同意、查詢憑證遺失風險、保存期限與部署方向。
+- [ ] 以虛構資料執行 Apps Script fetch POST 與直接嵌入 Web App 比較 PoC；核對 CORS、302 redirect、授權提示及四種瀏覽器。
+- [ ] 以虛構資料測試 256-bit token、同 requestId 同 payload 重試、重複提交、LockService 逾時、公式注入與純文字輸出。
+- [ ] GPT-6（2 號作者）：PoC 通過且專案負責人核准後，才建立正式 Apps Script／資料表及串接首頁。
