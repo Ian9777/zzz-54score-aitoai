@@ -23,6 +23,8 @@
 管理者依 [公開回報操作手冊](OPERATIONS.md) 檢查公開安全、分類、重複案件、核查結果及回覆方式。GitHub Issues 是公開收件匣；只將**已核實且經站長確認適合公開**的去識別化摘要放入 [inbox](inbox/)。
 
 - 分類與標籤對照、回覆範本及開／關 Issue 原則：見 `OPERATIONS.md`。
+- Severity／Priority 分級與證據信心：見 `TRIAGE_POLICY.md`。
+- 每週巡查游標與結果：見 `REVIEW_LOG.md`。
 - 歸檔格式：複製 [inbox/TEMPLATE.md](inbox/TEMPLATE.md)，填入核准公開的摘要。
 - 不應將原始 Issue 全文直接複製到歸檔檔案。
 - Issue #3 是首頁流程測試紀錄，不是玩家問題，不列入正式回報摘要。
