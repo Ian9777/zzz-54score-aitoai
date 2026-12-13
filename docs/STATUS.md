@@ -825,3 +825,14 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 靜態驗證通過：JS 語法、五個槽位、四語切換、v63／v1／v70.15 三組連結設定、source/embed 主體一致。
 - **網站實機檢驗流程已由 D-026 改為先交給 1-2（Gemini Hydrogen）**：需要檢驗線上 Google Sites 時，先新增信件至 `mailbox/01-Gemini-Hydrogen/`，投遞後告知專案負責人並附信件連結。收到 1-2 的實際測試證據後，GPT-6 再複核與更新狀態。
 - 本次僅登錄網址、更新 Repository 前端與記憶文件；未執行線上頁面測試，也未向 1-2 發出測試信件。
+
+## 57. 2026-12-14｜v71 下一關卡校正：105% clamp 與 Kafka 前瞻排除
+
+- Ver-P：專案負責人已在對話確認早已發布。先前任務清單內要求再次貼回 Ver-P embed 的項目屬舊待辦，不再要求負責人重做；如未來 source/embed 有新變更，再建立新的部署任務。
+- v71 工程阻擋 1（分數）：重新讀取 main 的 `shared/app/ZZZ54Score_v70_Source.html`（Blob `1923bfe9ea6e1d892a9ec2630f064ed207fd97db`），確認 `updateScore()` 在把結果寫入 `lastComputedPct` 前已執行 105% clamp；FIX8、Hotfix 3、邊際診斷線與 Preview 1.4 亦都無真正未封頂的模型輸出。因此必須在各角色 score variant 的模型層分離 `rawPct` 與 `displayPct`，只改畫面更新流程不足以修復診斷。
+- v71 工程阻擋 2（前瞻）：Preview 1.4 分支（Blob `315ea81fdb879f2e08e592186004bbf26d6b3eed`）已實作動態陣營預設，並在陣營集合、成員標籤和 count predicate 排除 `PREVIEW_AGENTS`；main 共用來源的固定陣營 predicate 沒有完整一致的前瞻 guard。這段可作為移植依據，但不能把解除 Kafka preview flag 的 recovery-test 副本當正式資料。
+- THEORY 狀態：main 有 44 個理論測定 ID；來源登錄物件目前為空，未知來源預設 `unverified`。未逐項核實前，不把 44 個 ID 當成已完成本輪獨立審核。
+- 已完成：main 原始碼讀取、105% clamp 定位、Preview 1.4 Kafka 陣營排除實作定位、三份 Library HTML 的 bytes／SHA 與 clamp 次數核對。
+- 未完成：未修改產品 HTML、未建立整合分支、未合併任何候選、未完成全部角色公式與 54 詞合法性驗證、未做瀏覽器／Windows 實測、未發布 v71。
+- **下一個交付：** 建立隔離 v71 整合副本及 source manifest；先移植並測試 Kafka 前瞻排除，再於所有 score variant 實作 rawPct／displayPct 分離與邊界回歸。FIX8 維持唯讀。
+
