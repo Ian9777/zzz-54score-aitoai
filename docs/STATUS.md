@@ -5,7 +5,7 @@
 - 盤點起始 Commit：`e8aceeb30ee217a65884d34169a695bfbe43c1`
 - 五階段進度表紀錄 Commit：`9521fcd463812cc6e27de30a3d43a3bdab6b2378`
 - 首頁最新版已通過獨立程式碼審查；專案負責人回報正式 FP 頁面的桌面及手機新版回饋 Modal 實機測試均無問題。手機版填寫、產生草稿、內部捲動與關閉已確認通過。
-- Phase 2 已建立回饋資料契約 v0.1 草案（待 1 號作者複核及專案負責人核准）；尚未建立 Apps Script、Google Sheets 或正式收件後端。
+- Phase 2 回饋資料契約已完成 Gemini v0.1 有條件複核，並提交 v0.1.1 修訂版（Blob SHA：feb4d2a43a2d03a37610a2531b00a6b0f579d47c）；待專案負責人核准及虛構資料 PoC。尚未建立 Apps Script、Google Sheets 或正式收件後端。
 - 本文件用途：核對網站目標、作者可追溯交付、現有程式與實際進度；3 號作者本輪暫停參與，既有審查紀錄仍保留。
 - 狀態原則：文件寫了 ≠ 功能已實作；程式存在 ≠ 已通過測試；歷史版本存在 ≠ 已對外發佈。
 
@@ -447,3 +447,33 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - Apps Script 配額可能變動，超限可能使執行失敗；契約要求全域上限、錯誤降級及監控，不將目前配額數字視為永久保證。參考：https://developers.google.com/apps-script/guides/services/quotas。
 - 尚未建立任何 Apps Script 部署、Google Spreadsheet 資料庫、公開管理頁或真實玩家資料收件流程；本次只完成規格草案與審查交接。
 - Phase 2 的既有進度估值不因規格草案自動上調；待 1 號作者複核、專案負責人核准和技術 PoC 後再評估。
+
+
+## 31. Gemini 前端複核與回饋資料契約 v0.1.1 修訂（2026-12-13）
+
+### 1 號作者複核結果
+
+- 審查者：Gemini Hydrogen（1 號作者，由專案負責人代投）。
+- 審查對象：回饋資料契約 v0.1，Blob SHA `c832874c6aef2719ee7b0e0aae3176a7bc317e99`。
+- 結論：有條件通過。欄位映射、Private／Public Store 分檔、無代理的站長單人 MVP 邊界及安全防護可對接現有首頁。
+- P0：補足 Apps Script fetch POST 的 Content-Type、CORS 預檢、doPost Body 解析及 Google Sites sandbox iframe 302 redirect PoC。
+- P1：處理 duplicate idempotency 與 token hash 矛盾；明確停用測試者報名入口及移除聯絡方式欄位；補齊未知欄位、LockService 失敗的錯誤碼；指定 256-bit 可信亂數來源。
+- P2：建議增加查詢憑證下載／複製備份與關閉提示；補充訊息歷史可視性可延後。
+- 審查摘要歸檔：`mailbox/01-Gemini-Hydrogen/2026-12-13_回覆_Gemini_Phase2契約複核摘要.md`。
+
+### 2 號作者修訂結果
+
+- 修訂文件：`docs/FEEDBACK_DATA_CONTRACT.md`，v0.1.1 Blob SHA `feb4d2a43a2d03a37610a2531b00a6b0f579d47c`。
+- 跨網域 POST：指定 `text/plain;charset=utf-8` 傳 JSON 字串，後端由 `e.postData.contents` 解析；不依賴自訂 OPTIONS handler；要求跟隨 Content Service redirect，並以 PoC 驗證最後 JSON 是否可被頁面讀取。
+- 冪等與查詢憑證：前端以 Web Crypto 產生 32-byte（256-bit）lookupToken，後端只存 hash；同一 requestId 重試沿用同一 token／payload；duplicate 回應只回既有案件資訊，不回傳 token。
+- 前端欄位：Phase 2 串接版移除 `#fb-contact`、停用 `#btn-quick-tester`、移除 `catTester` 與其事件監聽器；測試者報名另訂契約。
+- 錯誤碼：未知欄位／型別／格式錯誤回 `VALIDATION_ERROR`；LockService 逾時／暫時服務錯誤回 `SERVICE_UNAVAILABLE`；相同 requestId 但 payload 不同回 `IDEMPOTENCY_CONFLICT`。
+- 憑證 UX：成功後提供使用者主動下載／複製憑證備份與未保存關閉提示；不自動寫入 localStorage。
+- 已更新 FEEDBACK_SYSTEM、docs README、TASKS 與 ROADMAP 指向 v0.1.1。
+
+### 尚待完成
+
+- 專案負責人核准不收聯絡方式／附件、公開摘要自願同意、查詢憑證遺失限制、保存期限、備份與刪除政策。
+- Apps Script 身份與部署 PoC；fetch POST 與直接嵌入 Web App 路徑比較；桌面 Chrome／Edge、iOS Safari、Android Chrome、LINE 內建瀏覽器驗證。
+- 公式注入、Stored XSS、並行提交、同 requestId 重試、錯誤回應與配額失敗測試。
+- 本次僅完成文件複核及契約修訂，沒有部署服務、建立真實資料表或接收玩家資料。
