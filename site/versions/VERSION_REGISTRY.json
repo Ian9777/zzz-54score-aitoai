@@ -11,10 +11,10 @@
       "updatedAt": null,
       "blobSha": "0a8f95cb815580f8d2f1cd7df63bc759e6747c65",
       "repositoryPath": "mailbox/00-Shared/未整理/zzz-54score-v63-offline.html",
-      "publicUrl": null,
-      "visibility": "source-only",
+      "publicUrl": "https://sites.google.com/view/zzz-54score-all/v63",
+      "visibility": "public-page",
       "approvedByOwner": true,
-      "evidence": "專案負責人於 2026-12-14 明確指定 v63 為最新正式版。可追溯 HTML 位於 mailbox/00-Shared/未整理/zzz-54score-v63-offline.html（Git Blob SHA 0a8f95cb815580f8d2f1cd7df63bc759e6747c65，714400 bytes）。該暫存位置是因負責人當時不確定應放置哪裡，先提供 GPT-6 檢視；不代表版本品質或狀態。精確正式發布日期及 Google Sites 對應頁 URL 尚未核實；不猜測日期或連結。"
+      "evidence": "專案負責人於 2026-12-14 明確指定 v63 為最新正式版。可追溯 HTML 位於 mailbox/00-Shared/未整理/zzz-54score-v63-offline.html（Git Blob SHA 0a8f95cb815580f8d2f1cd7df63bc759e6747c65，714400 bytes）。該暫存位置是因負責人當時不確定應放置哪裡，先提供 GPT-6 檢視；不代表版本品質或狀態。精確正式發布日期及 Google Sites 對應頁 URL 尚未核實；不猜測日期或連結。 專案負責人已於 2026-12-14 直接提供 Google Sites 對應頁 https://sites.google.com/view/zzz-54score-all/v63；網址已確認為負責人提供，但本輪未執行頁面內容／發布狀態檢驗。"
     },
     "latestSemi": {
       "id": "v70.15",
@@ -38,9 +38,9 @@
       "status": "released",
       "blobSha": "0a8f95cb815580f8d2f1cd7df63bc759e6747c65",
       "repositoryPath": "mailbox/00-Shared/未整理/zzz-54score-v63-offline.html",
-      "publicUrl": null,
+      "publicUrl": "https://sites.google.com/view/zzz-54score-all/v63",
       "approvedByOwner": true,
-      "evidence": "專案負責人於 2026-12-14 明確指定 v63 為最穩定且完整版本；此欄位可與最新正式指向同一版本。原始檔目前仍放在暫存路徑，是因當時不確定資料夾歸屬並先提供 GPT-6 檢視，不代表它未完成或品質不佳。Google Sites 對應頁 URL 尚未核實。"
+      "evidence": "專案負責人於 2026-12-14 明確指定 v63 為最穩定且完整版本；此欄位可與最新正式指向同一版本。原始檔目前仍放在暫存路徑，是因當時不確定資料夾歸屬並先提供 GPT-6 檢視，不代表它未完成或品質不佳。Google Sites 對應頁 URL 尚未核實。 對應 Google Sites 頁網址由專案負責人於 2026-12-14 直接提供：https://sites.google.com/view/zzz-54score-all/v63；本輪未執行頁面內容／發布狀態檢驗。"
     },
     "initial": {
       "id": "v1",
@@ -49,11 +49,11 @@
       "status": "historical-reference",
       "blobSha": null,
       "repositoryPath": null,
-      "publicUrl": null,
-      "visibility": "reference-only",
+      "publicUrl": "https://sites.google.com/view/zzz-54score-all/v1",
+      "visibility": "public-page",
       "approvedByOwner": true,
       "sourceVerified": false,
-      "evidence": "專案負責人於 2026-12-14 確認 v1 為版本中心的最初版本。此定位不等於專案在 v1 之前不存在內部草稿／開發紀錄。v1 原始檔、完整來源及 Google Sites 對應頁 URL 尚待核實，暫不提供下載或猜測連結。"
+      "evidence": "專案負責人確認 v1 為最初版本，並於 2026-12-14 直接提供 Google Sites 對應頁 https://sites.google.com/view/zzz-54score-all/v1。原始 HTML 檔案與 Blob SHA 仍待核實；本輪未執行頁面內容／發布狀態檢驗。"
     }
   },
   "derived": {
