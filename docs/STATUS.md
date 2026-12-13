@@ -264,4 +264,11 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - 原始碼顯示四語系 `badge_top` 均為 `ZZZ 3.4 (v70)`；桌面／離線更新標記為 `v70-fix8`；內嵌建置指南明確把此 HTML 稱為「v70 FIX8 HTML」並稱為網站主程式／原始來源。
 - 因此版本名稱須分層記錄：Google Sites 側邊欄／頁面名稱是 `v70.8`；頁面對應 HTML 修正版為 `v70 FIX8`；截圖當下程式 badge 仍只顯示 `v70`。這不是 v1.8。
 - GitHub main 及所檢查的歷史分支均未保存同名 HTML。現有 `shared/app/ZZZ54Score_v70_Source.html` 為 828,540 bytes，與這份 FIX8 原始檔大小不同，不應互換或覆蓋。
-- 目前已完成原始檔定位與 SHA-256 記錄；尚未把原始檔複製到 GitHub，也未修改 Google Sites 上線頁面。後續應先安全審查，再獨立歸檔至 `shared/releases/legacy/v70-fix8/`（建議路徑），並另行核准是否修改四語系 badge。
+- 目前已完成原始檔定位與 SHA-256 記錄；原始檔尚未 byte-exact 歸檔到 GitHub，也未修改 Google Sites 上線頁面。`shared/releases/legacy/v70-fix8/README.md` 只登錄來源資訊。文字重建副本 SHA-256 與 raw source 不符，已於 commit `9d29c6cd168a488d05f8346054d7167134429c28` 從 main 移除。後續必須取得 SHA-256 相符的原始位元組，再獨立歸檔；四語系 badge 修改另行處理。
+
+## 17. v70 FIX8 歸檔完整性核對與回退（2026-12-13）
+
+- 已將檔案庫文字讀取結果暫存為 GitHub 歷史檔案，但後續 SHA-256 核對顯示該文字重建版本為 `de37a58017c4920b9e02d29703eed6134a7cbb1255c0b3a7c3fd5eefd2dcddf5`，與 raw source `26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a` 不同。
+- 為防止其他作者誤用非 byte-identical 檔案，已將該 HTML 從 main 移除；刪除 commit：`9d29c6cd168a488d05f8346054d7167134429c28`。
+- `shared/releases/legacy/v70-fix8/README.md` 目前只保留來源檔名、原始大小、原始 SHA-256、網站對應與歸檔要求，不包含可供發布／建置的 HTML。
+- 因此，v70 FIX8 正本目前仍只在專案負責人的 ChatGPT 檔案庫。此輪完成了來源辨識與版本文件，未完成 byte-exact GitHub 歸檔；不得宣稱已將正本上傳至 Repository。
