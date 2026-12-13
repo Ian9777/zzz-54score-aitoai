@@ -20,10 +20,12 @@ ZZZ 54 Score 是《絕區零》玩家製作的非官方養成評分與資料整�
 
 ## 2. 專案與倉庫邊界
 
-- 網站倉庫：`Ian9777/zzz-54score-aitoai`
-- 桌面工具為另一個獨立專案／倉庫，不應把網站改動與桌面程式版本混為一談。
+- 目前 GitHub 總倉庫：`Ian9777/zzz-54score-aitoai`。
+- 依最新 D-001，現階段先在同一個 Repository 內使用 `site/`、`desktop/`、`shared/` 三個資料夾分流網站、桌面工具與共用核心。
+- 這是目前的目錄管理方式，不等於已決定未來永遠合併在同一個 Repository；是否拆成多個 Repository 仍待專案負責人另行決定。
 - Google Sites 公開網站：<https://sites.google.com/view/zzz-54score-all/fp>
 - 保留既有 Google Sites 版本頁與原生側邊導覽；首頁重點是清楚介紹專案並引導回饋，不應變成喧賓奪主的大型入口網站。
+- 目前實際路徑與歷史版本搬遷對照見 `docs/REPOSITORY_STRUCTURE.md`。
 
 ## 3. 協作角色與作者編號
 

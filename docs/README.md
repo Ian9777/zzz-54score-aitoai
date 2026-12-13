@@ -1,0 +1,24 @@
+# 專案文件索引
+
+## 專案與規劃
+- [專案需求簡述](PROJECT_BRIEF.md)
+- [專案協作記憶備份](PROJECT_CONTEXT.md)
+- [開發路線圖](ROADMAP.md)
+- [近期任務清單](TASKS.md)
+
+## 決策、流程與系統規格
+- [正式決策紀錄（D-001 起）](DECISIONS.md)
+- [協作與審查流程](WORKFLOW.md)
+- [回饋中心資料與權限規格](FEEDBACK_SYSTEM.md)
+
+## Repository 管理
+- [目錄架構、分類原則與搬遷對照](REPOSITORY_STRUCTURE.md)
+
+## 文件權威順序
+1. 最新已確認的正式決策（`DECISIONS.md`）。
+2. 專案需求與系統規格。
+3. 路線圖與任務清單。
+4. `PROJECT_CONTEXT.md` 等跨作者交接摘要。
+5. 信箱與歷史討論紀錄。
+
+若摘要文件與最新正式決策衝突，以正式決策為準，並在下一次文件更新時修正摘要。

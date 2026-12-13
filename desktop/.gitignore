@@ -1,0 +1,11 @@
+# Generated build output
+build-output/
+dist/
+output/
+*.exe
+*.log
+startup.log
+bootstrap_diag.log
+
+# Local player data and portable runtime folders
+ZZZ-54Score-Data/
