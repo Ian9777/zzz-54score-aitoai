@@ -51,7 +51,7 @@
 | 根目錄大型 v70 評分 HTML | `shared/app/ZZZ54Score_v70_Source.html` | 原始內容不變，歸入 C |
 | 根目錄 Python Builder | `desktop/build/python/` | 原始內容不變，歸入 B |
 | 根目錄 BAT .txt | `desktop/build/bat-review-only/` | 原始內容不變；只供檢查，不可改名或執行 |
-| v70.15 分支的穩定版 HTML 與說明 | `shared/releases/stable/v70.15/` | 將已有版本快照帶入主線 |
+| v70.15 分支的 HTML 與說明 | `shared/releases/incomplete/v70.15/` | 保留 HTML 原始位元內容；更正為不完整留存版，不視為 stable |
 | v70x Preview 1～1.4 HTML 與說明 | `shared/releases/previews/` | 保留每版獨立檔案，不互相覆蓋 |
 | Preview 1.4 卡芙卡恢復測試副本與步驟 | `shared/releases/diagnostics/v70x-early-1-4-recovery-test/` | 保留為專用診斷副本，不標成正式版 |
 | v70.15／v71 交接備份（handover 分支） | `mailbox/02-GPT-6/` | 納入主線的作者交接紀錄 |
@@ -62,7 +62,7 @@
 ## 4. 版本與分支策略
 
 - `main`：目前整理後的主要工作基線；新功能分支從最新 main 建立。
-- `v70.15`：保留當時 v70.15 穩定維護線的歷史狀態。
+- `v70.15`：保留當時建立 v70.15 命名的歷史狀態；不代表目前判定為完整穩定版。
 - `preview/v70x-early-1*`：保留各先行版原始測試脈絡。
 - `preview/v70x-early-1-4-recovery-test`：保留卡芙卡解除前瞻測試的隔離副本與步驟。
 - `handover/v71-desktop-relaunch-2026-12-13`：保留 v71 桌面工具交接快照。
@@ -88,9 +88,10 @@
 ## 7. 搬遷後仍待處理的事項
 
 - Python Builder 預設需要的 `ZZZ54Score_v71_Hotfix4_Py315_Preview.html` 目前不在整理後的主線目錄；需要建置 v71 時，應確認正確來源並明確指定 HTML，不可靜默退回其他版本。
-- BAT .txt 檢查副本含有機器專用的 Python 絕對路徑 fallback。此搬遷只保留原內容；在再分發或改成交付用 BAT 前，應另案移除機器專用路徑並審查。
+- BAT .txt 檢查副本已移除機器專用 Python 絕對路徑 fallback；仍只供檢查，不可改名或執行。若未來另交付可執行 BAT，須獨立審查及明確提供操作步驟。
 - 網站首頁目前仍是前端草稿，包含 Tailwind Play CDN 依賴與 localStorage 草稿流程；搬遷不代表已修復既有初審問題或完成 Google Sites 實際嵌入驗證。
 - 共用 HTML 的網站／桌面／診斷模式切換仍是決策規格，尚未實作。
+- v63 目前保留在 `mailbox/00-Shared/未整理/`，不視為正式備援或推薦版；v70.15 已重新分類至 `shared/releases/incomplete/`。穩定版發版及回退關卡見 D-023（流程提案，待核准）。
 
 
 ## 8. 歷史來源檔登錄區
