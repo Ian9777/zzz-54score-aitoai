@@ -1,10 +1,13 @@
 # 網站版本資訊
 
-此目錄提供 Google Sites 可嵌入的版本資訊索引頁。
+此目錄提供 Google Sites 可嵌入的版本資訊索引頁，以及五類版本入口的登錄資料。
 
 - 完整獨立頁面來源：[`index.html`](index.html)（Blob SHA：`98b268ceb59c887edc1a8a5697c3c9f1dafe3a44`）
 - Google Sites 嵌入片段：[`GOOGLE_SITES_EMBED_CODE.html`](GOOGLE_SITES_EMBED_CODE.html)（Blob SHA：`e028dc775b52399c1c0522ff8d7ce81e095fe906`）
 - 嵌入片段內的來源 SHA 註記必須與 `index.html` 一致；首頁或版本頁來源有修改時，需重新產生／同步嵌入片段。
+
+- 五類入口規格：[`docs/VERSION_CENTER_SPEC.md`](../../docs/VERSION_CENTER_SPEC.md)。
+- 版本登錄資料：[`VERSION_REGISTRY.json`](VERSION_REGISTRY.json)。目前只有 Preview 1.4 被登錄為最新可追溯半成品候選；最新正式、最穩定、最初仍為空值；「正在趕工中」因缺少正式版比較基準而隱藏。
 
 ## 目前已核實的資訊
 
