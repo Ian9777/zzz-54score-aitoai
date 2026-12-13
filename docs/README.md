@@ -9,6 +9,7 @@
 - [首頁 MVP 驗收規格與執行清單](HOMEPAGE_MVP_ACCEPTANCE.md)
 - [v71 完整工具驗收清單（未通過前不得發版）](V71_ACCEPTANCE_CHECKLIST.md)
 - [Repository 全檔盤點與整理紀錄](FILE_AUDIT.md)
+- [Ver-P 五類版本入口規格（D-024）](VERSION_CENTER_SPEC.md)
 - [v71 程式線整合計畫與驗收順序](V71_INTEGRATION_PLAN.md)
 - [Google Sites 側邊欄與首頁畫面參考](GOOGLE_SITES_SIDEBAR_REFERENCE.md)
 - [Repository 目錄架構與搬遷紀錄](REPOSITORY_STRUCTURE.md)
