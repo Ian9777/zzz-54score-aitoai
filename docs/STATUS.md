@@ -684,7 +684,7 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 
 ## 50. 2026-12-14｜Repository 全面盤點與版本狀態更正
 
-- 盤點範圍：`main` 分支遞迴樹；共 113 個追蹤檔案（Markdown 72、HTML 23、PNG 12，其餘含 YML／TXT／PY／GS／gitignore 等）；另盤點 11 個分支。完整分類與未完成項目另見後續檔案稽核紀錄。
+- 盤點範圍：`main` 分支遞迴樹；共 114 個追蹤檔案（Markdown 73、HTML 23、PNG 12，其餘含 YML／TXT／PY／GS／gitignore 等）；另盤點 11 個分支。完整分類與未完成項目另見後續檔案稽核紀錄。
 - v70.15 原本位於 `shared/releases/stable/v70.15/`，與專案負責人確認的「不完整」狀態矛盾。已原子式移至 `shared/releases/incomplete/v70.15/`；原 HTML Blob SHA 保持 `9f40b138b9bafe8986edc6a2883aba28865593c1`，只重寫版本說明並修正分類，未修改評分 HTML。
 - v70.15 Google Sites 舊頁仍可讀取，但網站頁存在不等於內容完整；版本索引已更新為「不完整留存版」，四語均提示不應視為完整工具。新嵌入碼尚未貼回 Google Sites。
 - v63 依專案負責人指示留在 `mailbox/00-Shared/未整理/`，已補上舊版本用途說明；不移入 stable、不宣稱推薦或正式備援。
@@ -700,7 +700,7 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 
 ## 51. 2026-12-14｜全檔案稽核、影像檢視與 v70 FIX8 基準找回
 
-- `main` 遞迴樹確認 113 個追蹤檔案、40 個資料夾：72 份 Markdown、23 份 HTML、12 張 PNG，以及 YML／TXT／PY／GS／gitignore 與無副檔名檔案；11 個分支、0 個開啟中的 Pull Request。
+- `main` 遞迴樹確認 114 個追蹤檔案、40 個資料夾：73 份 Markdown、23 份 HTML、12 張 PNG，以及 YML／TXT／PY／GS／gitignore 與無副檔名檔案；11 個分支、0 個開啟中的 Pull Request。
 - 已讀取核心需求、正式決策、路線圖、任務、現況、協作流程、網站／回饋／桌面／版本資料夾說明、作者信箱與主要交接文件；完整路徑清單與覆蓋界線見 `docs/FILE_AUDIT.md`。所有追蹤路徑已盤點，但大型 HTML／Python 不等同已逐行完成程式碼審查，尚待針對 v71 候選與計分邏輯做專項差異分析。
 - 12 張 PNG 已逐張實際開啟檢視。它們都是歷史 UI／回饋流程證據；舊回饋表單圖仍含已移除聯絡欄與已暫停的測試者報名分類，不得當成現行流程或正式網站素材。`IMG_3739.png` 顯示提交者個人 GitHub 使用者名稱，需由專案負責人決定是否保留、遮蔽替換或自 main 移除；不進行歷史改寫／force-push。
 - v70 FIX8 原始檔從 ChatGPT 檔案庫以 raw_file 取回，實測 735,315 bytes、SHA-256 `26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a`，與登錄和 Baseline Lock manifest 完全一致。檔案仍在 Library，未 byte-exact 歸檔到 GitHub；不覆蓋 `shared/app/ZZZ54Score_v70_Source.html`。
