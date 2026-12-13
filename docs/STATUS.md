@@ -5,6 +5,7 @@
 - 盤點起始 Commit：`e8aceeb30ee217a65884d34169a695bfbe43c1`
 - 五階段進度表紀錄 Commit：`9521fcd463812cc6e27de30a3d43a3bdab6b2378`
 - 首頁最新版已通過獨立程式碼審查；專案負責人回報正式 FP 頁面的桌面及手機新版回饋 Modal 實機測試均無問題。手機版填寫、產生草稿、內部捲動與關閉已確認通過。
+- Phase 2 已建立回饋資料契約 v0.1 草案（待 1 號作者複核及專案負責人核准）；尚未建立 Apps Script、Google Sheets 或正式收件後端。
 - 本文件用途：核對網站目標、作者可追溯交付、現有程式與實際進度；3 號作者本輪暫停參與，既有審查紀錄仍保留。
 - 狀態原則：文件寫了 ≠ 功能已實作；程式存在 ≠ 已通過測試；歷史版本存在 ≠ 已對外發佈。
 
@@ -434,3 +435,15 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - 因本項通過，最新版桌面與手機回饋 Modal 均有專案負責人實機通過回報。
 - 四語切換／語言記憶、既有草稿管理、複製／下載實際操作、localStorage 失敗情境及鍵盤／焦點操作仍是獨立回歸項目。
 - 首頁 MVP 原 35% 管理估值尚未在本次變更中重新計算；不得把此估值誤認為手機測試仍未通過。
+
+
+## 30. Phase 2 啟動：回饋資料契約 v0.1 草案（2026-12-13）
+
+- GPT-6（2 號作者）已建立 docs/FEEDBACK_DATA_CONTRACT.md，定義 Phase 2 第一版的提交欄位、JSON API、案件查詢憑證、狀態、錯誤代碼、私人／公開資料隔離及上線驗收條件。
+- 本草案明確採用 Claude Sonnet 5.5 的 P0 安全方向：公開投稿與站長管理端分離；公開摘要核准後推送至獨立 Public Store；所有玩家輸入強制純文字保存與純文字呈現。
+- Phase 2 MVP 建議先由站長單人處理；代理／志願查核員工作台延後至身份驗證、案件指派與最小權限另行通過 PoC。這不是取消 D-008～D-011，而是分階段實作。
+- 1 號作者 Gemini Hydrogen 的前端可串接性複核任務已建立於 mailbox/01-Gemini-Hydrogen/2026-12-13_GPT-6_Phase2回饋資料契約v0.1前端可串接性複核.md；尚未取得其審查結果。
+- 官方 Apps Script 文件確認 Web App 有「以部署者執行」及「以存取者執行」兩種模式；Session.getActiveUser().getEmail() 在部分部署情境可能為空白；嵌入 Google Sites 的 Web App 仍受存取權限影響。故部署模式及跨網域 POST 必須先用虛構資料 PoC，不能直接憑文件推定已可上線。參考：https://developers.google.com/apps-script/guides/web、https://developers.google.com/apps-script/reference/base/session。
+- Apps Script 配額可能變動，超限可能使執行失敗；契約要求全域上限、錯誤降級及監控，不將目前配額數字視為永久保證。參考：https://developers.google.com/apps-script/guides/services/quotas。
+- 尚未建立任何 Apps Script 部署、Google Spreadsheet 資料庫、公開管理頁或真實玩家資料收件流程；本次只完成規格草案與審查交接。
+- Phase 2 的既有進度估值不因規格草案自動上調；待 1 號作者複核、專案負責人核准和技術 PoC 後再評估。
