@@ -238,3 +238,13 @@ Claude 文件明確未做程式碼審查、嵌入實測或投稿實測；其桌�
 - 截圖顯示的 FP 頁面與 Repository `site/index.html` 自製首頁草稿並非可直接互相等同的部署證據。尚需確認新首頁何時及如何嵌入／發布。
 - 詳細觀察、原始圖片、待補證據及安全注意事項見 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md`。
 - 下一步：核對各版本項目實際 URL／更新日期／下載目標，並取得手機版側邊欄畫面。首頁不硬編碼版本號的原則維持不變。
+
+
+## 14. v70.15／v70.8 對應版本頁已核實（2026-12-13）
+
+- 專案負責人補充上傳兩張對應版本頁截圖；已直接檢視，不再要求重複提供 v70.15／v70.8 頁面。
+- 側邊欄 `v70.15` 對應 `https://sites.google.com/view/zzz-54score-all/v70-15`；頁內工具 badge 可見 `ZZZ 3.4 (v70.15)`。
+- 側邊欄 `v70.8` 對應 `https://sites.google.com/view/zzz-54score-all/v70-8`；頁內工具 badge 可見 `ZZZ 3.4 (v70)`，截圖另有紅色手寫註記「加上 v1.8」指向 badge。這是待處理的版本標示一致性事項，不應未經確認就直接修改成某一字串。
+- 圖片 Blob：v70.15 `95e1d6cac0465a1d4076d7496611cbc83d235c13`；v70.8 `c939ada5f28d30d0d0e365eda3186aeea9a2e4eb`。原圖留在 `mailbox/00-Shared/未整理/`。
+- 詳細對照已更新至 `docs/GOOGLE_SITES_SIDEBAR_REFERENCE.md`；D-013 已補上精確網址對應。
+- v63、v1 目前仍只有側邊欄項目截圖，未取得相應頁面畫面／網址；不推測其 URL。
