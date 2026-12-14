@@ -31,7 +31,7 @@
 | 理論狀態 UI 明確標示六槽合法性／理論最優性未驗證 | PASS |
 | 單檔 HTML 無外部 script、外部 stylesheet/link 或 fetch/XHR 依賴 | PASS |
 
-以上 17 項檢查均通過。另以獨立 Python 數學計算重現 BUG-SCORE-01 的邊界值；回歸測試檔已加入 Repository，供 clone 後執行。
+以上 23 項檢查均通過。另以獨立 Python 數學計算重現 BUG-SCORE-01 的邊界值；回歸測試檔已加入 Repository，供 clone 後執行。
 
 ## 自動檢查腳本
 
@@ -54,3 +54,15 @@
 ## 資料狀態語義修正
 
 另將舊 `THEORY_MEASURED_AGENT_IDS` 改為 `LEGACY_RECORDED_BENCHMARK_AGENT_IDS`。44 個舊 ID 只代表存在歷史面板／公式紀錄，不代表六槽合法裝盤或理論最優性已被驗證。UI 現在顯示「已有基準紀錄」，並明確註明六槽合法性與理論最優性尚未驗證；16 個未有基準紀錄者仍為未測定。此修改避免將舊硬編碼名單誤當驗證器結果。
+
+
+## GitHub Actions 自動驗收（已執行）
+
+- Workflow：`v71 static QA`
+- 最新成功 Run：`49243324911`（commit `6c40c37c1eee1502aa1a81c0d4fca3f1492d7886`）
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/49243324911
+- canonical HTML 靜態稽核：23/23 PASS。
+- 公式／角色資料盤點：9/9 assertions PASS（60 IDs、44 recorded、16 unmeasured、60 source-unverified、40 score functions、4 shared factories、14 attack configs、9 anomaly configs）。
+- Python 單元測試：16 tests PASS（54 詞合法性與 BUG-SCORE-01）。
+- Python QA／Preflight 工具 `py_compile`：PASS。
+- Runner 環境：Ubuntu Linux、Node.js 20、CPython 3.13.18。這只證明跨平台靜態／單元測試；不是 Windows Builder 或玩家瀏覽器實測。
