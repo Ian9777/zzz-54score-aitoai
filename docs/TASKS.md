@@ -424,3 +424,12 @@
 - [ ] GPT-6：在既有角色 score variant 模型層分離 rawPct／displayPct，執行 104.9／105.0／105.1／110 邊界回歸，保持 FIX8 唯讀。
 - [ ] GPT-6：在同一主程式解決 v71 Box 寫入、重新開啟、JSON roundtrip、v70→v71 遷移與失敗回退；不以小型 0.4.x 實驗原型代替完整產品。
 - [ ] GPT-6：最後從同一 canonical source 產出網站／離線 HTML／BAT／EXE 來源，建立 manifest／SHA；R3 在補齊指定 HTML及 Windows 驗收前只維持診斷線。
+
+
+## 2026-12-14｜首頁草稿資料保護
+
+- [x] 修正草稿載入／保存時的 30 筆靜默截斷（分支候選，未合併）。
+- [x] 新增 30 筆新增上限及四語提示；既有超額草稿仍可讀取及刪除。
+- [x] 同步 Google Sites 嵌入片段，並加入靜態 QA 腳本。
+- [ ] 真實瀏覽器測試第 30／31 筆、舊超額資料及 localStorage 失敗情境。
+- [ ] 依 D-026 交接 1-2 複核後，由專案負責人重新嵌入 Google Sites 並驗收。
