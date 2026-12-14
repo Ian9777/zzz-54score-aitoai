@@ -8,14 +8,15 @@ const htmlPath = 'shared/app/ZZZ54Score_v70_Source.html';
 const html = fs.readFileSync(htmlPath, 'utf8');
 
 // Static syntax validation for every inline JavaScript block.
-const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)];
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
 let checked = 0;
 for (const [, attrs, body] of scripts) {
-  if (/\\bsrc\\s*=/.test(attrs)) continue;
-  const type = (attrs.match(/\\btype\\s*=\\s*["']([^"']+)["']/i) || [])[1] || '';
+  if (/\bsrc\s*=/.test(attrs)) continue;
+  const type = (attrs.match(/\btype\s*=\s*["']([^"']+)["']/i) || [])[1] || '';
   if (type && !/(javascript|ecmascript)/i.test(type)) continue;
   if (!body.trim()) continue;
-  new vm.Script(body, { filename: `inline-script-${++checked}.js` });
+  checked += 1;
+  new vm.Script(body, { filename: 'inline-script-' + checked + '.js' });
 }
 assert.ok(checked > 0, 'No inline JavaScript blocks were syntax-checked');
 
@@ -26,7 +27,7 @@ const server = http.createServer((req, res) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const address = server.address();
-const url = `http://127.0.0.1:${address.port}/`;
+const url = 'http://127.0.0.1:' + address.port + '/';
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
 const pageErrors = [];
@@ -42,15 +43,15 @@ try {
   const fieldKey = await firstInput.getAttribute('data-key');
   await firstInput.fill('12345');
   await page.waitForTimeout(700);
-  const savedPrefs = await page.evaluate(() => JSON.parse(localStorage.getItem('zzz_v34_prefs_v1') || '{}'));
+  const savedPrefs = await page.evaluate((key) => JSON.parse(localStorage.getItem('zzz_v34_prefs_v1') || '{}'), fieldKey);
   assert.equal(savedPrefs.raterValuesAgent, 'sunbringer');
   assert.equal(Number(savedPrefs.raterValues?.[fieldKey]), 12345);
 
   // Reload in the same origin/profile and verify the actual form value returns.
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#input-grid input[data-key]', { timeout: 30000 });
-  const restoredInput = page.locator(`#input-grid input[data-key="${fieldKey}"]`);
-  await assert.equal(await restoredInput.inputValue(), '12345');
+  const restoredInput = page.locator('#input-grid input[data-key="' + fieldKey + '"]');
+  assert.equal(await restoredInput.inputValue(), '12345');
 
   // Save current panel into Box and confirm Box data remains in local storage.
   await page.locator('#btn-save-box').click();
@@ -59,10 +60,9 @@ try {
   assert.ok(box.sunbringer, 'Saving the current panel did not create a Box entry');
 
   // Verify the v70.15 dynamic faction builder excludes preview agents.
-  const factionBuilderPresent = html.includes('function buildFactionSearchPresets()') &&
-    html.includes('...buildFactionSearchPresets()');
-  assert.ok(factionBuilderPresent, 'Dynamic faction search builder was not ported');
-  assert.ok(!pageErrors.length, `Browser page errors: ${pageErrors.join(' | ')}`);
+  assert.ok(html.includes('function buildFactionSearchPresets()') && html.includes('...buildFactionSearchPresets()'),
+    'Dynamic faction search builder was not ported');
+  assert.ok(!pageErrors.length, 'Browser page errors: ' + pageErrors.join(' | '));
 
   console.log(JSON.stringify({
     status: 'PASS',
