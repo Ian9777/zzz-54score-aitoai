@@ -129,6 +129,7 @@ try {
   assert.equal(await sharePage.locator('#view-box').evaluate(el => !el.classList.contains('hidden')), true,
     'Legacy 3-field share URL did not render');
   await sharePage.close();
+  await page.locator('#btn-close-share-modal').click();
 
   // Desktop modal must not expose unverified Windows BAT / EXE Builder controls.
   await page.locator('#btn-desktop-dl').click();
