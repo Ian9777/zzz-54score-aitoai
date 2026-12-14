@@ -1,4 +1,5 @@
 name: v71 pretest
+# Covers v70.15 persistence parity, full JSON merge restore, invalid-import safety and clean-context share rendering.
 on:
   pull_request:
     branches: [main]
