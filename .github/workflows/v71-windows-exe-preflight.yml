@@ -1,0 +1,47 @@
+name: v71 Windows EXE toolchain preflight
+
+on:
+  pull_request:
+    paths:
+      - "desktop/build/**"
+      - "shared/app/ZZZ54Score_v70_Source.html"
+      - ".github/workflows/v71-windows-exe-preflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-py314-preflight:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact PR source
+        uses: actions/checkout@v4
+
+      - name: Set up stable CPython x64
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.11"
+          architecture: "x64"
+          cache: pip
+
+      - name: Install pinned candidate toolchain
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r desktop/build/requirements-v71-py314.in
+
+      - name: Run non-destructive source and Windows environment preflight
+        run: |
+          python desktop/build/python/ZZZ54Score_v71_Preflight.py
+        # A passing result only validates the candidate toolchain and WebView2
+        # runtime presence. It does NOT build or certify a player EXE.
+
+      - name: Upload preflight report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v71-windows-exe-preflight
+          path: desktop/build/reports/v71-preflight-*.json
+          if-no-files-found: warn
+          retention-days: 14
