@@ -128,8 +128,8 @@ try {
   // Verify the v70.15 dynamic faction builder and model/display score split are present.
   assert.ok(html.includes('function buildFactionSearchPresets()') && html.includes('...buildFactionSearchPresets()'),
     'Dynamic faction search builder was not ported');
-  assert.equal((html.match(/\\bscore\\(v\\)\\s*\\{/g) || []).length, 40, 'Expected all 40 v71 score variants');
-  assert.equal((html.match(/const pct = Math\\.min\\(105,/g) || []).length, 0, 'A score formula still clamps model output at 105');
+  assert.equal((html.split('score(v) {').length - 1), 40, 'Expected all 40 v71 score variants');
+  assert.equal((html.split('const pct = Math.min(105,').length - 1), 0, 'A score formula still clamps model output at 105');
   assert.ok(html.includes('const modelPct = Number.isFinite(Number(res.pct))') && html.includes('lastModelPct = modelPct'),
     'Model score and display score are not separated');
   assert.ok(html.includes('e.modelPct ?? e.pct ?? 80') && html.includes('schemaVersion: 2'),
