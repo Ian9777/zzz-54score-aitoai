@@ -34,31 +34,32 @@ try {
   await page.waitForSelector('#score-pct', { timeout: 30000 });
   await page.waitForSelector('#input-grid input[data-key]', { timeout: 30000 });
 
-  // Verify the actual localStorage round-trip for the active single-player panel.
+  // Single-rater values must persist across reloads.
   const firstInput = page.locator('#input-grid input[data-key]').first();
   const fieldKey = await firstInput.getAttribute('data-key');
   await firstInput.fill('12345');
   await page.waitForTimeout(700);
-  let prefs = await page.evaluate(() => JSON.parse(localStorage.getItem('zzz_v34_prefs_v1') || '{}'));
+  const prefs = await page.evaluate(() => JSON.parse(localStorage.getItem('zzz_v34_prefs_v1') || '{}'));
   assert.equal(Number(prefs.raterValues?.[fieldKey]), 12345);
   const agentId = prefs.raterValuesAgent || prefs.agent;
   assert.ok(agentId, 'Saved preferences did not identify the active agent');
-
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#input-grid input[data-key]', { timeout: 30000 });
   assert.equal(await page.locator('#input-grid input[data-key="' + fieldKey + '"]').inputValue(), '12345');
 
-  // Verify Box save and browser-restart persistence.
+  // Normal Box save: both modelPct and display pct must be present.
   await page.locator('#btn-save-box').click();
   await page.waitForTimeout(200);
   let box = await page.evaluate(() => JSON.parse(localStorage.getItem('zzz_v34_box_v1') || '{}'));
   assert.ok(box[agentId], 'Saving the active panel did not create a Box entry');
+  assert.ok(Number.isFinite(box[agentId].modelPct), 'Box did not persist modelPct');
+  assert.ok(box[agentId].pct <= 105, 'Box display pct exceeded 105');
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#score-pct', { timeout: 30000 });
   box = await page.evaluate(() => JSON.parse(localStorage.getItem('zzz_v34_box_v1') || '{}'));
-  assert.ok(box[agentId], 'Box entry was not retained after reload');
+  assert.ok(Number.isFinite(box[agentId]?.modelPct), 'Box modelPct was lost after reload');
 
-  // Verify the model can exceed 105 while the user-facing score remains capped.
+  // Exercise the uncapped model path and save it into Box.
   const inputs = page.locator('#input-grid input[data-key]');
   const count = await inputs.count();
   for (let i = 0; i < count; i++) await inputs.nth(i).fill('999999');
@@ -67,19 +68,58 @@ try {
     model: eval('lastComputedModelPct'),
     display: Number((document.querySelector('#score-pct')?.textContent || '').replace('%', ''))
   }));
-  assert.ok(Number.isFinite(scoreState.model), 'Uncapped model output is not finite');
-  assert.ok(scoreState.model > 105, 'Test inputs did not exercise the uncapped-above-105 path');
-  assert.ok(scoreState.display <= 105, 'Display score exceeded the 105% cap');
-  assert.equal(scoreState.display, 105, 'Display should remain at the 105% cap for this test case');
+  assert.ok(Number.isFinite(scoreState.model) && scoreState.model > 105, 'Model score did not exceed 105');
+  assert.equal(scoreState.display, 105, 'Display score should remain capped at 105');
+  await page.locator('#btn-save-box').click();
+  await page.waitForTimeout(200);
+  box = await page.evaluate(() => JSON.parse(localStorage.getItem('zzz_v34_box_v1') || '{}'));
+  assert.ok(box[agentId].modelPct > 105, 'Box must retain uncapped modelPct');
+  assert.equal(box[agentId].pct, 105, 'Box must retain capped display pct separately');
+
+  // Share URL v15 must round-trip both values without clamping modelPct.
+  const shareState = await page.evaluate(() => {
+    const hash = encodeSharePayload();
+    const payload = JSON.parse(decodeURIComponent(escape(atob(hash.slice(7)))));
+    const decoded = decodeSharePayload(hash);
+    const id = Object.keys(decoded.box)[0];
+    return {
+      version: payload.v,
+      schema: payload.schema,
+      modelPct: decoded.box[id].modelPct,
+      pct: decoded.box[id].pct,
+      id
+    };
+  });
+  assert.equal(shareState.version, 15);
+  assert.equal(shareState.schema, 'zzz54score.share');
+  assert.ok(shareState.modelPct > 105, 'Share URL lost uncapped modelPct');
+  assert.equal(shareState.pct, 105, 'Share URL display pct should remain capped');
+
+  // JSON backup v2 must export/import the new schema and preserve both values.
+  await page.evaluate(() => openIoModal('export'));
+  const backupText = await page.locator('#io-modal-text').inputValue();
+  const backup = JSON.parse(backupText);
+  assert.equal(backup.schema, 'zzz54score.backup');
+  assert.equal(backup.schemaVersion, 2);
+  assert.ok(backup.box[agentId].modelPct > 105);
+  await page.evaluate(() => openIoModal('import'));
+  await page.locator('#io-modal-text').fill(backupText);
+  await page.locator('#btn-io-confirm').click();
+  await page.waitForTimeout(200);
+  box = await page.evaluate(() => JSON.parse(localStorage.getItem('zzz_v34_box_v1') || '{}'));
+  assert.ok(box[agentId].modelPct > 105, 'JSON import lost uncapped modelPct');
+  assert.equal(box[agentId].pct, 105, 'JSON import lost display pct');
 
   assert.deepEqual(pageErrors, [], 'Browser emitted uncaught page errors');
   console.log(JSON.stringify({
     result: 'PASS',
     canonical_html: sourceConfig.canonical_html,
     localStorage_rater_roundtrip: 'PASS',
-    localStorage_box_roundtrip: 'PASS',
+    localStorage_box_modelPct_roundtrip: 'PASS',
     raw_model_above_105: scoreState.model,
     display_cap: scoreState.display,
+    share_schema_v15_roundtrip: 'PASS',
+    backup_schema_v2_roundtrip: 'PASS',
     inline_scripts_checked: checked
   }, null, 2));
 } finally {
