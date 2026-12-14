@@ -8758,8 +8758,10 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
             selectAgent(list[nextIdx], 0, 'max');
             renderMiniPetPanel(targetDoc);
           } else if (act === 'save-box') {
-            const curPct = +Math.max(0, Math.min(105, getVariant().score(state.values || {}).pct || 0)).toFixed(1);
-            userBox[state.agent] = { owned: true, pct: curPct, m: state.raterM ?? 0, w: state.raterW ?? 1 };
+            const miniScoreResult = getVariant().score(state.values || {});
+            const modelPct = Number.isFinite(Number(miniScoreResult?.pct)) ? Math.max(0, Number(miniScoreResult.pct)) : 0;
+            const curPct = +Math.min(105, modelPct).toFixed(1);
+            userBox[state.agent] = { owned: true, pct: curPct, modelPct, m: state.raterM ?? 0, w: state.raterW ?? 1 };
             saveStorage();
             if (state.view === 'box') renderBoxView();
             renderMiniPetPanel(targetDoc);
