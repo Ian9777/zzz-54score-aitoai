@@ -4354,7 +4354,8 @@
 
     function buildFullDesktopPayload() {
       return {
-        version: 'v70',
+        version: 'v71-candidate',
+        schemaVersion: 2,
         savedAt: new Date().toISOString(),
         lang: typeof currentLang !== 'undefined' ? currentLang : 'zh-TW',
         box: userBox,
@@ -5362,7 +5363,7 @@
       const modelPct = Number.isFinite(Number(res.pct)) ? Math.max(0, Number(res.pct)) : 0;
       const displayPct = stage === 'extreme' ? Math.min(105, modelPct) : Math.min(105, +(modelPct / sf).toFixed(1));
       lastComputedPct = +displayPct.toFixed(1);
-      lastModelPct = +modelPct.toFixed(1);
+      lastModelPct = modelPct;
       const pct = displayPct;
 
       document.getElementById('score-pct').textContent = pct.toFixed(1) + '%';
