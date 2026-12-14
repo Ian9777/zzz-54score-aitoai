@@ -1,45 +1,41 @@
-# 桌面建置工具
+# v71 Windows 建置區
 
-- Python Builder 原始碼位於 `python/`。
-- BAT 的純文字檢查副本位於 `bat-review-only/`。
+目前狀態：**尚無核准的 v71 EXE Builder 或 EXE 成品。**
 
-**建置輸入注意：** Python Builder 目前預設尋找 `ZZZ54Score_v71_Hotfix4_Py315_Preview.html`；此檔目前未納入這份整理後的主線目錄。若要建置其他版本，必須明確提供 HTML 路徑與相應版本標籤，不能假設資料夾內已有可直接使用的 v71 HTML。
+## 唯一產品來源
 
-不要將 .txt 檢查副本直接改名成 .bat 後執行。需要實際執行時，必須先完成程式碼審查，另行明確交付可執行檔並附上執行步驟。未完成 Windows 建置與實測前，不得標示為已驗證。
+- HTML：`shared/app/ZZZ54Score_v70_Source.html`
+- Git Blob SHA：`76a3503cbdf3afb24686a3dc8ba22a747e785b63`
+- 來源路徑與 SHA 由 `tools/qa/v71-source-config.json` 統一管理。
+- v70.15 原始 HTML 與 v70 FIX8 均唯讀。
 
+## 目前可用的檔案
 
-## 目前主線 Builder 的實際限制（2026-12-14）
+- `python/ZZZ54Score_v71_Preflight.py`：唯讀檢查來源 SHA、CPython、套件、import、pip check、WebView2；不安裝、不編譯、不修改玩家資料。
+- `requirements-v71-py314.in`：直接依賴候選版本，不是完整 transitive/hash lock。
+- `python/Zzz_54score_Desktop_Builder_V71_Hotfix4_Py315_Diag_R3.py`：舊 Py3.15 Preview 診斷參考，不是正式 Builder，不得交給一般玩家執行。
 
-目前主線 Python Builder 是 `py315-preview-diag-r3` 診斷預覽線，不是一般玩家正式建置器：
+## Python 範圍
 
-- BUILD_ID：`v71-py315-diag-r3-20261213`。
-- 僅允許 Python 3.15.3 Preview。
-- 固定工具版本：pywebview 6.2.1、pythonnet 3.2.1、PyInstaller 6.22.3。
-- 預設輸入檔：`ZZZ54Score_v71_Hotfix4_Py315_Preview.html`；此檔未存在於目前 main 追蹤檔案清單。
-- 內含啟動、DLL、WebView2、埠、輸入狀態、存檔搬遷等診斷能力，包含診斷日誌；這些是排錯用途，不是正式玩家功能或已通過 Windows 驗收的證據。
+Preflight 候選範圍：CPython 3.14.x 至 3.15.3（含），Windows x64。這只是檢查範圍，不代表所有版本與套件組合都已完成相容性驗證。
 
-因此目前只能標示為「診斷預覽 Builder 原始碼」。沒有提供缺少的 HTML、沒有完成 Windows 建置／啟動／離線／存檔回歸前，不得要求一般玩家執行，也不得把它做成正式下載入口。不要以此 Builder 反向認定某個 v71 HTML 已整合完成。
+候選直接依賴：
+- pywebview 6.2.1
+- pythonnet 3.2.1
+- PyInstaller 6.22.3
 
+## 執行 Preflight
 
-## v71 穩定工具鏈候選（2026-12-14）
+在 Repository 根目錄開啟 PowerShell：
 
-已新增：
-- `STABLE_BUILDER_SPEC.md`：唯一 canonical HTML SHA、Python／套件候選、建置安全規則與實測閘門。
-- `requirements-v71-py314.in`：直接依賴版本候選；不是完整 transitive lock。
-- `python/ZZZ54Score_v71_Preflight.py`：唯讀檢查 canonical source SHA、CPython／套件版本、pip check、套件 import 與 WebView2 Runtime 登錄；不安裝、不編譯、不碰玩家資料。
+```powershell
+py -3 desktop/build/python/ZZZ54Score_v71_Preflight.py
+```
 
-候選工具鏈為 CPython 3.14.11 x64、pywebview 6.2.1、pythonnet 3.2.1、PyInstaller 6.22.3。pywebview 6.2.1 的 classifiers 尚未明列 Python 3.14，因此仍須 Windows 實機確認。此 Preflight 不是 Builder，不能產生 EXE。
+Preflight 只產生報告，不會建立 EXE。
 
-原有 Python 3.15.3 Preview R3 保持原樣、僅供診斷參照；不得改名或當作穩定建置器。v71 canonical HTML Blob SHA 鎖定為 `239d95e7244ecfda3f68b6a319d623ab1dd4a45e`；任何來源修改都必須更新 SHA 鎖與驗收記錄。
+## 發布限制
 
-- `BUILDER_AUDIT.md`：R3 Preview Builder 靜態風險盤點（固定路徑覆寫、無 canonical SHA 鎖、Python 3.15 Preview 限制等）。
+穩定 Builder、完整依賴鎖、Windows onedir EXE、WebView2 啟動、Box schema v2 存檔、Portable/System 隔離、桌寵與回退測試尚未完成。完成 Windows 10/11 實測前，不得提供 EXE 下載連結或宣稱可用。
 
-
-## v70.15-based v71 source alignment
-
-- Canonical HTML path: `shared/app/ZZZ54Score_v70_Source.html`.
-- Current source Git Blob SHA: `f8a64097120ae001dea5d8dce28bfd868ebcc542`.
-- Source path and expected SHA are read from `tools/qa/v71-source-config.json`; the preflight no longer carries a stale, separately hard-coded candidate SHA.
-- `ZZZ54Score_v71_Preflight.py` is still a read-only preflight, not a Builder. It accepts CPython 3.14.x through 3.15.3, subject to exact package/import/WebView2 checks.
-- The existing Py3.15 Preview R3 Builder remains diagnostic-only and is not aligned or approved for this canonical HTML.
-- No new EXE has been built or Windows-tested. Do not distribute or execute a purported v71 EXE from this branch.
+v71 桌面存檔使用 `zzz54score.desktop` schema v2；不提供 v70/FIX8/舊 EXE 存檔相容保證，也不會自動搬遷舊版玩家存檔。
