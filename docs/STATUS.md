@@ -878,3 +878,14 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - Windows BAT/EXE and file-picker save controls are hidden in the candidate UI; only candidate HTML download remains available until Windows build and WebView2 save/reopen/update/rollback tests pass.
 - v70 FIX8 remains read-only. main unchanged. PR #8 remains Draft/Open. No Google Sites deployment.
 - CI run #19 passed on earlier combined pretest commit `d08c026089bc395b269203db9b7b832b220e445f`; later additions (invalid JSON/schema rejection, clean-context share and 5-view responsive/T-tier checks, PR5 static QA and PR6 site QA) still need a new run. Do not call the latest branch fully green until those checks run.
+
+
+## 2026-12-14｜v70.15-based v71 canonical rebuild execution
+
+- 工作分支：`work/2026-12-14-v71-v70.15-canonical-rebase`；本輪最後已核對 Commit：`8edbf0ceca1f81c3447bc9083c372d4280e25738`。
+- 唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html` 由唯讀 v70.15 原始檔派生；目前 Blob SHA `f8a64097120ae001dea5d8dce28bfd868ebcc542`。v70.15 原始 Blob SHA `9f40b138b9bafe8986edc6a2883aba28865593c1` 維持不變。
+- 40 個 score 函式保留；27 個新增 rawPct/displayPct 分離，13 個原本未外層封頂的函式維持原樣。模型原始值保留完整精度，UI 仍封頂 105%。
+- GitHub Actions static QA Run #153：Python 3.14 與 3.15.3 matrix 均 PASS；含來源沿革、公式盤點、54 詞合法性測試、Python compile 與 HTML artifact。
+- Chromium pretest Run #103：單人 LocalStorage roundtrip、Box roundtrip、raw model 75777.366% 對應畫面 105% 均 PASS。此為 CI 自動瀏覽器測試，不是 Google Sites 或 Windows 實機測試。
+- Windows Builder／EXE 尚未建置；R3 Preview Builder 未升格。Google Sites 未部署；PR #5／#8 仍 Draft/Open/未合併。
+- 詳細 Commit、Blob SHA、中間失敗修正、測試證據與下一階段見 `docs/testing/2026-12-14-v71-v70.15-rebuild-execution.md`。
