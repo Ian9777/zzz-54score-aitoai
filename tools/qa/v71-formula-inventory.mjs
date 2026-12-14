@@ -50,7 +50,8 @@ function countScoreDefinitions(source) {
   return count;
 }
 
-const html = await readFile('shared/app/ZZZ54Score_v70_Source.html', 'utf8');
+const sourceConfig = JSON.parse(await readFile('tools/qa/v71-source-config.json', 'utf8'));
+const html = await readFile(sourceConfig.canonical_html, 'utf8');
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
   .map(m => m[1]).filter(s => s.trim());
 if (scripts.length !== 2) throw new Error('Expected 2 inline scripts; got ' + scripts.length);
@@ -68,7 +69,7 @@ const attackConfigs = blockAfter(js, 'const ATTACK_CONFIGS =', '[', ']');
 const anomalyConfigs = blockAfter(js, 'const ANOM_CONFIGS =', '[', ']');
 const countConfigIds = block => (block.match(/"id"\s*:/g) || []).length;
 const report = {
-  product_source: 'shared/app/ZZZ54Score_v70_Source.html',
+  product_source: sourceConfig.canonical_html,
   unique_agent_ids: orderIds.length,
   unique_agent_ids_distinct: new Set(orderIds).size,
   legacy_recorded_benchmarks: recordedIds.length,
