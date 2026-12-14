@@ -481,3 +481,7 @@
 - [x] GPT-6：Box v70→v71 schema v2 增加遷移前備份；備份失敗則停止遷移。
 - [ ] GPT-6：Node 語法、Python builder 編譯、Windows 10/11 BAT／EXE 實機測試。
 - [ ] GPT-6：依 D-026 先交接 1-2，再通知專案負責人，之後才可線上網站驗收。
+
+
+- [x] GPT-6：修正下載說明中仍指向 v70 FIX8 舊來源檔的 Google Drive 上傳步驟；改指 v71 唯一主程式。
+- [x] GPT-6：區分一般離線 HTML 與 Hotfix4 Py3.15 Preview Builder 所需的專用 HTML，避免錯誤建置。

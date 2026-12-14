@@ -918,3 +918,10 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 移除生成 BAT 中硬編碼的個人 Windows Python 路徑；僅允許 `py -3.15` 或 `python` 可找到的 Python 3.15 Preview，避免散布個人路徑。
 - Box schema v2 遷移新增一次性舊資料備份 key `zzz_v34_box_pre_v71_backup_20261214`；若備份無法寫入，阻擋遷移寫入，不覆蓋舊 Box。
 
+
+
+## 67. 2026-12-14｜下載說明最後校正
+
+- 離線 HTML 保留舊檔名 `zzz-54score-v70-offline.html` 以維持 BAT 路徑相容，但說明已明確標示這是 v71 工作分支輸出的 legacy filename。
+- Google Drive／Google Sites 說明改為從 v71 工作分支取得 `shared/app/ZZZ54Score_v70_Source.html`；v70 FIX8 不可覆寫。
+- 明確說明一般離線 HTML 只供 BAT 啟動器，不是 Hotfix4 Py3.15 Preview Builder 所需的專用 HTML。

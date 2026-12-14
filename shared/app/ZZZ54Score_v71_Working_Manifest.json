@@ -39,7 +39,9 @@
     "exeBuilderRequiresMatchingPreviewHtml": "ZZZ54Score_v71_Hotfix4_Py315_Preview.html",
     "personalPythonPathRemoved": true,
     "boxPreMigrationBackupKey": "zzz_v34_box_pre_v71_backup_20261214",
-    "boxMigrationBlocksOnBackupFailure": true
+    "boxMigrationBlocksOnBackupFailure": true,
+    "downloadGuideUsesCanonicalV71Source": true,
+    "legacyOfflineFilenameClarified": true
   },
   "verification": {
     "staticTransformChecks": "passed",

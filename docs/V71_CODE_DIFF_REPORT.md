@@ -219,3 +219,9 @@ ID 靜態掃描有一筆字串 \u0024{k} 被 regex 當成重複 ID；這是模�
 - Hotfix4 Py3.15.3 EXE Builder 預設執行 Preflight；缺少精確 preview HTML 時阻擋建置，明確標示不供玩家發布。
 - 移除硬編碼個人 Python 路徑。
 - Box 遷移新增 pre-v71 一次性備份，備份失敗時不遷移。
+
+
+## 11. 下載說明檔案路徑與用途校正
+
+- 使用者說明中的 Google Drive 上傳來源改為 v71 唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html`，明確禁止覆寫 v70 FIX8。
+- `zzz-54score-v70-offline.html` 保留為相容性檔名，僅供 BAT 啟動器；不再宣稱可直接供 Hotfix4 Py3.15 Preview Builder 使用。
