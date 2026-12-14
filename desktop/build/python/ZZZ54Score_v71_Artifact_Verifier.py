@@ -9,7 +9,10 @@ from pathlib import Path
 CANONICAL = Path("shared/app/ZZZ54Score_v70_Source.html")
 
 def git_blob_sha(raw: bytes) -> str:
-    return hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
+    # Match the repository Git blob across Windows CRLF checkout conversion.
+    # Exact source-to-bundle bytes remain enforced by the SHA-256 checks below.
+    canonical = raw.replace(b"\r\n", b"\n")
+    return hashlib.sha1(f"blob {len(canonical)}\0".encode("ascii") + canonical).hexdigest()
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify v71 HTML/EXE artifact identity")
