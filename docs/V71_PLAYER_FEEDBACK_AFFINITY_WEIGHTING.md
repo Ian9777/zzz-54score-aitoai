@@ -322,5 +322,5 @@ https://zzz.gachabase.net/agents/1601/sunbringer/creator/3.4.12/20749856?lang=en
 - Python 矩陣：3.14、3.15.3。
 - CI 步驟：`py_compile` 與執行計算器內建 regression assertions。
 - 刻意使用獨立 workflow，不掛入現有 `v71-static-qa.yml`：該 workflow 目前仍有對 `shared/app/ZZZ54Score_v70_Source.html` 執行 canonical audit／artifact 的步驟；在 v71 基準尚未全面校正為 v70.15 前，不應讓本次獨立公式工具測試與錯誤產品基準耦合。
-- 本輪以目前執行環境實際執行從 GitHub 讀回的計算器等價程式，輸出 +16% DEF = 141.92、火傷 +10% = 8.333%、Robin +800 DEF 時防禦相對收益 3.712%，所有內建數值斷言通過。
-- GitHub Actions push workflow run 尚未回報，因此 Python 3.14／3.15.3 雙版本 CI **尚未驗證**；不得將本地執行結果宣稱為矩陣通過。
+- GitHub Actions run #7（`49325411601`）已在 CPython 3.14 與 3.15.3 雙版本通過 `py_compile` 與計算器回歸斷言。輸出：+16% DEF = 141.92；+10% Fire DMG = 8.333%；無 Robin 時 DEF 相對收益 4.695%；Robin +800 DEF 時降為 3.712%；Fire/DEF 收益比由 1.78x 升至 2.24x。
+- 此 CI 僅驗證敏感度計算器與假設數值，不驗證遊戲內傷害公式、所有技能類型、完整隊伍輪轉或正式配裝權重。不得將 CI PASS 解讀為遊戲內驗收。
