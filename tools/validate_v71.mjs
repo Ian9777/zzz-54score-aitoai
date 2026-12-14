@@ -69,10 +69,10 @@ try {
 
   // Import a full backup and verify merge semantics preserve unrelated local Box entries.
   const importedPayload = {
-    version: 'v70',
+    version: 'v71-candidate', schemaVersion: 2,
     savedAt: new Date().toISOString(),
     lang: 'zh-TW',
-    box: { nekomata: { owned: true, pct: 88, m: 1, w: 1 } },
+    box: { nekomata: { owned: true, pct: 88, modelPct: 112.3, m: 1, w: 1 } },
     prefs: {
       view: 'rater', agent: 'sunbringer', variantIdx: 0,
       raterM: 0, raterW: 1, raterStage: 'extreme',
@@ -115,12 +115,25 @@ try {
   await sharePage.waitForSelector('#box-owned-count', { timeout: 30000 });
   assert.equal(await sharePage.locator('#view-box').evaluate(el => !el.classList.contains('hidden')), true,
     'Shared Box view did not render in a clean context');
+  const sharePayload = JSON.parse(Buffer.from(shareHash.slice(7), 'base64').toString('utf8'));
+  assert.equal(sharePayload.box.nekomata[3], 112.3, 'Share URL dropped the unclamped model score');
+  const legacyShareJson = JSON.stringify({ v: 14, view: 'box', box: { nekomata: [1, 1, 88] }, team: null });
+  const legacyShareHash = '#share=' + Buffer.from(legacyShareJson, 'utf8').toString('base64');
+  await sharePage.goto(url + legacyShareHash, { waitUntil: 'domcontentloaded' });
+  await sharePage.waitForSelector('#box-owned-count', { timeout: 30000 });
+  assert.equal(await sharePage.locator('#view-box').evaluate(el => !el.classList.contains('hidden')), true,
+    'Legacy 3-field share URL did not render');
   await sharePage.close();
 
   // Verify the v70.15 dynamic faction builder and model/display score split are present.
   assert.ok(html.includes('function buildFactionSearchPresets()') && html.includes('...buildFactionSearchPresets()'),
     'Dynamic faction search builder was not ported');
-  assert.ok(html.split('return { pct, rawPct,').length - 1 >= 27, 'Uncapped model scores are not returned separately');
+  assert.equal((html.match(/\\bscore\\(v\\)\\s*\\{/g) || []).length, 40, 'Expected all 40 v71 score variants');
+  assert.equal((html.match(/const pct = Math\\.min\\(105,/g) || []).length, 0, 'A score formula still clamps model output at 105');
+  assert.ok(html.includes('const modelPct = Number.isFinite(Number(res.pct))') && html.includes('lastModelPct = modelPct'),
+    'Model score and display score are not separated');
+  assert.ok(html.includes('e.modelPct ?? e.pct ?? 80') && html.includes('schemaVersion: 2'),
+    'Model score share field or schema version is missing');
   assert.ok(!html.includes('TRY_EXPLICIT_3153'), 'Machine-specific Python fallback label remains in generated BAT');
   assert.ok(!pageErrors.length, 'Browser page errors: ' + pageErrors.join(' | '));
 
@@ -134,8 +147,10 @@ try {
     panelValueRestoreAfterImport: 'PASS',
     invalidJsonPreservesData: 'PASS',
     shareLinkCleanContext: 'PASS',
+    shareModelScoreFourthField: 'PASS',
+    legacyShareBackwardCompatibility: 'PASS',
     dynamicFactionBuilder: 'PASS',
-    rawDisplayScoreSplit: 'PASS',
+    modelDisplayScoreSplit40Variants: 'PASS',
     machineSpecificPathRemoved: 'PASS',
     pageErrors
   }, null, 2));
