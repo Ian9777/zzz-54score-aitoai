@@ -51,5 +51,15 @@
 - 另發現首頁主要入口區塊原本只有繁中靜態 `aria-label`，語言切換後輔助科技仍會讀到繁中標籤。
 - 已新增四語 `entriesAria`，並將 `data-i18n-aria` 加到主要入口 landmark；繁中／簡中共用「主要入口」，英文為 Main navigation，日文為 メインナビゲーション。
 - 同步更新嵌入片段；目前首頁 Blob SHA `7f10505204de01a03dccadbe5c232913ac2a373a`，嵌入 Blob SHA `e8ac5fd8f44477dc2bab7cea493b6a4f662759f2`。
-- 首頁與嵌入的 inline script 均通過 V8 語法編譯，且兩份 script 完全一致；嵌入來源 SHA 與首頁 Blob SHA 一致；草稿保留與四語 aria 標籤靜態檢查 11/11 通過。
+- 首頁與嵌入的 inline script 均通過 V8 語法編譯，且兩份 script 完全一致；嵌入來源 SHA 與首頁 Blob SHA 一致；草稿保留與四語 aria 標籤的專項檢查通過；GitHub Actions 全站靜態稽核 38/38 通過。
 - 真實螢幕閱讀器、鍵盤與 Google Sites iframe 實測仍待執行。
+
+
+## GitHub Actions 自動驗收
+
+- Workflow：`homepage static QA`
+- 成功 Run：`49242984826`
+- Run URL：https://github.com/SRVSZiwei/zzz-54score-aitoai/actions/runs/49242984826
+- 結果：38/38 靜態檢查 PASS。
+- 環境：Ubuntu Linux、Node.js 20。
+- 仍未驗證：真實瀏覽器操作、螢幕閱讀器、鍵盤焦點及 Google Sites iframe。
