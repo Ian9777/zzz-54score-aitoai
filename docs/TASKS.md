@@ -424,3 +424,16 @@
 - [ ] GPT-6：在既有角色 score variant 模型層分離 rawPct／displayPct，執行 104.9／105.0／105.1／110 邊界回歸，保持 FIX8 唯讀。
 - [ ] GPT-6：在同一主程式解決 v71 Box 寫入、重新開啟、JSON roundtrip、v70→v71 遷移與失敗回退；不以小型 0.4.x 實驗原型代替完整產品。
 - [ ] GPT-6：最後從同一 canonical source 產出網站／離線 HTML／BAT／EXE 來源，建立 manifest／SHA；R3 在補齊指定 HTML及 Windows 驗收前只維持診斷線。
+
+
+## 2026-12-14｜v71 核心修正第一輪（工作分支）
+
+- [x] GPT-6：由 main HEAD 建立可回退工作分支 `work/v71-core-rawpct-kafka-20261214`；保留 main 與 v70 FIX8 不變。
+- [x] GPT-6：在唯一產品主程式中將 27 個模型層 105% clamp 拆為 rawPct／displayPct，保留舊 pct 顯示行為。
+- [x] GPT-6：Box 增加 rawPct 欄位，涵蓋 LocalStorage 物件保存、完整 JSON payload、分享快照 v15 與舊版三欄分享資料回填。
+- [x] GPT-6：移植 Preview 1.4 的 Kafka 前瞻搜尋例外與動態陣營 preset；預設列表／陣營統計不納入前瞻角色。
+- [ ] GPT-6：執行 Node 語法檢查、65 variants 全角色數值回歸與 104.9／105.0／105.1／110 邊界測試。
+- [ ] GPT-6：完成 Box 本機儲存重開、JSON roundtrip、v70→v71 遷移與失敗回退測試。
+- [ ] GPT-6：查明 `+44`／`+43` 的歷史來源與兩角色面板基準差異；未取得證據前不修改。
+- [ ] GPT-6：整合 Hotfix 3 資料來源／理論狀態 UI、邊際診斷四態與下載 UI；不整份覆蓋，不建立第二產品 HTML。
+- [ ] GPT-6：依 D-026，任何 Google Sites 線上檢驗先交接 1-2，再通知專案負責人；本輪尚未發信。

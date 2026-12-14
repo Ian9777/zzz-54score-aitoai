@@ -1,0 +1,35 @@
+{
+  "schema": "ZZZ54Score-v71-working-manifest",
+  "manifestVersion": 1,
+  "createdAt": "2026-12-14T19:48:00+08:00",
+  "branch": "work/v71-core-rawpct-kafka-20261214",
+  "baseCommit": "a1aab1144fb2a7f00af30675b1ef41aa36f1f85c",
+  "sourcePath": "shared/app/ZZZ54Score_v70_Source.html",
+  "sourceBaseGitBlobSha": "1923bfe9ea6e1d892a9ec2630f064ed207fd97db",
+  "sourceWorkingGitBlobSha": "be524c1e1bea65a97485759658addb8026b1ed8f",
+  "preview14GitBlobSha": "285a16a9182f860faa589036304a4e181828b1d5",
+  "protectedBaseline": {
+    "name": "v70 FIX8",
+    "immutable": true,
+    "changed": false
+  },
+  "changes": {
+    "scoreMethodsTotal": 40,
+    "scoreMethodsWithModelClamp": 27,
+    "rawPctDisplayPctSplit": true,
+    "legacyPctPreserved": true,
+    "boxRawPctPersistence": true,
+    "sharePayloadVersion": 15,
+    "oldSharePayloadCompatibility": true,
+    "kafkaPreviewGuardMigrated": true,
+    "critOffset44And43Changed": false
+  },
+  "verification": {
+    "staticTransformChecks": "passed",
+    "nodeSyntax": "not_run",
+    "all65VariantsRegression": "not_run",
+    "localStorageReopen": "not_run",
+    "jsonRoundTrip": "not_run",
+    "browserAndWindows": "not_run"
+  }
+}

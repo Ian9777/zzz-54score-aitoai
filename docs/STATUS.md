@@ -847,3 +847,16 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 手機寬度下卡片堆疊、四語按鈕換行與導覽選單尚未實測；這是未測項目，不是已發現錯誤。
 - **Repository 對應尚未核實且有明顯版本差異：** 本回報說明已發布頁是「四類狀態盤點」版；當前 main 的 site/versions/index.html Blob 31bbf7f767eccd3beb89d34a505a7a3500ec6047 與 VERSION_REGISTRY.json Blob 8a509998b79448e501b6be8417d50d31c2a42a91 仍保存 D-025 五槽位資料（v63／v70.15／v63／v1）。本次回報未讀取本次更新後的 source/embed，因此不能聲稱線上頁對應這兩份 main 檔案。此差異先記為「線上已發布狀態與 Repository 尚待同步」，不可直接把舊 embed 重貼回線上，也不擅自改寫 D-025。
 - 處理原則：以此回報作為目前已發布頁面之實機觀察；不要求負責人重做已通過的桌面／四語項目，不再建立重複 Ver-P 發布任務。取得本版真正 source/embed 後，再同步 Repository；多語日期格式列低優先修正；手機只補尚未測的項目。
+
+
+## 59. 2026-12-14｜v71 第一輪核心修正：rawPct／displayPct 與 Kafka 前瞻隔離
+
+- 工作分支：`work/v71-core-rawpct-kafka-20261214`，由 main HEAD `a1aab1144fb2a7f00af30675b1ef41aa36f1f85c` 建立；不修改 main、不修改 v70 FIX8。
+- 唯一產品主程式仍為 `shared/app/ZZZ54Score_v70_Source.html`；本輪只在工作分支修改該檔，不另造平行產品 HTML。
+- 分數模型：40 個 `score(v)` 方法中，27 個原本在模型內以 `Math.min(105, ...)` 截斷。已將這 27 個方法拆為 `rawPct`（未封頂模型輸出）、`displayPct`（原 105% 顯示上限）及相容欄位 `pct`；原有 `pct` 顯示語義保留，未改角色公式的數值表達式。其餘 13 個未在模型內封頂的方法由共用更新流程讀取 `res.pct` 作為 raw fallback。
+- 更新流程：畫面分數仍限制 0–105%；另保存未封頂模型輸出供診斷。此項不代表 105% 以上即應視為有效畢業分數，也不改變現有評級門檻。
+- Box／存檔：保留既有 `pct` 欄位作顯示與舊版相容，新增可選 `rawPct`；本機 LocalStorage 的 Box 物件、完整 JSON payload、分享快照 v15 均保留 rawPct。分享解碼仍接受舊版三欄陣列，舊資料以 pct 回填 rawPct。手動修改 Box 分數時 rawPct 同步回填為手動值。
+- Kafka 前瞻隔離：移植 Preview 1.4 的 `getFilteredAgents()` 與動態 `buildFactionSearchPresets()`；一般清單預設隱藏前瞻角色，明確搜尋角色名稱／ID 才可查看；陣營搜尋集合、成員標籤與 preset predicate 排除前瞻角色。
+- BUG-SCORE-01：`+44` 與 `+43` 仍保留原值，沒有盲目統一。兩者來源與基準文字差異尚未由歷史提交／角色資料證據解決，列為待查。
+- 靜態轉換檢查：27/27 個封頂 score 方法已加入 raw/display 欄位；40 個 score 方法總數不變；`+44` 與 `+43` 出現次數均維持 1；工作分支未改 FIX8。
+- 尚未完成：Node 語法檢查、全角色 65 variants 數值回歸、104.9／105.0／105.1／110 邊界實測、Box LocalStorage 重開與 JSON roundtrip 實測、Kafka 一般／明確搜尋／陣營計數互動測試、真瀏覽器與 Windows 實測。故本分支是工程候選，不是 v71 發布版。

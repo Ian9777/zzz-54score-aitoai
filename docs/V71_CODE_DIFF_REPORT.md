@@ -142,3 +142,34 @@ ID 靜態掃描有一筆字串 \u0024{k} 被 regex 當成重複 ID；這是模�
 
 **本節完成範圍：** 已完成 main 完整原始碼讀取、105% 限制定位、Preview 1.4 陣營排除實作定位，以及候選檔雜湊／尺寸核對。尚未修改任何產品 HTML、建立整合分支、合併功能、完成角色公式全量審計、執行瀏覽器／Windows 測試或發布 v71。
 
+
+
+## 4. 2026-12-14｜v71 工作分支第一輪：rawPct／displayPct 與 Kafka 前瞻隔離
+
+**基準**
+- main HEAD：`a1aab1144fb2a7f00af30675b1ef41aa36f1f85c`
+- 原始唯一產品主程式：`shared/app/ZZZ54Score_v70_Source.html`
+- 原始 Git Blob：`1923bfe9ea6e1d892a9ec2630f064ed207fd97db`
+- v70 FIX8 唯讀基準：不在本輪變更範圍。
+
+**分數模型**
+- 40 個 `score(v)` 方法中，有 27 個模型方法在回傳前執行 105% clamp。
+- 這 27 個方法改為保留模型公式原式，先產生 `rawPct`，再產生 `displayPct = Math.min(105, rawPct)`，並保留 `pct = displayPct` 及既有 UI 相容欄位。
+- 共用 `updateScore()` 優先讀取 `res.rawPct`；無 raw 欄位的 13 個方法以原 `res.pct` 作為 raw fallback。畫面分數仍採 0–105 clamp。
+- Box 的 `pct` 維持舊顯示／統計欄位；新增 `rawPct` 保存未封頂模型輸出。舊 Box、舊 JSON、舊分享 v14 均可讀取；分享 v15 寫入第四欄 rawPct。
+- 這輪沒有改任何角色基準常數或 54 詞分配公式。
+
+**Kafka 前瞻**
+- 從 Preview 1.4（Blob `285a16a9182f860faa589036304a4e181828b1d5`）移植完整 `getFilteredAgents()` 與動態 `buildFactionSearchPresets()` 區塊。
+- 前瞻角色預設不進一般清單；只有直接搜尋角色 ID／名稱時才顯示。動態陣營清單、成員名稱與 predicate 均排除前瞻角色。
+- 角色資料仍維持原前瞻旗標，沒有解除 Kafka 的 Preview 狀態。
+
+**未動與待查**
+- `crBase = s.cr + 44` 與 `crBase = s.cr + 43` 均原樣保留。現有證據只確認兩處存在，不能推導應改成 +72 或統一偏移。
+- 未修改 v70 FIX8、main、Google Sites、BAT 或 EXE。
+
+**本輪靜態核對**
+- 27 個受影響模型方法全部具備 rawPct／displayPct 回傳欄位；原有 pct 欄位仍存在。
+- 40 個 score 方法數量未變；+44、+43 各一處且未變。
+- Box 的清理、儲存、分享序列化及舊格式解碼均已納入 rawPct。
+- 本輪未完成 Node 語法、全角色數值、瀏覽器、Windows 與 LocalStorage 重開測試；不可標記為實機通過。
