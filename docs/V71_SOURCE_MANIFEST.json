@@ -1,0 +1,48 @@
+{
+  "manifestVersion": 1,
+  "product": "ZZZ 54 Score",
+  "candidate": "v71-pretest",
+  "status": "pretest-only",
+  "canonicalSource": {
+    "path": "shared/app/ZZZ54Score_v70_Source.html",
+    "blobSha": "ca125b2ed9e61bc82355533ceccaaf9602b5e27e",
+    "bytes": 703420,
+    "branch": "work/2026-12-14-v71-pretest-automation"
+  },
+  "protectedBaseline": {
+    "name": "v70 FIX8",
+    "sha256": "26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a",
+    "policy": "read-only"
+  },
+  "relatedPretestCandidate": {
+    "pullRequest": 5,
+    "headBeforeFollowup": "9aa047eb458d0747ca8d2a2ac8a16789c2a5fae4"
+  },
+  "site": {
+    "homepagePath": "site/index.html",
+    "homepageBlobSha": "bb19ee9633f5425e67a49ef2169c206cd966b1ba",
+    "deployment": "not-deployed-by-this-branch"
+  },
+  "desktop": {
+    "builderStatus": "R3 Python 3.15.3 Preview diagnostic builder only",
+    "stableBuilder": "not-yet-approved",
+    "exeBuilt": false,
+    "windowsValidated": false
+  },
+  "versioning": {
+    "productVersion": "v71-pretest",
+    "dataPackageVersion": "undetermined",
+    "scoringBaselineVersion": "v70-FIX8-read-only-reference",
+    "playerSaveSchemaVersion": "undetermined"
+  },
+  "release": {
+    "stableReleaseAuthorized": false,
+    "googleSitesPublished": false,
+    "githubReleaseCreated": false
+  },
+  "notes": [
+    "This manifest records source identity and evidence boundaries; it is not a release authorization.",
+    "The canonical HTML remains the only product HTML source; derived outputs must be generated from this source.",
+    "No player data, private credentials, or local build artifacts belong in this manifest."
+  ]
+}
