@@ -89,14 +89,17 @@ try {
   const importedPrefs = await page.evaluate(() => JSON.parse(localStorage.getItem('zzz_v34_prefs_v1') || '{}'));
   assert.equal(Number(importedPrefs.raterValues?.[fieldKey]), 23456);
 
-  // Invalid JSON must not replace any existing local data.
-  const beforeInvalidImport = JSON.stringify(box);
+  // Invalid JSON and unsupported schema versions must not replace existing local data.
+  const beforeInvalidImport = await page.evaluate(() => localStorage.getItem('zzz_v34_box_v1'));
   await page.locator('#btn-box-import').click();
   await page.locator('#io-modal-text').fill('{not valid json');
   await page.locator('#btn-io-confirm').click();
   assert.equal(await page.evaluate(() => localStorage.getItem('zzz_v34_box_v1')), beforeInvalidImport);
   assert.ok(!(await page.locator('#io-modal-error').evaluate(el => el.classList.contains('hidden'))),
     'Invalid JSON should display a validation error');
+  await page.locator('#io-modal-text').fill(JSON.stringify({ schemaVersion: 999, box: { nekomata: { owned: true, pct: 100 } } }));
+  await page.locator('#btn-io-confirm').click();
+  assert.equal(await page.evaluate(() => localStorage.getItem('zzz_v34_box_v1')), beforeInvalidImport);
   await page.locator('#btn-close-io-modal').click();
 
   // Reload again to verify imported single-player values survive the next session.
@@ -125,7 +128,16 @@ try {
     'Legacy 3-field share URL did not render');
   await sharePage.close();
 
-  // Verify the v70.15 dynamic faction builder and model/display score split are present.
+  // Desktop modal must not expose unverified Windows BAT / EXE Builder controls.
+  await page.locator('#btn-desktop-dl').click();
+  assert.equal(await page.locator('#btn-dl-offline-html').evaluate(el => !el.classList.contains('hidden')), true);
+  for (const id of ['btn-dl-win-bat', 'btn-dl-exe-builder', 'btn-bind-local-save', 'btn-dl-readme-txt']) {
+    assert.equal(await page.locator('#' + id).evaluate(el => el.classList.contains('hidden')), true,
+      'Unverified desktop control should be hidden: ' + id);
+  }
+  await page.locator('#btn-close-desktop-modal').click();
+
+  // Verify v70.15 dynamic faction builder and v71 model/display score split are present.
   assert.ok(html.includes('function buildFactionSearchPresets()') && html.includes('...buildFactionSearchPresets()'),
     'Dynamic faction search builder was not ported');
   assert.equal((html.split('score(v) {').length - 1), 40, 'Expected all 40 v71 score variants');
@@ -145,13 +157,14 @@ try {
     fullJsonExport: 'PASS',
     fullJsonImportMerge: 'PASS',
     panelValueRestoreAfterImport: 'PASS',
-    invalidJsonPreservesData: 'PASS',
+    invalidJsonAndSchemaPreserveData: 'PASS',
     shareLinkCleanContext: 'PASS',
     shareModelScoreFourthField: 'PASS',
     legacyShareBackwardCompatibility: 'PASS',
     dynamicFactionBuilder: 'PASS',
     modelDisplayScoreSplit40Variants: 'PASS',
     machineSpecificPathRemoved: 'PASS',
+    desktopBuilderGate: 'PASS',
     pageErrors
   }, null, 2));
 } finally {
