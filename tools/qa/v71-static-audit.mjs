@@ -86,6 +86,14 @@ check('both cap notes use the exact 200% threshold',
   !html.includes('effCr < 198'));
 check('preview agents require explicit name or ID search',
   /if \(PREVIEW_AGENTS\[key\] && !explicitAgentSearch\) return false;/.test(html));
+check('legacy benchmark inventory is not labeled theory-measured',
+  html.includes('LEGACY_RECORDED_BENCHMARK_AGENT_IDS') &&
+  !html.includes('THEORY_MEASURED_AGENT_IDS') &&
+  html.includes("return LEGACY_RECORDED_BENCHMARK_AGENT_IDS.has(agentId) ? 'recorded' : 'unmeasured';"));
+check('theory status UI explicitly says benchmark recorded, legality unverified',
+  html.includes('Benchmark Recorded') &&
+  html.includes('six-disc legality and theoretical optimality are not verified'));
+
 
 const externalScripts = [...html.matchAll(/<script\b[^>]*src=["']([^"']+)["']/gi)];
 const externalLinks = [...html.matchAll(/<link\b[^>]*href=["'](https?:[^"']+)["']/gi)];
