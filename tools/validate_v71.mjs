@@ -6,11 +6,11 @@ import assert from 'node:assert/strict';
 
 const sourceConfig = JSON.parse(fs.readFileSync('tools/qa/v71-source-config.json', 'utf8'));
 const html = fs.readFileSync(sourceConfig.canonical_html, 'utf8');
-const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)];
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
 let checked = 0;
 for (const [, attrs, body] of scripts) {
-  if (/\\bsrc\\s*=/.test(attrs)) continue;
-  const type = (attrs.match(/\\btype\\s*=\\s*["']([^"']+)["']/i) || [])[1] || '';
+  if (/\bsrc\s*=/.test(attrs)) continue;
+  const type = (attrs.match(/\btype\s*=\s*["']([^"']+)["']/i) || [])[1] || '';
   if (type && !/(javascript|ecmascript)/i.test(type)) continue;
   if (!body.trim()) continue;
   checked++;
