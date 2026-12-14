@@ -305,3 +305,14 @@
 - 完整首頁 SHA：`e8b6f4b2e5d5ad0f8fcd3a5cdcce1602d8f01c5d`；同步嵌入片段 SHA：`05f2467122eff8f21ffed97e6889f327d7b17a0b`。
 - 靜態驗證紀錄：`docs/testing/2026-12-14-homepage-draft-retention.md`；自動檢查腳本：`tools/qa/site-static-audit.mjs`。
 - 本項目前只在獨立分支，未合併 main、未重新嵌入 Google Sites。瀏覽器第 30／31 筆、既有超額草稿、localStorage 失敗、鍵盤與 Google Sites iframe 實測仍待執行；故不調高首頁 MVP 百分比。
+
+
+### 第五輪之後補充：草稿保留與無障礙標籤（2026-12-14，分支候選）
+
+- [x] 移除草稿 load/save 的 30 筆靜默截斷；新增操作達 30 筆時明確提示，既有超額草稿仍可讀取及刪除。
+- [x] 主要入口 landmark 的 `aria-label` 改為 `data-i18n-aria`，補齊繁中／簡中／英文／日文四語名稱。
+- [x] 首頁與嵌入片段同步；目前首頁 Blob SHA `7f10505204de01a03dccadbe5c232913ac2a373a`，嵌入 Blob SHA `e8ac5fd8f44477dc2bab7cea493b6a4f662759f2`。
+- [x] 靜態檢查：首頁／嵌入 inline script V8 編譯通過且完全一致；嵌入來源 SHA 正確；草稿保留與四語 aria 標籤 11/11 通過。
+- [ ] 尚待真實瀏覽器測試第 30／31 筆、既有超額資料、localStorage quota／拒絕存取。
+- [ ] 尚待螢幕閱讀器／鍵盤焦點與 Google Sites iframe 桌面／手機驗收。
+- 階段百分比不調整；以上只在獨立分支，未合併 main 或更新 Google Sites。
