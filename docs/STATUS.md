@@ -867,3 +867,14 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - v71 CI 現已將唯一 canonical HTML 作為 GitHub Actions artifact 上傳，名稱含完整 commit SHA，保留 30 天。
 - Artifact 只供預實測下載／人工驗收，不是 stable Release，也不會部署 Google Sites。
 - Artifact 會隨分支最新提交重建；下載時須核對 artifact 對應 SHA 與該提交的 canonical Blob SHA。
+
+
+## 2026-12-14 consolidated v71 candidate update
+
+- Canonical source remains `shared/app/ZZZ54Score_v70_Source.html`; current candidate Blob SHA: `239d95e7244ecfda3f68b6a319d623ab1dd4a45e`.
+- Consolidated prior PR #5 score/model/share/schema/BUG-SCORE-01 candidate work, PR #6 homepage feedback-retention and Google Sites embed draft work, and v70.15 persistence/search behavior into one Draft PR #8.
+- Added LocalStorage single-player save/restore, full JSON backup/merge restore, schema v2 validation, legacy 3-field share compatibility, modelPct 4th share field, and dynamic faction search.
+- Added mobile T-tier card header wrapping to prevent team names collapsing vertically.
+- Windows BAT/EXE and file-picker save controls are hidden in the candidate UI; only candidate HTML download remains available until Windows build and WebView2 save/reopen/update/rollback tests pass.
+- v70 FIX8 remains read-only. main unchanged. PR #8 remains Draft/Open. No Google Sites deployment.
+- CI run #19 passed on earlier combined pretest commit `d08c026089bc395b269203db9b7b832b220e445f`; later additions (invalid JSON/schema rejection, clean-context share and 5-view responsive/T-tier checks, PR5 static QA and PR6 site QA) still need a new run. Do not call the latest branch fully green until those checks run.
