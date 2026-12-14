@@ -4503,7 +4503,10 @@
 
     function saveStorage() {
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
+      try {
+        userBox = sanitizeBoxData(userBox);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox));
+      } catch(e) { warnStorageWriteFailure(); }
       savePrefs();
     }
 
