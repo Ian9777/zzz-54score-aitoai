@@ -206,3 +206,59 @@ Robin 的 DEF Buff 是固定 DEF 數值（最高 +800），不是「防禦百分
 - [ ] 建立可重複執行的計算測試向量。
 - [ ] 由非實作者獨立複核。
 - [ ] 未修改產品 HTML、未改正式角色權重、未更動 v70.15 原始檔。
+
+
+## 10. 第四輪：修正 DEF 百分比基底與比較結果（2026-12-14）
+
+### 10.1 更正原因
+
+第三輪初步計算曾把 +16% DEF 的基底錯誤地只取挽晝角色基礎 DEF 441，漏掉專屬 W-Engine Dragonfire Mirage 的基礎 DEF 446。前一輪記錄的 +70.56 DEF、2.334%／1.845% DEF 收益，以及 3.30～4.52 倍比較值，均撤回，不得作為 v71 正式依據。
+
+查核資料：
+- 挽晝 Lv.60 基礎 DEF 441，GachaFans 顯示數值來源為遊戲客戶端資料：https://gachafans.com/zzz/characters/sunbringer
+- Dragonfire Mirage Lv.60 基礎 DEF 446、百分比 DEF +48%，並提供 Fire DMG +20% 及 Fire Sharp DMG +10%（分別列示）：https://zzz.gachabase.net/w-engines/14160/dragonfire-mirage/release?lang=en
+- Sharp DMG 公式資料把一般 DMG% 與 SharpDMG% 列為不同乘區；這支持不可把 Fire Sharp DMG +10% 直接併入 Fire DMG +20% 的同一分母：https://ztunner.online/guides/sharp-damage-zzz/
+
+### 10.2 修正後的防禦計算
+
+在一般百分比 DEF 以角色與 W-Engine 基礎 DEF 為基底的假設下：
+
+`(441 + 446) × 16% = 141.92 DEF`
+
+若 3,023 是未加入 Robin 固定 DEF 的當前總 DEF：
+- 無 Robin：`141.92 / 3023 = 4.695%`
+- Robin +800 DEF：`141.92 / (3023 + 800) = 3.712%`
+
+Robin 的正式技能頁目前記載：初始 HP 超過 16,000 後，每增加 1,000 HP 提供 80 DEF，最高 +800 DEF（26,000 HP）；此處採用 +800 情境，不把其他可能的條件增幅納入：https://zzz.gachabase.net/agents/1661/robin/release?lang=en
+
+### 10.3 修正後的火傷比較
+
+Dragonfire Mirage 明確分列 Fire DMG +20% 與 Fire Sharp DMG +10%。依 Sharp DMG 公式資料的一般 DMG% 與 SharpDMG% 分層，本輪只把 Fire DMG +20% 放入 Fire DMG 同區分母：
+
+`10% / (1 + 20%) = 8.333%`
+
+因此，在目前假設下：
+
+| 情境 | +16% DEF | +10% Fire DMG | 火傷／防禦收益比 |
+|---|---:|---:|---:|
+| 3,023 DEF，無 Robin | +4.695% | +8.333% | 1.78 倍 |
+| 3,023 DEF，Robin +800 | +3.712% | +8.333% | 2.24 倍 |
+
+### 10.4 重要限制
+
+1. 3,023 DEF 仍是沿用的假設基準，尚未取得同一玩家、同一裝備與同一 Buff 狀態的面板截圖或遊戲內資料。
+2. 百分比 DEF 基底採角色基礎 DEF + W-Engine 基礎 DEF；實際面板計算仍需驗證套裝、音擎百分比 DEF、其他固定 DEF 與條件 Buff 的套用順序。
+3. 火傷 +10% 的比較只使用專武 Fire DMG +20% 作為同區既有加成。Fire Sharp DMG +10% 另屬 SharpDMG% 區，不應併入同一分母；完整隊伍一般 DMG bonus 是否同區，仍需逐 Buff 核對。
+4. Sharp DMG 公式來源為第三方計算器作者的整理與測試，不是官方公式文件；Genesis Flare、Maim、Emberburst 等傷害是否全部套用相同區段，仍須逐類確認。
+5. 本輪比較的是假設條件下的直接傷害百分比，不是 v70.15 品質分數或最終畢業評分。不能把 8.333% 與 4.695% 直接寫成評分倍率。
+
+### 10.5 更正後結論
+
+- [x] 修正 +16% DEF 基底，納入挽晝基礎 DEF 441 與專武基礎 DEF 446。
+- [x] 修正 Python 敏感度工具與回歸斷言。
+- [x] 將上一輪錯誤的 +70.56 DEF 與 3.30～4.52 倍結果明確撤回。
+- [x] 在明確假設下，得到火傷 +10% 約為 DEF +16% 直接傷害收益的 1.78～2.24 倍。
+- [ ] 驗證 3,023 DEF 基準與完整百分比 DEF 面板結算。
+- [ ] 驗證各 Sharp DMG／Genesis Flare／Maim／Emberburst 傷害類型的增傷適用範圍。
+- [ ] 完成正式遊戲內同條件測試與獨立複核。
+- [ ] 尚未修改產品 HTML 或正式挽晝權重。
