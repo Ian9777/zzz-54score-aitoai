@@ -56,12 +56,48 @@ try {
   // Save current panel into Box and confirm Box data remains in local storage.
   await page.locator('#btn-save-box').click();
   await page.waitForTimeout(150);
-  const box = await page.evaluate(() => JSON.parse(localStorage.getItem('zzz_v34_box_v1') || '{}'));
+  let box = await page.evaluate(() => JSON.parse(localStorage.getItem('zzz_v34_box_v1') || '{}'));
   assert.ok(box.sunbringer, 'Saving the current panel did not create a Box entry');
 
-  // Verify the v70.15 dynamic faction builder excludes preview agents.
+  // The new export must include panel preferences and single-player values, not only Box rows.
+  await page.locator('#btn-box-export').click();
+  const exported = await page.locator('#io-modal-text').inputValue();
+  const exportedPayload = JSON.parse(exported);
+  assert.ok(exportedPayload.prefs && exportedPayload.prefs.raterValues, 'Full backup export omitted single-player panel data');
+  await page.locator('#btn-close-io-modal').click();
+
+  // Import a full backup and verify merge semantics preserve unrelated local Box entries.
+  const importedPayload = {
+    version: 'v70',
+    savedAt: new Date().toISOString(),
+    lang: 'zh-TW',
+    box: { nekomata: { owned: true, pct: 88, m: 1, w: 1 } },
+    prefs: {
+      view: 'rater', agent: 'sunbringer', variantIdx: 0,
+      raterM: 0, raterW: 1, raterStage: 'extreme',
+      raterValuesAgent: 'sunbringer', raterValuesVariantIdx: 0,
+      raterValues: { [fieldKey]: 23456 }
+    }
+  };
+  await page.locator('#btn-box-import').click();
+  await page.locator('#io-modal-text').fill(JSON.stringify(importedPayload));
+  await page.locator('#btn-io-confirm').click();
+  await page.waitForTimeout(450);
+  box = await page.evaluate(() => JSON.parse(localStorage.getItem('zzz_v34_box_v1') || '{}'));
+  assert.ok(box.sunbringer && box.nekomata, 'Full JSON import did not merge with existing Box records');
+  const importedPrefs = await page.evaluate(() => JSON.parse(localStorage.getItem('zzz_v34_prefs_v1') || '{}'));
+  assert.equal(Number(importedPrefs.raterValues?.[fieldKey]), 23456);
+
+  // Reload again to verify imported single-player values survive the next session.
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#input-grid input[data-key]', { timeout: 30000 });
+  assert.equal(await page.locator('#input-grid input[data-key="' + fieldKey + '"]').inputValue(), '23456');
+
+  // Verify the v70.15 dynamic faction builder and model/display score split are present.
   assert.ok(html.includes('function buildFactionSearchPresets()') && html.includes('...buildFactionSearchPresets()'),
     'Dynamic faction search builder was not ported');
+  assert.ok((html.match(/return \\{ pct, rawPct,/g) || []).length >= 27, 'Uncapped model scores are not returned separately');
+  assert.ok(!html.includes('D:\\\\集合\\\\新\\\\ian\\\\程式'), 'Machine-specific Python path leaked into generated BAT');
   assert.ok(!pageErrors.length, 'Browser page errors: ' + pageErrors.join(' | '));
 
   console.log(JSON.stringify({
@@ -69,7 +105,12 @@ try {
     syntaxBlocks: checked,
     singlePanelSaveReload: 'PASS',
     boxSave: 'PASS',
+    fullJsonExport: 'PASS',
+    fullJsonImportMerge: 'PASS',
+    panelValueRestoreAfterImport: 'PASS',
     dynamicFactionBuilder: 'PASS',
+    rawDisplayScoreSplit: 'PASS',
+    machineSpecificPathRemoved: 'PASS',
     pageErrors
   }, null, 2));
 } finally {
