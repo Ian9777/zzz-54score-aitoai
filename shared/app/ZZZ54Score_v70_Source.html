@@ -6082,8 +6082,8 @@
       ctx.fillStyle = '#22d3ee';
       ctx.font = 'bold 14px sans-serif';
       const cardSub = currentLang === 'en'
-        ? 'ZZZ 3.4 | 54-Roll Extreme Build Card (zzz-54score-v70)'
-        : (currentLang === 'ja' ? 'ZZZ 3.4｜54サブステ極限戦績カード (zzz-54score-v70)' : localizeText('ZZZ 3.4｜54 詞極限面板戰報卡 (zzz-54score-v70)'));
+        ? 'ZZZ 3.4 | 54-Roll Extreme Build Card (zzz-54score-v71)'
+        : (currentLang === 'ja' ? 'ZZZ 3.4｜54サブステ極限戦績カード (zzz-54score-v71)' : localizeText('ZZZ 3.4｜54 詞極限面板戰報卡 (zzz-54score-v71)'));
       ctx.fillText(cardSub, 36, 50);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 26px sans-serif';
@@ -7554,7 +7554,7 @@
     async function downloadOfflineHtml() {
       const htmlStr = buildCleanOfflineHtmlString();
       const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
-      const res = await saveBlobWithPicker(blob, 'zzz-54score-v70.15-offline.html', 'Offline HTML App', 'text/html', '.html');
+      const res = await saveBlobWithPicker(blob, 'zzz-54score-v71-offline.html', 'Offline HTML App', 'text/html', '.html');
       if (!res.cancelled) {
         showShareToast(currentLang === 'en' ? 'Saved offline HTML!' : (currentLang === 'ja' ? 'オフライン版を保存しました！' : localizeText('已儲存完全離線版 HTML！')));
       }
@@ -7572,11 +7572,11 @@
       const iconB64Chunks = iconPngBase64.match(/.{1,120}/g) || [];
       const isPortable = document.getElementById('desktop-loc-mode')?.value === 'portable';
       const dirLines = isPortable
-        ? ['set "APP_DIR=%~dp0ZZZ-54Score-Data"']
+        ? ['set "APP_DIR=%~dp0ZZZ-54Score-v71-Data"']
         : [
             'set "BASE_DATA=%LOCALAPPDATA%"',
             'if "%BASE_DATA%"=="" set "BASE_DATA=%~dp0"',
-            'set "APP_DIR=%BASE_DATA%\\ZZZ-54Score"'
+            'set "APP_DIR=%BASE_DATA%\\ZZZ-54Score-v71"'
           ];
 
       // PowerShell -EncodedCommand requires Base64 over UTF-16LE. This avoids
@@ -7606,19 +7606,19 @@
         $index = $source.IndexOf('<!DOCTYPE html>', [StringComparison]::OrdinalIgnoreCase)
         if ($index -lt 0) { throw 'Embedded offline HTML was not found in this launcher.' }
         [IO.File]::WriteAllText($env:APP_HTML, $source.Substring($index), [Text.UTF8Encoding]::new($false))
-        [IO.File]::WriteAllText($env:VER_FLAG, 'v70-fix8-packaging1', [Text.Encoding]::ASCII)
+        [IO.File]::WriteAllText($env:VER_FLAG, 'v71-schema2', [Text.Encoding]::ASCII)
       }
       if (-not (Test-Path -LiteralPath $env:APP_HTML)) { throw 'Offline HTML extraction failed.' }
       try {
         $desktop = [Environment]::GetFolderPath('Desktop')
         if (-not [string]::IsNullOrWhiteSpace($desktop)) {
-          $shortcutPath = Join-Path $desktop 'ZZZ 54 Score.lnk'
+          $shortcutPath = Join-Path $desktop 'ZZZ 54 Score v71.lnk'
           $shell = New-Object -ComObject WScript.Shell
           $shortcut = $shell.CreateShortcut($shortcutPath)
           $shortcut.TargetPath = $env:BAT_SELF
           $shortcut.WorkingDirectory = Split-Path -Parent $env:BAT_SELF
           $shortcut.IconLocation = $env:APP_ICON + ',0'
-          $shortcut.Description = 'ZZZ 54 Score Offline App'
+          $shortcut.Description = 'ZZZ 54 Score v71 Offline App'
           $shortcut.Save()
         }
       } catch { Write-Warning ('Could not create desktop shortcut: ' + $_.Exception.Message) }
@@ -7652,11 +7652,11 @@
         '@echo off',
         'setlocal',
         ...dirLines,
-        'set "APP_HTML=%APP_DIR%\\zzz-54score-v70-offline.html"',
+        'set "APP_HTML=%APP_DIR%\\zzz-54score-v71-offline.html"',
         'set "APP_ICON=%APP_DIR%\\ZZZ-54Score.ico"',
-        'set "VER_FLAG=%APP_DIR%\\.ver_v70_fix8_pkg1"',
-        'set "PROFILE_DIR=%APP_DIR%\\ZZZ-Profile"',
-        'set "PORTRAIT_DIR=%APP_DIR%\\ZZZ-Portraits"',
+        'set "VER_FLAG=%APP_DIR%\\.ver_v71_schema2"',
+        'set "PROFILE_DIR=%APP_DIR%\\ZZZ-Profile-v71"',
+        'set "PORTRAIT_DIR=%APP_DIR%\\ZZZ-Portraits-v71"',
         'set "BAT_SELF=%~f0"',
         `powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand ${encodedPs}`,
         'if errorlevel 1 (',
@@ -7671,9 +7671,9 @@
         ''
       ].join('\r\n');
       const blob = new Blob([batHeader + htmlStr], { type: 'application/octet-stream' });
-      const res = await saveBlobWithPicker(blob, 'ZZZ-54Score-Desktop.bat', 'Windows Batch Launcher', 'application/octet-stream', '.bat');
+      const res = await saveBlobWithPicker(blob, 'ZZZ-54Score-v71-Desktop.bat', 'Windows Batch Launcher', 'application/octet-stream', '.bat');
       if (!res.cancelled) {
-        showShareToast(currentLang === 'en' ? 'Saved All-in-One PC App!' : (currentLang === 'ja' ? 'PC統合版を保存しました！' : localizeText('已儲存修正版三合一電腦離線版 (ZZZ-54Score-Desktop.bat)！')));
+        showShareToast(currentLang === 'en' ? 'Saved All-in-One PC App!' : (currentLang === 'ja' ? 'PC統合版を保存しました！' : localizeText('已儲存修正版三合一電腦離線版 (ZZZ-54Score-v71-Desktop.bat)！')));
       }
     }
 
