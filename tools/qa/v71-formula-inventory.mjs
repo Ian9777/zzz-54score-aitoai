@@ -41,7 +41,7 @@ function countScoreDefinitions(source) {
     if (ch === '/' && next === '*') { state = 'block'; i++; continue; }
     if (ch === "'" || ch === '"' || ch === '`') { state = 'string'; quote = ch; continue; }
     if (/[A-Za-z0-9_$]/.test(ch)) continue;
-    const match = source.slice(i + 1).match(/^score\\s*\\(\\s*v\\s*\\)\\s*\\{/);
+    const match = source.slice(i + 1).match(/^score\s*\(\s*v\s*\)\s*\{/);
     if (match) {
       const before = source[i] || '';
       if (!/[A-Za-z0-9_$]/.test(before)) count++;
