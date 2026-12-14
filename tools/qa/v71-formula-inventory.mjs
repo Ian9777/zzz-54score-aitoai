@@ -41,8 +41,10 @@ function countCodeToken(source, token) {
     if (ch === '/' && next === '*') { state = 'block'; i++; continue; }
     if (ch === "'" || ch === '"' || ch === '`') { state = 'string'; quote = ch; continue; }
     if (source.startsWith(token, i)) {
-      const before = source[i - 1] || '', after = source[i + token.length] || '';
-      if (!/[A-Za-z0-9_$]/.test(before) && !/[A-Za-z0-9_$]/.test(after)) count++;
+      const before = source[i - 1] || '';
+      let next = i + token.length;
+      while (/\\s/.test(source[next] || '')) next++;
+      if (!/[A-Za-z0-9_$]/.test(before) && source[next] === '{') count++;
     }
   }
   return count;
