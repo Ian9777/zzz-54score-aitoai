@@ -93,3 +93,57 @@
 4. 若能取得完整技能／隊伍公式，加入動態邊際收益；若資料不足，先把火傷列為待測屬性，不改正式分數。
 
 本次靜態檢查未執行遊戲、未查證外部資料、未修改產品 HTML，亦未完成傷害數值比較。
+
+
+## 8. 第二輪機制來源查核（2026-12-14）
+
+### 8.1 可交叉支持的機制資料（第三方資料，非遊戲內實測）
+
+- Prydwen Sunbringer 3.4（2026-12-04）記載：挽晝所有技能傷害均為 Sharp DMG，使用 DEF 作為技能傷害倍率；暴擊觸發時改計 Laceration DMG bonus，暴傷不直接套用一般暴傷倍率。頁面亦記載其進戰效果含暴率與敵方防禦無視。參考：https://www.prydwen.gg/zenless/characters/sunbringer
+- HoyoBuild Sunbringer 3.4 明確列出兩件套選項：DEF +16% 與 Fire DMG +10%；亦列出專武效果 Fire DMG +20% 及 Fire Sharp DMG +10%，以及主詞條可選 Fire DMG Bonus。參考：https://hoyobuild.com/en/zzz/characters/sunbringer
+- HoyoBuild 的挽晝隊伍推薦包含 Robin；說明 Robin 提供全隊 DEF，並恢復鋒御角色 Sharpness。參考同上。
+- Gachabase Robin v3.4.4 BETA 技能資料記載：Robin 處於 Off-Field Guard 時，全隊取得 DEF 增益；初始生命超過 16,000 後，每增加 1,000 HP 提供 80 DEF，最高 800 DEF（26,000 HP）。這是第三方 beta 資料版本，不能視為正式遊戲內驗收。參考：https://zzz.gachabase.net/agents/1661/robin/beta/3.4.4/20528983
+- Prydwen 對挽晝核心技能的敘述亦支持 Sharp DMG 以 DEF 作技能倍率，並記載其傷害不使用一般暴傷而使用 Laceration DMG bonus。參考：https://www.prydwen.gg/zenless/characters/sunbringer
+
+### 8.2 對玩家主張的判讀
+
+玩家提到「火傷比較難稀釋」不宜直接理解成火傷完全不會稀釋。專武本身已有 Fire DMG +20% 與 Fire Sharp DMG +10%，代表火傷相關加成已有同類增益；+10% Fire DMG 是否與專武 +20% Fire DMG、其他 DMG bonus 同區加算，需按遊戲實際傷害公式處理。火傷收益可能受到同區既有加成稀釋，但其作用於傷害乘區，與 DEF 作為 Sharp DMG 技能倍率的屬性成長不同。
+
+Robin 的 DEF Buff 是固定 DEF 數值（最高 +800），不是「防禦百分比 Buff」。因此需分清：
+- 驅動盤 2 件套 +16% DEF：依遊戲 DEF 面板計算規則，應確認其加成基底及是否屬百分比 DEF。
+- Robin +800 DEF：固定數值增益。
+- 挽晝的 Sharp DMG：技能倍率以 DEF 為基礎，因此 Robin 的固定 DEF 仍會提高技能基礎傷害，不是讓 DEF 失去價值；但固定 +800 DEF 會提高比較基準，可能降低再增加百分比 DEF 的相對收益。
+
+### 8.3 目前能下的結論與不能下的結論
+
+**可支持：**
+1. 挽晝確實是 DEF scaling 的 Fire 角色；火傷與 DEF 都可能進入輸出計算。
+2. +10% Fire DMG 與 +16% DEF 是真實存在的兩件套候選，而非玩家憑空提出。
+3. Robin 提供固定 DEF 增益，確實會改變 +16% DEF 的相對邊際收益。
+4. v70.15 挽晝 score(v) 沒有 Fire DMG 欄位／傷害加成乘區，不能直接比較這兩個兩件套選項。
+
+**尚不能支持：**
+1. 尚無完整官方公式證明 +10% Fire DMG 在所有隊伍／裝備／面板下都高於 +16% DEF。
+2. 尚未確認 +10% Fire DMG、+20% Fire DMG、+10% Fire Sharp DMG、一般 DMG bonus 與 Laceration bonus 的完整加算／乘算關係。
+3. 尚未確認 Robin +800 DEF 與挽晝當前 3,023 DEF 基準的疊加順序、百分比 DEF 加成基底、以及遊戲面板數值口徑。
+4. 目前第三方攻略的 build priority 不等於嚴格數學比較；不能拿攻略排序代替逐項傷害計算。
+
+### 8.4 下一步數值實驗規格
+
+至少建立以下情境，且每個情境固定敵人、防禦無視、暴率／二次銳暴、技能倍率與技能輪轉：
+
+| 情境 | 基準 DEF | Robin DEF | 測試增益 |
+|---|---:|---:|---|
+| A | 3,023 | 0 | +16% DEF vs +10% Fire DMG |
+| B | 3,023 | +800 | +16% DEF vs +10% Fire DMG |
+| C | 實際面板 | +800 | 加入專武 +20% Fire DMG、+10% Fire Sharp DMG |
+| D | 實際面板 | +800 | 加入完整隊伍 DMG／Laceration Buff |
+
+比較值應使用每一個攻擊／傷害類型的實際總傷害或固定輪轉總傷害；不得只比較技能倍率或只比較面板數值。若 +10% Fire DMG 只作用於部分技能，需按技能傷害占比加權；Maim／Emberburst 等特殊傷害須確認是否吃同一火傷區，不可假定全吃或全不吃。
+
+### 8.5 本輪結論
+
+- 玩家提出的方向得到外部資料支持，應從「單純意見」升級為「高優先公式查核項目」。
+- 仍不應直接改寫成固定權重或宣稱火傷必然優於 DEF。
+- 目前 v70.15 的挽晝模型是以 DEF、暴率／Laceration、穿透建構的簡化品質分數，並非完整逐技能傷害模擬器。要精準比較詞條收益，需先定義評分目標：單一主力技能、完整輸出輪轉，或角色整體傷害占比。
+- 本輪只更新規格與證據紀錄；未修改 v70.15 HTML、未修改 v71 產品公式、未執行遊戲內實測。
