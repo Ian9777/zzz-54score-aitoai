@@ -2,7 +2,7 @@
 
 - 日期：2026-12-14
 - 來源：`shared/app/ZZZ54Score_v70_Source.html`
-- Blob SHA：`e46c167d5fb03ecef5fa13595eb3d516da00405d`
+- Blob SHA：`23a1e69779fafcc1ba55502124567f9ecd3083b4`
 - 狀態：靜態盤點完成；不是逐角色公式驗證或資料來源核准。
 
 ## 1. 結構盤點
