@@ -3,7 +3,7 @@
 - 日期：2026-12-14（Asia/Taipei）
 - 狀態：**已在 v71 預實測分支建立修正與回歸測試；等待獨立公式複核及遊戲實測，不是正式基準變更**
 - 唯讀基準：Library `51_s_8_a_box_v70_FIX8.html`，735,315 bytes，SHA-256 `26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a`。FIX8 原件未修改。
-- v71 候選來源：`shared/app/ZZZ54Score_v70_Source.html`，目前 Blob SHA `80135d5ce37286f7237dc39c42dc13f787e1a824`，分支 `work/2026-12-14-pretest-delivery`。
+- v71 候選來源：`shared/app/ZZZ54Score_v70_Source.html`，目前 Blob SHA `ff0cdb2d67acef67ee91f77402f3af4684dd2172`，分支 `work/2026-12-14-pretest-delivery`。
 - 來源原則：官方遊戲文字優先；本次可查到的具體數值佐證來自第三方攻略，需標為社群參考，不可冒充官方資料。
 
 ## 1. 問題與證據
@@ -55,6 +55,8 @@ Prydwen 的詳細 Core Passive 段落記載狀態內 +30%；Icy Veins 列出專�
 - 克拉蕾模型與提示加值：`+43 → +71`。
 - 兩角色的提示門檻：`effCr < 198` 改為 `effCr < 200`，避免 198–199.9% 被誤報為已達 200% 封頂。
 - 保留基準文字、角色防禦／穿透參數、傷害乘區及 54 詞資料不變。
+- `lastModelPct` 改為保存完整浮點模型值，不再先四捨五入到小數一位；只有畫面標示格式化為一位小數。Box／JSON／分享保存的 `modelPct` 因此保留原始精度。
+- 桌面 payload 標記為 `version: 'v71-candidate'`、`schemaVersion: 2`；這是候選存檔標記，正式發版前仍需鎖定最終 schema。
 - 新增 `tools/qa/test_bug_score_01.py`，測試兩個角色的封頂邊界及來源碼加值。
 
 ## 4. 獨立公式回歸數值
