@@ -150,3 +150,11 @@
 - 不因使用工作分支而建立第二份長期維護 HTML；整合後仍維持一個 canonical HTML source。
 
 **本節更正先前「建立隔離 v71 整合副本」的用語：** 隔離只表示在既有來源上使用可回退工作分支及基準保護，不是複製一套新產品主程式。
+
+## 2026-12-14｜已整合到唯一主程式的模組
+
+- [x] Hotfix3／Preview 1.4 theory/source 搜尋分類、前瞻角色例外搜尋與動態 faction preset。
+- [x] 0.4.8 四態邊際診斷，改讀 rawPct，避免 105% 顯示 clamp 造成假平坦。
+- [x] Box rawPct 保存與 schema v2 相容遷移；遷移前備份與損壞 JSON recovery guard。
+- [x] BAT v71 marker 與 EXE Builder Preview 安全提示／缺檔阻擋。
+- [ ] Windows／瀏覽器實機測試與 D-026 線上驗收交接。

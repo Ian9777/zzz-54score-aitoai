@@ -204,3 +204,18 @@ ID 靜態掃描有一筆字串 \u0024{k} 被 regex 當成重複 ID；這是模�
 - sanitizeBoxData 保留合法 ID 格式的未知角色物件，已知角色仍套用欄位範圍清理。
 - 初始遷移、saveStorage、桌面原生讀取統一走 persistBoxStorage。
 - 實機測試尚未執行。
+
+
+## 9. 2026-12-14｜0.4.8 四態邊際診斷整合
+
+- 從 Library 參考檔 `ZZZ54_v71_marginal_value_diagnostic.html` 整合四態診斷區塊到 canonical source。
+- 以 rawPct 優先計算局部敏感度，舊方法 fallback 至 pct；診斷值為模型分數百分點變化，不宣稱等於實際傷害或單次 roll 價值。
+- 新增 rawPct >105% 的模型原始輸出提示；畫面評級仍封頂 105%。
+
+## 10. 2026-12-14｜Hotfix3／桌面下載與 EXE Builder 安全修正
+
+- Hotfix3／Preview 1.4 的 theory/source 分類與動態 faction preset 已整合；44 筆 Source Audit registry 未有外部來源 URL／roll matrix，source status 不標記為 verified。
+- BAT marker 更新為 `.ver_v71_rawpct_schema2`。
+- Hotfix4 Py3.15.3 EXE Builder 預設執行 Preflight；缺少精確 preview HTML 時阻擋建置，明確標示不供玩家發布。
+- 移除硬編碼個人 Python 路徑。
+- Box 遷移新增 pre-v71 一次性備份，備份失敗時不遷移。

@@ -468,3 +468,16 @@
 - [x] GPT-6：sanitizeBoxData 保留合法 ID 格式的未知角色物件，避免角色清單版本差異造成資料遺失。
 - [x] GPT-6：瀏覽器、一般存檔與桌面原生讀取共用 persistBoxStorage。
 - [ ] GPT-6：實測壞 JSON 備份、LocalStorage quota、權限阻擋與重開復原。
+
+
+## 2026-12-14｜v71 診斷／桌面交付修正
+
+- [x] GPT-6：整合 0.4.8 四態邊際診斷到唯一主程式，探測優先使用 rawPct，錯誤顯示無法判定。
+- [x] GPT-6：當模型 rawPct >105% 時顯示未封頂模型輸出，畫面與評級上限保持不變。
+- [x] GPT-6：整合 Hotfix3／Preview 1.4 theory/source 搜尋分類與動態陣營 preset；44 筆來源稽核未有外部 URL，保持未驗證。
+- [x] GPT-6：BAT marker 升級至 `.ver_v71_rawpct_schema2`，確保 v70 安裝重新解壓 v71 離線 HTML。
+- [x] GPT-6：EXE Builder 標示 Python 3.15.3 Preview／Preflight only，缺少對應 preview HTML 時阻擋建置。
+- [x] GPT-6：移除硬編碼個人 Python 路徑，僅保留標準 Python launcher／PATH 偵測。
+- [x] GPT-6：Box v70→v71 schema v2 增加遷移前備份；備份失敗則停止遷移。
+- [ ] GPT-6：Node 語法、Python builder 編譯、Windows 10/11 BAT／EXE 實機測試。
+- [ ] GPT-6：依 D-026 先交接 1-2，再通知專案負責人，之後才可線上網站驗收。

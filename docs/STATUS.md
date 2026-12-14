@@ -893,3 +893,28 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - Box 清理器保留符合安全 ID 格式的未知代理人物件資料，避免新舊角色清單差異導致未識別角色資料被丟棄；已知角色欄位仍執行數值範圍清理。
 - 初始遷移、一般 saveStorage、桌面原生存檔讀取共用 `persistBoxStorage()`，避免不同寫入路徑繞過 recovery backup。
 - 以上為靜態路徑確認；localStorage 配額、瀏覽器權限、壞 JSON 復原仍待實機測試。
+
+
+## 64. 2026-12-14｜0.4.8 四態邊際診斷整合 rawPct
+
+- 將 `ZZZ54_v71_marginal_value_diagnostic.html` 的四態即時邊際診斷整合進唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html`，沒有新增平行產品 HTML。
+- 四態：仍有收益、目前公式已封頂／平坦、增加後分數下降、無法判定。公式錯誤以「無法判定」呈現，不再把錯誤當作 0。
+- 探測每項屬性時，優先使用 `probe.rawPct` 與 `res.rawPct`；未提供 rawPct 的舊方法才回退至 pct。這修正了模型內 105% clamp 導致邊際收益被誤判平坦的問題。
+- 新增模型未封頂輸出提示；當 rawPct >105% 時顯示原始模型輸出與畫面 105% 封頂值，評級與畫面仍維持既有上限。
+- 診斷文字明確說明數字是模型分數百分點變化，不是實際傷害或單次副詞條價值。
+
+## 65. 2026-12-14｜Hotfix3 搜尋狀態與資料來源稽核
+
+- 已整合 Hotfix3／Preview 1.4 的 theory 與 source 搜尋分類、動態陣營 preset、前瞻角色排除邏輯；前瞻角色只在明確搜尋名稱／ID 時出現。
+- `ZZZ54Score_Hotfix4_Source_Audit_44_Registry.csv` 共 44 筆；理論測量標記可與 44 個理論測量 ID 對照，但來源稽核狀態為 `not_found_in_hotfix3_data`／`embedded_score_function_exists_but_no_external_source_manifest`，未提供可核對的外部來源 URL 或可重現 roll matrix。
+- 因此 `AGENT_DATA_SOURCE_STATUS` 保持空 registry，所有缺乏可稽核來源的角色仍顯示未驗證；不把「理論測量」冒充「外部來源已驗證」。
+
+## 66. 2026-12-14｜BAT 版本旗標與 EXE Builder Preview 安全修正
+
+- BAT 版本旗標由 `.ver_v70_fix8_pkg1` 升級為 `.ver_v71_rawpct_schema2`，舊 v70 安裝不會因舊旗標而跳過 v71 HTML 重新解壓；不更動 ZZZ-Profile／Box 存檔路徑。
+- EXE Builder 明確標記為 Hotfix4 Python 3.15.3 Preview，下載視窗與使用說明不再聲稱 Python 3.10+ 或穩定 EXE。
+- Builder 預設選項改為 [0] Preflight；建置選項 [1]–[4] 若缺少精確的 `ZZZ54Score_v71_Hotfix4_Py315_Preview.html`，會在安裝套件前阻擋。一般離線 HTML 不可冒充該 Preview HTML。
+- 沒有預編譯 EXE 成品；Preflight 成功不代表 EXE 已建置或通過 Windows 實測。
+- 移除生成 BAT 中硬編碼的個人 Windows Python 路徑；僅允許 `py -3.15` 或 `python` 可找到的 Python 3.15 Preview，避免散布個人路徑。
+- Box schema v2 遷移新增一次性舊資料備份 key `zzz_v34_box_pre_v71_backup_20261214`；若備份無法寫入，阻擋遷移寫入，不覆蓋舊 Box。
+

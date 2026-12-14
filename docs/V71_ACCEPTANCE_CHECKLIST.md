@@ -216,3 +216,15 @@
 原因：先鎖定可追溯基準與公式正確性，再保護玩家資料；桌面穩定性及真實 Windows 證據完成後，才處理大規模介面與新功能。
 
 這份清單尚未成為正式發布授權。任何關卡若遇到基準不明或證據不足，應停在「待負責人決定／未驗證」，而不是為了趕版號強行勾選通過。
+
+
+## v71 工作分支靜態完成項（2026-12-14）
+
+- [x] 27 個模型層 105% clamp 拆分 rawPct／displayPct，原公式表達式 27/27 不變。
+- [x] Box LocalStorage／JSON／分享 v15 保存 rawPct，舊格式回填。
+- [x] Box schema v2 migration backup、壞 JSON recovery backup、未知角色資料保留。
+- [x] Kafka Preview 角色預設排除，明確搜尋例外與動態 faction preset。
+- [x] 四態邊際診斷整合並優先讀取 rawPct。
+- [x] BAT marker 更新；EXE Builder Preview 預設 Preflight 並缺檔阻擋。
+- [ ] Node／Python 語法驗證、數值回歸、LocalStorage 重開、Windows EXE 實測。
+- [ ] D-026 Gemini Hydrogen 1-2 交接及線上網站驗收。

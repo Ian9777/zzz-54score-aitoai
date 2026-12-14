@@ -29,7 +29,17 @@
     "schemaMarker": "zzz_v34_box_schema_v2",
     "boxRecoveryBackupKey": "zzz_v34_box_recovery_backup_v1",
     "invalidJsonOverwriteGuard": true,
-    "unknownAgentKeysPreserved": true
+    "unknownAgentKeysPreserved": true,
+    "marginalDiagnosticFourStates": true,
+    "marginalDiagnosticUsesRawPct": true,
+    "modelRawOutputNotice": true,
+    "batVersionMarker": ".ver_v71_rawpct_schema2",
+    "exeBuilderPreviewOnly": true,
+    "exeBuilderDefault": "preflight",
+    "exeBuilderRequiresMatchingPreviewHtml": "ZZZ54Score_v71_Hotfix4_Py315_Preview.html",
+    "personalPythonPathRemoved": true,
+    "boxPreMigrationBackupKey": "zzz_v34_box_pre_v71_backup_20261214",
+    "boxMigrationBlocksOnBackupFailure": true
   },
   "verification": {
     "staticTransformChecks": "passed",
@@ -40,6 +50,9 @@
     "jsonRoundTrip": "not_run",
     "browserAndWindows": "not_run",
     "localStorageMigration": "static paths checked; browser reopen pending",
-    "boxRecovery": "static path checked; malformed JSON and quota tests pending"
+    "boxRecovery": "static path checked; malformed JSON and quota tests pending",
+    "marginalDiagnostic": "static integration checked; live interaction pending",
+    "desktopBuilder": "static guard checked; Python 3.15.3 preflight and Windows build pending",
+    "onlineWebsite": "not performed; D-026 handoff required"
   }
 }

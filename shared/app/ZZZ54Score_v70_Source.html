@@ -748,6 +748,7 @@
                 <span id="score-pct" class="text-4xl sm:text-5xl font-extrabold tabular-nums text-white">100.0%</span>
               </div>
               <div id="score-raw-sub" class="hidden text-[11px] font-semibold text-cyan-300 mt-1"></div>
+              <div id="score-model-raw-sub" class="hidden text-[11px] font-semibold text-violet-300 mt-1"></div>
               <div id="score-desc" class="text-xs text-slate-400 mt-1" data-i18n="score_sub">以 54 詞極限面板期望效能為 100%</div>
             </div>
             <div id="rank-badge" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex flex-col items-center justify-center border font-extrabold text-2xl sm:text-3xl shrink-0">
@@ -757,6 +758,7 @@
 
           <div id="metric-bars" class="space-y-3"></div>
           <div id="overflow-weight-box" class="hidden rounded-xl bg-[#0d0f14] border border-slate-800 p-3"></div>
+          <div id="marginal-value-box" class="rounded-xl bg-[#0d0f14] border border-slate-800 p-3"></div>
           <div id="diag-box" class="rounded-xl p-3.5 text-xs leading-relaxed border"></div>
         </section>
       </div>
@@ -4316,6 +4318,7 @@
     const STORAGE_KEY = 'zzz_v34_box_v1';
     const BOX_SCHEMA_KEY = 'zzz_v34_box_schema_v2';
     const BOX_RECOVERY_KEY = 'zzz_v34_box_recovery_backup_v1';
+    const BOX_MIGRATION_BACKUP_KEY = 'zzz_v34_box_pre_v71_backup_20261214';
     const BOX_SCHEMA_VERSION = 2;
     const PREFS_KEY = 'zzz_v34_prefs_v1';
     const NOTES_KEY = 'zzz_v34_notes_v1';
@@ -4332,6 +4335,7 @@
     } catch(e) { userPortraits = {}; }
     let userBox = {};
     let boxStorageParseOk = true;
+    let boxSchemaMigrationBlocked = false;
     let boxStorageRaw = null;
     let savedPrefs = {};
     try {
@@ -4497,6 +4501,10 @@
 
     function persistBoxStorage() {
       try {
+        if (boxSchemaMigrationBlocked) {
+          warnStorageWriteFailure();
+          return false;
+        }
         if (!boxStorageParseOk && boxStorageRaw === null) {
           warnStorageWriteFailure();
           return false;
@@ -4522,8 +4530,19 @@
     if (boxStorageParseOk) {
       try {
         const storedBoxSchema = Number(localStorage.getItem(BOX_SCHEMA_KEY) || 0);
-        if (!Number.isFinite(storedBoxSchema) || storedBoxSchema < BOX_SCHEMA_VERSION) persistBoxStorage();
-      } catch(e) { warnStorageWriteFailure(); }
+        if (!Number.isFinite(storedBoxSchema) || storedBoxSchema < BOX_SCHEMA_VERSION) {
+          if (boxStorageRaw !== null && localStorage.getItem(BOX_MIGRATION_BACKUP_KEY) === null) {
+            localStorage.setItem(BOX_MIGRATION_BACKUP_KEY, boxStorageRaw);
+          }
+          if (boxStorageRaw !== null && localStorage.getItem(BOX_MIGRATION_BACKUP_KEY) === null) {
+            throw new Error('Box pre-migration backup could not be verified.');
+          }
+          if (!persistBoxStorage()) boxSchemaMigrationBlocked = true;
+        }
+      } catch(e) {
+        boxSchemaMigrationBlocked = true;
+        warnStorageWriteFailure();
+      }
     }
 
     function savePrefs() {
@@ -4801,6 +4820,7 @@
     // Populate this registry only when a traceable source/reference has been checked for that character.
     // Current v70 records do not carry a normalized, auditable per-agent source reference, so all default
     // to "unverified" until individual references are reviewed. This does NOT invalidate the theory result.
+    // 2026-12-14 audit: the 44-row Hotfix4 registry confirms theoretical-measurement labels but contains no verified external source URLs or reproducible roll matrices. Keep this provenance registry empty until evidence is auditable.
     const AGENT_DATA_SOURCE_STATUS = Object.freeze({});
     const DATA_SOURCE_STATUS_VALUES = Object.freeze(['official_public', 'community_reference', 'player_derived', 'unverified']);
     function getAgentDataSourceStatus(agentId) {
@@ -5474,6 +5494,20 @@
           rawSubEl.classList.add('hidden');
         }
       }
+      const modelRawSubEl = document.getElementById('score-model-raw-sub');
+      if (modelRawSubEl) {
+        if (Number.isFinite(modelPct) && modelPct > 105.0001) {
+          const modelRawLabel = currentLang === 'en'
+            ? `Uncapped model output: ${modelPct.toFixed(1)}% (display remains capped at 105.0%)`
+            : (currentLang === 'ja'
+              ? `モデル未上限出力：${modelPct.toFixed(1)}%（画面表示は105.0%上限）`
+              : localizeText(`模型未封頂輸出：${modelPct.toFixed(1)}%（畫面顯示仍封頂 105.0%）`));
+          modelRawSubEl.textContent = modelRawLabel;
+          modelRawSubEl.classList.remove('hidden');
+        } else {
+          modelRawSubEl.classList.add('hidden');
+        }
+      }
       const rank = getRank(pct, stage);
       const rBadge = document.getElementById('rank-badge');
       rBadge.textContent = rank.label;
@@ -5519,6 +5553,45 @@
           </div>`;
       } else {
         ovBox.classList.add('hidden');
+      }
+
+      // Live marginal sensitivity uses uncapped rawPct where available; this is a formula diagnostic, not per-roll damage value.
+      const marginalBox = document.getElementById('marginal-value-box');
+      if (marginalBox) {
+        const langEn = currentLang === 'en';
+        const langJa = currentLang === 'ja';
+        const heading = langEn ? 'Post-threshold marginal value (live model)' : (langJa ? '閾値後の限界価値（現在のモデル）' : '門檻後的邊際收益（即時模型檢查）');
+        const explain = langEn
+          ? 'Each stat is increased by 1% of its benchmark (at least one input step), then the formula is recalculated. Uses uncapped rawPct when available; the main display remains capped at 105%. Values are model-score percentage-point changes, not damage or per-roll value. Errors are shown as unknown, never as zero.'
+          : (langJa
+            ? '各ステータスを基準値の1%（最低でも入力1段階）だけ増やして再計算します。rawPct がある場合は未上限値を使用し、画面表示の105%上限は維持します。数値はモデル評価率の変化であり、実ダメージやサブステ1回分の価値ではありません。計算エラーは判定不能として表示します。'
+            : '逐項把屬性提高「基準值的 1%」（至少一個輸入步進），再重新計算。若模型提供 rawPct，診斷會使用未封頂輸出；畫面分數仍維持 105% 上限。數字代表模型評分百分點變化，不是實際傷害或單次副詞條價值。若公式出錯，會顯示「無法判定」，不會冒充 0。');
+        const rows = v.fields.map(f => {
+          const base = Number(state.values[f.key] ?? 0);
+          const delta = Math.max(Number(f.step) || 0.01, Math.abs(Number(f.maxVal) || 1) * 0.01);
+          const probeValues = { ...state.values, [f.key]: base + delta };
+          let marginal = null;
+          try {
+            const probe = v.score(probeValues);
+            const nextPct = Number.isFinite(probe?.rawPct) ? Number(probe.rawPct) : Number(probe?.pct);
+            const currentPct = Number.isFinite(res?.rawPct) ? Number(res.rawPct) : Number(res?.pct);
+            if (Number.isFinite(nextPct) && Number.isFinite(currentPct)) marginal = nextPct - currentPct;
+          } catch (e) { marginal = null; }
+          const positive = marginal !== null && marginal > 0.0001;
+          const negative = marginal !== null && marginal < -0.0001;
+          const unknown = marginal === null;
+          const status = unknown
+            ? (langEn ? 'Unable to determine' : (langJa ? '判定不能' : '無法判定'))
+            : positive
+              ? (langEn ? 'Still contributes' : (langJa ? '引き続き有効' : '仍有收益'))
+              : negative
+                ? (langEn ? 'Score decreases' : (langJa ? '評価が低下' : '增加後分數下降'))
+                : (langEn ? 'Flat in current formula' : (langJa ? '現在の式では頭打ち' : '目前公式已封頂／平坦'));
+          const tone = unknown ? 'text-slate-400' : positive ? 'text-emerald-300' : negative ? 'text-rose-300' : 'text-amber-300';
+          const value = marginal === null ? '—' : `${marginal >= 0 ? '+' : ''}${marginal.toFixed(3)}`;
+          return `<div class="flex items-center justify-between gap-2 border-t border-slate-800/80 pt-1.5 mt-1.5"><span class="text-slate-300">${localizeStatLabel(f.label)}</span><span class="text-right ${tone}">${status} <b class="tabular-nums">${value}</b></span></div>`;
+        }).join('');
+        marginalBox.innerHTML = `<div class="text-[11px] font-bold text-slate-200 mb-1.5">${heading}</div><div class="text-[10px] leading-relaxed text-slate-400 mb-2">${explain}</div>${rows}`;
       }
 
       const prevNote = PREVIEW_AGENTS[state.agent] ? [`[前瞻] ${PREVIEW_AGENTS[state.agent].note}`] : [];
@@ -7303,7 +7376,7 @@
         bBat.textContent = '⬇ Download Offline Desktop App (.bat)';
         bHtml.textContent = 'Standalone Offline HTML (.html)';
         const bTxtEn = document.getElementById('btn-dl-readme-txt'); if (bTxtEn) bTxtEn.textContent = '📄 User & Build Guide (.txt)';
-        const bExeEn = document.getElementById('btn-dl-exe-builder'); if (bExeEn) bExeEn.textContent = '🛠️ EXE Builder (.bat) · Python 3.10+ & internet';
+        const bExeEn = document.getElementById('btn-dl-exe-builder'); if (bExeEn) bExeEn.textContent = '🧪 EXE Builder Preview (.bat) · Python 3.15.3 Preview · preflight only';
         nEl.textContent = isPortable
           ? 'Portable Mode: When you run the .bat, the offline HTML and ZZZ-Profile saves are created inside ZZZ-54Score-Data right next to your chosen .bat folder.'
           : 'System AppData Mode: Auto-save & offline HTML live in %LOCALAPPDATA%\\ZZZ-54Score (keeps your Desktop clean & preserves saves across updates).';
@@ -7313,7 +7386,7 @@
         bBat.textContent = '⬇ オフラインアプリをダウンロード (.bat)';
         bHtml.textContent = '単体オフライン HTML (.html)';
         const bTxtJa = document.getElementById('btn-dl-readme-txt'); if (bTxtJa) bTxtJa.textContent = '📄 使い方・ビルドガイド (.txt)';
-        const bExeJa = document.getElementById('btn-dl-exe-builder'); if (bExeJa) bExeJa.textContent = '🛠️ EXE 作成ツール (.bat) · Python 3.10+・ネット接続';
+        const bExeJa = document.getElementById('btn-dl-exe-builder'); if (bExeJa) bExeJa.textContent = '🧪 EXE 作成プレビュー (.bat) · Python 3.15.3 Preview · 事前検査のみ';
         nEl.textContent = isPortable
           ? 'ポータブル版：選択した .bat と同じフォルダ内の ZZZ-54Score-Data に本体と ZZZ-Profile セーブを保存します。'
           : 'システム保存版：本体と自動保存を %LOCALAPPDATA%\\ZZZ-54Score に統合。デスクトップを汚さず更新時もデータ引継ぎ可能。';
@@ -7323,7 +7396,7 @@
         bBat.textContent = '⬇ 下载电脑离线版（.bat）';
         bHtml.textContent = '单文件离线 HTML（.html）';
         const bTxtCn = document.getElementById('btn-dl-readme-txt'); if (bTxtCn) bTxtCn.textContent = '📄 使用与打包说明（.txt）';
-        const bExeCn = document.getElementById('btn-dl-exe-builder'); if (bExeCn) bExeCn.textContent = '🛠️ EXE 制作工具（.bat）· 需要 Python 3.10+ 和网络';
+        const bExeCn = document.getElementById('btn-dl-exe-builder'); if (bExeCn) bExeCn.textContent = '🧪 EXE 制作预览（.bat）· Python 3.15.3 Preview · 仅预检';
         nEl.textContent = isPortable
           ? '便携模式：运行 .bat 后，会在你选择的 .bat 同文件夹中创建 ZZZ-54Score-Data，用来保存程序和 ZZZ-Profile 存档。'
           : '系统集中模式：程序和 ZZZ-Profile 存档保存在 %LOCALAPPDATA%\\ZZZ-54Score，保持桌面整洁，更新启动器也不会丢失存档。';
@@ -7333,7 +7406,7 @@
         bBat.textContent = '⬇ 下載電腦離線版（.bat）';
         bHtml.textContent = '單檔離線 HTML（.html）';
         const bTxtZh = document.getElementById('btn-dl-readme-txt'); if (bTxtZh) bTxtZh.textContent = '📄 使用與打包說明（.txt）';
-        const bExeZh = document.getElementById('btn-dl-exe-builder'); if (bExeZh) bExeZh.textContent = '🛠️ EXE 製作工具（.bat）· 需 Python 3.10+ 與網路';
+        const bExeZh = document.getElementById('btn-dl-exe-builder'); if (bExeZh) bExeZh.textContent = '🧪 EXE 製作預覽（.bat）· Python 3.15.3 Preview · 僅預檢';
         nEl.textContent = isPortable
           ? '隨身攜帶模式：執行 .bat 後會在你選擇的 .bat 同資料夾建立 ZZZ-54Score-Data，用來存放主程式與 ZZZ-Profile 存檔。'
           : '系統集中模式：程式與 ZZZ-Profile 存檔保存在 %LOCALAPPDATA%\\ZZZ-54Score，保持桌面整潔，更新啟動器也不會遺失存檔。';
@@ -7592,7 +7665,7 @@
         ...dirLines,
         'set "APP_HTML=%APP_DIR%\\zzz-54score-v70-offline.html"',
         'set "APP_ICON=%APP_DIR%\\ZZZ-54Score.ico"',
-        'set "VER_FLAG=%APP_DIR%\\.ver_v70_fix8_pkg1"',
+        'set "VER_FLAG=%APP_DIR%\\.ver_v71_rawpct_schema2"',
         'set "PROFILE_DIR=%APP_DIR%\\ZZZ-Profile"',
         'set "PORTRAIT_DIR=%APP_DIR%\\ZZZ-Portraits"',
         'set "BAT_SELF=%~f0"',
@@ -7626,71 +7699,57 @@
       if (lang === 'en') {
         txt = [
           '=== ZZZ 54-Roll Extreme Build Rater - Offline & EXE Guide ===',
+          'STATUS: v71 engineering branch only; not a release. No player-ready EXE is supplied. The Hotfix4 Python 3.15.3 builder is preflight-only in this package.',
           '',
           '[Option 1: Easiest - No Python Needed (Recommended)]',
           '1. Click "Download All-in-One Offline PC App" in the app to download:',
           'ZZZ-54Score-Desktop.bat',
           '2. Double-click it on Windows 10/11 to create a desktop shortcut with the fixed ZZZ 54 Score icon and open a clean standalone window.',
           '3. To update an older .bat install, delete this file in your app folder first (saves in ZZZ-Profile stay intact):',
-          '.ver_v70_fix8_pkg1',
+          '.ver_v71_rawpct_schema2',
           '',
           'BAT app data is kept in the selected app folder under ZZZ-Profile (browser profile) and ZZZ-54Score-Data in portable mode.',
           '',
-          '[Option 2: Build a Single Standalone .exe (Requires Python on Windows)]',
-          '1. Install Python 3.10 or newer (64-bit) from the official Python site. The builder detects either the python or py launcher:',
-          'https://www.python.org/downloads/',
-          '2. Download these 2 files from the app and put them in the SAME folder. The fixed ZZZ 54 Score app icon is embedded in the builder; no separate icon file is needed:',
-          'zzz-54score-v70-offline.html',
-          'ZZZ-54Score-Build-EXE.bat',
-          '3. Extract both files from any ZIP first, then double-click ZZZ-54Score-Build-EXE.bat. It creates a local .venv and installs build packages (Internet required):',
-          'dist\\ZZZ-54Score-v70.exe',
-          'EXE save file: %LOCALAPPDATA%\\ZZZ-54Score\\zzz-54score-save.json',
-          'Older save files beside the previous EXE are copied automatically on first launch.',
-          'Windows mini mode supports resize, always-on-top, and native window opacity.',
-          'The target PC needs Microsoft Edge WebView2 Runtime to display the Chromium-based app window.',
-          '',
-          '(Optional manual CMD commands if needed:)',
-          'pip install pywebview pyinstaller',
-          'python _build_exe.py'
+          '[Option 2: Experimental EXE Builder Preview (Python 3.15.3 Preview; NOT FOR PLAYER RELEASE)]',
+          'This is not a stable EXE release. No prebuilt player EXE is currently supplied.',
+          'The preview builder pins Python 3.15.3 (64-bit CPython Preview), pywebview 6.2.1, pythonnet 3.2.1, and PyInstaller 6.22.3. It creates a separate .venv-315 and does not modify your stable Python installation.',
+          'Download the builder file from the app: ZZZ-54Score-Build-EXE-Hotfix4-Py315-Preview.bat',
+          'Run it and choose [0] Preflight. This checks the environment and writes build_manifest_py315_preview.json; it does NOT create an EXE.',
+          'Build choices [1]-[4] require the exact file ZZZ54Score_v71_Hotfix4_Py315_Preview.html. That matching preview HTML is not included in this package. The regular offline HTML zzz-54score-v70-offline.html is not a substitute.',
+          'The BAT blocks build choices when the matching preview HTML is absent. Do not rename the regular offline HTML to impersonate the preview file. Do not distribute any resulting EXE until Windows 10/11 tests pass and the project owner approves release.',
+          'The pywebview preview requires Microsoft Edge WebView2 Runtime; Windows behavior remains unverified.',
         ].join('\r\n');
       } else if (lang === 'ja') {
         txt = [
           '=== ゼンゼロ 54サブステ極限スコア計算機｜オフライン版＆EXE化手順 ===',
+          'STATUS: v71 工程ブランチのみ・未公開。プレイヤー向けEXEはありません。Hotfix4 Python 3.15.3 Builderは本パッケージではPreflightのみです。',
           '',
           '【方法1：一番簡単・Python不要（おすすめ）】',
           '1. 画面内から以下をダウンロードします：',
           'ZZZ-54Score-Desktop.bat',
           '2. Windows 10/11 でダブルクリックすると、固定の ZZZ 54 Score アイコン付きデスクトップショートカットを作成し、独立ウィンドウで起動します。',
           '3. 旧版から更新する場合は、保存先フォルダ内の以下を削除してから再実行してください（ZZZ-Profile のセーブは保持されます）：',
-          '.ver_v70_fix8_pkg1',
+          '.ver_v71_rawpct_schema2',
           '',
-          '【方法2：単体 .exe 実行ファイルを作成する（Windows＋Pythonが必要）】',
-          '1. 公式サイトから Python 3.10 以降（64-bit）をインストールしてください。ビルダーは python または py ランチャーを自動検出します：',
-          'https://www.python.org/downloads/',
-          '2. 次の2つをダウンロードして同じフォルダに保存します。固定の ZZZ 54 Score アプリアイコンはビルダーに内蔵されているため、別のアイコンファイルは不要です：',
-          'zzz-54score-v70-offline.html',
-          'ZZZ-54Score-Build-EXE.bat',
-          '3. ZIPから2ファイルを展開して同じフォルダに置き、ZZZ-54Score-Build-EXE.bat を実行します。ローカル .venv を作成してビルド用パッケージを導入します（ネット接続が必要）：',
-          'dist\\ZZZ-54Score-v70.exe',
-          'EXE セーブ先：%LOCALAPPDATA%\\ZZZ-54Score\\zzz-54score-save.json',
-          '旧版 EXE の隣にあるセーブファイルは初回起動時に自動コピーされます。',
-          'Windows のミニモードはサイズ変更、最前面表示、OS ウィンドウ透過に対応します。',
-          '実行する PC には Microsoft Edge WebView2 Runtime が必要です。',
-          '',
-          '（手動でコマンドを実行する場合：）',
-          'pip install pywebview pyinstaller',
-          'python _build_exe.py'
+          '【方法2：EXE作成ツールのプレビュー（Python 3.15.3 Preview；配布禁止）】',
+          'これは安定版EXEではありません。プレイヤー向けの完成済みEXEは現在提供していません。',
+          'プレビュービルダーは Python 3.15.3（64-bit CPython Preview）、pywebview 6.2.1、pythonnet 3.2.1、PyInstaller 6.22.3 を固定し、別の .venv-315 を作成します。既存の安定版PythonやPATHは変更しません。',
+          'ダウンロードするファイル：ZZZ-54Score-Build-EXE-Hotfix4-Py315-Preview.bat',
+          '実行後は [0] Preflight のみ選択してください。環境検査と build_manifest_py315_preview.json の出力を行いますが、EXEは生成しません。',
+          'ビルド項目 [1]-[4] には ZZZ54Score_v71_Hotfix4_Py315_Preview.html が必要です。この一致するPreview HTMLは本パッケージに含まれていません。通常の zzz-54score-v70-offline.html は代用できません。',
+          '一致するPreview HTMLがない場合、BATはビルドを停止します。通常のオフラインHTMLを改名して代用しないでください。Windows 10/11実機テストとプロジェクト責任者の承認前にEXEを配布しないでください。',
+          'pywebviewにはMicrosoft Edge WebView2 Runtimeが必要です。Windows実機動作は未検証です。',
         ].join('\r\n');
       } else {
         const rawTw = [
           '=== 絕區零 54 詞極限面板評分工具｜使用、EXE 製作與 Google Sites 網站更新指南 ===',
-          '本說明由 ChatGPT 依照 v70 FIX8 HTML 的實際下載與建置流程整理。請先分清楚來源 HTML、離線 HTML、EXE Builder 與完成品 EXE。',
+          '目前對應 v71 工程工作分支，尚未核准發布。v70 FIX8 唯讀不可覆寫；v71 唯一產品主程式為 shared/app/ZZZ54Score_v70_Source.html。請分清楚來源 HTML、離線 HTML、BAT 啟動器與 EXE Builder Preview。',
           '',
           '【A. 檔案用途：先認識四種檔案】',
-          '1. 51_s_8_a_box_v70_FIX8.html：網站主程式／原始來源。修改介面、資料、評分邏輯或下載產生器，都應從這份 HTML 開始。',
+          '1. shared/app/ZZZ54Score_v70_Source.html：v71 唯一產品主程式。v70 FIX8 是唯讀基準，不可覆寫；所有 v71 修改只在核准的工作分支進行。',
           '2. zzz-54score-v70-offline.html：從網站「電腦離線版」功能產生的單檔離線版，提供 BAT 或 EXE Builder 使用。',
-          '3. ZZZ-54Score-Build-EXE.bat：EXE 製作工具，不是 EXE 成品。它會建立 Python 虛擬環境、安裝打包套件並呼叫 PyInstaller。',
-          '4. ZZZ-54Score-v70.exe：製作完成後的 Windows 桌面程式。更新網站 HTML 不會自動更新已經交給玩家的 EXE，必須重新製作。',
+          '3. ZZZ-54Score-Build-EXE-Hotfix4-Py315-Preview.bat：Python 3.15.3 Preview 預檢工具，不是穩定 EXE Builder，也不是 EXE 成品。',
+          '4. 目前沒有可供玩家下載的預編譯 EXE。Hotfix4 Py3.15 Builder 僅供環境預檢；未完成 Windows 實測與負責人核准前不得發布。',
           '5. 本 TXT：操作說明。遇到錯誤時，請保留黑色視窗完整訊息，不要只截最後一行。',
           '',
           '【B. 最簡單的離線桌面版（不需要 Python）】',
@@ -7698,22 +7757,14 @@
           '2. 按「一鍵下載三合一電腦離線版」，下載 ZZZ-54Score-Desktop.bat。',
           '3. 將 BAT 存到想放置資料的資料夾，再雙擊執行。Windows 會自動解壓離線 HTML、建立使用固定品牌圖示的「ZZZ 54 Score」桌面捷徑，並以獨立應用程式視窗開啟。',
           '4. 系統集中模式將資料放在 %LOCALAPPDATA%\\ZZZ-54Score；隨身模式將資料放在 BAT 同資料夾的 ZZZ-54Score-Data。',
-          '5. 更新時重新下載最新 BAT。若程式沒有重新解壓，可刪除安裝資料夾內的 .ver_v70_fix8_pkg1 標記檔再開啟。不要刪除 ZZZ-Profile、Box 存檔或 JSON 備份。',
+          '5. 更新時重新下載最新 BAT。若程式沒有重新解壓，可刪除安裝資料夾內的 .ver_v71_rawpct_schema2 標記檔再開啟。不要刪除 ZZZ-Profile、Box 存檔或 JSON 備份。',
           '',
-          '【C. 自己製作單一 EXE（Windows 10/11）】',
-          '需要：Windows 10/11、網路、Python 3.10 或更新版本（建議 64 位元）、Microsoft Edge WebView2 Runtime。',
-          '步驟 1：安裝 Python。官方下載：https://www.python.org/downloads/ 。安裝後開啟 CMD，輸入 python --version；若找不到指令，試 py -3 --version。',
-          '步驟 2：在桌面建立簡單資料夾，例如 D:\\ZZZ-EXE-Build。路徑盡量不要放在 OneDrive、Program Files 或受權限保護的資料夾。',
-          '步驟 3：從 FIX8 網站下載「Mac／純單檔版 (.html)」與「一鍵打包 .exe 工具 (.bat)」。注意：按鈕名稱雖然寫 Mac，但下載的 zzz-54score-v70-offline.html 是 EXE Builder 所需的完整離線 HTML，Windows 打包也要用這份檔案。',
-          '步驟 4：將以下兩個檔案放在同一個資料夾（先從 ZIP 解壓，不要在壓縮檔內直接執行）。固定品牌圖示已內嵌於 Builder，不需要另外準備 ICO：',
-          '   zzz-54score-v70-offline.html',
-          '   ZZZ-54Score-Build-EXE.bat',
-          '步驟 5：雙擊 ZZZ-54Score-Build-EXE.bat。第一次需要網路下載 pywebview、PyInstaller 等套件；工具會在旁邊建立 .venv，不會安裝到全系統 Python。請讓黑色視窗保持開啟。',
-          '步驟 6：看到 [SUCCESS] 後，成品在 dist\\ZZZ-54Score-v70.exe。只要散發 EXE，不需要把 _build_exe.py 或 .venv 給一般玩家。',
-          '步驟 7：第一次啟動會解壓單檔程式並初始化 WebView2，可能比第二次慢。FIX8 會先顯示桌面啟動畫面，等主介面與本機存檔初始化都完成才顯示工具；若超過 60 秒仍停在啟動畫面，請檢查 WebView2 Runtime，並提供 %LOCALAPPDATA%\\ZZZ-54Score\\startup.log。不要連續開啟多個 EXE。',
-          '步驟 8：EXE 使用本機 WebView2 視窗，不是把 Chrome 網頁直接當成桌面程式。EXE 啟動時會把內嵌 HTML 複製到 %LOCALAPPDATA%\\ZZZ-54Score\\Runtime\\zzz-desktop-shell.html，讓程式在載入第一段 JavaScript 時就辨識桌面模式。若仍看到一般網頁介面，請用 FIX8 的離線 HTML 和 Builder 重新製作。',
-          '步驟 9：EXE 的重要存檔放在 %LOCALAPPDATA%\\ZZZ-54Score\\zzz-54score-save.json；啟動診斷記錄在同資料夾 startup.log。備份時先關閉 EXE，再複製 JSON。不要為了更新程式刪掉整個 ZZZ-54Score 資料夾。',
-          '步驟 10：每次更新網站原始 HTML 後，都要重新下載離線 HTML 與 Builder 再製作 EXE；已經下載到玩家電腦的舊 EXE 不會自行更新。',
+          '【C. EXE Builder Preview（僅供環境預檢；不是玩家版 EXE）】',
+          '目前沒有可供玩家下載的預編譯 EXE。Hotfix4 Builder 使用 Python 3.15.3（64-bit CPython Preview）、pywebview 6.2.1、pythonnet 3.2.1、PyInstaller 6.22.3，屬工程預覽。',
+          '從下載視窗取得 ZZZ-54Score-Build-EXE-Hotfix4-Py315-Preview.bat；執行後請只選 [0] Preflight。這會建立獨立 .venv-315、檢查鎖定套件並輸出 build_manifest_py315_preview.json，不會產生 EXE。',
+          '建置選項 [1]–[4] 必須另外提供精確檔名 ZZZ54Score_v71_Hotfix4_Py315_Preview.html。此檔目前沒有隨本下載包提供；一般離線檔 zzz-54score-v70-offline.html 不是替代品。',
+          'BAT 已加入缺檔阻擋，避免誤用舊 HTML。請勿將一般離線 HTML 改名冒充 Preview HTML；Windows 10/11 實機測試與專案負責人核准前，不得製作或散發玩家版 EXE。',
+          '舊版 v70 FIX8 EXE 的存檔路徑與啟動行為，不代表此 Py3.15 Preview 已驗證；不要依舊版說明推定新 EXE 相容。',
           '',
           '【D. WebView2 Runtime：EXE 桌面視窗的必要元件】',
           'pywebview 透過 Microsoft Edge WebView2 Runtime 顯示 HTML。它不是只要電腦裝了 Chrome 或 Edge 瀏覽器就一定具備。',
@@ -7726,7 +7777,7 @@
           '步驟 1：開啟 Google Drive：https://drive.google.com/ 。',
           '步驟 2：按左上角「新增」→「檔案上傳」，選擇 51_s_8_a_box_v70_FIX8.html。等待上傳完成。Google Drive 的 HTML 預覽只是檔案預覽，不等於已經發布成公開網站；請繼續下一步使用 Google Sites 建立網站草稿。',
           '步驟 3：在 Drive 找到剛上傳的 HTML，按右鍵，找「開啟方式」→「Google 協作平台」或「使用 Google 協作平台編輯」。也可以先開啟 HTML，再從選單找這個功能。',
-          '步驟 4：Google Sites 會開啟新的私人草稿。檢查頁面是否完整、按鈕是否可用，並用預覽檢查桌面與手機版。',
+          '步驟 4：Google Sites 會開啟新的私人草稿。依 D-026，線上實機測試前必須先交接 1-2（Gemini Hydrogen）並通知專案負責人；本工作分支尚未核准上線。',
           '步驟 5：在 Google Sites 右上角按「發布」，設定網站網址及誰可以查看。只有發布後，其他人才可透過公開網址開啟；Drive 原始檔案仍保留。',
           '步驟 6：這會建立新網站，不會自動覆蓋你原本的 Google Sites 網址。若要保留舊網址，先發布新網站，複製它的公開網址，再開啟舊網站的編輯畫面。',
           '步驟 7：在舊網站右側選「插入」→「內嵌」→「網址」，貼上新網站的公開網址並插入；或在右側「頁面」新增「整頁嵌入」頁面，再貼上網址。調整大小、預覽後按「發布」舊網站。若 Google Sites 不允許內嵌新網站，就在舊網站放一個「開啟新版評分工具」連結按鈕。',
@@ -7736,7 +7787,7 @@
           '2. Google Sites 仍可用「插入」→「內嵌」→「內嵌程式碼」插入 HTML、CSS、JavaScript 片段；官方說明要求 JavaScript 放在 script 標籤、CSS 放在 style 標籤內。',
           '3. 但本工具是一份約 700 KB 的完整 HTML 文件，不是簡短程式碼片段。不要把整份文件硬拆成多段貼到協作平台；若編輯器拒絕、內容被截斷或按鈕失效，請停止使用這種方式。',
           '4. 以下用 GitHub Pages 示範完整人工上架流程：先登入 https://github.com/ 建立帳號；按 New repository，Repository name 可填 zzz-54score，選 Public，再按 Create repository。',
-          '5. 在新專案頁按 Add file → Upload files，把 51_s_8_a_box_v70_FIX8.html 上傳；上傳完成後，先把檔案改名為 index.html（開啟檔案，按鉛筆編輯檔名或重新上傳為 index.html），再按 Commit changes。網站入口檔必須叫 index.html，並放在專案根目錄。',
+          '5. 僅在 v71 核准發布後，從 shared/app/ZZZ54Score_v70_Source.html 下載完整 HTML，再上傳為 index.html；不要上傳或覆寫 v70 FIX8。網站入口檔必須叫 index.html，並放在專案根目錄。',
           '6. 進入專案 Settings → Pages。在 Build and deployment 的 Source 選 Deploy from a branch；Branch 選 main，資料夾選 /(root)，按 Save。等待 GitHub Pages 部署完成，再按 Visit site。公開網址通常是 https://你的GitHub帳號.github.io/zzz-54score/ 。第一次發布可能需要數分鐘。',
           '7. 回到原本 Google Sites 編輯器，右側選「插入」→「內嵌」→「網址」，貼上 GitHub Pages 公開網址並插入；也可新增「整頁嵌入」頁面。調整版面後預覽並按「發布」。若內嵌被網站政策阻擋，就改放一個「開啟評分工具」連結按鈕。',
           '8. 之後更新：在 GitHub 專案中用 Add file → Upload files 上傳新版 index.html，選擇 Commit changes。GitHub Pages 會重新部署；若網址沒有變，舊 Google Sites 上的內嵌網址通常不用更改。',
@@ -7801,9 +7852,15 @@
         "echo(  [2] 第三階段: Portable + --onefile (Preview 對照組，未正式驗證)",
         "echo(  [3] System    + --onedir           (%%LOCALAPPDATA%%\\ZZZ-54Score)",
         "echo(  [4] System    + --onefile          (Preview 對照組)",
-        "set \"BUILD_CHOICE=1\"",
-        "set /p BUILD_CHOICE=\"請選擇 [0-4] (直接按 Enter = 1): \"",
+        "set \"BUILD_CHOICE=0\"",
+        "set /p BUILD_CHOICE=\"請選擇 [0-4] (直接按 Enter = 0): \"",
         "if \"%BUILD_CHOICE%\"==\"0\" goto :SET_PREFLIGHT",
+        "if not exist \"ZZZ54Score_v71_Hotfix4_Py315_Preview.html\" (",
+        "echo([錯誤] 缺少精確的 Hotfix4 Preview HTML；本下載包目前僅能執行 [0] Preflight。",
+        "echo(請勿將一般離線 HTML 改名冒充此 Preview HTML。",
+        "pause",
+        "exit /b 1",
+        ")",
         "set \"ZZZ_MODE=portable\"",
         "set \"ZZZ_DIST=onedir\"",
         "if \"%BUILD_CHOICE%\"==\"2\" set \"ZZZ_DIST=onefile\"",
@@ -7830,12 +7887,7 @@
         "set \"PY_SEL_REASON=python 指令確認為 64 位元 CPython 3.15\"",
         "goto :PYTHON_FOUND",
         ":TRY_EXPLICIT_3153",
-        "if not exist \"D:\\集合\\新\\ian\\程式\\python\\py3.15.3\\python.exe\" goto :NO_PY315",
-        "\"D:\\集合\\新\\ian\\程式\\python\\py3.15.3\\python.exe\" -c \"import sys, platform; raise SystemExit(0 if sys.version_info[:2]==(3,15) and platform.python_implementation()=='CPython' and sys.maxsize>2**32 else 1)\" >nul 2>&1",
-        "if errorlevel 1 goto :NO_PY315",
-        "set \"PY_SEL_CMD=D:\\集合\\新\\ian\\程式\\python\\py3.15.3\\python.exe\"",
-        "set \"PY_SEL_REASON=偵測到使用者本機 Python 3.15.3 路徑\"",
-        "goto :PYTHON_FOUND",
+        "goto :NO_PY315",
         ":NO_PY315",
         "echo(",
         "echo([錯誤] 找不到 64 位元 CPython 3.15。",
