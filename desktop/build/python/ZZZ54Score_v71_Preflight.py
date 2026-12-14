@@ -31,8 +31,12 @@ PINNED_PACKAGES = {
 
 
 def git_blob_sha(raw: bytes) -> str:
-    header = f"blob {len(raw)}\0".encode("ascii")
-    return hashlib.sha1(header + raw).hexdigest()
+    # Windows checkout may expand repository LF endings to CRLF. Git blob IDs
+    # represent repository bytes, so normalize CRLF only for this identifier.
+    # Keep raw-byte SHA-256 separately to enforce exact build/bundle identity.
+    canonical = raw.replace(b"\r\n", b"\n")
+    header = f"blob {len(canonical)}\0".encode("ascii")
+    return hashlib.sha1(header + canonical).hexdigest()
 
 
 def package_version(name: str) -> str:
