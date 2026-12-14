@@ -6660,15 +6660,15 @@
         return `
           <button type="button" data-team-slots="${tm.slots.join(',')}" class="team-tier-jump text-left p-3.5 rounded-xl bg-[#151922] hover:border-cyan-400 border border-slate-800 transition cursor-pointer flex flex-col justify-between gap-2">
             <div class="space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <div class="text-xs font-bold text-white">${tmName}</div>
-                <div class="flex items-center gap-1 shrink-0">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="text-xs font-bold text-white min-w-0 break-words">${tmName}</div>
+                <div class="flex flex-wrap items-center gap-1 min-w-0">
                   <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 font-bold">${currentLang === 'en' ? `${tm.baseGold}G Base · Min ${tm.minGold}G` : (currentLang === 'ja' ? `${tm.baseGold}金基準 · 最低${tm.minGold}金` : localizeText(`${tm.baseGold} 金基準 · 最低 ${tm.minGold} 金`))}</span>
                   <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">${currentLang === 'en' ? tm.valueRating.replace('性價比：極高','Value: Top').replace('性價比：高','Value: High').replace('性價比：中','Value: Mid').replace('性價比：','Value: ') : (currentLang === 'ja' ? tm.valueRating.replace('性價比：','コスパ：') : localizeText(tm.valueRating))}</span>
                   <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-semibold">${getRoleLabel(tm.archetype)}</span>
                 </div>
               </div>
-              <div class="text-[11px] font-semibold text-cyan-200">${tm.slots.map((id, si) => `${si+1}.${getAgentName(id)}`).join(' → ')}</div>
+              <div class="text-[11px] font-semibold text-cyan-200 break-words whitespace-normal">${tm.slots.map((id, si) => `${si+1}.${getAgentName(id)}`).join(' → ')}</div>
               <div class="flex flex-wrap gap-1 pt-0.5">${w0Badge}${diffBadge}<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/25 text-amber-200 font-semibold">🐾 ${currentLang==='en'?'Bangboo: ': (currentLang==='ja'?'ボンプ: ':'邦布：')}${recommendBangboos(tm.slots).slice(0,2).map(b=>localizeBangboo(b.name)).join(' / ')}</span></div>
             </div>
             <div class="text-[10px] text-amber-300/90 bg-amber-500/5 border border-amber-500/20 rounded-lg px-2 py-1 leading-relaxed">${tmBudget}</div>
