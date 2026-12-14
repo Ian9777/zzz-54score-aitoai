@@ -889,3 +889,16 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - Chromium pretest Run #103：單人 LocalStorage roundtrip、Box roundtrip、raw model 75777.366% 對應畫面 105% 均 PASS。此為 CI 自動瀏覽器測試，不是 Google Sites 或 Windows 實機測試。
 - Windows Builder／EXE 尚未建置；R3 Preview Builder 未升格。Google Sites 未部署；PR #5／#8 仍 Draft/Open/未合併。
 - 詳細 Commit、Blob SHA、中間失敗修正、測試證據與下一階段見 `docs/testing/2026-12-14-v71-v70.15-rebuild-execution.md`。
+
+
+## 2026-12-14｜v71 原生 schema v2 與離線封裝更新
+
+- 最新產品 HTML Blob SHA：`783243d531847a1fb76f256c3285bf48667aeb79`。
+- v71 JSON 備份採 `zzz54score.backup` schema v2；分享網址採 `zzz54score.share` schema v2／payload v15；桌面存檔採 `zzz54score.desktop` schema v2。
+- Box 現在同時保存 `modelPct`（未封頂模型值）與 `pct`（畫面值）；手動編輯 Box 顯示值時會同步模型值。既有 Box 排名仍沿用顯示值定義，未擅改產品公式。
+- 舊分享 v14、無 schema 舊 JSON 已確認由自動測試拒絕；不要求 v71 相容舊檔案。
+- Offline HTML／BAT 已改為 v71 檔名與獨立 profile／資料夾：`ZZZ-54Score-v71-Desktop.bat`、`ZZZ-Profile-v71`、`ZZZ-54Score-v71-Data`、`.ver_v71_schema2`。
+- TXT 操作指南已改為中／英／日快速版，移除舊 FIX8、舊檔名、舊 Python 3.10 操作及長篇網站部署教學。
+- GitHub Actions v71 static QA Run #172：Python 3.14、3.15.3 均 PASS；Chromium pretest Run #117：LocalStorage、Box modelPct、分享 v15、JSON v2、舊格式拒絕、桌面 schema v2 與 v71 離線隔離檢查均 PASS。
+- Windows BAT 實機、穩定 Builder、EXE、WebView2 與 Google Sites 尚未實測／發布。PR #5／#8 保持 Draft/Open。
+- 詳細紀錄：`docs/testing/2026-12-14-v71-native-schema-and-offline-package.md`。
