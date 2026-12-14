@@ -1,0 +1,35 @@
+name: v71 static QA
+
+on:
+  push:
+    branches:
+      - work/2026-12-14-pretest-delivery
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  v71-static-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Audit canonical v71 HTML
+        run: node tools/qa/v71-static-audit.mjs
+      - name: Inventory formulas and legacy benchmark states
+        run: node tools/qa/v71-formula-inventory.mjs
+      - name: Run 54-roll and BUG-SCORE-01 tests
+        run: python -m unittest tools.qa.test_drive_disc_legality tools.qa.test_bug_score_01
+      - name: Compile Python QA and preflight tools
+        run: python -m py_compile tools/qa/drive_disc_legality.py tools/qa/test_drive_disc_legality.py tools/qa/test_bug_score_01.py desktop/build/python/ZZZ54Score_v71_Preflight.py
