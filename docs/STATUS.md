@@ -860,3 +860,10 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - BUG-SCORE-01：`+44` 與 `+43` 仍保留原值，沒有盲目統一。兩者來源與基準文字差異尚未由歷史提交／角色資料證據解決，列為待查。
 - 靜態轉換檢查：27/27 個封頂 score 方法已加入 raw/display 欄位；40 個 score 方法總數不變；`+44` 與 `+43` 出現次數均維持 1；工作分支未改 FIX8。
 - 尚未完成：Node 語法檢查、全角色 65 variants 數值回歸、104.9／105.0／105.1／110 邊界實測、Box LocalStorage 重開與 JSON roundtrip 實測、Kafka 一般／明確搜尋／陣營計數互動測試、真瀏覽器與 Windows 實測。故本分支是工程候選，不是 v71 發布版。
+
+
+## 60. 2026-12-14｜v71 rawPct 修正檔案格式校正與自動語法驗證
+
+- 已校正第一輪提交中 27 個 rawPct 區塊的縮排及多餘分號；公式表達式逐項與 main 原始版比對，27/27 完全一致。
+- 新增 GitHub Actions 工作流程 `.github/workflows/v71-static-validation.yml`：在本工作分支後續 push 時執行 Node.js 22 inline JavaScript 語法檢查，並驗證 40 個 score 方法、27 個公式未變、Box v15 相容性及 Kafka 前瞻隔離。
+- 本紀錄建立時，workflow 尚未執行；只有工作流程已提交，不先宣稱 Node 語法檢查通過。

@@ -1638,9 +1638,9 @@
           { key: 'pen', label: '穿透值（3 詞補滿 54 詞）', unit: '', step: 1, maxVal: 27, placeholder: '27' }
         ],
         score(v) {
-                    const rawPct = (0.48 * Math.min(1.0, v.imp / 194) + 0.18 * Math.min(1.05, v.atk / 2420) + 0.15 * Math.min(1.05, v.cr / 65.0) + 0.14 * Math.min(1.05, v.cd / 130.0) + 0.05 * Math.min(1.05, (v.pen || 0) / 27)) * 100;
+          const rawPct = (0.48 * Math.min(1.0, v.imp / 194) + 0.18 * Math.min(1.05, v.atk / 2420) + 0.15 * Math.min(1.05, v.cr / 65.0) + 0.14 * Math.min(1.05, v.cd / 130.0) + 0.05 * Math.min(1.05, (v.pen || 0) / 27)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           return { pct, rawPct, displayPct, notes: [v.imp < 194 ? `衝擊力未滿 194，優先確保 6 號衝擊力與震星 2 件套。` : `衝擊力已滿 194！其餘 54 詞轉往雙暴、攻擊與穿透值。`], bars: [
             { name: '衝擊力', cur: v.imp, max: 194, fmt: (x) => Math.round(x) },
             { name: '攻擊力', cur: v.atk, max: 2420, fmt: (x) => Math.round(x).toLocaleString() },
@@ -1662,9 +1662,9 @@
           { key: 'cd', label: '暴擊傷害', unit: '%', step: 0.1, maxVal: 120.0, placeholder: '120.0' }
         ],
         score(v) {
-                    const rawPct = (0.50 * Math.min(1.0, v.imp / 194) + 0.20 * Math.min(1.05, v.atk / 2350) + 0.15 * Math.min(1.05, v.cr / 60) + 0.15 * Math.min(1.05, v.cd / 120)) * 100;
+          const rawPct = (0.50 * Math.min(1.0, v.imp / 194) + 0.20 * Math.min(1.05, v.atk / 2350) + 0.15 * Math.min(1.05, v.cr / 60) + 0.15 * Math.min(1.05, v.cd / 120)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           return { pct, rawPct, displayPct, notes: [v.imp < 194 ? `請優先補齊 6 號衝擊盤與震星 2 件套（上限 194）。` : `衝擊力已吃滿 194，速切雙暴達標即可！`], bars: [
             { name: '衝擊力', cur: v.imp, max: 194, fmt: (x) => Math.round(x) },
             { name: '攻擊力', cur: v.atk, max: 2350, fmt: (x) => Math.round(x).toLocaleString() },
@@ -1686,9 +1686,9 @@
           { key: 'pen', label: '穿透值（3 詞補滿 54 詞）', unit: '', step: 1, maxVal: 27, placeholder: '27' }
         ],
         score(v) {
-                    const rawPct = (0.48 * Math.min(1.0, v.imp / 194) + 0.18 * Math.min(1.05, v.atk / 2480) + 0.15 * Math.min(1.05, v.cr / 70.0) + 0.14 * Math.min(1.05, v.cd / 140.0) + 0.05 * Math.min(1.05, (v.pen || 0) / 27)) * 100;
+          const rawPct = (0.48 * Math.min(1.0, v.imp / 194) + 0.18 * Math.min(1.05, v.atk / 2480) + 0.15 * Math.min(1.05, v.cr / 70.0) + 0.14 * Math.min(1.05, v.cd / 140.0) + 0.05 * Math.min(1.05, (v.pen || 0) / 27)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           return { pct, rawPct, displayPct, notes: [v.imp < 194 ? `衝擊力未滿 194，優先確保 6 號衝擊力與震星 2 件套。` : `衝擊力已滿 194！其餘 54 詞轉往雙暴、攻擊與穿透值。`], bars: [
             { name: '衝擊力', cur: v.imp, max: 194, fmt: (x) => Math.round(x) },
             { name: '攻擊力', cur: v.atk, max: 2480, fmt: (x) => Math.round(x).toLocaleString() },
@@ -1711,9 +1711,9 @@
           { key: 'pen', label: '穿透值（3 詞補滿 54 詞）', unit: '', step: 1, maxVal: 27, placeholder: '27' }
         ],
         score(v) {
-                    const rawPct = (0.48 * Math.min(1.0, v.imp / 194) + 0.18 * Math.min(1.05, v.atk / 2450) + 0.15 * Math.min(1.05, v.cr / 70.0) + 0.14 * Math.min(1.05, v.cd / 140.0) + 0.05 * Math.min(1.05, (v.pen || 0) / 27)) * 100;
+          const rawPct = (0.48 * Math.min(1.0, v.imp / 194) + 0.18 * Math.min(1.05, v.atk / 2450) + 0.15 * Math.min(1.05, v.cr / 70.0) + 0.14 * Math.min(1.05, v.cd / 140.0) + 0.05 * Math.min(1.05, (v.pen || 0) / 27)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           return { pct, rawPct, displayPct, notes: [v.imp < 194 ? `衝擊力未滿 194，優先確保 6 號衝擊力與震星 2 件套。` : `衝擊力已滿 194！其餘 54 詞轉往雙暴、攻擊與穿透值。`], bars: [
             { name: '衝擊力', cur: v.imp, max: 194, fmt: (x) => Math.round(x) },
             { name: '攻擊力', cur: v.atk, max: 2450, fmt: (x) => Math.round(x).toLocaleString() },
@@ -1736,9 +1736,9 @@
           { key: 'pen', label: '穿透值（3 詞補滿 54 詞）', unit: '', step: 1, maxVal: 27, placeholder: '27' }
         ],
         score(v) {
-                    const rawPct = (0.40 * Math.min(1.0, v.cr / 90) + 0.19 * Math.min(1.05, v.cd / 155) + 0.14 * Math.min(1.05, v.atk / 2400) + 0.22 * Math.min(1.0, v.imp / 165) + 0.05 * Math.min(1.05, (v.pen || 0) / 27)) * 100;
+          const rawPct = (0.40 * Math.min(1.0, v.cr / 90) + 0.19 * Math.min(1.05, v.cd / 155) + 0.14 * Math.min(1.05, v.atk / 2400) + 0.22 * Math.min(1.0, v.imp / 165) + 0.05 * Math.min(1.05, (v.pen || 0) / 27)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           return { pct, rawPct, displayPct, notes: [v.cr < 90 ? `暴率未滿 90%，追擊失衡轉化尚有缺口。` : `90% 暴率已吃滿 +75% 失衡加成！`], bars: [
             { name: '暴擊率（90% 滿轉化）', cur: v.cr, max: 90, fmt: (x) => x.toFixed(1) + '%' },
             { name: '暴擊傷害', cur: v.cd, max: 155, fmt: (x) => x.toFixed(1) + '%' },
@@ -1761,9 +1761,9 @@
           { key: 'pen', label: '穿透值（3 詞補滿 54 詞）', unit: '', step: 1, maxVal: 27, placeholder: '27' }
         ],
         score(v) {
-                    const rawPct = (0.38 * Math.min(1.05, v.atk / 3580) + 0.24 * Math.min(1.05, v.cr / 68) + 0.14 * Math.min(1.05, v.cd / 145) + 0.19 * Math.min(1.0, v.imp / 165) + 0.05 * Math.min(1.05, (v.pen || 0) / 27)) * 100;
+          const rawPct = (0.38 * Math.min(1.05, v.atk / 3580) + 0.24 * Math.min(1.05, v.cr / 68) + 0.14 * Math.min(1.05, v.cd / 145) + 0.19 * Math.min(1.0, v.imp / 165) + 0.05 * Math.min(1.05, (v.pen || 0) / 27)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           const notes = [];
           if (v.atk < 3400) notes.push(`攻擊力 ${Math.round(v.atk)} 未達 3,400 暴傷拐上限，優先補大攻%。`);
           else notes.push(`已達 3,400 攻吃滿 +30% 全隊暴傷拐！`);
@@ -1789,9 +1789,9 @@
           { key: 'er', label: '能量自動回復', unit: '', step: 0.01, maxVal: 1.92, placeholder: '1.92' }
         ],
         score(v) {
-                    const rawPct = (0.50 * Math.min(1.0, v.cr / 100) + 0.15 * Math.min(1.05, v.atk / 2422) + 0.15 * Math.min(1.05, v.cd / 135) + 0.20 * Math.min(1.05, v.er / 1.92)) * 100;
+          const rawPct = (0.50 * Math.min(1.0, v.cr / 100) + 0.15 * Math.min(1.05, v.atk / 2422) + 0.15 * Math.min(1.05, v.cd / 135) + 0.20 * Math.min(1.05, v.er / 1.92)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           const notes = [v.cr < 100 ? `局外暴率 ${v.cr.toFixed(1)}% 尚未滿 100%，務必湊滿以吃滿衝擊力轉化。` : `局外 100% 暴率已吃滿轉化上限！`];
           return { pct, rawPct, displayPct, notes, bars: [
             { name: '局外暴擊率（100% 吃滿衝擊轉化）', cur: v.cr, max: 100, fmt: (x) => x.toFixed(1) + '%', warnOver: 102 },
@@ -1813,9 +1813,9 @@
           { key: 'pen', label: '穿透值', unit: '', step: 1, maxVal: 54, placeholder: '54' }
         ],
         score(v) {
-                    const rawPct = (0.42 * Math.min(1.0, v.am / 211) + 0.33 * Math.min(1.05, v.ap / 410) + 0.17 * Math.min(1.05, v.atk / 2259) + 0.08 * Math.min(1.05, (v.pen || 0) / 54)) * 100;
+          const rawPct = (0.42 * Math.min(1.0, v.am / 211) + 0.33 * Math.min(1.05, v.ap / 410) + 0.17 * Math.min(1.05, v.atk / 2259) + 0.08 * Math.min(1.05, (v.pen || 0) / 54)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           return { pct, rawPct, displayPct, notes: ['專武「霓虹妄想」補滿 211 異常掌控，兼顧擊破與異常紊亂輸出。'], bars: [
             { name: '異常掌控（專武 211）', cur: v.am, max: 211, fmt: (x) => Math.round(x) },
             { name: '異常精通', cur: v.ap, max: 410, fmt: (x) => Math.round(x) },
@@ -1836,9 +1836,9 @@
           { key: 'er', label: '能量自動回復（副詞條無）', unit: '', step: 0.01, maxVal: 1.92, placeholder: '1.92' }
         ],
         score(v) {
-                    const rawPct = (0.35 * Math.min(1.05, v.cr / 88) + 0.25 * Math.min(1.05, v.cd / 165) + 0.20 * Math.min(1.05, v.atk / 2572) + 0.20 * Math.min(1.0, v.er / 1.92)) * 100;
+          const rawPct = (0.35 * Math.min(1.05, v.cr / 88) + 0.25 * Math.min(1.05, v.cd / 165) + 0.20 * Math.min(1.05, v.atk / 2572) + 0.20 * Math.min(1.0, v.er / 1.92)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           return { pct, rawPct, displayPct, notes: ['高雙暴配 6 號回能，可把連攜與大招循環頻率推到最高。'], bars: [
             { name: '暴擊率（建議 80%–88%）', cur: v.cr, max: 88, fmt: (x) => x.toFixed(1) + '%' },
             { name: '暴擊傷害', cur: v.cd, max: 165, fmt: (x) => x.toFixed(1) + '%' },
@@ -1859,9 +1859,9 @@
           { key: 'atk', label: '攻擊力', unit: '', step: 1, maxVal: 2480, placeholder: '2480' }
         ],
         score(v) {
-                    const rawPct = (0.38 * Math.min(1.0, v.cr / 76) + 0.34 * Math.min(1.0, (v.er || 0) / 3.12) + 0.16 * Math.min(1.05, (v.cd || 0) / 155) + 0.12 * Math.min(1.05, (v.atk || 0) / 2480)) * 100;
+          const rawPct = (0.38 * Math.min(1.0, v.cr / 76) + 0.34 * Math.min(1.0, (v.er || 0) / 3.12) + 0.16 * Math.min(1.05, (v.cd || 0) / 155) + 0.12 * Math.min(1.05, (v.atk || 0) / 2480)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           const notes = [v.cr < 75.5 ? `局外暴率 ${v.cr.toFixed(1)}% 尚未達 76.0%（進戰 100%）核心轉模門檻。` : '局外 76% 暴率（進戰 100%）與 3.12 回能皆已達標，吃滿全隊轉模增益！'];
           return { pct, rawPct, displayPct, notes, bars: [
             { name: '局外暴擊率（76% 滿轉 100%）', cur: v.cr, max: 76, fmt: (x) => x.toFixed(1) + '%' },
@@ -1884,9 +1884,9 @@
           { key: 'er', label: '能量自動回復', unit: '', step: 0.01, maxVal: 2.16, placeholder: '2.16' }
         ],
         score(v) {
-                    const rawPct = (0.55 * Math.min(1.0, v.pen_p / 72.0) + 0.20 * Math.min(1.05, v.ap / 396) + 0.15 * Math.min(1.05, v.atk / 2559) + 0.10 * Math.min(1.0, v.er / 2.16)) * 100;
+          const rawPct = (0.55 * Math.min(1.0, v.pen_p / 72.0) + 0.20 * Math.min(1.05, v.ap / 396) + 0.15 * Math.min(1.05, v.atk / 2559) + 0.10 * Math.min(1.0, v.er / 2.16)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           const notes = v.pen_p < 72.0
             ? [`局外穿透率 ${v.pen_p.toFixed(1)}% 尚未滿 72.0%（請確認已開啟 3.1 潛能激發 +1.6% 並帶河豚 2＋5 號穿透）。`]
             : ['72.0% 穿透率已完全吃滿 30% 團隊穿透拐！剩餘詞條堆精通與攻擊可強化「晨間/午夜清掃」感電與輸出。'];
@@ -1912,9 +1912,9 @@
         score(v) {
           const atkBase = Math.min(1.0, v.atk / 3429);
           const atkOver = v.atk > 3429 ? Math.min(0.04, ((v.atk - 3429) / 221) * 0.04) : 0;
-                    const rawPct = ((0.68 * atkBase + atkOver) + 0.22 * Math.min(1.0, (v.er || 0) / 2.40) + 0.03 * Math.min(1.05, (v.cr || 0) / 50) + 0.03 * Math.min(1.05, (v.cd || 0) / 100)) * 100;
+          const rawPct = ((0.68 * atkBase + atkOver) + 0.22 * Math.min(1.0, (v.er || 0) / 2.40) + 0.03 * Math.min(1.05, (v.cr || 0) / 50) + 0.03 * Math.min(1.05, (v.cd || 0) / 100)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           const notes = v.atk < 3429
             ? [`攻擊力 ${Math.round(v.atk)} 尚未達 3,429 滿拐門檻，優先補大攻%與小攻。`]
             : ['已達 3,429 攻吃滿 +1,200 攻拐與循環需求！'];
@@ -1941,9 +1941,9 @@
           const atkBase = Math.min(1.0, v.atk / 3000);
           const atkOver = v.atk > 3000 ? Math.min(0.06, ((v.atk - 3000) / 329) * 0.06) : 0;
           const erBonus = 0.08 * Math.min(1.0, (v.er ?? 2.16) / 2.16);
-                    const rawPct = ((0.35 * atkBase + atkOver) + 0.34 * Math.min(1.0, v.am / 171) + 0.17 * Math.min(1.05, v.ap / 396) + erBonus) * 100;
+          const rawPct = ((0.35 * atkBase + atkOver) + 0.34 * Math.min(1.0, v.am / 171) + 0.17 * Math.min(1.05, v.ap / 396) + erBonus) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           const notes = [];
           if (v.atk < 3000) notes.push(`局外攻擊力 ${Math.round(v.atk)} 未達 3,000 滿拐門檻。`);
           else notes.push(`局外攻擊已過 3,000 滿拐！溢出攻擊力與精通可提升自身物理異常條與強擊傷害。`);
@@ -1971,9 +1971,9 @@
         score(v) {
           const hpBase = Math.min(1.0, v.hp / 24000);
           const hpOver = v.hp > 24000 ? Math.min(0.04, ((v.hp - 24000) / 4500) * 0.04) : 0;
-                    const rawPct = ((0.68 * hpBase + hpOver) + 0.22 * Math.min(1.0, (v.er || 0) / 2.16) + 0.03 * Math.min(1.05, (v.cr || 0) / 50) + 0.03 * Math.min(1.05, (v.cd || 0) / 100)) * 100;
+          const rawPct = ((0.68 * hpBase + hpOver) + 0.22 * Math.min(1.0, (v.er || 0) / 2.16) + 0.03 * Math.min(1.05, (v.cr || 0) / 50) + 0.03 * Math.min(1.05, (v.cd || 0) / 100)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           const notes = v.hp < 24000
             ? [`生命值 ${Math.round(v.hp).toLocaleString()} 尚未達 24,000 滿拐門檻，優先補生命%。`]
             : ['已達 24,000 生命吃滿 +900 貫穿拐！'];
@@ -1999,9 +1999,9 @@
         score(v) {
           const atkBase = Math.min(1.0, v.atk / 3500);
           const atkOver = v.atk > 3500 ? Math.min(0.04, ((v.atk - 3500) / 220) * 0.04) : 0;
-                    const rawPct = ((0.68 * atkBase + atkOver) + 0.22 * Math.min(1.0, (v.er || 0) / 2.60) + 0.03 * Math.min(1.05, (v.cr || 0) / 50) + 0.03 * Math.min(1.05, (v.cd || 0) / 100)) * 100;
+          const rawPct = ((0.68 * atkBase + atkOver) + 0.22 * Math.min(1.0, (v.er || 0) / 2.60) + 0.03 * Math.min(1.05, (v.cr || 0) / 50) + 0.03 * Math.min(1.05, (v.cd || 0) / 100)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           const notes = v.atk < 3500
             ? [`攻擊力 ${Math.round(v.atk)} 尚未達 3,500 滿拐門檻，優先補大攻%與小攻。`]
             : ['已達 3,500 攻吃滿 +1,100 攻拐！'];
@@ -2025,9 +2025,9 @@
           { key: 'cd', label: '暴擊傷害（選配補傷）', unit: '%', step: 0.1, maxVal: 120.0, placeholder: '120.0' }
         ],
         score(v) {
-                    const rawPct = (0.85 * Math.min(1.0, (v.imp || 0) / 170) + 0.05 * Math.min(1.05, (v.atk || 0) / 2450) + 0.05 * Math.min(1.05, (v.cr || 0) / 55) + 0.05 * Math.min(1.05, (v.cd || 0) / 120)) * 100;
+          const rawPct = (0.85 * Math.min(1.0, (v.imp || 0) / 170) + 0.05 * Math.min(1.05, (v.atk || 0) / 2450) + 0.05 * Math.min(1.05, (v.cr || 0) / 55) + 0.05 * Math.min(1.05, (v.cd || 0) / 120)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           const notes = [v.imp < 170 ? `衝擊力未滿 170，6號必帶衝擊力＋震星 2 件套以確保最高護盾值。` : `170 衝擊力已吃滿護盾上限，已達輔助畢業門檻！`];
           return { pct, rawPct, displayPct, notes, bars: [
             { name: '衝擊力（170 滿盾）', cur: v.imp || 0, max: 170, fmt: (x) => Math.round(x) },
@@ -2051,9 +2051,9 @@
         score(v) {
           const hpBase = Math.min(1.0, v.hp / 27000);
           const hpOver = v.hp > 27000 ? Math.min(0.04, ((v.hp - 27000) / 4500) * 0.04) : 0;
-                    const rawPct = ((0.68 * hpBase + hpOver) + 0.22 * Math.min(1.0, (v.er || 0) / 1.92) + 0.03 * Math.min(1.05, (v.cr || 0) / 50) + 0.03 * Math.min(1.05, (v.cd || 0) / 100)) * 100;
+          const rawPct = ((0.68 * hpBase + hpOver) + 0.22 * Math.min(1.0, (v.er || 0) / 1.92) + 0.03 * Math.min(1.05, (v.cr || 0) / 50) + 0.03 * Math.min(1.05, (v.cd || 0) / 100)) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           const notes = [v.hp < 27000 ? `生命值 ${Math.round(v.hp).toLocaleString()} 未達 27,000，40% 增傷尚未吃滿。` : `27,000 生命已吃滿全隊 40% 增傷！`];
           return { pct, rawPct, displayPct, notes, bars: [
             { name: '最大生命值（27,000 滿拐）', cur: v.hp, max: 31500, fmt: (x) => Math.round(x).toLocaleString() },
@@ -2080,9 +2080,9 @@
           const erScore = Math.min(1.0, (v.er || 0) / 1.92);
           const crScore = Math.min(1.05, (v.cr || 0) / 52.6);
           const cdScore = Math.min(1.05, (v.cd || 0) / 115);
-                    const rawPct = (0.72 * hpBase + 0.18 * erScore + 0.04 * hpOver + 0.03 * crScore + 0.03 * cdScore) * 100;
+          const rawPct = (0.72 * hpBase + 0.18 * erScore + 0.04 * hpOver + 0.03 * crScore + 0.03 * cdScore) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           const notes = [v.hp < 26000 ? `生命 ${Math.round(v.hp).toLocaleString()} 未達 26,000 滿拐門檻，4/5/6 號先全帶生命%。` : '已達 26,000 生命滿拐與回能門檻！剩餘副詞條補暴率/暴傷強化追擊與登場技輸出。'];
           return { pct, rawPct, displayPct, notes, bars: [
             { name: '最大生命值（26,000 滿拐 / 極限 29,860）', cur: v.hp, max: 29860, fmt: (x) => Math.round(x).toLocaleString() },
@@ -2117,9 +2117,9 @@
           const atkS = Math.min(1.0, (v.atk || 0) / 2400);
           const crS = Math.min(1.0, (v.cr || 0) / 50);
           const cdS = Math.min(1.0, (v.cd || 0) / 100);
-                    const rawPct = (0.72 * erS + 0.12 * atkS + 0.08 * crS + 0.08 * cdS) * 100;
+          const rawPct = (0.72 * erS + 0.12 * atkS + 0.08 * crS + 0.08 * cdS) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           return { pct, rawPct, displayPct, notes: [(v.er || 0) < 2.5 ? '回能偏低，建議 6 號帶能量自動回復＋聚寶盆／好鬥的阿炮保證減防覆蓋率。' : '回能已達標！減防與聚怪覆蓋率完整，0 金即可穩定進隊。'], bars: [
             { name: '能量自動回復', cur: v.er || 0, max: 2.88, fmt: x => x.toFixed(2) },
             { name: '局外攻擊力', cur: v.atk || 0, max: 2400, fmt: x => Math.round(x).toLocaleString() },
@@ -2142,9 +2142,9 @@
           const atkS = Math.min(1.0, (v.atk || 0) / 2500);
           const erS = Math.min(1.0, (v.er || 0) / 2.50);
           const crS = Math.min(1.0, (v.cr || 0) / 50);
-                    const rawPct = (0.52 * atkS + 0.36 * erS + 0.12 * crS) * 100;
+          const rawPct = (0.52 * atkS + 0.36 * erS + 0.12 * crS) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           return { pct, rawPct, displayPct, notes: [(v.atk || 0) < 2500 ? '攻擊力未達 2,500 滿拐線，4/5 號先帶攻擊%確保吃滿 +600 全隊加攻。' : '已吃滿 +600 全隊攻擊拐與回能門檻！'], bars: [
             { name: '局外攻擊力（2,500 滿拐）', cur: v.atk || 0, max: 2750, fmt: x => Math.round(x).toLocaleString() },
             { name: '能量自動回復', cur: v.er || 0, max: 2.50, fmt: x => x.toFixed(2) },
@@ -2166,9 +2166,9 @@
           const atkS = Math.min(1.0, (v.atk || 0) / 2500);
           const erS = Math.min(1.0, (v.er || 0) / 2.16);
           const apS = Math.min(1.0, (v.ap || 0) / 220);
-                    const rawPct = (0.58 * atkS + 0.30 * erS + 0.12 * apS) * 100;
+          const rawPct = (0.58 * atkS + 0.30 * erS + 0.12 * apS) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           return { pct, rawPct, displayPct, notes: [(v.atk || 0) < 2500 ? '攻擊未達 2,500，4/5 號先堆攻擊%以吃滿 +1,000 攻擊加成。' : '已達 2,500 攻滿拐門檻，可穩定輔助星見雅／艾蓮／雨果。'], bars: [
             { name: '局外攻擊力（2,500 滿拐）', cur: v.atk || 0, max: 2700, fmt: x => Math.round(x).toLocaleString() },
             { name: '能量自動回復', cur: v.er || 0, max: 2.16, fmt: x => x.toFixed(2) },
@@ -2190,9 +2190,9 @@
           const atkS = Math.min(1.0, (v.atk || 0) / 3000);
           const erS = Math.min(1.0, (v.er || 0) / 2.16);
           const hpS = Math.min(1.0, (v.hp || 0) / 13500);
-                    const rawPct = (0.62 * atkS + 0.28 * erS + 0.10 * hpS) * 100;
+          const rawPct = (0.62 * atkS + 0.28 * erS + 0.10 * hpS) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           return { pct, rawPct, displayPct, notes: [(v.atk || 0) < 3000 ? '攻擊未達 3,000，4/5 號帶攻擊%以吃滿 +720 貫穿力拐。' : '已吃滿 +720 命破貫穿力加成！可無痛替代高金命破輔。'], bars: [
             { name: '局外攻擊力（3,000 滿拐）', cur: v.atk || 0, max: 3150, fmt: x => Math.round(x).toLocaleString() },
             { name: '能量自動回復', cur: v.er || 0, max: 2.16, fmt: x => x.toFixed(2) },
@@ -2214,9 +2214,9 @@
           const impS = Math.min(1.0, (v.imp || 0) / 168);
           const crS = Math.min(1.0, (v.cr || 0) / 55);
           const atkS = Math.min(1.0, (v.atk || 0) / 2400);
-                    const rawPct = (0.58 * impS + 0.28 * crS + 0.14 * atkS) * 100;
+          const rawPct = (0.58 * impS + 0.28 * crS + 0.14 * atkS) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           return { pct, rawPct, displayPct, notes: [(v.cr || 0) < 50 ? '暴率建議達 50% 以上確保穩定觸發山大王 4 件套全隊暴傷加成。' : '衝擊與山大王觸發條件達標，可順暢擔任後台擊破。'], bars: [
             { name: '衝擊力', cur: v.imp || 0, max: 168, fmt: x => Math.round(x) },
             { name: '暴擊率', cur: v.cr || 0, max: 55, fmt: x => x.toFixed(1) + '%' },
@@ -2249,9 +2249,9 @@
           const atkS = Math.min(1.0, (v.atk || 0) / 2850);
           const erS = Math.min(1.0, (v.er || 0) / 2.04);
           const apS = Math.min(1.0, (v.ap || 0) / 240);
-                    const rawPct = (0.60 * atkS + 0.25 * erS + 0.15 * apS) * 100;
+          const rawPct = (0.60 * atkS + 0.25 * erS + 0.15 * apS) * 100;
           const displayPct = Math.min(105, rawPct);
-          const pct = displayPct;;
+          const pct = displayPct;
           return { pct, rawPct, displayPct, notes: ['賽斯只要 4/5 號堆攻擊力＋核心技升滿即可穩定提供 +100 精通與厚盾。'], bars: [
             { name: '局外攻擊力', cur: v.atk || 0, max: 2850, fmt: x => Math.round(x).toLocaleString() },
             { name: '能量自動回復', cur: v.er || 0, max: 2.04, fmt: x => x.toFixed(2) },
@@ -4513,9 +4513,9 @@
       score(v) {
         const hpBase = Math.min(1.0, v.hp / 26000);
         const hpOver = Math.max(0, Math.min(1.0, (v.hp - 26000) / 6500));
-                const rawPct = (0.82 * hpBase + 0.12 * hpOver + 0.03 * Math.min(1.05, (v.cr || 0) / 55) + 0.03 * Math.min(1.05, (v.cd || 0) / 115)) * 100;
+        const rawPct = (0.82 * hpBase + 0.12 * hpOver + 0.03 * Math.min(1.05, (v.cr || 0) / 55) + 0.03 * Math.min(1.05, (v.cd || 0) / 115)) * 100;
         const displayPct = Math.min(105, rawPct);
-        const pct = displayPct;;
+        const pct = displayPct;
         return { pct, rawPct, displayPct, notes: [v.hp < 26000 ? '未達 26,000 滿拐門檻，優先補生命%。' : '6 號生命極限流達標！護盾與 140% 追擊傷害拉滿。'], bars: [
           { name: '最大生命值', cur: v.hp, max: 32500, fmt: (x) => Math.round(x).toLocaleString() },
           { name: '暴擊率', cur: v.cr || 0, max: 55, fmt: (x) => x.toFixed(1) + '%' },
@@ -4535,9 +4535,9 @@
         { key: 'atk', label: '攻擊力', unit: '', step: 1, maxVal: 2480, placeholder: '2480' }
       ],
       score(v) {
-                const rawPct = (0.38 * Math.min(1.0, v.cr / 76) + 0.34 * Math.min(1.0, (v.er || 0) / 2.88) + 0.16 * Math.min(1.05, (v.cd || 0) / 155) + 0.12 * Math.min(1.05, (v.atk || 0) / 2480)) * 100;
+        const rawPct = (0.38 * Math.min(1.0, v.cr / 76) + 0.34 * Math.min(1.0, (v.er || 0) / 2.88) + 0.16 * Math.min(1.05, (v.cd || 0) / 155) + 0.12 * Math.min(1.05, (v.atk || 0) / 2480)) * 100;
         const displayPct = Math.min(105, rawPct);
-        const pct = displayPct;;
+        const pct = displayPct;
         return { pct, rawPct, displayPct, notes: ['山大王 4 件套極限：76% 暴率（進戰 100%）+ 2.88 回能穩定觸發全隊暴傷增益。'], bars: [
           { name: '局外暴擊率', cur: v.cr, max: 76, fmt: (x) => x.toFixed(1) + '%' },
           { name: '能量自動回復', cur: v.er || 0, max: 2.88, fmt: (x) => x.toFixed(2) },
@@ -4560,9 +4560,9 @@
       score(v) {
         const atkBase = Math.min(1.0, v.atk / 3500);
         const atkOver = v.atk > 3500 ? Math.min(0.04, ((v.atk - 3500) / 550) * 0.04) : 0;
-                const rawPct = ((0.68 * atkBase + atkOver) + 0.22 * Math.min(1.0, (v.er || 0) / 2.00) + 0.03 * Math.min(1.05, (v.cr || 0) / 50) + 0.03 * Math.min(1.05, (v.cd || 0) / 100)) * 100;
+        const rawPct = ((0.68 * atkBase + atkOver) + 0.22 * Math.min(1.0, (v.er || 0) / 2.00) + 0.03 * Math.min(1.05, (v.cr || 0) / 50) + 0.03 * Math.min(1.05, (v.cd || 0) / 100)) * 100;
         const displayPct = Math.min(105, rawPct);
-        const pct = displayPct;;
+        const pct = displayPct;
         return { pct, rawPct, displayPct, notes: [v.atk < 3500 ? '尚未達 3,500 滿拐門檻，優先補大攻%。' : '6 號大攻流已輕鬆吃滿 3,500 攻拐並維持 2.00 局外回能！'], bars: [
           { name: '局外攻擊力', cur: v.atk, max: 4050, fmt: (x) => Math.round(x).toLocaleString() },
           { name: '能量自動回復', cur: v.er || 0, max: 2.00, fmt: (x) => x.toFixed(2) },

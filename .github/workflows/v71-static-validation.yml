@@ -1,0 +1,63 @@
+name: v71 static validation
+
+on:
+  push:
+    branches:
+      - work/v71-core-rawpct-kafka-20261214
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate score formulas and data compatibility
+        shell: bash
+        run: |
+          python - <<'PY'
+          import pathlib, re, subprocess, tempfile
+          path = pathlib.Path("shared/app/ZZZ54Score_v70_Source.html")
+          html = path.read_text(encoding="utf-8")
+          base = subprocess.check_output([
+              "git", "show",
+              "a1aab1144fb2a7f00af30675b1ef41aa36f1f85c:shared/app/ZZZ54Score_v70_Source.html"
+          ], text=True)
+          def formulas(source, raw=False):
+              starts = [m.start() for m in re.finditer(r"score\\(v\\)\\s*\\{", source)]
+              out = []
+              for i, start in enumerate(starts):
+                  end = starts[i+1] if i+1 < len(starts) else len(source)
+                  chunk = source[start:end]
+                  if raw:
+                      m = re.search(r"const rawPct = ([\\s\\S]*?);\\n\\s*const displayPct", chunk)
+                  else:
+                      m = re.search(r"const pct = Math\\.min\\(105, ([\\s\\S]*?)\\);", chunk)
+                  if m: out.append(m.group(1).strip())
+              return out
+          assert len(re.findall(r"score\\(v\\)\\s*\\{", html)) == 40
+          assert len(formulas(base)) == 27
+          assert len(formulas(html, raw=True)) == 27
+          assert formulas(base) == formulas(html, raw=True), "score formula expression changed"
+          assert len(re.findall(r"return \\{ pct, rawPct, displayPct,", html)) == 27
+          assert "function buildFactionSearchPresets()" in html
+          assert "const explicitAgentSearch = !!q" in html
+          assert "const isPreviewQuery =" not in html
+          assert "rawPct: (v.rawPct !== undefined" in html
+          assert "e.rawPct ?? e.pct ?? 80" in html
+          assert "v: 15, view: 'box'" in html
+          assert "arr.length >= 4 ? Number(arr[3]) : pct" in html
+          assert len(re.findall(r"crBase = s\\.cr \\+ 44", html)) == 1
+          assert len(re.findall(r"crBase = s\\.cr \\+ 43", html)) == 1
+          scripts = re.findall(r"<script\\b([^>]*)>([\\s\\S]*?)</script\\s*>", html, re.I)
+          js_scripts = [(a,b) for a,b in scripts if not re.search(r"type\\s*=\\s*['\\\"](?:application/json|application/ld\\+json|importmap)", a, re.I)]
+          assert js_scripts, "no inline JS blocks found"
+          for i, (_, body) in enumerate(js_scripts):
+              suffix = ".mjs" if re.search(r"type\\s*=\\s*['\\\"]module", js_scripts[i][0], re.I) else ".js"
+              with tempfile.NamedTemporaryFile("w", suffix=suffix, encoding="utf-8", delete=False) as f:
+                  f.write(body)
+                  name = f.name
+              subprocess.run(["node", "--check", name], check=True)
+          print(f"PASS: {len(js_scripts)} inline JS block(s); 40 score methods; 27 formula-preserving raw/display splits; Box v15 compatibility; Kafka preview guards.")
+          PY

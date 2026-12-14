@@ -173,3 +173,10 @@ ID 靜態掃描有一筆字串 \u0024{k} 被 regex 當成重複 ID；這是模�
 - 40 個 score 方法數量未變；+44、+43 各一處且未變。
 - Box 的清理、儲存、分享序列化及舊格式解碼均已納入 rawPct。
 - 本輪未完成 Node 語法、全角色數值、瀏覽器、Windows 與 LocalStorage 重開測試；不可標記為實機通過。
+
+
+## 5. 2026-12-14｜rawPct 區塊格式校正與公式一致性
+
+- 修正第一輪提交中 rawPct 區塊首行縮排重複及 pct 行多餘分號。
+- 逐項抽取 main 原始版本 27 個模型層 clamp 公式，與工作分支 27 個 rawPct 表達式比較；27/27 完全相同。
+- 新增 `.github/workflows/v71-static-validation.yml`，後續 push 自動執行 Node.js 22 inline script 語法檢查及核心靜態斷言。工作流程尚未執行，不預先標記語法通過。
