@@ -7234,6 +7234,11 @@
         errEl.classList.remove('hidden');
         return;
       }
+      if (raw.length > 12000000) {
+        errEl.textContent = localizeText('JSON 檔案過大（上限 12 MB），為保護現有資料已拒絕匯入。');
+        errEl.classList.remove('hidden');
+        return;
+      }
       try {
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
@@ -7241,19 +7246,74 @@
         }
         const boxSource = (parsed.box && typeof parsed.box === 'object' && !Array.isArray(parsed.box)) ? parsed.box : parsed;
         const cleaned = sanitizeBoxData(boxSource);
-        userBox = cleaned;
-        if (parsed.notes && typeof parsed.notes === 'object') { userNotes = sanitizeNotesData(parsed.notes); saveNotes(); }
-        if (parsed.portraits && typeof parsed.portraits === 'object') { userPortraits = sanitizePortraitsData(parsed.portraits); savePortraits(); }
+        const hasNotes = parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes);
+        const hasPortraits = parsed.portraits && typeof parsed.portraits === 'object' && !Array.isArray(parsed.portraits);
+        const hasPrefs = parsed.prefs && typeof parsed.prefs === 'object' && !Array.isArray(parsed.prefs);
+        const hasRecognizedBox = Object.keys(cleaned).length > 0;
+        if (!hasRecognizedBox && !hasNotes && !hasPortraits && !hasPrefs) {
+          throw new Error(localizeText('JSON 中沒有可辨識的 Box、備註、頭像或面板設定資料；現有存檔未變更。'));
+        }
+
+        // Default import policy is merge: imported records update matching keys but do not erase unrelated local data.
+        userBox = { ...userBox, ...cleaned };
+        if (hasNotes) userNotes = { ...userNotes, ...sanitizeNotesData(parsed.notes) };
+        if (hasPortraits) userPortraits = { ...userPortraits, ...sanitizePortraitsData(parsed.portraits) };
+
+        if (hasPrefs) {
+          restoreRaterOptions(parsed.prefs);
+          if (parsed.prefs.raterM !== undefined) state.raterM = Math.max(0, Math.min(6, Number(parsed.prefs.raterM) || 0));
+          if (parsed.prefs.raterW !== undefined) state.raterW = Math.max(0, Math.min(5, Number(parsed.prefs.raterW) || 1));
+          if (['starter', 'mid', 'extreme'].includes(parsed.prefs.raterStage)) state.raterStage = parsed.prefs.raterStage;
+          if (Array.isArray(parsed.prefs.teamSlots) && parsed.prefs.teamSlots.length === 3 && parsed.prefs.teamSlots.every(slot => slot && AGENTS[slot.id])) {
+            state.teamSlots = parsed.prefs.teamSlots.map(slot => ({
+              id: slot.id,
+              pct: Number.isFinite(Number(slot.pct)) ? Math.max(0, Math.min(105, Number(slot.pct))) : 85,
+              m: Number.isFinite(Number(slot.m)) ? Math.max(0, Math.min(6, Number(slot.m))) : 0,
+              w: Number.isFinite(Number(slot.w)) ? Math.max(0, Math.min(5, Number(slot.w))) : 1
+            }));
+          }
+          if (['localappdata', 'portable'].includes(parsed.prefs.desktopLocMode)) {
+            const locEl = document.getElementById('desktop-loc-mode');
+            if (locEl) locEl.value = parsed.prefs.desktopLocMode;
+          }
+          if (typeof parsed.prefs.uiFontScale === 'number' && parsed.prefs.uiFontScale >= 0.85 && parsed.prefs.uiFontScale <= 1.4) {
+            uiFontScale = parsed.prefs.uiFontScale;
+            applyUiFontScale();
+          }
+          if (typeof parsed.prefs.miniFontScale === 'number' && parsed.prefs.miniFontScale >= 0.85 && parsed.prefs.miniFontScale <= 1.6) {
+            miniFontScale = parsed.prefs.miniFontScale;
+          }
+          const agentId = parsed.prefs.agent && AGENTS[parsed.prefs.agent] ? parsed.prefs.agent : state.agent;
+          const maxVariant = Math.max(0, (AGENTS[agentId]?.variants?.length || 1) - 1);
+          const variantIdx = Number.isInteger(parsed.prefs.variantIdx) ? Math.max(0, Math.min(maxVariant, parsed.prefs.variantIdx)) : 0;
+          if (parsed.lang && ['zh-TW', 'zh-CN', 'en', 'ja'].includes(parsed.lang)) currentLang = parsed.lang;
+          selectAgent(agentId, variantIdx, 'max');
+          restoreRaterValues(parsed.prefs, agentId, variantIdx);
+          renderInputs();
+          updateScore();
+          const importedView = ['rater', 'team', 'box', 'tier', 'team-tier'].includes(parsed.prefs.view) ? parsed.prefs.view : state.view;
+          applyLanguage();
+          switchView(importedView);
+        }
+
+        if (hasNotes) saveNotes();
+        if (hasPortraits) savePortraits();
         saveStorage();
         renderBoxView();
         if (state.view === 'team') renderTeamView();
         document.getElementById('io-modal')?.classList.add('hidden');
-        const _cnt = Object.values(cleaned).filter(x => x.owned).length; showShareToast(currentLang === 'en' ? `Imported ${_cnt} owned agents!` : (currentLang === 'ja' ? `${_cnt}名の所持キャラを取り込みました！` : localizeText(`匯入成功（共載入 ${_cnt} 位已擁有角色）`)));
+        const importedCount = Object.values(cleaned).filter(item => item.owned).length;
+        const totalCount = Object.values(userBox).filter(item => item && item.owned).length;
+        showShareToast(currentLang === 'en'
+          ? 'Import merged ' + importedCount + ' records. ' + totalCount + ' owned agents remain in Box.'
+          : (currentLang === 'ja'
+            ? importedCount + '件を統合しました。Boxには' + totalCount + '名が保存されています。'
+            : localizeText('匯入合併完成：本次匯入 ' + importedCount + ' 筆，Box 目前保留 ' + totalCount + ' 位角色。')));
       } catch (err) {
         errEl.textContent = (currentLang === 'en' ? 'Invalid JSON, import failed: ' : (currentLang === 'ja' ? 'JSON形式エラー、取込失敗：' : localizeText('JSON 格式錯誤，匯入失敗：'))) + (err.message || 'Invalid');
         errEl.classList.remove('hidden');
       }
-    });
+    });;
 
     function openDesktopModal() {
       const m = document.getElementById('desktop-modal');
