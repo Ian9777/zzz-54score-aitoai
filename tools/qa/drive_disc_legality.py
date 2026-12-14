@@ -90,7 +90,7 @@ def validate_build(build: Any) -> dict:
         seen_slots.add(slot)
 
         main_stat = disc.get("main_stat")
-        if main_stat not in MAIN_OPTIONS[slot]:
+        if not isinstance(main_stat, str) or main_stat not in MAIN_OPTIONS[slot]:
             errors.append(f"slot {slot}: main_stat {main_stat!r} is not allowed")
 
         start_lines = disc.get("start_lines")
@@ -116,9 +116,16 @@ def validate_build(build: Any) -> dict:
             errors.append(f"slot {slot}: exactly 4 substats are required")
             substats = substats if isinstance(substats, list) else []
 
-        names = [item.get("stat") for item in substats if isinstance(item, dict)]
-        if len(names) != len(substats):
-            errors.append(f"slot {slot}: every substat entry must be an object")
+        names = []
+        for item in substats:
+            if not isinstance(item, dict):
+                errors.append(f"slot {slot}: every substat entry must be an object")
+                continue
+            stat_name = item.get("stat")
+            if not isinstance(stat_name, str):
+                errors.append(f"slot {slot}: substat name must be a string")
+                continue
+            names.append(stat_name)
         if len(names) != 4:
             errors.append(f"slot {slot}: could not read four substat names")
         if len(set(names)) != len(names):
@@ -130,7 +137,7 @@ def validate_build(build: Any) -> dict:
                 continue
             stat = item.get("stat")
             rolls = item.get("rolls")
-            if stat not in SUBSTAT_POOL:
+            if not isinstance(stat, str) or stat not in SUBSTAT_POOL:
                 errors.append(f"slot {slot}: unknown substat {stat!r}")
             if stat == main_stat:
                 errors.append(f"slot {slot}: main stat {main_stat!r} cannot also be a substat")
