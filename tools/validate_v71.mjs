@@ -105,6 +105,7 @@ try {
 
   // Reload again to verify imported single-player values survive the next session.
   await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.locator('.nav-btn[data-view="rater"]').click();
   await page.waitForSelector('#input-grid input[data-key]', { timeout: 30000 });
   assert.equal(await page.locator('#input-grid input[data-key="' + fieldKey + '"]').inputValue(), '23456');
 
