@@ -152,9 +152,14 @@ try {
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('.nav-btn[data-view="team-tier"]').click();
-  const tierNameModes = await page.locator('#team-tier-container .team-tier-jump .text-white')
-    .evaluateAll(els => els.map(el => getComputedStyle(el).writingMode));
-  assert.ok(tierNameModes.every(mode => mode === 'horizontal-tb'), 'T-tier team names must not use vertical writing mode');
+  const tierNameMetrics = await page.locator('#team-tier-container .team-tier-jump .text-white')
+    .evaluateAll(els => els.map(el => ({
+      writingMode: getComputedStyle(el).writingMode,
+      wordBreak: getComputedStyle(el).wordBreak,
+      width: el.getBoundingClientRect().width
+    })));
+  assert.ok(tierNameMetrics.every(item => item.writingMode === 'horizontal-tb' && item.wordBreak !== 'break-all' && item.width >= 200),
+    'T-tier team names must remain horizontal and have usable mobile width: ' + JSON.stringify(tierNameMetrics));
   await page.setViewportSize({ width: 1365, height: 900 });
 
   // Verify v70.15 dynamic faction builder and v71 model/display score split are present.
