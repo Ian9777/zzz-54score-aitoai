@@ -106,7 +106,7 @@ try {
     return decodeSharePayload('#share=' + encoded) !== null;
   });
   assert.equal(legacyShareAccepted, false, 'v71 must not accept legacy v14 share payloads');
-  const desktopPayload = await page.evaluate(() => buildFullDesktopPayload());
+  const desktopPayload = await page.evaluate((id) => buildFullDesktopPayload(), agentId);
   assert.equal(desktopPayload.version, 'v71');
   assert.equal(desktopPayload.schema, 'zzz54score.desktop');
   assert.equal(desktopPayload.schemaVersion, 2);
