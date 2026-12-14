@@ -1564,6 +1564,7 @@
           score(v) {
             const calcP = (s) => {
               const effDef = Math.max(0, s.def) * 1.15;
+              // Combat CRIT sources for the documented 0+1 benchmark: Core +40, Monument of the Star 4pc +12, Dragonfire Mirage +20.
               const crBase = s.cr + 72;
               const p1 = Math.min(1, Math.max(0, crBase / 100));
               const p2 = Math.min(1, Math.max(0, (crBase - 100) / 100));
@@ -1601,6 +1602,7 @@
           score(v) {
             const calcP = (s) => {
               const effDef = Math.max(0, s.def) * 1.15;
+              // Combat CRIT sources for the documented 0+1 benchmark: Core state +30, Crimson Thirst +25, Thorned Rose 4pc +16 (DEF threshold met).
               const crBase = s.cr + 71;
               const p1 = Math.min(1, Math.max(0, crBase / 100));
               const p2 = Math.min(1, Math.max(0, (crBase - 100) / 100));
