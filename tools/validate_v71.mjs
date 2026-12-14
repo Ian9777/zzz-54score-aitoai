@@ -91,6 +91,7 @@ try {
 
   // Invalid JSON and unsupported schema versions must not replace existing local data.
   const beforeInvalidImport = await page.evaluate(() => localStorage.getItem('zzz_v34_box_v1'));
+  await page.locator('.nav-btn[data-view="box"]').click();
   await page.locator('#btn-box-import').click();
   await page.locator('#io-modal-text').fill('{not valid json');
   await page.locator('#btn-io-confirm').click();
