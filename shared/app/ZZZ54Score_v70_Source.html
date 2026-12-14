@@ -7172,10 +7172,10 @@
         copyBtn.classList.remove('hidden');
         confirmBtn.classList.add('hidden');
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(payload).then(() => showShareToast(currentLang === 'en' ? 'Box JSON copied!' : (currentLang === 'ja' ? 'Box JSONをコピーしました！' : localizeText('已自動複製 Box JSON！')))).catch(() => {});
+          navigator.clipboard.writeText(payload).then(() => showShareToast(currentLang === 'en' ? 'Full backup JSON copied!' : (currentLang === 'ja' ? '完全バックアップ JSON をコピーしました！' : localizeText('已自動複製完整備份 JSON！')))).catch(() => {});
         }
       } else {
-        titleEl.textContent = currentLang === 'en' ? 'Import Box Backup JSON' : (currentLang === 'ja' ? 'Box バックアップ JSON をインポート' : localizeText('匯入 Box 備份 JSON'));
+        titleEl.textContent = currentLang === 'en' ? 'Import Player Backup JSON' : (currentLang === 'ja' ? 'プレイヤー全データのバックアップ JSON をインポート' : localizeText('匯入玩家完整備份 JSON'));
         descEl.textContent = currentLang === 'en' ? 'Paste a Box-only or full player backup JSON. Imported records are merged; unrelated local data is kept.' : (currentLang === 'ja' ? 'Boxのみ、またはプレイヤー全データのバックアップJSONを読み込めます。既存の無関係なローカルデータは保持して統合します。' : localizeText('可匯入舊版 Box JSON 或完整玩家備份；採合併方式，未涉及的本機資料會保留。'));
         txtEl.readOnly = false;
         txtEl.value = '';
@@ -7197,7 +7197,7 @@
       const txtEl = document.getElementById('io-modal-text');
       if (!txtEl) return;
       txtEl.select();
-      const okJsonMsg = currentLang === 'en' ? 'Box JSON copied!' : (currentLang === 'ja' ? 'Box JSONをコピーしました！' : localizeText('已複製 Box JSON！'));
+      const okJsonMsg = currentLang === 'en' ? 'Full backup JSON copied!' : (currentLang === 'ja' ? '完全バックアップ JSON をコピーしました！' : localizeText('已複製完整備份 JSON！'));
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txtEl.value).then(() => showShareToast(okJsonMsg)).catch(() => {
           try { document.execCommand('copy'); showShareToast(okJsonMsg); } catch(e) {}
