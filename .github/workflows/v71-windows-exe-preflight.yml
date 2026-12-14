@@ -19,12 +19,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        python-version: ["3.14", "3.15.3"]
     steps:
       - name: Checkout exact PR source
         uses: actions/checkout@v4
 
-      - name: Set up stable CPython x64
+      - name: Set up CPython x64 (3.14 stable / 3.15.3 compatibility target)
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
