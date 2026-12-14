@@ -150,9 +150,9 @@ def webview2_runtime_probe() -> dict:
     except Exception as exc:
         return {"ok": False, "status": "registry-unavailable", "error": repr(exc)}
     roots = (
-        (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\\Microsoft\\EdgeUpdate\\Clients"),
-        (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients"),
-        (winreg.HKEY_CURRENT_USER, r"SOFTWARE\\Microsoft\\EdgeUpdate\\Clients"),
+        (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\EdgeUpdate\Clients"),
+        (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients"),
+        (winreg.HKEY_CURRENT_USER, r"SOFTWARE\Microsoft\EdgeUpdate\Clients"),
     )
     found = []
     for hive, path in roots:
