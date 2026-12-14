@@ -313,3 +313,14 @@ https://zzz.gachabase.net/agents/1601/sunbringer/creator/3.4.12/20749856?lang=en
 2. 全隊協同：隊友觸發 Maim 對挽晝 Wishfire／Embermark／輪轉的間接貢獻，與隊友自己的傷害分開。
 3. Emberburst：依其直接扣 HP 機制獨立記帳，不重複套 Fire DMG Bonus。
 4. 用相同輪轉、相同敵人、相同隊伍狀態比較 +10% Fire DMG 與 +16% DEF。
+
+
+## 12. 第六輪：獨立 Python 相容性 CI（2026-12-14）
+
+- 新增 workflow：`.github/workflows/sunbringer-affinity-qa.yml`
+- 觸發範圍：只在敏感度計算器或該 workflow 變更時，對 work 分支 push／PR to main 執行。
+- Python 矩陣：3.14、3.15.3。
+- CI 步驟：`py_compile` 與執行計算器內建 regression assertions。
+- 刻意使用獨立 workflow，不掛入現有 `v71-static-qa.yml`：該 workflow 目前仍有對 `shared/app/ZZZ54Score_v70_Source.html` 執行 canonical audit／artifact 的步驟；在 v71 基準尚未全面校正為 v70.15 前，不應讓本次獨立公式工具測試與錯誤產品基準耦合。
+- 本輪以目前執行環境實際執行從 GitHub 讀回的計算器等價程式，輸出 +16% DEF = 141.92、火傷 +10% = 8.333%、Robin +800 DEF 時防禦相對收益 3.712%，所有內建數值斷言通過。
+- GitHub Actions push workflow run 尚未回報，因此 Python 3.14／3.15.3 雙版本 CI **尚未驗證**；不得將本地執行結果宣稱為矩陣通過。
