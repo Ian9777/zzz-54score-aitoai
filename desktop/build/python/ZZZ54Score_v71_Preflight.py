@@ -76,6 +76,8 @@ def check_source(repo_root: Path, html_arg: str | None, expected_sha: str) -> di
         "bytes": len(raw),
         "git_blob_sha": actual_blob,
         "sha256": hashlib.sha256(raw).hexdigest(),
+        "product_version": "v71",
+        "artifact_identity": f"v71:{actual_blob}:{hashlib.sha256(raw).hexdigest()}",
     }
 
 
@@ -220,6 +222,8 @@ def main() -> int:
     report = {
         "schema_version": 1,
         "purpose": "preflight-only; no EXE build performed",
+        "artifact_alignment_policy": "EXE must embed the exact canonical HTML whose Git blob SHA and SHA-256 are recorded in source; mismatch blocks packaging and delivery.",
+        "product_version": "v71",
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "repository_root": str(repo_root),
         "builder_file_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
