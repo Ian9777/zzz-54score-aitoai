@@ -861,3 +861,9 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 網站另有獨立 PR #6：草稿超額靜默截斷修正及主要入口四語 aria label；不與 PR #5 混合。
 - 尚未完成：全角色公式卡／來源、46 個歷史配置逐一合法性、完整 dependency lock、Windows EXE／WebView2／桌寵、真實瀏覽器／Box／JSON／分享 round-trip、Google Sites 桌面／手機實測。
 - 不調高整體 v71 百分比；本輪增加的是可追溯工程與靜態證據，尚未跨過人工驗收閘門。
+
+
+### 預實測 HTML 交付方式補充
+- v71 CI 現已將唯一 canonical HTML 作為 GitHub Actions artifact 上傳，名稱含完整 commit SHA，保留 30 天。
+- Artifact 只供預實測下載／人工驗收，不是 stable Release，也不會部署 Google Sites。
+- Artifact 會隨分支最新提交重建；下載時須核對 artifact 對應 SHA 與該提交的 canonical Blob SHA。
