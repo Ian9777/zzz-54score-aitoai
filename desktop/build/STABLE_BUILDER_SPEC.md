@@ -2,7 +2,7 @@
 
 - 狀態：工具鏈候選與非破壞性 preflight 已建立；不是正式 Builder，也未編譯 EXE。
 - 唯一 HTML 來源：`shared/app/ZZZ54Score_v70_Source.html`
-- 預期 Git Blob SHA：`23a1e69779fafcc1ba55502124567f9ecd3083b4`
+- 預期 Git Blob SHA：`239d95e7244ecfda3f68b6a319d623ab1dd4a45e`
 - 產物必須在 Manifest 記錄 source Blob SHA、source SHA-256、builder SHA-256、Python／套件版本、mode、build ID、EXE SHA-256 及測試結果。
 - 不允許 fallback 到 FIX8、Hotfix 3、v70.15、Preview HTML 或任意同名檔案。
 
