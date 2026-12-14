@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 CANONICAL_RELATIVE = Path("shared/app/ZZZ54Score_v70_Source.html")
-EXPECTED_GIT_BLOB_SHA = "d797bf61764edfef4e2cd41874cb5080d088b937"
+EXPECTED_GIT_BLOB_SHA = "23a1e69779fafcc1ba55502124567f9ecd3083b4"
 EXPECTED_PYTHON = (3, 14, 11)
 PINNED_PACKAGES = {
     "pywebview": "6.2.1",
