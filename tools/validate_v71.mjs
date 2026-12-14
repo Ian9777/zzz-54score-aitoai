@@ -200,7 +200,8 @@ try {
     modelDisplayScoreSplit40Variants: 'PASS',
     machineSpecificPathRemoved: 'PASS',
     desktopBuilderGate: 'PASS',
-    responsiveAllFiveViews: 'PASS',\n    responsiveDiagnostics,
+    responsiveAllFiveViews: 'PASS',
+    responsiveDiagnostics,
     tTierNamesHorizontal: 'PASS',
     pageErrors
   }, null, 2));
