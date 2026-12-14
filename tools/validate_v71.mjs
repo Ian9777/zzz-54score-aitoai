@@ -89,10 +89,33 @@ try {
   const importedPrefs = await page.evaluate(() => JSON.parse(localStorage.getItem('zzz_v34_prefs_v1') || '{}'));
   assert.equal(Number(importedPrefs.raterValues?.[fieldKey]), 23456);
 
+  // Invalid JSON must not replace any existing local data.
+  const beforeInvalidImport = JSON.stringify(box);
+  await page.locator('#btn-box-import').click();
+  await page.locator('#io-modal-text').fill('{not valid json');
+  await page.locator('#btn-io-confirm').click();
+  assert.equal(await page.evaluate(() => localStorage.getItem('zzz_v34_box_v1')), beforeInvalidImport);
+  assert.ok(!(await page.locator('#io-modal-error').evaluate(el => el.classList.contains('hidden'))),
+    'Invalid JSON should display a validation error');
+  await page.locator('#btn-close-io-modal').click();
+
   // Reload again to verify imported single-player values survive the next session.
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#input-grid input[data-key]', { timeout: 30000 });
   assert.equal(await page.locator('#input-grid input[data-key="' + fieldKey + '"]').inputValue(), '23456');
+
+  // A share URL must render the shared Box in a clean browser context without local saves.
+  await page.locator('.nav-btn[data-view="box"]').click();
+  await page.locator('#btn-box-share-url').click();
+  const shareHash = await page.evaluate(() => location.hash);
+  assert.ok(shareHash.startsWith('#share='), 'Share URL hash was not generated');
+  const sharePage = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+  sharePage.on('pageerror', error => pageErrors.push(String(error)));
+  await sharePage.goto(url + shareHash, { waitUntil: 'domcontentloaded' });
+  await sharePage.waitForSelector('#box-owned-count', { timeout: 30000 });
+  assert.equal(await sharePage.locator('#view-box').evaluate(el => !el.classList.contains('hidden')), true,
+    'Shared Box view did not render in a clean context');
+  await sharePage.close();
 
   // Verify the v70.15 dynamic faction builder and model/display score split are present.
   assert.ok(html.includes('function buildFactionSearchPresets()') && html.includes('...buildFactionSearchPresets()'),
@@ -109,6 +132,8 @@ try {
     fullJsonExport: 'PASS',
     fullJsonImportMerge: 'PASS',
     panelValueRestoreAfterImport: 'PASS',
+    invalidJsonPreservesData: 'PASS',
+    shareLinkCleanContext: 'PASS',
     dynamicFactionBuilder: 'PASS',
     rawDisplayScoreSplit: 'PASS',
     machineSpecificPathRemoved: 'PASS',
