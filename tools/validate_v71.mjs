@@ -60,6 +60,7 @@ try {
   assert.ok(box.sunbringer, 'Saving the current panel did not create a Box entry');
 
   // The new export must include panel preferences and single-player values, not only Box rows.
+  await page.locator('.nav-btn[data-view="box"]').click();
   await page.locator('#btn-box-export').click();
   const exported = await page.locator('#io-modal-text').inputValue();
   const exportedPayload = JSON.parse(exported);
