@@ -32,7 +32,7 @@
 <div class="hero-tags"><span data-i18n="tagWeb">網頁免安裝</span><span data-i18n="tagScore">角色面板評分</span><span data-i18n="tagBox">Box 與隊伍規劃</span><span data-i18n="tagCommunity">玩家共同維護</span></div>
 </div></section>
 <div class="heading"><h2 data-i18n="startTitle">從這裡開始</h2><p data-i18n="startCopy">先開啟評分工具；發現問題時，回饋入口就在旁邊。</p></div>
-<section class="entries" aria-label="主要入口">
+<section class="entries" aria-label="主要入口" data-i18n-aria="entriesAria">
 <article class="entry primary"><div class="entry-top"><span class="entry-icon" aria-hidden="true">▦</span><span class="entry-label" data-i18n="toolEntryLabel">01 / 工具</span></div><h3 data-i18n="toolEntryTitle">開啟評分工具</h3><p data-i18n="toolEntryCopy">選擇目前版本，使用 54 詞條基準檢視角色面板，並規劃 Box 與隊伍。最新版持續更新，首頁不固定寫死版本號。</p><div class="actions"><button class="btn primary-btn" id="btn-open-tools" type="button" data-i18n="toolEntryButton">如何開啟目前最新版 →</button></div></article>
 <article class="entry feedback"><div class="entry-top"><span class="entry-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span><span class="entry-label" data-i18n="feedbackEntryLabel">02 / 回饋</span></div><h3 data-i18n="feedbackEntryTitle">意見回饋</h3><p data-i18n="feedbackEntryCopy">回報數值錯誤、面板基準、介面問題或功能建議。可先在此整理、複製或下載草稿；正式回饋管道仍待確認。</p><div class="actions"><button class="btn feedback-btn" id="btn-open-feedback" type="button" data-i18n="feedbackEntryButton">整理意見回饋 →</button></div></article>
 </section>
@@ -66,7 +66,7 @@ const SITE_CONFIG = Object.freeze({
 });
 const I18N = {
 'zh-TW': {
- languageLabel:'語言',toolPortal:'玩家工具入口',draftsButton:'本機草稿',brandSubtitle:'非官方玩家製作・角色養成評分與規劃',
+ languageLabel:'語言',toolPortal:'玩家工具入口',entriesAria:'主要入口',draftsButton:'本機草稿',brandSubtitle:'非官方玩家製作・角色養成評分與規劃',
  heroEyebrow:'《絕區零》玩家自製工具',heroTitleA:'讓每一次角色養成，',heroTitleB:'都有比較與判斷的依據。',heroCopy:'從 54 詞條面板評分、角色養成規劃，到玩家回饋與資料核對。先使用工具，再一起把資料做得更可靠。',
  tagWeb:'網頁免安裝',tagScore:'角色面板評分',tagBox:'Box 與隊伍規劃',tagCommunity:'玩家共同維護',startTitle:'從這裡開始',startCopy:'先開啟評分工具；發現問題時，回饋入口就在旁邊。',
  toolEntryLabel:'01 / 工具',toolEntryTitle:'開啟評分工具',toolEntryCopy:'選擇目前版本，使用 54 詞條基準檢視角色面板，並規劃 Box 與隊伍。最新版持續更新，首頁不固定寫死版本號。',toolEntryButton:'如何開啟目前最新版 →',
@@ -85,10 +85,10 @@ const I18N = {
  feedbackIntroReady:'先整理內容，再由你自行送往已確認的人工回饋管道。',feedbackIntroPending:'填寫後先預覽，再前往 GitHub 建立公開回報。',
  feedbackResultReady:'預覽尚未提交。按「前往 GitHub 建立公開回報」後，請在 GitHub 頁面再次確認並按下提交。',feedbackResultPending:'預覽尚未提交。按「前往 GitHub 建立公開回報」後，請在 GitHub 頁面再次確認並按下提交。',
  reportTitle:'【ZZZ 54 Score 玩家公開回報】',reportCategory:'分類：',reportModule:'受影響項目：',reportTarget:'角色／頁面：',reportVersion:'相關版本：',reportDetail:'詳細說明：',reportCreated:'整理時間：',reportWarning:'公開提醒：此回報內容及提交者使用的 GitHub 帳號名稱／公開個人資料都會公開顯示；請勿包含 UID、姓名、Email、聯絡方式、帳號憑證或其他私人資料。',
- emptyDrafts:'目前沒有本機草稿。整理回饋後，可選擇暫存於此瀏覽器。',copy:'複製',download:'下載',delete:'刪除',copyOk:'已複製；內容尚未送出',copyFail:'無法自動複製，請手動選取內容',downloadDone:'已要求下載本機備份；內容尚未送出',draftReady:'已整理回饋草稿；尚未送出',saved:'已暫存於目前瀏覽器',saveFail:'本機暫存失敗；請改用複製或下載備份',deleted:'已從本機移除草稿',deleteFail:'刪除失敗；本機儲存狀態未變更',cleared:'已清除本機草稿',clearFail:'清除失敗；本機儲存狀態未變更'
+ emptyDrafts:'目前沒有本機草稿。整理回饋後，可選擇暫存於此瀏覽器。',copy:'複製',download:'下載',delete:'刪除',copyOk:'已複製；內容尚未送出',copyFail:'無法自動複製，請手動選取內容',downloadDone:'已要求下載本機備份；內容尚未送出',draftReady:'已整理回饋草稿；尚未送出',saved:'已暫存於目前瀏覽器',saveFail:'本機暫存失敗；請改用複製或下載備份',deleted:'已從本機移除草稿',deleteFail:'刪除失敗；本機儲存狀態未變更',cleared:'已清除本機草稿',clearFail:'清除失敗；本機儲存狀態未變更',draftLimit:'最多保留 30 筆草稿；請先刪除舊草稿再儲存。',draftsChanged:'草稿已在其他分頁更新，清單已重新整理。'
 },
 'zh-CN': {
- languageLabel:'语言',toolPortal:'玩家工具入口',draftsButton:'本机草稿',brandSubtitle:'非官方玩家制作・角色养成评分与规划',
+ languageLabel:'语言',toolPortal:'玩家工具入口',entriesAria:'主要入口',draftsButton:'本机草稿',brandSubtitle:'非官方玩家制作・角色养成评分与规划',
  heroEyebrow:'《绝区零》玩家自制工具',heroTitleA:'让每一次角色养成，',heroTitleB:'都有比较与判断的依据。',heroCopy:'从 54 词条面板评分、角色养成规划，到玩家反馈与资料核对。先使用工具，再一起让资料更可靠。',
  tagWeb:'网页免安装',tagScore:'角色面板评分',tagBox:'Box 与队伍规划',tagCommunity:'玩家共同维护',startTitle:'从这里开始',startCopy:'先打开评分工具；发现问题时，反馈入口就在旁边。',
  toolEntryLabel:'01 / 工具',toolEntryTitle:'打开评分工具',toolEntryCopy:'选择当前版本，使用 54 词条基准检查角色面板，并规划 Box 与队伍。最新版持续更新，首页不会固定写入版本号。',toolEntryButton:'如何打开当前最新版 →',
@@ -107,10 +107,10 @@ const I18N = {
  feedbackIntroReady:'先整理内容，再由你自行提交到已确认的人工反馈渠道。',feedbackIntroPending:'填写后先预览，再前往 GitHub 创建公开反馈。',
  feedbackResultReady:'预览尚未提交。点击「前往 GitHub 创建公开反馈」后，请在 GitHub 页面再次确认并提交。',feedbackResultPending:'预览尚未提交。点击「前往 GitHub 创建公开反馈」后，请在 GitHub 页面再次确认并提交。',
  reportTitle:'【ZZZ 54 Score 玩家公开反馈】',reportCategory:'分类：',reportModule:'受影响项目：',reportTarget:'角色／页面：',reportVersion:'相关版本：',reportDetail:'详细说明：',reportCreated:'整理时间：',reportWarning:'公开提醒：此反馈内容及提交者使用的 GitHub 账号名称／公开个人资料都会公开显示；请勿包含 UID、姓名、电子邮箱、联系方式、账号凭证或其他私人资料。',
- emptyDrafts:'目前没有本机草稿。整理反馈后，可选择暂存在此浏览器。',copy:'复制',download:'下载',delete:'删除',copyOk:'已复制；内容尚未提交',copyFail:'无法自动复制，请手动选择内容',downloadDone:'已请求下载本机备份；内容尚未提交',draftReady:'已整理反馈草稿；尚未提交',saved:'已暂存于当前浏览器',saveFail:'本机暂存失败；请改用复制或下载备份',deleted:'已从本机移除草稿',deleteFail:'删除失败；本机储存状态未变更',cleared:'已清除本机草稿',clearFail:'清除失败；本机储存状态未变更'
+ emptyDrafts:'目前没有本机草稿。整理反馈后，可选择暂存在此浏览器。',copy:'复制',download:'下载',delete:'删除',copyOk:'已复制；内容尚未提交',copyFail:'无法自动复制，请手动选择内容',downloadDone:'已请求下载本机备份；内容尚未提交',draftReady:'已整理反馈草稿；尚未提交',saved:'已暂存于当前浏览器',saveFail:'本机暂存失败；请改用复制或下载备份',deleted:'已从本机移除草稿',deleteFail:'删除失败；本机储存状态未变更',cleared:'已清除本机草稿',clearFail:'清除失败；本机储存状态未变更',draftLimit:'最多保留 30 条草稿；请先删除旧草稿再保存。',draftsChanged:'草稿已在其他标签页更新，列表已刷新。'
 },
 'en': {
- languageLabel:'Language',toolPortal:'Player toolkit',draftsButton:'Local drafts',brandSubtitle:'Unofficial player-made character scoring and planning',
+ languageLabel:'Language',toolPortal:'Player toolkit',entriesAria:'Main navigation',draftsButton:'Local drafts',brandSubtitle:'Unofficial player-made character scoring and planning',
  heroEyebrow:'Zenless Zone Zero · Player-made toolkit',heroTitleA:'Make every character build',heroTitleB:'easier to compare and evaluate.',heroCopy:'From 54-substat profile scoring and build planning to player feedback and data checks. Start with the tool, then help make the data more reliable.',
  tagWeb:'No installation',tagScore:'Character scoring',tagBox:'Box and team planning',tagCommunity:'Community maintained',startTitle:'Get started',startCopy:'Open the scoring tool first. The feedback entry is right beside it.',
  toolEntryLabel:'01 / TOOL',toolEntryTitle:'Open the scoring tool',toolEntryCopy:'Choose the current version, review character profiles against the 54-substat baseline, and plan your Box and teams. Versions keep changing, so this page does not hard-code a version number.',toolEntryButton:'How to open the latest version →',
@@ -129,10 +129,10 @@ const I18N = {
  feedbackIntroReady:'Prepare your message, then submit it yourself through the confirmed manual feedback channel.',feedbackIntroPending:'Preview the report, then continue to GitHub to create a public issue.',
  feedbackResultReady:'The preview has not been submitted. Select “Create public GitHub report”, then review and submit it on GitHub.',feedbackResultPending:'The preview has not been submitted. Select “Create public GitHub report”, then review and submit it on GitHub.',
  reportTitle:'[ZZZ 54 Score Public Player Report]',reportCategory:'Category: ',reportModule:'Affected area: ',reportTarget:'Character / page: ',reportVersion:'Related version: ',reportDetail:'Details:',reportCreated:'Created: ',reportWarning:'Public notice: this report and the submitting GitHub account name/public profile will be visible on GitHub. Do not include a UID, name, email, contact details, credentials, or other private data.',
- emptyDrafts:'There are no local drafts yet. Prepare feedback and choose Save locally to keep it in this browser.',copy:'Copy',download:'Download',delete:'Delete',copyOk:'Copied. The message has not been submitted.',copyFail:'Automatic copy failed. Please select and copy the text manually.',downloadDone:'A local backup download was requested. The message has not been submitted.',draftReady:'Feedback draft prepared. It has not been submitted.',saved:'Saved in this browser.',saveFail:'Could not save locally. Copy or download a backup instead.',deleted:'Draft removed from this browser.',deleteFail:'Could not delete the draft. The saved data was not changed.',cleared:'All local drafts cleared.',clearFail:'Could not clear drafts. The saved data was not changed.'
+ emptyDrafts:'There are no local drafts yet. Prepare feedback and choose Save locally to keep it in this browser.',copy:'Copy',download:'Download',delete:'Delete',copyOk:'Copied. The message has not been submitted.',copyFail:'Automatic copy failed. Please select and copy the text manually.',downloadDone:'A local backup download was requested. The message has not been submitted.',draftReady:'Feedback draft prepared. It has not been submitted.',saved:'Saved in this browser.',saveFail:'Could not save locally. Copy or download a backup instead.',deleted:'Draft removed from this browser.',deleteFail:'Could not delete the draft. The saved data was not changed.',cleared:'All local drafts cleared.',clearFail:'Could not clear drafts. The saved data was not changed.',draftLimit:'You can keep up to 30 drafts. Delete an older draft before saving another.',draftsChanged:'Drafts changed in another tab. The list has been refreshed.'
 },
 'ja': {
- languageLabel:'言語',toolPortal:'プレイヤー向けツール',draftsButton:'ローカル下書き',brandSubtitle:'非公式ファン制作・キャラクター評価と育成計画',
+ languageLabel:'言語',toolPortal:'プレイヤー向けツール',entriesAria:'メインメニュー',draftsButton:'ローカル下書き',brandSubtitle:'非公式ファン制作・キャラクター評価と育成計画',
  heroEyebrow:'『ゼンレスゾーンゼロ』ファン制作ツール',heroTitleA:'キャラクター育成を、',heroTitleB:'比較し、判断しやすく。',heroCopy:'54サブステータスによるステータス評価から育成計画、プレイヤーからの意見やデータ確認まで。まずツールを使い、データの信頼性向上にご協力ください。',
  tagWeb:'インストール不要',tagScore:'キャラクター評価',tagBox:'Box・チーム編成',tagCommunity:'プレイヤー共同管理',startTitle:'ここから始めましょう',startCopy:'まず評価ツールを開いてください。意見・不具合の報告窓口もすぐ隣にあります。',
  toolEntryLabel:'01 / ツール',toolEntryTitle:'評価ツールを開く',toolEntryCopy:'現在のバージョンを選び、54サブステータス基準でキャラクターのステータスを確認し、Boxやチームを計画できます。バージョンは更新されるため、このページには固定の番号を記載しません。',toolEntryButton:'最新版の開き方 →',
@@ -151,7 +151,7 @@ const I18N = {
  feedbackIntroReady:'内容を作成した後、確認済みの手動報告先からご自身で送信してください。',feedbackIntroPending:'内容を確認してから GitHub に進み、公開 Issue を作成してください。',
  feedbackResultReady:'プレビューはまだ送信されていません。「GitHub で公開報告」を選択し、GitHub 上で内容を確認して送信してください。',feedbackResultPending:'プレビューはまだ送信されていません。「GitHub で公開報告」を選択し、GitHub 上で内容を確認して送信してください。',
  reportTitle:'【ZZZ 54 Score プレイヤー公開報告】',reportCategory:'種類：',reportModule:'対象：',reportTarget:'キャラクター／ページ：',reportVersion:'関連バージョン：',reportDetail:'詳細：',reportCreated:'作成日時：',reportWarning:'公開に関する注意：報告内容と投稿に使用する GitHub アカウント名／公開プロフィールは公開されます。UID、氏名、メールアドレス、連絡先、認証情報などの個人情報・非公開情報を含めないでください。',
- emptyDrafts:'ローカルの下書きはありません。報告内容を作成し、「ローカルに保存」を選択するとこのブラウザーに保存されます。',copy:'コピー',download:'ダウンロード',delete:'削除',copyOk:'コピーしました。まだ送信されていません。',copyFail:'自動コピーに失敗しました。内容を選択して手動でコピーしてください。',downloadDone:'ローカル保存用ファイルのダウンロードを開始しました。まだ送信されていません。',draftReady:'報告の下書きを作成しました。まだ送信されていません。',saved:'このブラウザーに保存しました。',saveFail:'ローカル保存に失敗しました。コピーまたはダウンロードで保存してください。',deleted:'下書きをこのブラウザーから削除しました。',deleteFail:'削除できませんでした。保存データは変更されていません。',cleared:'すべてのローカル下書きを削除しました。',clearFail:'削除できませんでした。保存データは変更されていません。'
+ emptyDrafts:'ローカルの下書きはありません。報告内容を作成し、「ローカルに保存」を選択するとこのブラウザーに保存されます。',copy:'コピー',download:'ダウンロード',delete:'削除',copyOk:'コピーしました。まだ送信されていません。',copyFail:'自動コピーに失敗しました。内容を選択して手動でコピーしてください。',downloadDone:'ローカル保存用ファイルのダウンロードを開始しました。まだ送信されていません。',draftReady:'報告の下書きを作成しました。まだ送信されていません。',saved:'このブラウザーに保存しました。',saveFail:'ローカル保存に失敗しました。コピーまたはダウンロードで保存してください。',deleted:'下書きをこのブラウザーから削除しました。',deleteFail:'削除できませんでした。保存データは変更されていません。',cleared:'すべてのローカル下書きを削除しました。',clearFail:'削除できませんでした。保存データは変更されていません。',draftLimit:'ローカル下書きは最大30件です。古い下書きを削除してから保存してください。',draftsChanged:'別のタブで下書きが更新されたため、一覧を再読み込みしました。'
 }
 };
 const LOCALES = {'zh-TW':'zh-TW','zh-CN':'zh-CN','en':'en-US','ja':'ja-JP'};
@@ -166,7 +166,7 @@ function localizeChoice(value,keys){
 }
 const LANG_KEY = 'zzz54_language_v1';
 let language = 'zh-TW';
-const KEY='zzz54_local_drafts_v2';let latest=null,active=null,returnFocus=null,timer=null;
+const KEY='zzz54_local_drafts_v2';let latest=null,active=null,returnFocus=null,timer=null,draftRenderSnapshot=[];
 const $=id=>document.getElementById(id);
 function setExternalLink(id, rawUrl){
   const node=$(id);
@@ -192,8 +192,8 @@ function configureExternalLinks(){
 }
 const valid=item=>item&&typeof item==='object'&&!Array.isArray(item)&&['category','module','target','version','detail','createdAt'].every(k=>typeof item[k]==='string')&&item.detail.length<=2000&&(!Object.prototype.hasOwnProperty.call(item,'contact')||typeof item.contact==='string');
 function cleanDraft(item){return {category:item.category,module:item.module,target:item.target,version:item.version,detail:item.detail,createdAt:item.createdAt};}
-function load(){try{const raw=localStorage.getItem(KEY);if(!raw)return [];const data=JSON.parse(raw);if(!Array.isArray(data))return [];const items=data.filter(valid).slice(0,30).map(cleanDraft);const normalized=JSON.stringify(items);if(raw!==normalized){try{localStorage.setItem(KEY,normalized);}catch(e){}}return items;}catch(e){return [];}}
-function save(items){try{const value=JSON.stringify((Array.isArray(items)?items:[]).filter(valid).slice(0,30));localStorage.setItem(KEY,value);return localStorage.getItem(KEY)===value;}catch(e){return false;}}
+function load(){try{const raw=localStorage.getItem(KEY);if(!raw)return [];const data=JSON.parse(raw);if(!Array.isArray(data))return [];return data.filter(valid).map(cleanDraft);}catch(e){return [];}}
+function save(items){try{const value=JSON.stringify((Array.isArray(items)?items:[]).filter(valid).map(cleanDraft));localStorage.setItem(KEY,value);return localStorage.getItem(KEY)===value;}catch(e){return false;}}
 function toast(key){$('toast').textContent=I18N[language][key]||String(key);$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3200);}
 function open(id){const modal=$(id);if(!modal)return;returnFocus=document.activeElement;modal.hidden=false;active=modal;document.body.style.overflow='hidden';const first=modal.querySelector('input,select,textarea,button,a[href]');if(first)first.focus();else modal.querySelector('[role=dialog]').focus();}
 function close(){if(!active)return;active.hidden=true;active=null;document.body.style.overflow='';if(returnFocus&&returnFocus.focus)returnFocus.focus();returnFocus=null;}
@@ -223,7 +223,7 @@ function report(x){const t=I18N[language];return [t.reportTitle,t.reportCategory
 function fallbackCopy(value){const el=document.createElement('textarea');el.value=value;el.readOnly=true;el.style.cssText='position:fixed;opacity:0;left:-9999px';document.body.appendChild(el);el.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}el.remove();toast(ok?'copyOk':'copyFail');}
 function copy(value){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>toast('copyOk'),()=>fallbackCopy(value));}else fallbackCopy(value);}
 function download(name,value){const url=URL.createObjectURL(new Blob([value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('downloadDone');}
-function render(){const t=I18N[language],list=$('draft-list');list.replaceChildren();const items=load();$('draft-count').textContent=String(items.length);if(!items.length){const p=document.createElement('p');p.className='hint';p.textContent=t.emptyDrafts;list.append(p);return;}items.forEach((x,i)=>{const card=document.createElement('article');card.className='draft-item';const title=document.createElement('strong');title.textContent=localizeChoice(x.category,CATEGORY_KEYS)+'・'+localizeChoice(x.module,MODULE_KEYS);const body=document.createElement('p');body.textContent=x.detail;const date=document.createElement('p');date.textContent=x.createdAt;const actions=document.createElement('div');actions.className='draft-actions';[[t.copy,'copy'],[t.download,'download'],[t.delete,'delete']].forEach(([label,action])=>{const b=document.createElement('button');b.type='button';b.className='link-button';b.textContent=label;b.dataset.action=action;b.dataset.index=String(i);actions.append(b);});card.append(title,body,date,actions);list.append(card);});}
+function render(){const t=I18N[language],list=$('draft-list');list.replaceChildren();const items=load();draftRenderSnapshot=items.map(cleanDraft);$('draft-count').textContent=String(items.length);if(!items.length){const p=document.createElement('p');p.className='hint';p.textContent=t.emptyDrafts;list.append(p);return;}items.forEach((x,i)=>{const card=document.createElement('article');card.className='draft-item';const title=document.createElement('strong');title.textContent=localizeChoice(x.category,CATEGORY_KEYS)+'・'+localizeChoice(x.module,MODULE_KEYS);const body=document.createElement('p');body.textContent=x.detail;const date=document.createElement('p');date.textContent=x.createdAt;const actions=document.createElement('div');actions.className='draft-actions';[[t.copy,'copy'],[t.download,'download'],[t.delete,'delete']].forEach(([label,action])=>{const b=document.createElement('button');b.type='button';b.className='link-button';b.textContent=label;b.dataset.action=action;b.dataset.index=String(i);actions.append(b);});card.append(title,body,date,actions);list.append(card);});}
 $('btn-open-tools').addEventListener('click',()=>open('modal-tools'));
 $('btn-open-feedback').addEventListener('click',()=>{$('fb-category').selectedIndex=0;$('fb-public-confirm').checked=false;$('feedback-result').hidden=true;open('modal-feedback');});
 
@@ -232,11 +232,12 @@ $('feedback-form').addEventListener('submit',e=>{e.preventDefault();const detail
 $('btn-copy-feedback').addEventListener('click',()=>{if(latest)copy(report(latest));});
 $('btn-submit-github').addEventListener('click',()=>{if(!latest||!$('feedback-form').reportValidity())return;const title='[玩家回報] '+localizeChoice(latest.category,CATEGORY_KEYS)+' - '+localizeChoice(latest.module,MODULE_KEYS);const params=new URLSearchParams({title,body:report(latest)});const url='https://github.com/SRVSZiwei/zzz-54score-aitoai/issues/new?'+params.toString();const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.style.display='none';document.body.appendChild(link);link.click();link.remove();});
 $('btn-download-feedback').addEventListener('click',()=>{if(latest)download('zzz54-feedback-'+new Date().toISOString().slice(0,10)+'.txt',report(latest));});
-$('btn-save-draft').addEventListener('click',()=>{if(!latest)return;const items=load();items.unshift(latest);if(save(items)){render();toast('saved');}else toast('saveFail');});
-$('draft-list').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const items=load(),item=items[Number(b.dataset.index)];if(!item)return;if(b.dataset.action==='copy')copy(report(item));else if(b.dataset.action==='download')download('zzz54-feedback-draft.txt',report(item));else if(b.dataset.action==='delete'){items.splice(Number(b.dataset.index),1);if(save(items)){render();toast('deleted');}else toast('deleteFail');}});
+$('btn-save-draft').addEventListener('click',()=>{if(!latest)return;const items=load();if(items.length>=30){toast('draftLimit');return;}items.unshift(latest);if(save(items)){render();toast('saved');}else toast('saveFail');});
+$('draft-list').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const current=load();if(JSON.stringify(current)!==JSON.stringify(draftRenderSnapshot)){render();toast('draftsChanged');return;}const index=Number(b.dataset.index),item=draftRenderSnapshot[index];if(!item)return;if(b.dataset.action==='copy')copy(report(item));else if(b.dataset.action==='download')download('zzz54-feedback-draft.txt',report(item));else if(b.dataset.action==='delete'){current.splice(index,1);if(save(current)){render();toast('deleted');}else toast('deleteFail');}});
 $('btn-clear-drafts').addEventListener('click',()=>{$('clear-confirm').hidden=false;$('btn-confirm-clear').focus();});
 $('btn-confirm-clear').addEventListener('click',()=>{if(save([])){$('clear-confirm').hidden=true;render();toast('cleared');}else toast('clearFail');});
 $('btn-cancel-clear').addEventListener('click',()=>{$('clear-confirm').hidden=true;$('btn-clear-drafts').focus();});
+window.addEventListener('storage',e=>{if(e.key===KEY&&active&&active.id==='modal-drafts')render();});
 render();
 })();
 </script>
