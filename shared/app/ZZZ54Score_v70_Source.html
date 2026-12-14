@@ -3526,7 +3526,7 @@
         legend_html: '<div class="font-bold text-slate-200 mb-1">模型與版本註記（v3.4）</div><div>• <b>輔助／擊破溢出權重</b>：輔助、防護、擊破角色在吃滿功能閾值後，剩餘詞條轉雙暴／異常的收益依角色副 C 佔比採經驗權重分配（非逐幀全隊模擬器）。</div><div>• <b>0+0～6+5 機制節點</b>：Box 與隊伍評分除階梯係數外，已針對核心角色建立 M1/M2/M4/M6 機制質變與無專武（0+0）門檻預警。</div>'
       },
       'zh-CN': {
-        badge_top: 'ZZZ 3.4 (v70)｜54 词极限基准 = 100.0%',
+        badge_top: 'ZZZ 3.4 (v71 Candidate)｜54 词极限基准 = 100.0%',
         app_title: '绝区零全 S 级＋8 位 A 级养成评分与规划工具',
         nav_rater: '单人面板评分',
         nav_team: '队伍综合评分',
@@ -3585,7 +3585,7 @@
         legend_html: '<div class="font-bold text-slate-200 mb-1">模型与版本注记（v3.4）</div><div>• <b>辅助／击破溢出权重</b>：辅助、防护、击破角色在吃满功能阈值后，剩余词条转双暴／异常的收益按副 C 占比采用经验权重分配。</div><div>• <b>0+0～6+5 机制节点</b>：Box 与队伍评分已整合核心角色 M1/M2/M4/M6 机制质变节点与无专武（0+0）门槛预警。</div>'
       },
       'en': {
-        badge_top: 'ZZZ 3.4 (v70)｜54-Roll Extreme Baseline = 100.0%',
+        badge_top: 'ZZZ 3.4 (v71 Candidate)｜54-Roll Extreme Baseline = 100.0%',
         app_title: 'ZZZ S-Rank + 8 Core A-Rank Build Rater & Account Planner',
         nav_rater: 'Agent Rater',
         nav_team: 'Team Scorer',
@@ -3644,7 +3644,7 @@
         legend_html: '<div class="font-bold text-slate-200 mb-1">Model & Version Notes (v3.4)</div><div>• <b>Overflow Sub-DPS Weights</b>: Support/Stun/Defense overflow CRIT or AP stats use empirical sub-DPS weights rather than a frame-by-frame team simulator.</div><div>• <b>0+0 to 6+5 Breakpoints</b>: Box & Team scoring models key M1/M2/M4/M6 mechanism shifts and 0+0 signature-missing threshold warnings.</div>'
       },
       'ja': {
-        badge_top: 'ZZZ 3.4 (v70)｜54サブステ極限基準 = 100.0%',
+        badge_top: 'ZZZ 3.4 (v71 Candidate)｜54サブステ極限基準 = 100.0%',
         app_title: 'ゼンゼロ 全S級＋A級8名育成評価＆Box計画ツール',
         nav_rater: '単体ビルド評価',
         nav_team: '編成総合評価',
@@ -5962,11 +5962,11 @@
           ]
         : (currentLang === 'ja'
           ? [
-              `【ゼンゼロ 3.4 Box 戦績レポート｜zzz-54score-v70】`,
+              `【ゼンゼロ 3.4 Box 戦績レポート｜zzz-54score-v71-candidate】`,
               `所持キャラ：${s.ownedCount}名｜素ステ平均：${s.rawAvg.toFixed(1)}%（凸・餅指数 ${s.investAvg.toFixed(1)}%）｜卒業(≥85%)：${s.gradCount}名｜総合評価：${s.rank}`,
             ]
           : [
-              localizeText(`【絕區零 3.4 Box 戰報｜zzz-54score-v70】`),
+              localizeText(`【絕區零 3.4 Box 戰報｜zzz-54score-v71-candidate】`),
               localizeText(`已擁有代理人：${s.ownedCount}${unitA}｜純面板均分：${s.rawAvg.toFixed(1)}%（含影畫精煉指數 ${s.investAvg.toFixed(1)}%）｜畢業（≥85%）：${s.gradCount}${unitA}｜總評級：${s.rank}`),
             ]);
       if (s.teams.length) {
@@ -6016,8 +6016,8 @@
       ctx.fillStyle = '#22d3ee';
       ctx.font = 'bold 14px sans-serif';
       const cardSub = currentLang === 'en'
-        ? 'ZZZ 3.4 | 54-Roll Extreme Build Card (zzz-54score-v70)'
-        : (currentLang === 'ja' ? 'ZZZ 3.4｜54サブステ極限戦績カード (zzz-54score-v70)' : localizeText('ZZZ 3.4｜54 詞極限面板戰報卡 (zzz-54score-v70)'));
+        ? 'ZZZ 3.4 | 54-Roll Extreme Build Card (zzz-54score-v71-candidate)'
+        : (currentLang === 'ja' ? 'ZZZ 3.4｜54サブステ極限戦績カード (zzz-54score-v71-candidate)' : localizeText('ZZZ 3.4｜54 詞極限面板戰報卡 (zzz-54score-v71-candidate)'));
       ctx.fillText(cardSub, 36, 50);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 26px sans-serif';
@@ -7376,6 +7376,40 @@
           aExe.classList.add('hidden');
         }
       }
+      // v71 candidate safety gate: only the standalone HTML is currently deliverable.
+      ['btn-dl-win-bat', 'btn-bind-local-save', 'btn-dl-readme-txt', 'btn-dl-exe-builder', 'desktop-location-setting'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.disabled = true; el.classList.add('hidden'); }
+      });
+      const advDetails = document.getElementById('desktop-advanced-details');
+      if (advDetails) advDetails.open = true;
+      if (advSummary) advSummary.textContent = currentLang === 'en' ? 'Download v71 candidate HTML (only available package)'
+        : (currentLang === 'ja' ? 'v71候補 HTML をダウンロード（現在の提供物）'
+          : (currentLang === 'zh-CN' ? '下载 v71 候选 HTML（目前唯一可交付）' : '下載 v71 候選 HTML（目前唯一可交付）'));
+      if (bHtml) bHtml.textContent = currentLang === 'en' ? 'Download v71 Candidate HTML (.html)'
+        : (currentLang === 'ja' ? 'v71候補 HTML を保存 (.html)'
+          : (currentLang === 'zh-CN' ? '下载 v71 候选 HTML（.html）' : '下載 v71 候選 HTML（.html）'));
+      if (fEl) fEl.innerHTML = currentLang === 'en'
+        ? '<span class="px-2 py-1 rounded-md bg-cyan-500/10 text-cyan-200">v71 candidate HTML</span><span class="px-2 py-1 rounded-md bg-slate-800 text-slate-300">Browser local save · same origin</span><span class="px-2 py-1 rounded-md bg-amber-500/10 text-amber-200">Windows EXE not verified</span>'
+        : (currentLang === 'ja'
+          ? '<span class="px-2 py-1 rounded-md bg-cyan-500/10 text-cyan-200">v71候補 HTML</span><span class="px-2 py-1 rounded-md bg-slate-800 text-slate-300">同一オリジンのローカル保存</span><span class="px-2 py-1 rounded-md bg-amber-500/10 text-amber-200">Windows EXE 未検証</span>'
+          : (currentLang === 'zh-CN'
+            ? '<span class="px-2 py-1 rounded-md bg-cyan-500/10 text-cyan-200">v71 候选 HTML</span><span class="px-2 py-1 rounded-md bg-slate-800 text-slate-300">同源浏览器本地保存</span><span class="px-2 py-1 rounded-md bg-amber-500/10 text-amber-200">Windows EXE 未验收</span>'
+            : '<span class="px-2 py-1 rounded-md bg-cyan-500/10 text-cyan-200">v71 候選 HTML</span><span class="px-2 py-1 rounded-md bg-slate-800 text-slate-300">同來源瀏覽器本機存檔</span><span class="px-2 py-1 rounded-md bg-amber-500/10 text-amber-200">Windows EXE 尚未驗收</span>'));
+      if (dEl) dEl.textContent = currentLang === 'en'
+        ? 'Download the single-file v71 candidate HTML. LocalStorage is scoped to the same browser profile and origin; file:// persistence is browser-dependent. No Windows EXE is approved yet.'
+        : (currentLang === 'ja'
+          ? '単体 v71 候補 HTML を保存します。LocalStorage は同じブラウザプロファイル／オリジン内で利用します。file:// の保存動作は未検証で、Windows EXE は未承認です。'
+          : (currentLang === 'zh-CN'
+            ? '下载单文件 v71 候选 HTML。LocalStorage 仅限同一浏览器配置与来源；file:// 保存行为依浏览器而异。Windows EXE 尚未验收。'
+            : '下載單檔 v71 候選 HTML。本機儲存限同一瀏覽器設定檔與來源；file:// 保存行為依瀏覽器而異。Windows EXE 尚未驗收。'));
+      if (nEl) nEl.textContent = currentLang === 'en'
+        ? 'Only the candidate HTML is enabled. Windows BAT / EXE Builder downloads are intentionally disabled until a Windows 10/11 build, WebView2 startup, save/reopen, update and rollback test has passed. Export a full JSON backup before clearing browser data.'
+        : (currentLang === 'ja'
+          ? '現在有効なのは候補 HTML のみです。Windows 10/11 のビルド、WebView2 起動、保存／再起動、更新、ロールバック試験が完了するまで BAT／EXE Builder は無効です。ブラウザデータを消去する前に完全 JSON バックアップを保存してください。'
+          : (currentLang === 'zh-CN'
+            ? '目前仅开放候选 HTML。Windows 10/11 建置、WebView2 启动、保存／重开、更新与回退测试通过前，BAT／EXE Builder 均停用。清除浏览器数据前请先导出完整 JSON 备份。'
+            : '目前僅開放候選 HTML。Windows 10/11 建置、WebView2 啟動、保存／重開、更新與回退測試通過前，BAT／EXE Builder 均停用。清除瀏覽器資料前請先匯出完整 JSON 備份。'));
       m.classList.remove('hidden');
     }
 
@@ -7405,6 +7439,7 @@
                 if (parsed.notes && typeof parsed.notes === 'object') userNotes = sanitizeNotesData(parsed.notes);
                 try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) {}
                 if (parsed.prefs && typeof parsed.prefs === 'object') {
+                  restoreRaterOptions(parsed.prefs);
                   if (parsed.prefs.raterM !== undefined) state.raterM = Math.max(0, Math.min(6, Number(parsed.prefs.raterM) || 0));
                   if (parsed.prefs.raterW !== undefined) state.raterW = Math.max(0, Math.min(5, Number(parsed.prefs.raterW) || 1));
                   if (['starter', 'mid', 'extreme'].includes(parsed.prefs.raterStage)) state.raterStage = parsed.prefs.raterStage;
@@ -7415,6 +7450,13 @@
                     const locEl = document.getElementById('desktop-loc-mode');
                     if (locEl) locEl.value = parsed.prefs.desktopLocMode;
                   }
+                  const agentId = parsed.prefs.agent && AGENTS[parsed.prefs.agent] ? parsed.prefs.agent : state.agent;
+                  const maxVariant = Math.max(0, (AGENTS[agentId]?.variants?.length || 1) - 1);
+                  const variantIdx = Number.isInteger(parsed.prefs.variantIdx) ? Math.max(0, Math.min(maxVariant, parsed.prefs.variantIdx)) : 0;
+                  selectAgent(agentId, variantIdx, 'max');
+                  restoreRaterValues(parsed.prefs, agentId, variantIdx);
+                  renderInputs();
+                  updateScore();
                 }
               } finally {
                 isBootstrapping = false;
@@ -7510,7 +7552,7 @@
     async function downloadOfflineHtml() {
       const htmlStr = buildCleanOfflineHtmlString();
       const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
-      const res = await saveBlobWithPicker(blob, 'zzz-54score-v70-offline.html', 'Offline HTML App', 'text/html', '.html');
+      const res = await saveBlobWithPicker(blob, 'zzz-54score-v71-candidate-offline.html', 'Offline HTML App', 'text/html', '.html');
       if (!res.cancelled) {
         showShareToast(currentLang === 'en' ? 'Saved offline HTML!' : (currentLang === 'ja' ? 'オフライン版を保存しました！' : localizeText('已儲存完全離線版 HTML！')));
       }
@@ -7608,7 +7650,7 @@
         '@echo off',
         'setlocal',
         ...dirLines,
-        'set "APP_HTML=%APP_DIR%\\zzz-54score-v70-offline.html"',
+        'set "APP_HTML=%APP_DIR%\\zzz-54score-v71-candidate-offline.html"',
         'set "APP_ICON=%APP_DIR%\\ZZZ-54Score.ico"',
         'set "VER_FLAG=%APP_DIR%\\.ver_v70_fix8_pkg1"',
         'set "PROFILE_DIR=%APP_DIR%\\ZZZ-Profile"',
@@ -7658,7 +7700,7 @@
           '1. Install Python 3.10 or newer (64-bit) from the official Python site. The builder detects either the python or py launcher:',
           'https://www.python.org/downloads/',
           '2. Download these 2 files from the app and put them in the SAME folder. The fixed ZZZ 54 Score app icon is embedded in the builder; no separate icon file is needed:',
-          'zzz-54score-v70-offline.html',
+          'zzz-54score-v71-candidate-offline.html',
           'ZZZ-54Score-Build-EXE.bat',
           '3. Extract both files from any ZIP first, then double-click ZZZ-54Score-Build-EXE.bat. It creates a local .venv and installs build packages (Internet required):',
           'dist\\ZZZ-54Score-v70.exe',
@@ -7686,7 +7728,7 @@
           '1. 公式サイトから Python 3.10 以降（64-bit）をインストールしてください。ビルダーは python または py ランチャーを自動検出します：',
           'https://www.python.org/downloads/',
           '2. 次の2つをダウンロードして同じフォルダに保存します。固定の ZZZ 54 Score アプリアイコンはビルダーに内蔵されているため、別のアイコンファイルは不要です：',
-          'zzz-54score-v70-offline.html',
+          'zzz-54score-v71-candidate-offline.html',
           'ZZZ-54Score-Build-EXE.bat',
           '3. ZIPから2ファイルを展開して同じフォルダに置き、ZZZ-54Score-Build-EXE.bat を実行します。ローカル .venv を作成してビルド用パッケージを導入します（ネット接続が必要）：',
           'dist\\ZZZ-54Score-v70.exe',
@@ -7706,7 +7748,7 @@
           '',
           '【A. 檔案用途：先認識四種檔案】',
           '1. 51_s_8_a_box_v70_FIX8.html：網站主程式／原始來源。修改介面、資料、評分邏輯或下載產生器，都應從這份 HTML 開始。',
-          '2. zzz-54score-v70-offline.html：從網站「電腦離線版」功能產生的單檔離線版，提供 BAT 或 EXE Builder 使用。',
+          '2. zzz-54score-v71-candidate-offline.html：從網站「電腦離線版」功能產生的單檔離線版，提供 BAT 或 EXE Builder 使用。',
           '3. ZZZ-54Score-Build-EXE.bat：EXE 製作工具，不是 EXE 成品。它會建立 Python 虛擬環境、安裝打包套件並呼叫 PyInstaller。',
           '4. ZZZ-54Score-v70.exe：製作完成後的 Windows 桌面程式。更新網站 HTML 不會自動更新已經交給玩家的 EXE，必須重新製作。',
           '5. 本 TXT：操作說明。遇到錯誤時，請保留黑色視窗完整訊息，不要只截最後一行。',
@@ -7722,9 +7764,9 @@
           '需要：Windows 10/11、網路、Python 3.10 或更新版本（建議 64 位元）、Microsoft Edge WebView2 Runtime。',
           '步驟 1：安裝 Python。官方下載：https://www.python.org/downloads/ 。安裝後開啟 CMD，輸入 python --version；若找不到指令，試 py -3 --version。',
           '步驟 2：在桌面建立簡單資料夾，例如 D:\\ZZZ-EXE-Build。路徑盡量不要放在 OneDrive、Program Files 或受權限保護的資料夾。',
-          '步驟 3：從 FIX8 網站下載「Mac／純單檔版 (.html)」與「一鍵打包 .exe 工具 (.bat)」。注意：按鈕名稱雖然寫 Mac，但下載的 zzz-54score-v70-offline.html 是 EXE Builder 所需的完整離線 HTML，Windows 打包也要用這份檔案。',
+          '步驟 3：從 FIX8 網站下載「Mac／純單檔版 (.html)」與「一鍵打包 .exe 工具 (.bat)」。注意：按鈕名稱雖然寫 Mac，但下載的 zzz-54score-v71-candidate-offline.html 是 EXE Builder 所需的完整離線 HTML，Windows 打包也要用這份檔案。',
           '步驟 4：將以下兩個檔案放在同一個資料夾（先從 ZIP 解壓，不要在壓縮檔內直接執行）。固定品牌圖示已內嵌於 Builder，不需要另外準備 ICO：',
-          '   zzz-54score-v70-offline.html',
+          '   zzz-54score-v71-candidate-offline.html',
           '   ZZZ-54Score-Build-EXE.bat',
           '步驟 5：雙擊 ZZZ-54Score-Build-EXE.bat。第一次需要網路下載 pywebview、PyInstaller 等套件；工具會在旁邊建立 .venv，不會安裝到全系統 Python。請讓黑色視窗保持開啟。',
           '步驟 6：看到 [SUCCESS] 後，成品在 dist\\ZZZ-54Score-v70.exe。只要散發 EXE，不需要把 _build_exe.py 或 .venv 給一般玩家。',
