@@ -6,6 +6,8 @@ on:
     paths:
       - 'shared/app/ZZZ54Score_v70_Source.html'
       - 'tools/validate_v71.mjs'
+      - 'tools/qa/v71-source-config.json'
+      - 'shared/releases/incomplete/v70.15/ZZZ54Score_v70.15.html'
       - '.github/workflows/v71-pretest.yml'
   push:
     branches:
