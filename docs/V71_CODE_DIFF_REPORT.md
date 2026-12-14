@@ -187,3 +187,11 @@ ID 靜態掃描有一筆字串 \u0024{k} 被 regex 當成重複 ID；這是模�
 - `+44` 對應挽晝（Sunbringer），模型採用 20% 防禦降低假設（`953 * 0.80`），基準為防 3,023／暴率 129.3%。
 - `+43` 對應克拉蕾（Claret），模型未採同一防禦降低假設（`953`），基準為防 2,980／暴率 130.5%。
 - v70.15、main、Preview 1.4 均保留此配置；目前尚無遊戲內增益來源足以證明兩者的暴率門檻完全正確。故本輪保留兩者，不統一，不把現有差異宣稱為已驗證正確。
+
+
+## 7. 2026-12-14｜Box 本機資料 schema v2 遷移
+
+- 保留既有 `zzz_v34_box_v1` key，新增 `zzz_v34_box_schema_v2` marker。
+- 啟動時 sanitize Box，舊紀錄缺少 rawPct 時回填 pct；不清除舊 key、不另造玩家資料庫。
+- `saveStorage()` 寫入 schema marker，桌面 payload 增加 `boxSchemaVersion: 2`；保留 `version: 'v70'`，等待 Windows EXE 相容性驗證後再決定是否更新。
+- 目前僅完成靜態路徑檢查，尚未完成實機重開與匯入匯出。

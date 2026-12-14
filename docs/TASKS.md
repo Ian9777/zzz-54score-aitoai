@@ -451,3 +451,11 @@
 - [x] GPT-6：確認 +44 屬挽晝、+43 屬克拉蕾，並核對兩者防禦倍率與面板基準差異。
 - [x] GPT-6：比對 v70.15、main 與 Preview 1.4，確認兩個偏移均為既有值。
 - [ ] GPT-6：取得遊戲技能／隊伍增益證據，驗證兩者二次銳暴的實際門檻；證據不足前不更動公式。
+
+
+## 2026-12-14｜Box 本機資料 schema v2 遷移
+
+- [x] GPT-6：保留既有 v70 Box LocalStorage key，新增 schema v2 marker，不另起新 key 導致玩家資料分裂。
+- [x] GPT-6：啟動時清理舊 Box；舊紀錄以 pct 回填 rawPct，保留 owned／m／w／pct。
+- [x] GPT-6：saveStorage 與桌面完整 payload 加入 schema v2 標記；保留舊 payload version 欄位以降低 EXE 相容風險。
+- [ ] GPT-6：實測舊 Box→v71 schema v2→重開瀏覽器→JSON 匯出／匯入 roundtrip。

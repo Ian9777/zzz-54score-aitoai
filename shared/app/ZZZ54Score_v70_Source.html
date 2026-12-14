@@ -4314,6 +4314,8 @@
     }
 
     const STORAGE_KEY = 'zzz_v34_box_v1';
+    const BOX_SCHEMA_KEY = 'zzz_v34_box_schema_v2';
+    const BOX_SCHEMA_VERSION = 2;
     const PREFS_KEY = 'zzz_v34_prefs_v1';
     const NOTES_KEY = 'zzz_v34_notes_v1';
     const PORTRAITS_KEY = 'zzz_v34_portraits_v1';
@@ -4401,6 +4403,7 @@
     function buildFullDesktopPayload() {
       return {
         version: 'v70',
+        boxSchemaVersion: BOX_SCHEMA_VERSION,
         savedAt: new Date().toISOString(),
         lang: typeof currentLang !== 'undefined' ? currentLang : 'zh-TW',
         box: userBox,
@@ -4483,6 +4486,17 @@
       return cleaned;
     }
 
+    // v71 schema migration is additive: keep the v70 storage key so existing player data remains in place.
+    // Legacy entries without rawPct are migrated with rawPct = pct; no player-owned Box data is discarded.
+    userBox = sanitizeBoxData(userBox);
+    try {
+      const storedBoxSchema = Number(localStorage.getItem(BOX_SCHEMA_KEY) || 0);
+      if (!Number.isFinite(storedBoxSchema) || storedBoxSchema < BOX_SCHEMA_VERSION) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox));
+        localStorage.setItem(BOX_SCHEMA_KEY, String(BOX_SCHEMA_VERSION));
+      }
+    } catch(e) { warnStorageWriteFailure(); }
+
     function savePrefs() {
       if (isBootstrapping) return;
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
@@ -4494,7 +4508,10 @@
 
     function saveStorage() {
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox));
+        localStorage.setItem(BOX_SCHEMA_KEY, String(BOX_SCHEMA_VERSION));
+      } catch(e) { warnStorageWriteFailure(); }
       savePrefs();
     }
 
