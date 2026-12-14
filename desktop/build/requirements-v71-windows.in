@@ -1,0 +1,6 @@
+# Direct dependencies shared by supported stable CPython builds.
+# Python compatibility is tested separately across CPython 3.11–3.14 x64.
+# These package pins define a reproducible candidate stack, not a Python pin.
+pywebview==6.2.1
+pythonnet==3.2.1
+PyInstaller==6.22.3
