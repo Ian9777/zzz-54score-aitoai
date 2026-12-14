@@ -19,8 +19,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-CANONICAL_RELATIVE = Path("shared/app/ZZZ54Score_v70_Source.html")
-EXPECTED_GIT_BLOB_SHA = "239d95e7244ecfda3f68b6a319d623ab1dd4a45e"
+SOURCE_CONFIG_RELATIVE = Path("tools/qa/v71-source-config.json")
 MIN_PYTHON = (3, 14)
 MAX_PYTHON_INCLUSIVE = (3, 15, 3)
 PINNED_PACKAGES = {
@@ -42,19 +41,27 @@ def package_version(name: str) -> str:
         return "not-installed"
 
 
+def load_source_config(repo_root: Path) -> dict:
+    config_path = repo_root / SOURCE_CONFIG_RELATIVE
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    if not config.get("canonical_html") or not config.get("canonical_git_blob_sha"):
+        raise ValueError(f"Source config is missing canonical_html or canonical_git_blob_sha: {config_path}")
+    return config
+
+
 def locate_repo_root() -> Path:
     # This file lives in <repo>/desktop/build/python/.
     candidate = Path(__file__).resolve().parents[3]
-    if (candidate / CANONICAL_RELATIVE).is_file():
+    if (candidate / SOURCE_CONFIG_RELATIVE).is_file():
         return candidate
     raise FileNotFoundError(
         f"Cannot locate repository root from {Path(__file__).resolve()}; "
-        f"expected {CANONICAL_RELATIVE}"
+        f"expected {SOURCE_CONFIG_RELATIVE}"
     )
 
 
-def check_source(repo_root: Path, html_arg: str | None, expected_sha: str) -> dict:
-    candidate = (repo_root / html_arg) if html_arg else (repo_root / CANONICAL_RELATIVE)
+def check_source(repo_root: Path, html_arg: str | None, expected_sha: str, canonical_relative: Path) -> dict:
+    candidate = (repo_root / html_arg) if html_arg else (repo_root / canonical_relative)
     if candidate.is_symlink():
         raise ValueError(f"HTML source must not be a symlink: {candidate}")
     target = candidate.resolve()
@@ -215,7 +222,9 @@ def main() -> int:
     args = parser.parse_args()
 
     repo_root = Path(args.repo_root).resolve() if args.repo_root else locate_repo_root()
-    expected_sha = args.expected_blob_sha or EXPECTED_GIT_BLOB_SHA
+    source_config = load_source_config(repo_root)
+    canonical_relative = Path(source_config["canonical_html"])
+    expected_sha = args.expected_blob_sha or source_config["canonical_git_blob_sha"]
     if args.html and not args.expected_blob_sha:
         parser.error("--html override requires --expected-blob-sha; silent source substitution is forbidden")
 
@@ -227,12 +236,14 @@ def main() -> int:
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "repository_root": str(repo_root),
         "builder_file_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "source_config_path": str(SOURCE_CONFIG_RELATIVE).replace("\\", "/"),
+        "source_config_sha256": hashlib.sha256((repo_root / SOURCE_CONFIG_RELATIVE).read_bytes()).hexdigest(),
         "supported_python_range": "CPython >=3.14,<=3.15.3 (64-bit Windows; compatibility subject to dependency checks)",
         "actual_python": platform.python_version(),
         "pinned_packages": PINNED_PACKAGES,
     }
     try:
-        report["source"] = check_source(repo_root, args.html, expected_sha)
+        report["source"] = check_source(repo_root, args.html, expected_sha, canonical_relative)
         report["source_check"] = {"ok": True, "expected_git_blob_sha": expected_sha}
     except Exception as exc:
         report["source_check"] = {"ok": False, "error": repr(exc)}
