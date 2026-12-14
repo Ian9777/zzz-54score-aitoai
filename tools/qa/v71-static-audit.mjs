@@ -76,6 +76,31 @@ check('legacy three-field share falls back to display pct',
   /Number\.isFinite\(rawModelPct\) \? Math\.max\(0, rawModelPct\) : pct/.test(html));
 check('desktop save identifies candidate product and schema',
   /version: 'v71-candidate',[\s\S]{0,80}schemaVersion: 2/.test(html));
+check('v70.15 single-player options are restored at startup',
+  html.includes('function restoreRaterOptions(rawPrefs)') && html.includes('restoreRaterOptions(savedPrefs)'));
+check('v70.15 single-player values restore for matching agent and variant',
+  html.includes('function restoreRaterValues(rawPrefs, agentId, variantIdx)') &&
+  html.includes('restoreRaterValues(savedPrefs, initAgent, initVar)'));
+check('single-player preferences are debounced and flushed on page exit',
+  html.includes('function schedulePrefsSave()') && html.includes("addEventListener('pagehide'") &&
+  html.includes("addEventListener('visibilitychange'"));
+check('full JSON export includes the complete desktop payload',
+  (html.match(/JSON\.stringify\(buildFullDesktopPayload\(\), null, 2\)/g) || []).length >= 2);
+check('full JSON import merges Box records and restores panel values',
+  html.includes('userBox = { ...userBox, ...cleaned }') &&
+  html.includes('restoreRaterValues(parsed.prefs, agentId, variantIdx)'));
+check('unsupported JSON schema versions are rejected before mutation',
+  html.includes('Number(parsed.schemaVersion) !== 2'));
+check('dynamic faction presets are generated from installed agent data',
+  html.includes('function buildFactionSearchPresets()') &&
+  html.includes('...buildFactionSearchPresets()'));
+check('unverified Windows BAT and EXE controls are hidden in the candidate UI',
+  html.includes("'btn-dl-win-bat', 'btn-bind-local-save', 'btn-dl-readme-txt', 'btn-dl-exe-builder'") &&
+  html.includes('Windows EXE 尚未驗收'));
+check('offline candidate filename is v71-labelled',
+  html.includes('zzz-54score-v71-candidate-offline.html'));
+check('machine-specific Python fallback is removed',
+  !html.includes('TRY_EXPLICIT_3153'));
 
 check('Sunbringer uses +72 combat CRIT',
   /const crBase = s\.cr \+ 72;[\s\S]{0,1200}const effCr = v\.cr \+ 72;/.test(html));
