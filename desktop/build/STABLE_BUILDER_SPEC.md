@@ -1,8 +1,8 @@
 # v71 Windows Builder｜穩定工具鏈候選規格
 
-- 狀態：工具鏈候選與非破壞性 preflight 已建立；不是正式 Builder，也未編譯 EXE。
+- 狀態：工具鏈候選與非破壞性 Preflight 已建立；正式 Builder 尚未交付，也未編譯 EXE。
 - 唯一 HTML 來源：`shared/app/ZZZ54Score_v70_Source.html`
-- 預期 Git Blob SHA：`f8a64097120ae001dea5d8dce28bfd868ebcc542`
+- 預期 Git Blob SHA：`76a3503cbdf3afb24686a3dc8ba22a747e785b63`
 - 產物必須在 Manifest 記錄 source Blob SHA、source SHA-256、builder SHA-256、Python／套件版本、mode、build ID、EXE SHA-256 及測試結果。
 - 不允許 fallback 到 FIX8、Hotfix 3、v70.15、Preview HTML 或任意同名檔案。
 
@@ -64,3 +64,13 @@ py -3 desktop/build/python/ZZZ54Score_v71_Preflight.py
 - Portable／System 路徑隔離、遷移及備份回退。
 - onefile 與 onedir 啟動時間、長時間穩定性比較。
 - 桌寵透明、滑鼠穿透、多螢幕與 DPI。
+
+
+## 7. v71 原生資料格式（2026-12-14 更新）
+
+- 桌面存檔根節點必須為 `version: "v71"`、`schema: "zzz54score.desktop"`、`schemaVersion: 2`，且 `box` 必須為物件。
+- Box 每個角色項目分開保存 `pct`（畫面封頂值）與 `modelPct`（未封頂模型原始值）。
+- v71 JSON 備份使用 `schema: "zzz54score.backup"`、`schemaVersion: 2`。
+- 分享資料使用 `schema: "zzz54score.share"`、`schemaVersion: 2`、`v: 15`。
+- 不要求匯入 v70/FIX8/舊 EXE 資料，也不提供舊 EXE 存檔搬遷。舊檔案若存在，應保持原狀，不得由新 Builder 覆寫。
+- 目前只有 Chromium CI 驗證新 JSON／分享格式與 LocalStorage round-trip；Windows 原生存檔尚未實機驗證。
