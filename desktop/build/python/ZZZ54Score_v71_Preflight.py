@@ -53,13 +53,16 @@ def locate_repo_root() -> Path:
 
 
 def check_source(repo_root: Path, html_arg: str | None, expected_sha: str) -> dict:
-    target = (repo_root / html_arg).resolve() if html_arg else (repo_root / CANONICAL_RELATIVE).resolve()
+    candidate = (repo_root / html_arg) if html_arg else (repo_root / CANONICAL_RELATIVE)
+    if candidate.is_symlink():
+        raise ValueError(f"HTML source must not be a symlink: {candidate}")
+    target = candidate.resolve()
     try:
         target.relative_to(repo_root.resolve())
     except ValueError:
         raise ValueError("HTML source must remain inside the repository root")
-    if target.is_symlink() or not target.is_file():
-        raise FileNotFoundError(f"HTML source is missing or is a symlink: {target}")
+    if not target.is_file():
+        raise FileNotFoundError(f"HTML source is missing: {target}")
     raw = target.read_bytes()
     actual_blob = git_blob_sha(raw)
     if actual_blob.lower() != expected_sha.lower():
@@ -101,6 +104,8 @@ def check_environment() -> dict:
             "actual": actual,
             "expected": expected,
         }
+    checks["imports"] = import_probes()
+    checks["webview2_runtime"] = webview2_runtime_probe()
     try:
         pip = subprocess.run(
             [sys.executable, "-m", "pip", "check"],
@@ -120,10 +125,63 @@ def check_environment() -> dict:
     return checks
 
 
+
+def import_probes() -> dict:
+    results = {}
+    for name, module in (
+        ("pywebview", "webview"),
+        ("pythonnet", "clr"),
+        ("pyinstaller", "PyInstaller"),
+    ):
+        try:
+            imported = __import__(module)
+            results[name] = {"ok": True, "module": module,
+                             "version": getattr(imported, "__version__", None)}
+        except Exception as exc:
+            results[name] = {"ok": False, "module": module, "error": repr(exc)}
+    return results
+
+
+def webview2_runtime_probe() -> dict:
+    if os.name != "nt":
+        return {"ok": False, "status": "not-windows"}
+    try:
+        import winreg
+    except Exception as exc:
+        return {"ok": False, "status": "registry-unavailable", "error": repr(exc)}
+    roots = (
+        (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\\Microsoft\\EdgeUpdate\\Clients"),
+        (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients"),
+        (winreg.HKEY_CURRENT_USER, r"SOFTWARE\\Microsoft\\EdgeUpdate\\Clients"),
+    )
+    found = []
+    for hive, path in roots:
+        try:
+            with winreg.OpenKey(hive, path) as root:
+                count = winreg.QueryInfoKey(root)[0]
+                for index in range(count):
+                    try:
+                        subkey = winreg.EnumKey(root, index)
+                        with winreg.OpenKey(root, subkey) as item:
+                            name = winreg.QueryValueEx(item, "name")[0]
+                            version = winreg.QueryValueEx(item, "pv")[0]
+                        if "webview2" in str(name).lower() and str(version) not in ("", "0.0.0.0"):
+                            found.append({"name": str(name), "version": str(version), "key": subkey})
+                    except OSError:
+                        continue
+        except OSError:
+            continue
+    return {"ok": bool(found), "status": "found" if found else "not-found", "matches": found[:5]}
+
+
 def all_checks_pass(checks: dict) -> bool:
     if not all(checks[key]["ok"] for key in ("windows", "cpython", "python_version", "python_64bit", "pip_check")):
         return False
-    return all(item["ok"] for item in checks["packages"].values())
+    if not all(item["ok"] for item in checks["packages"].values()):
+        return False
+    if not all(item["ok"] for item in checks["imports"].values()):
+        return False
+    return bool(checks["webview2_runtime"]["ok"])
 
 
 def write_report(repo_root: Path, report: dict, output_arg: str | None) -> Path:
