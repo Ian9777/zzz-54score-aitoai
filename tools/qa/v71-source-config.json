@@ -2,6 +2,6 @@
   "canonical_html": "shared/app/ZZZ54Score_v70_Source.html",
   "protected_base_html": "shared/releases/incomplete/v70.15/ZZZ54Score_v70.15.html",
   "protected_base_git_blob_sha": "9f40b138b9bafe8986edc6a2883aba28865593c1",
-  "canonical_git_blob_sha": "b86496f3610c0dba81e742e332ff885e4961419a",
-  "canonical_source_commit": "e5d55028f331eb7c0cadf7b90a60a4b1a928cd9a"
+  "canonical_git_blob_sha": "783243d531847a1fb76f256c3285bf48667aeb79",
+  "canonical_source_commit": "859af67e2605edde1b191da270c654c29d1250df"
 }
