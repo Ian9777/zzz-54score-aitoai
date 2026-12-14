@@ -19,3 +19,17 @@
 - 內含啟動、DLL、WebView2、埠、輸入狀態、存檔搬遷等診斷能力，包含診斷日誌；這些是排錯用途，不是正式玩家功能或已通過 Windows 驗收的證據。
 
 因此目前只能標示為「診斷預覽 Builder 原始碼」。沒有提供缺少的 HTML、沒有完成 Windows 建置／啟動／離線／存檔回歸前，不得要求一般玩家執行，也不得把它做成正式下載入口。不要以此 Builder 反向認定某個 v71 HTML 已整合完成。
+
+
+## v71 穩定工具鏈候選（2026-12-14）
+
+已新增：
+- `STABLE_BUILDER_SPEC.md`：唯一 canonical HTML SHA、Python／套件候選、建置安全規則與實測閘門。
+- `requirements-v71-py314.in`：直接依賴版本候選；不是完整 transitive lock。
+- `python/ZZZ54Score_v71_Preflight.py`：唯讀檢查 canonical source SHA、CPython／套件版本、pip check、套件 import 與 WebView2 Runtime 登錄；不安裝、不編譯、不碰玩家資料。
+
+候選工具鏈為 CPython 3.14.11 x64、pywebview 6.2.1、pythonnet 3.2.1、PyInstaller 6.22.3。pywebview 6.2.1 的 classifiers 尚未明列 Python 3.14，因此仍須 Windows 實機確認。此 Preflight 不是 Builder，不能產生 EXE。
+
+原有 Python 3.15.3 Preview R3 保持原樣、僅供診斷參照；不得改名或當作穩定建置器。v71 canonical HTML Blob SHA 鎖定為 `e46c167d5fb03ecef5fa13595eb3d516da00405d`；任何來源修改都必須更新 SHA 鎖與驗收記錄。
+
+- `BUILDER_AUDIT.md`：R3 Preview Builder 靜態風險盤點（固定路徑覆寫、無 canonical SHA 鎖、Python 3.15 Preview 限制等）。
