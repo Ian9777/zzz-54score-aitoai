@@ -38,9 +38,15 @@ Prydwen 的 2026-12-04 更新頁在終局面板段落列出 Core +40%、Drive Di
 - 基準防禦 2,980 已高於 1,800 門檻。
 - 合計：30 + 25 + 16 = **71**。
 
-Prydwen 的詳細 Core Passive 段落記載狀態內 +30%；Icy Veins 列出專武 +25% 與荊棘玫瑰 4 件在防禦門檻達成時 +16%。Prydwen 的技能摘要另列 +15%，存在同頁摘要與詳細段落差異；因此 +71 是與候選基準文字及詳細機制相符的推導值，仍需遊戲內技能文字／實機確認。
+Gachabase v3.2.0 Release Claret 角色資料記載 Crimson Inscription 狀態內 +30%；同版本 W-Engine 資料列 Crimson Thirst +25%；Gachabase v3.3.0 Release Thorned Rose 4 件記載初始 DEF 達 1,800 時 +16%。候選基準 DEF 2,980 已高於門檻，因此 +71 有跨版本遊戲資料鏈支持。Prydwen 摘要另列 +15%，與 release 資料及詳細段落不一致，保留為次要來源衝突。Gachabase 為第三方遊戲資料彙整，仍非實機驗證。
 
 ### 參考網址（第三方資料）
+- Gachabase Sunbringer v3.4.0 Release（Eternal Day +40%）：https://zzz.gachabase.net/agents/1601/sunbringer?branch=release&cur=release_3.4.0_20966653&lang=en
+- Gachabase Dragonfire Mirage v3.4.0 Release（CRIT Rate +20%）：https://zzz.gachabase.net/w-engines/14160/dragonfire-mirage/release/3.4.0/20966653
+- Gachabase Monument of the Star v3.4.0 Release（4 件 +12%）：https://zzz.gachabase.net/drive-discs/34300/monument-of-the-star/release?lang=en
+- Gachabase Claret v3.2.0 Release（狀態內 +30%）：https://zzz.gachabase.net/agents/1611/claret/release/3.2.0/18761130
+- Gachabase Crimson Thirst v3.2.0 Release（CRIT Rate +25%）：https://zzz.gachabase.net/w-engines/release/3.2.0?lang=en
+- Gachabase Thorned Rose v3.3.0 Release（初始 DEF 1,800 時 +16%）：https://zzz.gachabase.net/drive-discs/34200/thorned-rose/release?lang=zh-en
 
 - Prydwen Sunbringer（2026-12-04）：https://www.prydwen.gg/zenless/characters/sunbringer
 - HoyoBuild Sunbringer：https://hoyobuild.com/en/zzz/characters/sunbringer
@@ -89,7 +95,7 @@ Prydwen 的詳細 Core Passive 段落記載狀態內 +30%；Icy Veins 列出專�
 - 尚未在 Windows／真實瀏覽器啟動 v71 候選。
 - 尚未於遊戲內確認實際戰鬥暴率、增益條件與 200% 上限。
 - 尚未完成合法 54 詞重新分配測試。
-- 尚未由非實作者獨立複核第三方資料差異與兩角色加值。
+- 尚未由非實作者獨立複核兩角色加值；Gachabase release 資料已補強外部依據，但仍需遊戲內實機確認。
 - 尚未核准是否將此公式作為 v71 新基準。
 
 ## 6. 回退與版本規則
