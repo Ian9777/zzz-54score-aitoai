@@ -137,16 +137,24 @@ try {
   }
   await page.locator('#btn-close-desktop-modal').click();
 
-  // Responsive overflow smoke across desktop, tablet and narrow mobile widths.
-  for (const width of [1365, 768, 390, 320]) {
-    await page.setViewportSize({ width, height: 844 });
-    const dimensions = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      content: document.documentElement.scrollWidth
-    }));
-    assert.ok(dimensions.content <= dimensions.viewport + 2,
-      'Horizontal overflow at viewport ' + width + ': ' + JSON.stringify(dimensions));
+  // Responsive overflow smoke across all five views and four viewport widths.
+  for (const view of ['rater', 'team', 'box', 'tier', 'team-tier']) {
+    await page.locator('.nav-btn[data-view="' + view + '"]').click();
+    for (const width of [1365, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth
+      }));
+      assert.ok(dimensions.content <= dimensions.viewport + 2,
+        'Horizontal overflow in ' + view + ' at ' + width + ': ' + JSON.stringify(dimensions));
+    }
   }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('.nav-btn[data-view="team-tier"]').click();
+  const tierNameModes = await page.locator('#team-tier-container .team-tier-jump .text-white')
+    .evaluateAll(els => els.map(el => getComputedStyle(el).writingMode));
+  assert.ok(tierNameModes.every(mode => mode === 'horizontal-tb'), 'T-tier team names must not use vertical writing mode');
   await page.setViewportSize({ width: 1365, height: 900 });
 
   // Verify v70.15 dynamic faction builder and v71 model/display score split are present.
@@ -177,7 +185,8 @@ try {
     modelDisplayScoreSplit40Variants: 'PASS',
     machineSpecificPathRemoved: 'PASS',
     desktopBuilderGate: 'PASS',
-    responsiveNoOverflow: 'PASS',
+    responsiveAllFiveViews: 'PASS',
+    tTierNamesHorizontal: 'PASS',
     pageErrors
   }, null, 2));
 } finally {
