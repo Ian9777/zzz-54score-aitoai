@@ -195,3 +195,12 @@ ID 靜態掃描有一筆字串 \u0024{k} 被 regex 當成重複 ID；這是模�
 - 啟動時 sanitize Box，舊紀錄缺少 rawPct 時回填 pct；不清除舊 key、不另造玩家資料庫。
 - `saveStorage()` 寫入 schema marker，桌面 payload 增加 `boxSchemaVersion: 2`；保留 `version: 'v70'`，等待 Windows EXE 相容性驗證後再決定是否更新。
 - 目前僅完成靜態路徑檢查，尚未完成實機重開與匯入匯出。
+
+
+## 8. 2026-12-14｜Box 遷移資料保護加固
+
+- 啟動讀取若遇到壞 JSON／非物件資料，不自動用空物件覆寫舊 key。
+- 第一次後續成功寫入時先備份原始字串至 `zzz_v34_box_recovery_backup_v1`；備份或寫入失敗即停止 Box 寫入。
+- sanitizeBoxData 保留合法 ID 格式的未知角色物件，已知角色仍套用欄位範圍清理。
+- 初始遷移、saveStorage、桌面原生讀取統一走 persistBoxStorage。
+- 實機測試尚未執行。

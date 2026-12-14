@@ -6,7 +6,7 @@
   "baseCommit": "a1aab1144fb2a7f00af30675b1ef41aa36f1f85c",
   "sourcePath": "shared/app/ZZZ54Score_v70_Source.html",
   "sourceBaseGitBlobSha": "1923bfe9ea6e1d892a9ec2630f064ed207fd97db",
-  "sourceWorkingGitBlobSha": "ac36d71a858dd35b6696223d0707aab449fca9bd",
+  "sourceWorkingGitBlobSha": "2b89acbd191e175aa670a434cc5eb31cf050258a",
   "preview14GitBlobSha": "285a16a9182f860faa589036304a4e181828b1d5",
   "protectedBaseline": {
     "name": "v70 FIX8",
@@ -26,7 +26,10 @@
     "critOffset44And43Changed": false,
     "boxSchemaVersion": 2,
     "localStorageKeyPreserved": "zzz_v34_box_v1",
-    "schemaMarker": "zzz_v34_box_schema_v2"
+    "schemaMarker": "zzz_v34_box_schema_v2",
+    "boxRecoveryBackupKey": "zzz_v34_box_recovery_backup_v1",
+    "invalidJsonOverwriteGuard": true,
+    "unknownAgentKeysPreserved": true
   },
   "verification": {
     "staticTransformChecks": "passed",
@@ -36,6 +39,7 @@
     "localStorageReopen": "not_run",
     "jsonRoundTrip": "not_run",
     "browserAndWindows": "not_run",
-    "localStorageMigration": "static paths checked; browser reopen pending"
+    "localStorageMigration": "static paths checked; browser reopen pending",
+    "boxRecovery": "static path checked; malformed JSON and quota tests pending"
   }
 }

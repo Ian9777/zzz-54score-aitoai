@@ -459,3 +459,12 @@
 - [x] GPT-6：啟動時清理舊 Box；舊紀錄以 pct 回填 rawPct，保留 owned／m／w／pct。
 - [x] GPT-6：saveStorage 與桌面完整 payload 加入 schema v2 標記；保留舊 payload version 欄位以降低 EXE 相容風險。
 - [ ] GPT-6：實測舊 Box→v71 schema v2→重開瀏覽器→JSON 匯出／匯入 roundtrip。
+
+
+## 2026-12-14｜Box 資料保護加固
+
+- [x] GPT-6：損壞／不可解析的舊 Box JSON 不會在啟動遷移時直接被空物件覆寫。
+- [x] GPT-6：第一次覆寫異常舊資料前，先保存 recovery backup；備份失敗則停止寫入。
+- [x] GPT-6：sanitizeBoxData 保留合法 ID 格式的未知角色物件，避免角色清單版本差異造成資料遺失。
+- [x] GPT-6：瀏覽器、一般存檔與桌面原生讀取共用 persistBoxStorage。
+- [ ] GPT-6：實測壞 JSON 備份、LocalStorage quota、權限阻擋與重開復原。

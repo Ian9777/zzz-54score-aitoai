@@ -4315,6 +4315,7 @@
 
     const STORAGE_KEY = 'zzz_v34_box_v1';
     const BOX_SCHEMA_KEY = 'zzz_v34_box_schema_v2';
+    const BOX_RECOVERY_KEY = 'zzz_v34_box_recovery_backup_v1';
     const BOX_SCHEMA_VERSION = 2;
     const PREFS_KEY = 'zzz_v34_prefs_v1';
     const NOTES_KEY = 'zzz_v34_notes_v1';
@@ -4330,11 +4331,15 @@
       userPortraits = (pp && typeof pp === 'object' && !Array.isArray(pp)) ? pp : {};
     } catch(e) { userPortraits = {}; }
     let userBox = {};
+    let boxStorageParseOk = true;
+    let boxStorageRaw = null;
     let savedPrefs = {};
     try {
-      const parsedBox = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      userBox = (parsedBox && typeof parsedBox === 'object' && !Array.isArray(parsedBox)) ? parsedBox : {};
-    } catch(e) { userBox = {}; }
+      boxStorageRaw = localStorage.getItem(STORAGE_KEY);
+      const parsedBox = JSON.parse(boxStorageRaw || '{}');
+      if (parsedBox && typeof parsedBox === 'object' && !Array.isArray(parsedBox)) userBox = parsedBox;
+      else boxStorageParseOk = false;
+    } catch(e) { boxStorageParseOk = false; userBox = {}; }
     try {
       const parsedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
       savedPrefs = (parsedPrefs && typeof parsedPrefs === 'object' && !Array.isArray(parsedPrefs)) ? parsedPrefs : {};
@@ -4473,7 +4478,11 @@
       const cleaned = {};
       if (!rawObj || typeof rawObj !== 'object' || Array.isArray(rawObj)) return cleaned;
       Object.entries(rawObj).forEach(([k, v]) => {
-        if (AGENTS[k] && v && typeof v === 'object') {
+        if (!AGENTS[k]) {
+          if (/^[a-z0-9_]+$/i.test(k) && !['__proto__', 'constructor', 'prototype'].includes(k) && v && typeof v === 'object' && !Array.isArray(v)) cleaned[k] = v;
+          return;
+        }
+        if (v && typeof v === 'object' && !Array.isArray(v)) {
           cleaned[k] = {
             owned: Boolean(v.owned),
             pct: Math.max(0, Math.min(105, Number(v.pct) || 0)),
@@ -4486,16 +4495,36 @@
       return cleaned;
     }
 
-    // v71 schema migration is additive: keep the v70 storage key so existing player data remains in place.
-    // Legacy entries without rawPct are migrated with rawPct = pct; no player-owned Box data is discarded.
-    userBox = sanitizeBoxData(userBox);
-    try {
-      const storedBoxSchema = Number(localStorage.getItem(BOX_SCHEMA_KEY) || 0);
-      if (!Number.isFinite(storedBoxSchema) || storedBoxSchema < BOX_SCHEMA_VERSION) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox));
+    function persistBoxStorage() {
+      try {
+        if (!boxStorageParseOk && boxStorageRaw === null) {
+          warnStorageWriteFailure();
+          return false;
+        }
+        if (!boxStorageParseOk && boxStorageRaw !== null && localStorage.getItem(BOX_RECOVERY_KEY) === null) {
+          localStorage.setItem(BOX_RECOVERY_KEY, boxStorageRaw);
+        }
+        const json = JSON.stringify(userBox);
+        localStorage.setItem(STORAGE_KEY, json);
         localStorage.setItem(BOX_SCHEMA_KEY, String(BOX_SCHEMA_VERSION));
+        boxStorageRaw = json;
+        boxStorageParseOk = true;
+        return true;
+      } catch(e) {
+        warnStorageWriteFailure();
+        return false;
       }
-    } catch(e) { warnStorageWriteFailure(); }
+    }
+
+    // v71 schema migration is additive: keep the v70 storage key so existing player data remains in place.
+    // Legacy entries without rawPct are migrated with rawPct = pct; unknown future agent keys are preserved.
+    userBox = sanitizeBoxData(userBox);
+    if (boxStorageParseOk) {
+      try {
+        const storedBoxSchema = Number(localStorage.getItem(BOX_SCHEMA_KEY) || 0);
+        if (!Number.isFinite(storedBoxSchema) || storedBoxSchema < BOX_SCHEMA_VERSION) persistBoxStorage();
+      } catch(e) { warnStorageWriteFailure(); }
+    }
 
     function savePrefs() {
       if (isBootstrapping) return;
@@ -4508,11 +4537,7 @@
 
     function saveStorage() {
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox));
-        localStorage.setItem(BOX_SCHEMA_KEY, String(BOX_SCHEMA_VERSION));
-      } catch(e) { warnStorageWriteFailure(); }
-      savePrefs();
+      if (persistBoxStorage()) savePrefs();
     }
 
 
@@ -8250,7 +8275,7 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
           isBootstrapping = true;
           if (data && data.box && typeof data.box === 'object') {
             userBox = sanitizeBoxData(data.box);
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
+            persistBoxStorage();
           }
           if (data && data.notes && typeof data.notes === 'object') { userNotes = sanitizeNotesData(data.notes); try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) { warnStorageWriteFailure(); } }
           if (data && data.portraits && typeof data.portraits === 'object') { userPortraits = sanitizePortraitsData(data.portraits); try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); } catch(e) { warnStorageWriteFailure(); } }
@@ -8288,7 +8313,7 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
           showShareToast(currentLang === 'en' ? 'Could not read the desktop save file; browser data will be kept.' : (currentLang === 'ja' ? 'デスクトップ保存を読み込めません。ブラウザー内のデータを保持します。' : localizeText('無法讀取桌面存檔，會保留目前瀏覽器資料。')));
         } finally {
           isBootstrapping = false;
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
+          persistBoxStorage();
           try { localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs)); } catch(e) { warnStorageWriteFailure(); }
           if (nativeSaveReadOk) syncDesktopDiskSave();
           try { if (typeof window.pywebview.api.log_client_stage === 'function') window.pywebview.api.log_client_stage('HYDRATE_DONE', 'ok=' + String(nativeSaveReadOk)); } catch (e) {}

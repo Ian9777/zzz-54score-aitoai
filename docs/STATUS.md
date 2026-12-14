@@ -884,3 +884,12 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - schema marker 未達 v2 時，先將清理後的 Box 寫回原 key，再記錄 schema v2；寫入失敗會走既有儲存警告，不會宣稱遷移成功。
 - 後續 `saveStorage()` 同步寫入 schema marker；桌面完整 payload 增加 `boxSchemaVersion: 2`，保留原 `version: 'v70'` 以降低舊 EXE 讀檔風險。
 - 此為靜態程式碼與資料路徑檢查；瀏覽器重開、儲存空間阻擋、Windows EXE 讀取尚未實測。
+
+
+## 63. 2026-12-14｜Box 遷移資料保護加固
+
+- 啟動讀取增加 JSON／物件結構有效性旗標；若原始 Box JSON 無法解析或 localStorage 無法讀取，不自動以空物件覆寫原始 key。
+- 第一次後續成功寫入前，若原始資料格式異常，先將原始字串備份到 `zzz_v34_box_recovery_backup_v1`，再寫入新 Box；若備份或寫入失敗，停止 Box 寫入並沿用既有警告。
+- Box 清理器保留符合安全 ID 格式的未知代理人物件資料，避免新舊角色清單差異導致未識別角色資料被丟棄；已知角色欄位仍執行數值範圍清理。
+- 初始遷移、一般 saveStorage、桌面原生存檔讀取共用 `persistBoxStorage()`，避免不同寫入路徑繞過 recovery backup。
+- 以上為靜態路徑確認；localStorage 配額、瀏覽器權限、壞 JSON 復原仍待實機測試。
