@@ -140,17 +140,24 @@ try {
   }
   await page.locator('#btn-close-desktop-modal').click();
 
-  // Responsive overflow smoke across all five views and four viewport widths.
+  // Responsive overflow matrix across all five views. 250/280px are diagnostic
+  // widths matching unusually narrow split previews; the supported mobile floor is 320px.
+  const responsiveDiagnostics = [];
   for (const view of ['rater', 'team', 'box', 'tier', 'team-tier']) {
     await page.locator('.nav-btn[data-view="' + view + '"]').click();
-    for (const width of [1365, 768, 390, 320]) {
+    for (const width of [1920, 1365, 1280, 1024, 768, 640, 414, 390, 375, 360, 320, 280, 250]) {
       await page.setViewportSize({ width, height: 844 });
       const dimensions = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
-        content: document.documentElement.scrollWidth
+        content: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth
       }));
-      assert.ok(dimensions.content <= dimensions.viewport + 2,
-        'Horizontal overflow in ' + view + ' at ' + width + ': ' + JSON.stringify(dimensions));
+      responsiveDiagnostics.push({ view, width, ...dimensions,
+        overflow: dimensions.content > dimensions.viewport + 2 });
+      if (width >= 320) {
+        assert.ok(dimensions.content <= dimensions.viewport + 2,
+          'Horizontal overflow in ' + view + ' at ' + width + ': ' + JSON.stringify(dimensions));
+      }
     }
   }
   await page.setViewportSize({ width: 390, height: 844 });
@@ -193,7 +200,7 @@ try {
     modelDisplayScoreSplit40Variants: 'PASS',
     machineSpecificPathRemoved: 'PASS',
     desktopBuilderGate: 'PASS',
-    responsiveAllFiveViews: 'PASS',
+    responsiveAllFiveViews: 'PASS',\n    responsiveDiagnostics,
     tTierNamesHorizontal: 'PASS',
     pageErrors
   }, null, 2));
