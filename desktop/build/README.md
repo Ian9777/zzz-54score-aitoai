@@ -33,3 +33,13 @@
 原有 Python 3.15.3 Preview R3 保持原樣、僅供診斷參照；不得改名或當作穩定建置器。v71 canonical HTML Blob SHA 鎖定為 `239d95e7244ecfda3f68b6a319d623ab1dd4a45e`；任何來源修改都必須更新 SHA 鎖與驗收記錄。
 
 - `BUILDER_AUDIT.md`：R3 Preview Builder 靜態風險盤點（固定路徑覆寫、無 canonical SHA 鎖、Python 3.15 Preview 限制等）。
+
+
+## v70.15-based v71 source alignment
+
+- Canonical HTML path: `shared/app/ZZZ54Score_v70_Source.html`.
+- Current source Git Blob SHA: `f8a64097120ae001dea5d8dce28bfd868ebcc542`.
+- Source path and expected SHA are read from `tools/qa/v71-source-config.json`; the preflight no longer carries a stale, separately hard-coded candidate SHA.
+- `ZZZ54Score_v71_Preflight.py` is still a read-only preflight, not a Builder. It accepts CPython 3.14.x through 3.15.3, subject to exact package/import/WebView2 checks.
+- The existing Py3.15 Preview R3 Builder remains diagnostic-only and is not aligned or approved for this canonical HTML.
+- No new EXE has been built or Windows-tested. Do not distribute or execute a purported v71 EXE from this branch.
