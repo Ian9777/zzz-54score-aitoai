@@ -28,3 +28,18 @@
 ## 後續阻擋條件
 
 正式 Builder 仍需在 Windows 3.14.11 x64 環境產生完整 transitive dependency lock（含 hashes），再實際建置 onedir，驗證產物 SHA、啟動、離線、Box 存檔、Portable／System 路徑及回退。pywebview 6.2.1 尚未在 package classifiers 明列 Python 3.14，需特別記錄 import／WebView2 實測結果。
+
+
+## 第二輪 CLI／輸出安全核對（2026-12-14）
+
+本輪逐段檢查 R3 的來源選擇、環境閘門、Manifest 與 PyInstaller 呼叫，補充確認：
+
+- `resolve_html_source()` 的 `--html` 可指定任意存在的 HTML；只要求非預設檔提供 `--version-label`，沒有核對 canonical Git Blob SHA。
+- `validate_build_environment()` 只接受 Python 3.15 minor；CPython 3.14 會被拒絕，與本專案要求的 3.14.x–3.15.3 範圍不相容。
+- `_desktop_entry_v71_py315_diag_r3.py`、`build_manifest_py315_diag_r3.json` 使用固定路徑與 `write_text`，沒有獨占建立／碰撞拒絕。
+- `dist/<mode>-<bundle>`、`build/<mode>-<bundle>` 使用固定目錄；PyInstaller 呼叫含 `--clean --noconfirm`，重跑可能清理／覆寫同一目錄中的建置產物。
+- EXE 命名包含 Preview R3／Python 3.15 診斷標記，沒有 canonical HTML Blob SHA；Manifest 只在選檔後記錄 SHA-256，不能阻止建錯 HTML。
+- DLL 檢查與訊息以 Python 3.15／python315 為中心，不能直接視為 3.14–3.15.3 共用 Builder。
+- `--preflight` 仍是舊 R3 預檢，檢查預設 Preview HTML 是否存在；不能取代新 `ZZZ54Score_v71_Preflight.py` 的 canonical SHA 檢查。
+
+**判定：R3 只能保留為歷史診斷參照，不可直接拿來產生玩家版 EXE。** 本輪沒有執行它，也沒有更改它。下一階段應建立獨立的穩定候選 Builder，先採 onedir、強制 canonical SHA、Manifest／EXE SHA、輸出目錄獨占建立，再以 3.14.x 與 3.15.3 Windows CI 建置候選；未完成 GUI／WebView2／存檔實測前仍不得發給玩家。
