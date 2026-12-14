@@ -3,7 +3,7 @@ name: homepage static QA
 on:
   push:
     branches:
-      - work/2026-12-14-homepage-draft-retention
+      - 'work/**'
   pull_request:
     branches:
       - main
