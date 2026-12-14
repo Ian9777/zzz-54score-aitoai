@@ -6023,17 +6023,17 @@
       const unitA = currentLang === 'en' ? '' : (currentLang === 'ja' ? '名' : ' 位');
       const lines = currentLang === 'en'
         ? [
-            `[ZZZ 3.4 Box Report | zzz-54score-v70]`,
-            `Owned: ${s.ownedCount} | Raw Avg: ${s.rawAvg.toFixed(1)}% (Invest Index ${s.investAvg.toFixed(1)}%) | Graduated (≥85%): ${s.gradCount} | Rank: ${s.rank}`,
+            `[ZZZ 3.4 Box Report | zzz-54score-v71]`,
+            `Owned: ${s.ownedCount} | Display Avg: ${s.rawAvg.toFixed(1)}% | Model Avg: ${s.modelAvg.toFixed(2)}% | Invest Index ${s.investAvg.toFixed(1)}% | Graduated (≥85%): ${s.gradCount} | Rank: ${s.rank}`,
           ]
         : (currentLang === 'ja'
           ? [
-              `【ゼンゼロ 3.4 Box 戦績レポート｜zzz-54score-v70】`,
-              `所持キャラ：${s.ownedCount}名｜素ステ平均：${s.rawAvg.toFixed(1)}%（凸・餅指数 ${s.investAvg.toFixed(1)}%）｜卒業(≥85%)：${s.gradCount}名｜総合評価：${s.rank}`,
+              `【ゼンゼロ 3.4 Box 戦績レポート｜zzz-54score-v71】`,
+              `所持キャラ：${s.ownedCount}名｜表示平均：${s.rawAvg.toFixed(1)}%｜モデル平均：${s.modelAvg.toFixed(2)}%（凸・餅指数 ${s.investAvg.toFixed(1)}%）｜卒業(≥85%)：${s.gradCount}名｜総合評価：${s.rank}`,
             ]
           : [
-              localizeText(`【絕區零 3.4 Box 戰報｜zzz-54score-v70】`),
-              localizeText(`已擁有代理人：${s.ownedCount}${unitA}｜純面板均分：${s.rawAvg.toFixed(1)}%（含影畫精煉指數 ${s.investAvg.toFixed(1)}%）｜畢業（≥85%）：${s.gradCount}${unitA}｜總評級：${s.rank}`),
+              localizeText(`【絕區零 3.4 Box 戰報｜zzz-54score-v71】`),
+              localizeText(`已擁有代理人：${s.ownedCount}${unitA}｜畫面均分：${s.rawAvg.toFixed(1)}%｜未封頂模型均分：${s.modelAvg.toFixed(2)}%（含影畫精煉指數 ${s.investAvg.toFixed(1)}%）｜畢業（≥85%）：${s.gradCount}${unitA}｜總評級：${s.rank}`),
             ]);
       if (s.teams.length) {
         lines.push('', currentLang === 'en' ? '▶ Top 3 Recommended Teams:' : (currentLang === 'ja' ? '▶ Box内おすすめ3編成：' : localizeText('▶ 現有 Box 推薦三隊：')));
