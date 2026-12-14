@@ -3,7 +3,7 @@
 - 日期：2026-12-14（Asia/Taipei）
 - 狀態：**已在 v71 預實測分支建立修正與回歸測試；等待獨立公式複核及遊戲實測，不是正式基準變更**
 - 唯讀基準：Library `51_s_8_a_box_v70_FIX8.html`，735,315 bytes，SHA-256 `26a7ec262e196cf37924d6affbaf8f11485884194a27fca36cb8da9b16fddd3a`。FIX8 原件未修改。
-- v71 候選來源：`shared/app/ZZZ54Score_v70_Source.html`，目前 Blob SHA `e46c167d5fb03ecef5fa13595eb3d516da00405d`，分支 `work/2026-12-14-pretest-delivery`。
+- v71 候選來源：`shared/app/ZZZ54Score_v70_Source.html`，目前 Blob SHA `23a1e69779fafcc1ba55502124567f9ecd3083b4`，分支 `work/2026-12-14-v71-rebuild-v70.15-reference`。
 - 來源原則：官方遊戲文字優先；本次可查到的具體數值佐證來自第三方攻略，需標為社群參考，不可冒充官方資料。
 
 ## 1. 問題與證據
