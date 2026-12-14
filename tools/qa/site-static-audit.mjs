@@ -70,6 +70,12 @@ check('homepage external GitHub link uses noopener',
   home.includes("link.rel='noopener noreferrer'"));
 check('feedback form keeps explicit public disclosure checkbox',
   /id="fb-public-confirm"[^>]*required/.test(home));
+check('homepage navigation landmark has a localized aria label',
+  /<section class="entries"[^>]*data-i18n-aria="entriesAria"/.test(home));
+for (const label of ['主要入口', 'Main navigation', 'メインナビゲーション']) {
+  check('navigation landmark translation exists: ' + label,
+    home.includes("entriesAria:'" + label + "'"));
+}
 check('feedback detail stays within approved 450-character limit',
   /id="fb-detail"[^>]*maxlength="450"/.test(home));
 
