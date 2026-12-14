@@ -137,6 +137,18 @@ try {
   }
   await page.locator('#btn-close-desktop-modal').click();
 
+  // Responsive overflow smoke across desktop, tablet and narrow mobile widths.
+  for (const width of [1365, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth
+    }));
+    assert.ok(dimensions.content <= dimensions.viewport + 2,
+      'Horizontal overflow at viewport ' + width + ': ' + JSON.stringify(dimensions));
+  }
+  await page.setViewportSize({ width: 1365, height: 900 });
+
   // Verify v70.15 dynamic faction builder and v71 model/display score split are present.
   assert.ok(html.includes('function buildFactionSearchPresets()') && html.includes('...buildFactionSearchPresets()'),
     'Dynamic faction search builder was not ported');
@@ -165,6 +177,7 @@ try {
     modelDisplayScoreSplit40Variants: 'PASS',
     machineSpecificPathRemoved: 'PASS',
     desktopBuilderGate: 'PASS',
+    responsiveNoOverflow: 'PASS',
     pageErrors
   }, null, 2));
 } finally {
