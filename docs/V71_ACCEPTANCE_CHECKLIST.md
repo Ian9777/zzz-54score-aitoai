@@ -228,3 +228,14 @@
 - [ ] 第三方資料差異（挽晝 +22／+40 摘要衝突、克拉蕾 +15／+30 摘要衝突）仍須獨立核對遊戲內文字。
 - [ ] 合法 54 詞重新分配、瀏覽器及遊戲內實測尚未完成。
 - [ ] 非實作者獨立公式複核及負責人確認新基準尚未完成。
+
+
+### M0／M7 桌面建置補充（2026-12-14）
+
+- [x] v71 候選 canonical HTML 已以 Blob SHA 鎖定：`ff0cdb2d67acef67ee91f77402f3af4684dd2172`；Preflight 會逐位元計算 Git Blob SHA，不符即停止。
+- [x] 已完成 R3 Python 3.15 Preview Builder 靜態風險稽核；原檔保留、不執行、不改名，詳見 `desktop/build/BUILDER_AUDIT.md`。
+- [x] 已建立穩定工具鏈候選規格、直接依賴版本候選及非破壞性 Preflight。
+- [ ] Python 3.14.11／pywebview 6.2.1／pythonnet 3.2.1／PyInstaller 6.22.3 完整 transitive dependency lock 與 hashes 尚未生成。
+- [ ] Windows 10／11 實際 import、WebView2 Runtime、onedir 編譯及 EXE 啟動尚未測試。
+- [ ] EXE SHA-256、BUILD_MANIFEST、SHA256SUMS 與 Windows 測試報告尚未產生。
+- [ ] Portable／System 存檔路徑、舊存檔遷移、桌寵及長時間穩定性尚未實測。
