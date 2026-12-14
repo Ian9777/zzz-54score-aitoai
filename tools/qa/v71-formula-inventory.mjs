@@ -59,8 +59,8 @@ scripts.forEach((s, i) => new vm.Script(s, { filename: 'v71-' + i + '.js' }));
 const js = scripts.join('\n');
 const orderBlock = blockAfter(js, 'const ORDER_KEYS =', '[', ']');
 const orderIds = [...orderBlock.matchAll(/'([a-z0-9_]+)'/g)].map(m => m[1]);
-const legacyBlock = blockAfter(js, 'const LEGACY_RECORDED_BENCHMARK_AGENT_IDS = new Set(', '[', ']');
-const recordedIds = [...legacyBlock.matchAll(/'([a-z0-9_]+)'/g)].map(m => m[1]);
+const theoryBlock = blockAfter(js, 'const THEORY_MEASURED_AGENT_IDS = new Set(', '[', ']');
+const historicalTheoryIds = [...theoryBlock.matchAll(/'([a-z0-9_]+)'/g)].map(m => m[1]);
 const sourceStatusEmpty = /const AGENT_DATA_SOURCE_STATUS = Object\.freeze\(\{\}\)/.test(js);
 const scoreFunctions = countScoreDefinitions(js);
 const sharedModels = ['makeAttackAgent', 'makeAnomalyAgent', 'makeRuptureAgent', 'makeSupportDefenseAgent'];
@@ -72,10 +72,11 @@ const report = {
   product_source: sourceConfig.canonical_html,
   unique_agent_ids: orderIds.length,
   unique_agent_ids_distinct: new Set(orderIds).size,
-  legacy_recorded_benchmarks: recordedIds.length,
-  legacy_recorded_distinct: new Set(recordedIds).size,
-  no_legacy_id_outside_order: recordedIds.every(id => orderIds.includes(id)),
-  unmeasured_by_legacy_inventory: orderIds.length - recordedIds.length,
+  historical_theory_measured_labels: historicalTheoryIds.length,
+  historical_theory_labels_distinct: new Set(historicalTheoryIds).size,
+  no_historical_theory_id_outside_order: historicalTheoryIds.every(id => orderIds.includes(id)),
+  historically_unmeasured_count: orderIds.length - historicalTheoryIds.length,
+  interpretation: 'Historical v70.15 status labels only; not a fresh formula or 54-roll legality verification.',
   source_status_registry_empty: sourceStatusEmpty,
   source_status_unverified_count: sourceStatusEmpty ? orderIds.length : null,
   inline_scripts: scripts.length,
@@ -86,9 +87,9 @@ const report = {
 };
 const checks = [
   report.unique_agent_ids === 60 && report.unique_agent_ids_distinct === 60,
-  report.legacy_recorded_benchmarks === 44 && report.legacy_recorded_distinct === 44,
-  report.no_legacy_id_outside_order,
-  report.unmeasured_by_legacy_inventory === 16,
+  report.historical_theory_measured_labels === 44 && report.historical_theory_labels_distinct === 44,
+  report.no_historical_theory_id_outside_order,
+  report.historically_unmeasured_count === 16,
   report.source_status_registry_empty,
   report.score_function_definitions === 40,
   Object.values(modelPresence).every(Boolean),
