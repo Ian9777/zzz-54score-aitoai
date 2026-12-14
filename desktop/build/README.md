@@ -28,7 +28,7 @@
 - `requirements-v71-py314.in`：直接依賴版本候選；不是完整 transitive lock。
 - `python/ZZZ54Score_v71_Preflight.py`：唯讀檢查 canonical source SHA、CPython／套件版本、pip check、套件 import 與 WebView2 Runtime 登錄；不安裝、不編譯、不碰玩家資料。
 
-候選工具鏈為 CPython 3.14.11 x64、pywebview 6.2.1、pythonnet 3.2.1、PyInstaller 6.22.3。pywebview 6.2.1 的 classifiers 尚未明列 Python 3.14，因此仍須 Windows 實機確認。此 Preflight 不是 Builder，不能產生 EXE。
+候選工具鏈支援 CPython 3.14.x–3.15.3 x64（Windows CI 已測 3.14.10 與 3.15.3），搭配 pywebview 6.2.1、pythonnet 3.2.1、PyInstaller 6.22.3。pywebview 6.2.1 的 classifiers 尚未明列 Python 3.14；目前僅有 import／WebView2 Runtime 預檢，仍須 GUI 實機確認。此 Preflight 不是 Builder，不能產生 EXE。
 
 原有 Python 3.15.3 Preview R3 保持原樣、僅供診斷參照；不得改名或當作穩定建置器。v71 canonical HTML Blob SHA 鎖定為 `239d95e7244ecfda3f68b6a319d623ab1dd4a45e`；任何來源修改都必須更新 SHA 鎖與驗收記錄。
 
