@@ -1,0 +1,97 @@
+#!/usr/bin/env node
+// Run from repository root: node tools/qa/v71-formula-inventory.mjs
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+
+function matchingEnd(source, open, left, right) {
+  let depth = 0, quote = null, escaped = false;
+  for (let i = open; i < source.length; i++) {
+    const ch = source[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === '\\') escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === '`') { quote = ch; continue; }
+    if (ch === left) depth++;
+    else if (ch === right && --depth === 0) return i + 1;
+  }
+  throw new Error('Unclosed source block');
+}
+function blockAfter(source, marker, left, right) {
+  const at = source.indexOf(marker);
+  if (at < 0) throw new Error('Missing marker: ' + marker);
+  const open = source.indexOf(left, at + marker.length);
+  return source.slice(open, matchingEnd(source, open, left, right));
+}
+function countCodeToken(source, token) {
+  let state = 'code', quote = '', escaped = false, count = 0;
+  for (let i = 0; i < source.length; i++) {
+    const ch = source[i], next = source[i + 1];
+    if (state === 'line') { if (ch === '\n') state = 'code'; continue; }
+    if (state === 'block') { if (ch === '*' && next === '/') { state = 'code'; i++; } continue; }
+    if (state === 'string') {
+      if (escaped) escaped = false;
+      else if (ch === '\\') escaped = true;
+      else if (ch === quote) state = 'code';
+      continue;
+    }
+    if (ch === '/' && next === '/') { state = 'line'; i++; continue; }
+    if (ch === '/' && next === '*') { state = 'block'; i++; continue; }
+    if (ch === "'" || ch === '"' || ch === '`') { state = 'string'; quote = ch; continue; }
+    if (source.startsWith(token, i)) {
+      const before = source[i - 1] || '', after = source[i + token.length] || '';
+      if (!/[A-Za-z0-9_$]/.test(before) && !/[A-Za-z0-9_$]/.test(after)) count++;
+    }
+  }
+  return count;
+}
+
+const html = await readFile('shared/app/ZZZ54Score_v70_Source.html', 'utf8');
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+  .map(m => m[1]).filter(s => s.trim());
+if (scripts.length !== 2) throw new Error('Expected 2 inline scripts; got ' + scripts.length);
+scripts.forEach((s, i) => new vm.Script(s, { filename: 'v71-' + i + '.js' }));
+const js = scripts.join('\n');
+const orderBlock = blockAfter(js, 'const ORDER_KEYS =', '[', ']');
+const orderIds = [...orderBlock.matchAll(/'([a-z0-9_]+)'/g)].map(m => m[1]);
+const legacyBlock = blockAfter(js, 'const LEGACY_RECORDED_BENCHMARK_AGENT_IDS = new Set(', '[', ']');
+const recordedIds = [...legacyBlock.matchAll(/'([a-z0-9_]+)'/g)].map(m => m[1]);
+const sourceStatusEmpty = /const AGENT_DATA_SOURCE_STATUS = Object\.freeze\(\{\}\)/.test(js);
+const scoreFunctions = countCodeToken(js, 'score(v)');
+const sharedModels = ['makeAttackAgent', 'makeAnomalyAgent', 'makeRuptureAgent', 'makeSupportDefenseAgent'];
+const modelPresence = Object.fromEntries(sharedModels.map(name => [name, new RegExp('function ' + name + '\\s*\\(').test(js)]));
+const attackConfigs = blockAfter(js, 'const ATTACK_CONFIGS =', '[', ']');
+const anomalyConfigs = blockAfter(js, 'const ANOM_CONFIGS =', '[', ']');
+const countConfigIds = block => (block.match(/"id"\s*:/g) || []).length;
+const report = {
+  product_source: 'shared/app/ZZZ54Score_v70_Source.html',
+  unique_agent_ids: orderIds.length,
+  unique_agent_ids_distinct: new Set(orderIds).size,
+  legacy_recorded_benchmarks: recordedIds.length,
+  legacy_recorded_distinct: new Set(recordedIds).size,
+  no_legacy_id_outside_order: recordedIds.every(id => orderIds.includes(id)),
+  unmeasured_by_legacy_inventory: orderIds.length - recordedIds.length,
+  source_status_registry_empty: sourceStatusEmpty,
+  source_status_unverified_count: sourceStatusEmpty ? orderIds.length : null,
+  inline_scripts: scripts.length,
+  score_function_definitions: scoreFunctions,
+  shared_model_factories: modelPresence,
+  attack_config_count: countConfigIds(attackConfigs),
+  anomaly_config_count: countConfigIds(anomalyConfigs),
+};
+const checks = [
+  report.unique_agent_ids === 60 && report.unique_agent_ids_distinct === 60,
+  report.legacy_recorded_benchmarks === 44 && report.legacy_recorded_distinct === 44,
+  report.no_legacy_id_outside_order,
+  report.unmeasured_by_legacy_inventory === 16,
+  report.source_status_registry_empty,
+  report.score_function_definitions === 40,
+  Object.values(modelPresence).every(Boolean),
+  report.attack_config_count === 14,
+  report.anomaly_config_count === 9,
+];
+console.log(JSON.stringify(report, null, 2));
+console.log('Inventory assertions: ' + checks.filter(Boolean).length + '/' + checks.length);
+if (checks.some(ok => !ok)) process.exitCode = 1;
