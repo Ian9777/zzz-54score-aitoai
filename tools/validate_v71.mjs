@@ -96,8 +96,8 @@ try {
   // Verify the v70.15 dynamic faction builder and model/display score split are present.
   assert.ok(html.includes('function buildFactionSearchPresets()') && html.includes('...buildFactionSearchPresets()'),
     'Dynamic faction search builder was not ported');
-  assert.ok((html.match(/return \\{ pct, rawPct,/g) || []).length >= 27, 'Uncapped model scores are not returned separately');
-  assert.ok(!html.includes('D:\\\\集合\\\\新\\\\ian\\\\程式'), 'Machine-specific Python path leaked into generated BAT');
+  assert.ok(html.split('return { pct, rawPct,').length - 1 >= 27, 'Uncapped model scores are not returned separately');
+  assert.ok(!html.includes('TRY_EXPLICIT_3153') && !html.includes('set \\\"PY_SEL_CMD=D:'), 'Machine-specific Python path leaked into generated BAT');
   assert.ok(!pageErrors.length, 'Browser page errors: ' + pageErrors.join(' | '));
 
   console.log(JSON.stringify({
