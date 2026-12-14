@@ -22,6 +22,9 @@ def relative_score(defense: float, crit_rate: float, pen: float, bonus: float,
     reference = armorer_score(defense, reference_cr, pen, bonus, defense_ignore)
     return armorer_score(defense, crit_rate, pen, bonus, defense_ignore) / reference * 100.0
 
+def second_laceration_chance(combat_cr: float) -> float:
+    return min(1.0, max(0.0, (combat_cr - 100.0) / 100.0))
+
 
 class BugScore01Tests(unittest.TestCase):
     def test_sunbringer_128_is_second_laceration_cap(self):
@@ -39,9 +42,9 @@ class BugScore01Tests(unittest.TestCase):
             self.assertAlmostEqual(value, 100.0, places=7)
 
     def test_threshold_is_exactly_200_percent(self):
-        self.assertLess(199.9, 200.0)
-        self.assertGreaterEqual(200.0, 200.0)
-        self.assertGreater(201.3, 200.0)
+        self.assertAlmostEqual(second_laceration_chance(199.9), 0.999, places=7)
+        self.assertEqual(second_laceration_chance(200.0), 1.0)
+        self.assertEqual(second_laceration_chance(201.3), 1.0)
 
     def test_source_uses_documented_combat_bonuses(self):
         source = SOURCE.read_text(encoding="utf-8")
