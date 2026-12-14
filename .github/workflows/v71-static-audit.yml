@@ -1,0 +1,33 @@
+name: v71 static pre-test audit
+
+on:
+  push:
+    branches:
+      - "work/**"
+    paths:
+      - "shared/app/ZZZ54Score_v70_Source.html"
+      - "site/index.html"
+      - "tools/v71_static_audit.mjs"
+      - ".github/workflows/v71-static-audit.yml"
+  pull_request:
+    paths:
+      - "shared/app/ZZZ54Score_v70_Source.html"
+      - "site/index.html"
+      - "tools/v71_static_audit.mjs"
+      - ".github/workflows/v71-static-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  static-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run v71 static pre-test audit
+        run: node tools/v71_static_audit.mjs
