@@ -262,3 +262,54 @@ Dragonfire Mirage 明確分列 Fire DMG +20% 與 Fire Sharp DMG +10%。依 Sharp
 - [ ] 驗證各 Sharp DMG／Genesis Flare／Maim／Emberburst 傷害類型的增傷適用範圍。
 - [ ] 完成正式遊戲內同條件測試與獨立複核。
 - [ ] 尚未修改產品 HTML 或正式挽晝權重。
+
+
+## 11. 第五輪：傷害類型適用範圍初查（2026-12-14）
+
+### 11.1 可由角色技能資料支持的部分
+
+Prydwen 3.4 挽晝角色頁（2026-12-04 更新）記載：
+- 挽晝所有技能傷害均為 Sharp DMG，技能傷害倍率使用 DEF。
+- 暴擊時不套一般 CRIT DMG，而使用 Laceration DMG bonus；暴率超過 100% 時存在第二次 Laceration check。
+- Maim 會造成額外 AoE Genesis Flare Attribute DMG。
+- 挽晝特定技能造成的 Embermark 依實際技能傷害比例累積；Maim 也會累積 Embermark。
+- Emberburst 是移除 Embermark 後直接扣除等量 HP，而不是頁面所述的一般技能傷害實例。
+來源：https://www.prydwen.gg/zenless/characters/sunbringer
+
+Gachabase 3.4.12 Creator 挽晝角色資料亦列出角色 Lv.60 Base DEF 441，並列出多個普攻／技能／追擊會造成 Genesis Flare DMG：
+https://zzz.gachabase.net/agents/1601/sunbringer/creator/3.4.12/20749856?lang=en
+
+### 11.2 對火傷套裝適用範圍的初步判讀
+
+| 傷害類型 | 已知描述 | 火傷 +10% 是否納入 |
+|---|---|---|
+| 挽晝一般技能 Sharp DMG | 全部技能傷害屬 Sharp DMG；技能資料標示 Genesis Flare DMG | 高度可能適用，但需以傷害公式／遊戲內差分確認 |
+| Maim | 額外 AoE Genesis Flare Attribute DMG | 可能適用；需確認 Maim 獨立傷害公式及觸發來源 |
+| Embermark 累積 | 依技能實際傷害或 Maim 傷害比例累積 | 不應把 Embermark 本身當成第二次直接火傷加成 |
+| Emberburst | 消耗 Embermark 後直接扣除等量 HP | 不應直接假設受 Fire DMG Bonus 乘區影響；先視為直接 HP 扣除機制 |
+| 隊友造成的 Maim | 全隊 Agent 觸發 Maim 時挽晝取得 Wishfire；Maim 傷害由觸發者產生 | 不可一概把挽晝火傷權重套到隊友傷害；需按傷害歸屬拆分 |
+
+### 11.3 公式乘區處理
+
+- Sharp DMG 第三方公式整理把一般 DMG Bonus 與 Sharp DMG Bonus 列為獨立乘區。來源：https://ztunner.online/guides/sharp-damage-zzz/
+- 專武 Dragonfire Mirage 分別提供 Fire DMG +20% 與 Fire Sharp DMG +10%。因此本次 +10% Fire DMG 的同區比較先只將 +20% Fire DMG 放入一般 Fire DMG bucket；不得把 Fire Sharp DMG +10% 再加進同一分母。
+- Laceration DMG 是挽晝特殊暴擊收益，不能與 Fire DMG Bonus 或 Sharp DMG Bonus 混成單一權重；完整模型應分開計算觸發機率與觸發時的額外收益。
+- Emberburst 以直接扣 HP 的方式結算，不能因 Embermark 原本由傷害累積，就推定 Emberburst 再乘一次 Fire DMG Bonus。
+
+### 11.4 本輪狀態
+
+- [x] 取得 Prydwen 挽晝 3.4 角色技能頁，核對 Sharp DMG、Laceration、Maim、Embermark、Emberburst 的描述。
+- [x] 取得 Gachabase 挽晝 3.4.12 Creator 角色資料，核對基礎 DEF 441 及 Genesis Flare 技能描述。
+- [x] 將一般技能、Maim、Embermark、Emberburst 與隊友 Maim 分開處理。
+- [ ] 尚未由官方逐項公式確認 Fire DMG Bonus 是否適用每一個 Maim 來源。
+- [ ] 尚未用遊戲內逐項傷害差分確認 Fire DMG Bonus 對各技能的適用範圍。
+- [ ] 尚未建立固定技能輪轉及技能傷害占比。
+- [ ] 尚未修改產品 HTML、角色正式權重或 v70.15 原始檔。
+
+### 11.5 下一個執行目標
+
+下一步不再擴大第三方攻略搜尋，而是把模型目標定義成「挽晝個人可歸屬輸出」與「全隊協同輸出」兩個獨立指標：
+1. 個人輸出：挽晝直接技能 Sharp DMG、其自身觸發的 Maim 分開記帳。
+2. 全隊協同：隊友觸發 Maim 對挽晝 Wishfire／Embermark／輪轉的間接貢獻，與隊友自己的傷害分開。
+3. Emberburst：依其直接扣 HP 機制獨立記帳，不重複套 Fire DMG Bonus。
+4. 用相同輪轉、相同敵人、相同隊伍狀態比較 +10% Fire DMG 與 +16% DEF。
