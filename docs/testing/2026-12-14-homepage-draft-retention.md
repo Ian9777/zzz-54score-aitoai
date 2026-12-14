@@ -29,8 +29,8 @@
 
 | 檔案 | Blob SHA |
 |---|---|
-| `site/index.html` | `e8b6f4b2e5d5ad0f8fcd3a5cdcce1602d8f01c5d` |
-| `site/GOOGLE_SITES_EMBED_CODE.html` | `05f2467122eff8f21ffed97e6889f327d7b17a0b` |
+| `site/index.html` | `7f10505204de01a03dccadbe5c232913ac2a373a` |
+| `site/GOOGLE_SITES_EMBED_CODE.html` | `e8ac5fd8f44477dc2bab7cea493b6a4f662759f2` |
 | `site/versions/index.html`（未修改） | `31bbf7f767eccd3beb89d34a505a7a3500ec6047` |
 | `site/versions/VERSION_REGISTRY.json`（未修改） | `8a509998b79448e501b6be8417d50d31c2a42a91` |
 
@@ -44,3 +44,12 @@
 ## 回退
 
 此工作只在獨立分支。若不採用，關閉此分支 PR 即可；main 與 Google Sites 均未變更。原本首頁與嵌入版本仍可由 main 的既有 SHA 取回。
+
+
+## 後續無障礙修正（同分支）
+
+- 另發現首頁主要入口區塊原本只有繁中靜態 `aria-label`，語言切換後輔助科技仍會讀到繁中標籤。
+- 已新增四語 `entriesAria`，並將 `data-i18n-aria` 加到主要入口 landmark；繁中／簡中共用「主要入口」，英文為 Main navigation，日文為 メインナビゲーション。
+- 同步更新嵌入片段；目前首頁 Blob SHA `7f10505204de01a03dccadbe5c232913ac2a373a`，嵌入 Blob SHA `e8ac5fd8f44477dc2bab7cea493b6a4f662759f2`。
+- 首頁與嵌入的 inline script 均通過 V8 語法編譯，且兩份 script 完全一致；嵌入來源 SHA 與首頁 Blob SHA 一致；草稿保留與四語 aria 標籤靜態檢查 11/11 通過。
+- 真實螢幕閱讀器、鍵盤與 Google Sites iframe 實測仍待執行。
