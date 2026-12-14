@@ -21,7 +21,7 @@ from pathlib import Path
 
 CANONICAL_RELATIVE = Path("shared/app/ZZZ54Score_v70_Source.html")
 EXPECTED_GIT_BLOB_SHA = "239d95e7244ecfda3f68b6a319d623ab1dd4a45e"
-EXPECTED_PYTHON = (3, 14, 11)
+MIN_PYTHON = (3, 11)\nMAX_PYTHON_EXCLUSIVE = (3, 15)
 PINNED_PACKAGES = {
     "pywebview": "6.2.1",
     "pythonnet": "3.2.1",
@@ -204,7 +204,7 @@ def write_report(repo_root: Path, report: dict, output_arg: str | None) -> Path:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="ZZZ 54 Score v71 non-destructive Windows build preflight")
+    parser = argparse.ArgumentParser(description="ZZZ 54 Score v71 non-destructive Windows build preflight (CPython 3.11–3.14)")
     parser.add_argument("--repo-root", default=None)
     parser.add_argument("--html", default=None, help="Optional repository-relative HTML override")
     parser.add_argument("--expected-blob-sha", default=None, help="Required with --html")
@@ -222,7 +222,7 @@ def main() -> int:
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "repository_root": str(repo_root),
         "builder_file_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        "expected_python": ".".join(map(str, EXPECTED_PYTHON)),
+        "supported_python_range": "CPython >=3.11,<3.15 (64-bit Windows)",\n        "actual_python": platform.python_version(),
         "pinned_packages": PINNED_PACKAGES,
     }
     try:
