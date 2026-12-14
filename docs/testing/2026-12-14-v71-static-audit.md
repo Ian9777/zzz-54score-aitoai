@@ -3,7 +3,7 @@
 - 日期：2026-12-14（Asia/Taipei）
 - 分支：`work/2026-12-14-pretest-delivery`
 - 來源檔：`shared/app/ZZZ54Score_v70_Source.html`
-- Git Blob SHA：`ff0cdb2d67acef67ee91f77402f3af4684dd2172`
+- Git Blob SHA：`e46c167d5fb03ecef5fa13595eb3d516da00405d`
 - 狀態：靜態檢查完成；未進行瀏覽器／Windows／Google Sites 實機驗收。
 
 ## 已執行檢查
