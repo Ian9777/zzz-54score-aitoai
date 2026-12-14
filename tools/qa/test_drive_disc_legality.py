@@ -23,22 +23,22 @@ SUBS = {
 
 def sample_build(start_lines=4):
     per_stat = [2, 2, 2, 3] if start_lines == 4 else [2, 2, 2, 2]
-    return {
-        "discs": [
-            {
-                "slot": slot,
-                "set": "setA" if index < 4 else "setB",
-                "main_stat": MAIN[slot],
-                "start_lines": start_lines,
-                "fourth_line_unlock_level": 3 if start_lines == 3 else None,
-                "substats": [
-                    {"stat": stat, "rolls": rolls}
-                    for stat, rolls in zip(SUBS[slot], per_stat)
-                ],
-            }
-            for index, slot in enumerate(("I", "II", "III", "IV", "V", "VI"))
-        ]
-    }
+    discs = []
+    for index, slot in enumerate(("I", "II", "III", "IV", "V", "VI")):
+        disc = {
+            "slot": slot,
+            "set": "setA" if index < 4 else "setB",
+            "main_stat": MAIN[slot],
+            "start_lines": start_lines,
+            "substats": [
+                {"stat": stat, "rolls": rolls}
+                for stat, rolls in zip(SUBS[slot], per_stat)
+            ],
+        }
+        if start_lines == 3:
+            disc["fourth_line_unlock_level"] = 3
+        discs.append(disc)
+    return {"discs": discs}
 
 
 class DriveDiscLegalityTests(unittest.TestCase):
