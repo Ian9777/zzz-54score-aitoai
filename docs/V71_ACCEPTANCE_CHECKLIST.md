@@ -232,7 +232,7 @@
 
 ### M0／M7 桌面建置補充（2026-12-14）
 
-- [x] v71 候選 canonical HTML 已以 Blob SHA 鎖定：`23a1e69779fafcc1ba55502124567f9ecd3083b4`；Preflight 會逐位元計算 Git Blob SHA，不符即停止。
+- [x] v71 候選 canonical HTML 已以 Blob SHA 鎖定：`239d95e7244ecfda3f68b6a319d623ab1dd4a45e`；Preflight 會逐位元計算 Git Blob SHA，不符即停止。
 - [x] 已完成 R3 Python 3.15 Preview Builder 靜態風險稽核；原檔保留、不執行、不改名，詳見 `desktop/build/BUILDER_AUDIT.md`。
 - [x] 已建立穩定工具鏈候選規格、直接依賴版本候選及非破壞性 Preflight。
 - [ ] Python 3.14.11／pywebview 6.2.1／pythonnet 3.2.1／PyInstaller 6.22.3 完整 transitive dependency lock 與 hashes 尚未生成。
