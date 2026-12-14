@@ -10,12 +10,12 @@
 
 | 元件 | 候選版本 | 選擇依據 | 限制 |
 |---|---|---|---|
-| CPython | 3.14.11 x64 | Python.org 2026-12-08 穩定版 Windows installer | 需 Windows x64 實測 |
+| CPython | 3.14.x–3.15.3 x64 | 不鎖單一 patch；Windows CI 矩陣實測 3.14.10 與 3.15.3 | 其他 patch 仍依套件相容與環境檢查 |
 | pywebview | 6.2.1 | PyPI Requires-Python >=3.8，Windows 支援 | PyPI classifiers 目前列到 3.13，未明列 3.14；必須做 import／WebView2 實測 |
 | pythonnet | 3.2.1 | PyPI wheel tags 包含 CPython 3.14 | 需驗證 .NET runtime 載入 |
 | PyInstaller | 6.22.3 | PyInstaller 6.22.3 支援 Python 3.8+ | Windows onedir／onefile 均須實際驗收 |
 
-這是一組**穩定版候選**，不是已驗證相容矩陣。選用 Python 3.14.11 是因為它有 Windows x64 安裝程式；Python 3.13.18／3.12.16 在目前官方發行頁屬 source-only security release，而 pywebview 6.2.1 的 classifiers 尚未明列 3.14，因此要把 pywebview 3.14 實測列為阻擋關卡。
+這是一組**工具鏈候選**，不是已驗證的正式 Builder。預檢已在 Windows CPython 3.14.10 與 3.15.3 x64 通過；支援範圍依 Preflight 定義為 CPython >=3.14、<=3.15.3。其他 3.14.x patch 及 3.15.0–3.15.2 仍須各自通過套件與環境檢查。pywebview 6.2.1 的 classifiers 尚未明列 3.14，因此目前只證明 import／WebView2 Runtime 預檢成功，不代表 GUI 執行已驗收。
 
 ## 2. 已建立檔案
 
@@ -23,7 +23,7 @@
 - `python/ZZZ54Score_v71_Preflight.py`：只讀 canonical HTML、驗證 Git Blob SHA、Python／套件版本、pip check、import 與 WebView2 Runtime 登錄；不安裝套件、不改 PATH、不編譯 EXE、不接觸玩家資料。
 - 預檢報告預設寫到 `desktop/build/reports/`，採獨占建立，不覆蓋舊報告。
 
-注意：`requirements-v71-py314.in` 不是 transitive lock，也沒有 hash。正式建置前仍需在 Windows 3.14.11 x64 環境產生完整鎖定檔（含 PyInstaller hooks、clr-loader、pywin32-ctypes、altgraph、pefile 等實際解析版本與雜湊），並保存 pip／uv lock 證據。
+注意：`requirements-v71-py314.in` 不是 transitive lock，也沒有 hash。正式建置前仍需在 Windows CPython 3.14.x 與 3.15.3 x64 環境產生完整鎖定檔（含 PyInstaller hooks、clr-loader、pywin32-ctypes、altgraph、pefile 等實際解析版本與雜湊），並保存 pip／uv lock 證據。
 
 ## 3. 建置安全規則
 
@@ -57,7 +57,7 @@ py -3.14 desktop/build/python/ZZZ54Score_v71_Preflight.py
 ## 6. 未完成／必須實測
 
 - 完整 transitive dependency lock + hashes。
-- Windows 10／11 CPython 3.14.11 x64 建置。
+- Windows 10／11 CPython 3.14.x–3.15.3 x64 建置。
 - pywebview 3.14 實際載入 Edge WebView2。
 - pythonnet／.NET runtime 實際載入。
 - onedir EXE 產物與啟動。
