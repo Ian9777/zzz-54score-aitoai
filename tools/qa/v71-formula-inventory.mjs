@@ -25,7 +25,7 @@ function blockAfter(source, marker, left, right) {
   const open = source.indexOf(left, at + marker.length);
   return source.slice(open, matchingEnd(source, open, left, right));
 }
-function countCodeToken(source, token) {
+function countScoreDefinitions(source) {
   let state = 'code', quote = '', escaped = false, count = 0;
   for (let i = 0; i < source.length; i++) {
     const ch = source[i], next = source[i + 1];
@@ -40,11 +40,11 @@ function countCodeToken(source, token) {
     if (ch === '/' && next === '/') { state = 'line'; i++; continue; }
     if (ch === '/' && next === '*') { state = 'block'; i++; continue; }
     if (ch === "'" || ch === '"' || ch === '`') { state = 'string'; quote = ch; continue; }
-    if (source.startsWith(token, i)) {
-      const before = source[i - 1] || '';
-      let next = i + token.length;
-      while (/\\s/.test(source[next] || '')) next++;
-      if (!/[A-Za-z0-9_$]/.test(before) && source[next] === '{') count++;
+    if (/[A-Za-z0-9_$]/.test(ch)) continue;
+    const match = source.slice(i + 1).match(/^score\\s*\\(\\s*v\\s*\\)\\s*\\{/);
+    if (match) {
+      const before = source[i] || '';
+      if (!/[A-Za-z0-9_$]/.test(before)) count++;
     }
   }
   return count;
@@ -61,7 +61,7 @@ const orderIds = [...orderBlock.matchAll(/'([a-z0-9_]+)'/g)].map(m => m[1]);
 const legacyBlock = blockAfter(js, 'const LEGACY_RECORDED_BENCHMARK_AGENT_IDS = new Set(', '[', ']');
 const recordedIds = [...legacyBlock.matchAll(/'([a-z0-9_]+)'/g)].map(m => m[1]);
 const sourceStatusEmpty = /const AGENT_DATA_SOURCE_STATUS = Object\.freeze\(\{\}\)/.test(js);
-const scoreFunctions = countCodeToken(js, 'score(v)');
+const scoreFunctions = countScoreDefinitions(js);
 const sharedModels = ['makeAttackAgent', 'makeAnomalyAgent', 'makeRuptureAgent', 'makeSupportDefenseAgent'];
 const modelPresence = Object.fromEntries(sharedModels.map(name => [name, new RegExp('function ' + name + '\\s*\\(').test(js)]));
 const attackConfigs = blockAfter(js, 'const ATTACK_CONFIGS =', '[', ']');
