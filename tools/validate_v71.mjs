@@ -17,6 +17,12 @@ for (const [, attrs, body] of scripts) {
   new vm.Script(body, { filename: 'v71-inline-' + checked + '.js' });
 }
 assert.equal(checked, 2, 'Expected exactly two inline JavaScript blocks');
+assert.ok(html.includes('zzz-54score-v71-offline.html'), 'Offline HTML filename is not v71');
+assert.ok(html.includes('.ver_v71_schema2'), 'BAT launcher marker is not v71 schema v2');
+assert.ok(html.includes('ZZZ-Profile-v71'), 'BAT browser profile is not isolated for v71');
+assert.ok(!html.includes('zzz-54score-v70-offline.html'), 'Legacy offline HTML filename remains');
+assert.ok(!html.includes('.ver_v70_fix8_pkg1'), 'Legacy FIX8 launcher marker remains');
+assert.ok(html.includes('schema: "zzz54score.desktop"') || html.includes("schema: 'zzz54score.desktop'"), 'Desktop payload schema is missing');
 
 const server = http.createServer((req, res) => {
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
@@ -94,6 +100,17 @@ try {
   assert.equal(shareState.schema, 'zzz54score.share');
   assert.ok(shareState.modelPct > 105, 'Share URL lost uncapped modelPct');
   assert.equal(shareState.pct, 105, 'Share URL display pct should remain capped');
+  const legacyShareAccepted = await page.evaluate(() => {
+    const legacy = { v: 14, view: 'box', box: { sunbringer: [0, 1, 105] }, team: null };
+    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(legacy))));
+    return decodeSharePayload('#share=' + encoded) !== null;
+  });
+  assert.equal(legacyShareAccepted, false, 'v71 must not accept legacy v14 share payloads');
+  const desktopPayload = await page.evaluate(() => buildFullDesktopPayload());
+  assert.equal(desktopPayload.version, 'v71');
+  assert.equal(desktopPayload.schema, 'zzz54score.desktop');
+  assert.equal(desktopPayload.schemaVersion, 2);
+  assert.ok(desktopPayload.box[agentId].modelPct > 105);
 
   // JSON backup v2 must export/import the new schema and preserve both values.
   await page.evaluate(() => openIoModal('export'));
@@ -103,6 +120,10 @@ try {
   assert.equal(backup.schemaVersion, 2);
   assert.ok(backup.box[agentId].modelPct > 105);
   await page.evaluate(() => openIoModal('import'));
+  await page.locator('#io-modal-text').fill(JSON.stringify({ box: backup.box }));
+  await page.locator('#btn-io-confirm').click();
+  await page.waitForTimeout(100);
+  assert.notEqual(await page.locator('#io-modal-error').textContent(), '', 'Legacy/unversioned JSON should be rejected');
   await page.locator('#io-modal-text').fill(backupText);
   await page.locator('#btn-io-confirm').click();
   await page.waitForTimeout(200);
@@ -120,6 +141,9 @@ try {
     display_cap: scoreState.display,
     share_schema_v15_roundtrip: 'PASS',
     backup_schema_v2_roundtrip: 'PASS',
+    legacy_schema_rejection: 'PASS',
+    desktop_payload_schema_v2: 'PASS',
+    v71_offline_package_isolation: 'PASS',
     inline_scripts_checked: checked
   }, null, 2));
 } finally {
