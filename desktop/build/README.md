@@ -30,6 +30,6 @@
 
 候選工具鏈為 CPython 3.14.11 x64、pywebview 6.2.1、pythonnet 3.2.1、PyInstaller 6.22.3。pywebview 6.2.1 的 classifiers 尚未明列 Python 3.14，因此仍須 Windows 實機確認。此 Preflight 不是 Builder，不能產生 EXE。
 
-原有 Python 3.15.3 Preview R3 保持原樣、僅供診斷參照；不得改名或當作穩定建置器。v71 canonical HTML Blob SHA 鎖定為 `e46c167d5fb03ecef5fa13595eb3d516da00405d`；任何來源修改都必須更新 SHA 鎖與驗收記錄。
+原有 Python 3.15.3 Preview R3 保持原樣、僅供診斷參照；不得改名或當作穩定建置器。v71 canonical HTML Blob SHA 鎖定為 `23a1e69779fafcc1ba55502124567f9ecd3083b4`；任何來源修改都必須更新 SHA 鎖與驗收記錄。
 
 - `BUILDER_AUDIT.md`：R3 Preview Builder 靜態風險盤點（固定路徑覆寫、無 canonical SHA 鎖、Python 3.15 Preview 限制等）。
