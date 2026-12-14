@@ -5,6 +5,7 @@
 ## 唯一產品來源
 
 - HTML：`shared/app/ZZZ54Score_v70_Source.html`
+- 最新 Git Blob SHA：`783243d531847a1fb76f256c3285bf48667aeb79`
 - Git Blob SHA：`76a3503cbdf3afb24686a3dc8ba22a747e785b63`
 - 來源路徑與 SHA 由 `tools/qa/v71-source-config.json` 統一管理。
 - v70.15 原始 HTML 與 v70 FIX8 均唯讀。
