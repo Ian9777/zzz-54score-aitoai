@@ -5763,6 +5763,7 @@
           const v = Math.max(0, Math.min(105, parseFloat(e.target.value) || 0));
           userBox[id] = userBox[id] || { owned: true, pct: v, m: 0, w: 1 };
           userBox[id].pct = v;
+          userBox[id].modelPct = v;
           saveStorage();
           updateBoxAnalytics();
         });
