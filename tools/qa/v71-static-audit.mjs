@@ -14,31 +14,31 @@ function check(name, ok, detail = '') {
 function gitBlobSha(text) {
   const bytes = Buffer.from(text, 'utf8');
   return createHash('sha1').update(Buffer.concat([
-    Buffer.from(`blob ${bytes.length}\\0`), bytes
+    Buffer.from(`blob ${bytes.length}\0`), bytes
   ])).digest('hex');
 }
 function extractScripts(html) {
-  return [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  return [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1]).filter(source => source.trim());
 }
 function extractScoreBlocks(source) {
-  const matches = [...source.matchAll(/score\\s*\\(\\s*v\\s*\\)\\s*\\{/g)];
+  const matches = [...source.matchAll(/score\s*\(\s*v\s*\)\s*\{/g)];
   return matches.map(match => {
     const open = match.index + match[0].lastIndexOf('{');
     let depth = 0, quote = null, escaped = false, lineComment = false, blockComment = false, template = false;
     for (let i = open; i < source.length; i++) {
       const ch = source[i], next = source[i + 1];
-      if (lineComment) { if (ch === '\\n') lineComment = false; continue; }
+      if (lineComment) { if (ch === '\n') lineComment = false; continue; }
       if (blockComment) { if (ch === '*' && next === '/') { blockComment = false; i++; } continue; }
       if (quote) {
         if (escaped) escaped = false;
-        else if (ch === '\\\\') escaped = true;
+        else if (ch === '\\') escaped = true;
         else if (ch === quote) quote = null;
         continue;
       }
       if (template) {
         if (escaped) escaped = false;
-        else if (ch === '\\\\') escaped = true;
+        else if (ch === '\\') escaped = true;
         else if (ch === '`') template = false;
         continue;
       }
@@ -69,8 +69,8 @@ for (let i = 0; i < scripts.length; i++) {
   catch (error) { check(`inline JS ${i} syntax`, false, String(error)); }
 }
 const baselineScripts = extractScripts(protectedHtml);
-const baselineBlocks = extractScoreBlocks(baselineScripts.join('\\n'));
-const candidateBlocks = extractScoreBlocks(scripts.join('\\n'));
+const baselineBlocks = extractScoreBlocks(baselineScripts.join('\n'));
+const candidateBlocks = extractScoreBlocks(scripts.join('\n'));
 check('40 score(v) functions retained', baselineBlocks.length === 40 && candidateBlocks.length === 40,
   `base=${baselineBlocks.length} candidate=${candidateBlocks.length}`);
 
@@ -80,7 +80,7 @@ if (baselineBlocks.length === candidateBlocks.length) {
     const baseBlock = baselineBlocks[i], candidateBlock = candidateBlocks[i];
     if (baseBlock.includes('const pct = Math.min(105,')) {
       const normalized = candidateBlock.replace(
-        /const rawPct = ([\\s\\S]*?);\\s*const displayPct = Math\\.min\\(105, rawPct\\);\\s*const pct = displayPct;/,
+        /const rawPct = ([\s\S]*?);\s*const displayPct = Math\.min\(105, rawPct\);\s*const pct = displayPct;/,
         'const pct = Math.min(105, $1);'
       );
       if (normalized === baseBlock) { transformed++; preserved++; }
