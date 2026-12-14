@@ -239,3 +239,13 @@
 - [ ] Windows 10／11 實際 import、WebView2 Runtime、onedir 編譯及 EXE 啟動尚未測試。
 - [ ] EXE SHA-256、BUILD_MANIFEST、SHA256SUMS 與 Windows 測試報告尚未產生。
 - [ ] Portable／System 存檔路徑、舊存檔遷移、桌寵及長時間穩定性尚未實測。
+
+
+### M2｜54 詞合法性獨立驗證器（2026-12-14）
+
+- [x] 建立獨立 QA 驗證器 `tools/qa/drive_disc_legality.py`，不讀寫玩家 Box／LocalStorage／正式基準。
+- [x] 建立 12 個單元測試案例：54、48、51 詞合法配置、重複副詞條、主副衝突、槽位主詞條錯誤、單條超上限、總量錯誤、未知詞條、3 線解鎖層級、惡意型別輸入及分布數。
+- [x] 以獨立 Python 執行環境重現驗證邏輯與測試向量：54／48／51 均通過；非法樣本均拒絕；4 線 56 種、3 線 35 種 roll 分布。
+- [ ] 仍需在專案 clone 執行 Repository 內的完整 unittest 檔，並將 3.4 遊戲主詞條池、roll 數值檔位及實際升級歷程交叉核實。
+- [ ] 尚未逐一驗證 46 個可解析 variants；驗證器通過不會自動升格理論測定狀態。
+- [ ] 套裝效果、音擎、影畫、隊伍 Buff 仍需與個人面板基準分離。
