@@ -87,9 +87,9 @@ def check_environment() -> dict:
         "expected": "CPython",
     }
     checks["python_version"] = {
-        "ok": sys.version_info[:3] == EXPECTED_PYTHON,
+        "ok": MIN_PYTHON <= sys.version_info[:2] < MAX_PYTHON_EXCLUSIVE,
         "actual": platform.python_version(),
-        "expected": ".".join(map(str, EXPECTED_PYTHON)),
+        "expected": "CPython 3.11–3.14 (any compatible patch release)",
     }
     checks["python_64bit"] = {
         "ok": sys.maxsize > 2**32,
