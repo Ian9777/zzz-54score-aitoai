@@ -23,3 +23,12 @@ jobs:
           node-version: "20"
       - name: Audit homepage, embed, and version registry
         run: node tools/qa/site-static-audit.mjs
+      - name: Upload complete homepage and Google Sites embed candidates
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: v71-homepage-and-sites-embed-${{ github.sha }}
+          path: |
+            site/index.html
+            site/GOOGLE_SITES_EMBED_CODE.html
+          if-no-files-found: error
+          retention-days: 30
