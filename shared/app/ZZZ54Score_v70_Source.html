@@ -1564,7 +1564,7 @@
           score(v) {
             const calcP = (s) => {
               const effDef = Math.max(0, s.def) * 1.15;
-              const crBase = s.cr + 44;
+              const crBase = s.cr + 72;
               const p1 = Math.min(1, Math.max(0, crBase / 100));
               const p2 = Math.min(1, Math.max(0, (crBase - 100) / 100));
               const sharpCritMult = (1 + p1 * 1.50) * (1 + p2 * 1.50);
@@ -1573,8 +1573,8 @@
             };
             const maxP = calcP({ def: 3023, cr: 129.3, cd: 78.8, pen: 27 });
             const pct = Math.max(0, (calcP(v) / maxP) * 100);
-            const effCr = v.cr + 44;
-            const notes = [effCr < 198 ? `局外面板暴率（含 0.35 轉化）+ 進戰增益(+44%) = ${effCr.toFixed(1)}%，尚未滿 200% 二次銳暴門檻。` : `局外面板暴率（含 0.35 轉化）+ 進戰增益(+44%) = ${effCr.toFixed(1)}%，已觸及 200% 二次銳暴上限！`];
+            const effCr = v.cr + 72;
+            const notes = [effCr < 198 ? `局外面板暴率（含 0.35 轉化）+ 進戰增益(+72%) = ${effCr.toFixed(1)}%，尚未滿 200% 二次銳暴門檻。` : `局外面板暴率（含 0.35 轉化）+ 進戰增益(+72%) = ${effCr.toFixed(1)}%，已觸及 200% 二次銳暴上限！`];
             return { pct, notes, bars: [
               { name: '防禦力', cur: v.def, max: 3023, fmt: (x) => Math.round(x).toLocaleString() },
               { name: '局外暴擊率（已含 0.35 轉化）', cur: v.cr, max: 129.3, fmt: (x) => x.toFixed(1) + '%', warnOver: 135 },
@@ -1601,7 +1601,7 @@
           score(v) {
             const calcP = (s) => {
               const effDef = Math.max(0, s.def) * 1.15;
-              const crBase = s.cr + 43;
+              const crBase = s.cr + 71;
               const p1 = Math.min(1, Math.max(0, crBase / 100));
               const p2 = Math.min(1, Math.max(0, (crBase - 100) / 100));
               const sharpCritMult = (1 + p1 * 1.50) * (1 + p2 * 1.50);
@@ -1610,8 +1610,8 @@
             };
             const maxP = calcP({ def: 2980, cr: 130.5, cd: 78.8, pen: 27 });
             const pct = Math.max(0, (calcP(v) / maxP) * 100);
-            const effCr = v.cr + 43;
-            const notes = [effCr < 198 ? `局外面板暴率（含 0.35 轉化）+ 進戰增益(+43%) = ${effCr.toFixed(1)}%，尚未滿 200% 二次銳暴門檻。` : `局外面板暴率（含 0.35 轉化）+ 進戰增益(+43%) = ${effCr.toFixed(1)}%，已吃滿 200% 二次銳暴！`];
+            const effCr = v.cr + 71;
+            const notes = [effCr < 198 ? `局外面板暴率（含 0.35 轉化）+ 進戰增益(+71%) = ${effCr.toFixed(1)}%，尚未滿 200% 二次銳暴門檻。` : `局外面板暴率（含 0.35 轉化）+ 進戰增益(+71%) = ${effCr.toFixed(1)}%，已吃滿 200% 二次銳暴！`];
             return { pct, notes, bars: [
               { name: '防禦力', cur: v.def, max: 2980, fmt: (x) => Math.round(x).toLocaleString() },
               { name: '局外暴擊率（已含 0.35 轉化）', cur: v.cr, max: 130.5, fmt: (x) => x.toFixed(1) + '%' },
