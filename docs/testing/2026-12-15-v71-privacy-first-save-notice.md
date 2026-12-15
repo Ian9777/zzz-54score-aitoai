@@ -97,3 +97,13 @@
 - 待負責人確認測試站 Box 提示、語言切換後四語提示、完整 JSON 匯出仍可用。
 - Google Sites 未修改、未重新嵌入、未發布；PR #8 仍 Draft／Open／未合併；v70 FIX8 唯讀。
 - Windows EXE 未建置；3.14 runner WebView2 缺件待處理，3.15.3 Preflight 通過不代表 EXE 可交付。
+
+
+## 2026-12-15 Windows Preflight 修正後追加紀錄
+
+- 針對首次 CPython 3.14 runner 缺少 WebView2 Runtime 的環境性失敗，已修改 `.github/workflows/v71-windows-exe-preflight.yml`：在 GitHub-hosted runner 上先檢查 Evergreen Runtime，缺少時呼叫 Microsoft 官方 Bootstrapper `/silent /install`，安裝後再次確認登錄，再執行原本唯讀 Preflight。Preflight Python 腳本本身沒有安裝或修改系統的行為。
+- 新增 work branch push trigger，讓桌面工具鏈變更可自動啟動 CI。
+- Windows Preflight run `49564718885`：CPython 3.14.10 x64 **success / READY**，CPython 3.15.3 x64 **success / READY**；兩者均檢查相同 canonical Blob SHA `a0749c9caadf4e1acdcff00ea109d5c0ca36933e`。
+- 最新 push static QA run `49564718744`：success。最新 PR Chromium pretest run `49564727467`：success，pageErrors 為空。
+- 此為 hosted CI runner 的工具鏈預檢與 Chromium 自動化測試，不是 EXE 編譯，不是 Windows 10／11 玩家實機測試；尚未交付 EXE。
+- 最新工作分支 HEAD（本次文件更新前）：`47f135aee7096db3f63d347e326ea69ea7cb697c`；後續 README／Spec／本紀錄更新會再推進 HEAD。
