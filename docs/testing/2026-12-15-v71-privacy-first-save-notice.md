@@ -71,3 +71,29 @@
 - 修改範圍僅限 Box 區域提示文字；未改儲存程式、JSON schema、匯入／匯出功能、評分公式或玩家資料。
 - 新 canonical Git Blob SHA：`a0749c9caadf4e1acdcff00ea109d5c0ca36933e`。
 - 本次僅完成 Repository 修改；固定 Origin 測試站須同步並重新部署後，才可進行瀏覽器驗收。Google Sites 未修改或發布。
+
+
+## 2026-12-15 文案精簡後驗證追加紀錄（台灣時間約 22:32）
+
+### Repository 與唯一來源
+- canonical：`shared/app/ZZZ54Score_v70_Source.html`
+- 最新 Git Blob SHA：`a0749c9caadf4e1acdcff00ea109d5c0ca36933e`
+- 繁中提示：`網站資料僅保存在目前瀏覽器，請定期匯出 JSON 備份。`
+- 簡中、英文、日文同步精簡；四語共用 `box_save_note`，未改儲存程式或資料格式。
+- 已更新 static audit、Windows Preflight、候選 manifest 的 canonical SHA pin。
+
+### 自動驗證
+- v71 static QA run #236（ID `49563857674`）：成功；canonical SHA pin 正確；inline JS 2/2；靜態稽核 33/33；inventory 9/9；Python unittest 19/19；py_compile 成功。Artifact ID `16892752023`。
+- v71 pretest run #145（ID `49563867580`）：成功。Chromium 自動測試的單人保存重整、Box 保存、完整 JSON 匯出／匯入合併、錯誤 JSON 保護、分享連結、40 組角色變體顯示、五個頁面響應式檢查等均 PASS；`pageErrors` 為空。此為 CI 瀏覽器測試，不等於負責人自己的實機驗收。
+- Windows Preflight run #44（ID `49563867616`）：CPython 3.15.3 x64 **READY**，完整檢查通過，artifact ID `16891517754`。CPython 3.14.11 x64 的 Python 版本、pywebview／pythonnet／PyInstaller 版本、imports 與 pip check 均通過；但該 runner 未找到 WebView2 Runtime，因此 `ready_for_windows_build=false`，工作失敗，artifact ID `16891447896`。這是 runner 的 WebView2 環境缺件，不可誤報為 Python 3.14 不相容；亦不可把此 Preflight 當作 EXE 建置或實機驗收。
+
+### 固定 Origin 測試站
+- 已同步相同 canonical SHA 到 `test/v71-stable-origin-pages`。
+- 修正測試 workflow 的 redirect `printf` 換行格式，並採 run_id／run_attempt 唯一 artifact 名稱，避免重跑時重複 artifact。
+- Pages workflow run #5（ID `49564022116`）：**completed / success**；部署 commit `262242ff1fda43971dbc6ab6394a3c7dab2c6363`；artifact ID `16890688465`。
+- 測試網址：`https://srvsziwei.github.io/zzz-54score-aitoai/`。部署成功不等於本次精簡文案已由負責人完成瀏覽器目視驗收。
+
+### 未完成／限制
+- 待負責人確認測試站 Box 提示、語言切換後四語提示、完整 JSON 匯出仍可用。
+- Google Sites 未修改、未重新嵌入、未發布；PR #8 仍 Draft／Open／未合併；v70 FIX8 唯讀。
+- Windows EXE 未建置；3.14 runner WebView2 缺件待處理，3.15.3 Preflight 通過不代表 EXE 可交付。
