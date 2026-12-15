@@ -86,3 +86,14 @@ py -3.14 desktop/build/python/ZZZ54Score_v71_Preflight.py
 - Run `49564718885`：CPython 3.14.10 x64 與 CPython 3.15.3 x64 均成功，`ready_for_windows_build=true`。
 - WebView2 Runtime 只在 GitHub-hosted CI runner 缺少時安裝；Preflight 腳本本身仍唯讀，不安裝套件、不改 PATH、不建置 EXE。
 - 目前實際通過的 Python 版本為 3.14.10 與 3.15.3；不可把它擴大宣稱成每個 3.14.x patch 均已測試。
+
+
+## 7. EXE 本體驗證補強（2026-12-16）
+
+- Artifact Verifier 現在要求明確提供 `--exe`，讀取最終 EXE 並計算 SHA-256。
+- Build Manifest 必須包含 `artifact.exe_sha256`；缺少、格式不符或與 EXE 本體不一致時，驗證失敗。
+- 驗證器同時保留 canonical source HTML、封裝 HTML 的 Git Blob SHA 與 SHA-256 比對。
+- `tools/qa/test_v71_artifact_verifier.py` 使用合成測試檔，覆蓋正確產物、EXE 被竄改、Manifest 缺少 EXE digest、封裝 HTML 不一致四種情境。
+- Windows CI workflow 已加入上述單元測試步驟；需等待 PR 更新後的 Actions 結果，才可標示測試通過。
+
+此項只補強驗證器與自動化測試，尚未建立 Builder、尚未建置或簽署 EXE，也不代表 Windows 玩家實機驗收完成。
