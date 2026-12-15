@@ -37,15 +37,18 @@ jobs:
         run: |
           mkdir -p dist
           cp shared/app/ZZZ54Score_v70_Source.html dist/index.html
-          printf '%s\n' '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./index.html"><title>ZZZ 54 Score v71 Test</title>' > dist/redirect.html
+          printf '%s\\n' '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./index.html"><title>ZZZ 54 Score v71 Test</title>' > dist/redirect.html
           test -s dist/index.html
           sha256sum dist/index.html | tee dist/SOURCE_SHA256.txt
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist
 
       - name: Deploy test site
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
