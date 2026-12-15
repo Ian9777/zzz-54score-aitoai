@@ -170,3 +170,11 @@
 - [ ] 尚未修改產品 HTML、角色正式分數或玩家存檔 schema。
 
 **結論：目前已找到多個跨角色資料模型與公式假設缺口；這些是待驗證問題，不應直接以人工權重補洞。**
+
+## 2026-12-16 追加核實（穿透率與防禦乘區）
+
+- F-109 修訂：953／794 已找到合理來源對應，分別約為特定 Lv70 Boss DEF 952.8（程式取 953）及 Lv60 攻擊者 Level Factor 794。這是固定目標基準，不是所有敵人的通用常數；候選程式仍缺少敵方 DEF、減防、PEN Ratio、隊伍 Buff 的可調條件。
+- 新增 F-110：PEN Ratio 沒有跨角色一致建模。62 個變體中只有麗娜有 `pen_p` 輸入；月城柳推薦 5 號 PEN Ratio，但 `makeAnomalyAgent()` 無 `pen_p`；葉瞬光固定 24%、挽晝固定 20%、克拉蕾未建模 PEN Ratio，三者皆無可調欄位。
+- 佩洛伊斯與希格莉德使用 `isPen5=true` 固定 24% PEN Ratio，但其推薦配置同時使用河豚 2 件套（+8% PEN Ratio），目前固定值未反映完整 32% 基準。
+- 4／5／6 號主詞條合法池、PEN 與 PEN Ratio、異常精通與異常掌控、Impact／衝擊力應分開處理。詳見 `docs/testing/2026-12-16-v71-pen-ratio-model-audit.md`。
+- 外部參考：Pity.gg 槽位主詞條池、Gachabase 河豚 2 件套、日文 ZZZ 傷害公式（Lv60 Level Factor 794、Lv70 Boss DEF 952.8）、Ether Core Labs 防禦乘區。
