@@ -79,3 +79,10 @@ py -3.14 desktop/build/python/ZZZ54Score_v71_Preflight.py
 - Windows Preflight workflow 先檢查 hosted runner 的 WebView2 Evergreen Runtime 登錄；缺少時使用 Microsoft 官方 Evergreen Bootstrapper 連結並以 `/silent /install` 安裝，安裝後再檢查登錄值。
 - 此安裝只作用於 GitHub-hosted CI runner，不改動使用者電腦、不修改 Preflight 腳本，也不代表 Runtime 已被封裝進 EXE。
 - Microsoft 說明 Evergreen Bootstrapper 會下載符合裝置架構的 Runtime，並支援靜默安裝；正式桌面交付仍須明確說明 Runtime 安裝需求或安裝流程。
+
+
+### 最新 Windows Preflight 結果（2026-12-15）
+
+- Run `49564718885`：CPython 3.14.10 x64 與 CPython 3.15.3 x64 均成功，`ready_for_windows_build=true`。
+- WebView2 Runtime 只在 GitHub-hosted CI runner 缺少時安裝；Preflight 腳本本身仍唯讀，不安裝套件、不改 PATH、不建置 EXE。
+- 目前實際通過的 Python 版本為 3.14.10 與 3.15.3；不可把它擴大宣稱成每個 3.14.x patch 均已測試。
