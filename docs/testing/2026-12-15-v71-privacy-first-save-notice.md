@@ -111,7 +111,7 @@
 
 ## 2026-12-15 最終交付快照
 
-- 最新工作分支 HEAD：`b069e14dced24e2716a1d565ae0aeb9fdd920ca5`。
+- 本次來源／自動驗證結果對應的工作分支 HEAD：`47f135aee7096db3f63d347e326ea69ea7cb697c`；其後 README、Builder Spec、驗收報告為文件整理更新，canonical HTML 與 QA 程式未變。
 - 完整 HTML 已從 static QA artifact 匯出為 `/mnt/data/ZZZ54Score_v71_Candidate.html`；838,388 bytes；Git Blob SHA `a0749c9caadf4e1acdcff00ea109d5c0ca36933e`；SHA-256 `e04c63985ec979cd6c463634e107e2c227fc14ebbe7fe0ac7f77fadf739cff52`。已確認包含精簡繁中提示且不含「盡力」。
 - 最新 static QA push run `49564718744`：success，33/33；artifact ID `16892837792`。
 - 最新 Chromium pretest PR run `49564727467`：success，browser job 完成，`pageErrors=[]`。
