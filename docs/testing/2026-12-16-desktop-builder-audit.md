@@ -177,3 +177,11 @@ PR #8 head commit 158dec5727a26536f3e4070b328abe795e0ebc6e 的 Windows workflow 
 - Manifest 欄位已在規格中定義，但正式 Builder 尚未產生 Manifest；待 Builder 實作時必須輸出相同 `artifact.exe_sha256` 欄位，否則驗證器會拒絕。
 
 因此本次狀態為「候選工具程式修改已提交，CI 待驗證」，不是「EXE 建置完成」或「玩家版可交付」。
+
+
+### DSK-09｜CI 測試指令修正與最新提交狀態
+
+- 為避免依賴 `tools.qa` 是否被環境辨識為一般套件，Windows workflow 的測試呼叫已改為標準 unittest discovery：`python -m unittest discover -s tools/qa -p "test_v71_artifact_verifier.py" -v`。
+- 最新 workflow Blob SHA：`4550fb2c552b081e6883b31e366c14722c97c318`；提交 Commit：`6fa5db4811230f1e268407c4f7abdf4527b0d6d5`。
+- PR #8 最新 head：`6fa5db4811230f1e268407c4f7abdf4527b0d6d5`，仍 Draft／未合併；main 仍為 `cbe7fb3cc7103749773ecb3d8c2656efff41a042`。
+- 再次查詢最新 PR #8 head 的 pull_request workflow runs，尚未取得新 run。故單元測試仍標示「已加入 CI、待執行」，不可宣稱已通過。
