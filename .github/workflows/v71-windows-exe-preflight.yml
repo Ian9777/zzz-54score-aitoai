@@ -79,7 +79,7 @@ jobs:
 
       - name: Test v71 artifact verifier (synthetic fixtures only)
         run: |
-          python -m unittest tools.qa.test_v71_artifact_verifier -v
+          python -m unittest discover -s tools/qa -p "test_v71_artifact_verifier.py" -v
 
       - name: Run non-destructive source and Windows environment preflight
         run: |
