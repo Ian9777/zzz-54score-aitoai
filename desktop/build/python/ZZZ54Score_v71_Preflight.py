@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 CANONICAL_RELATIVE = Path("shared/app/ZZZ54Score_v70_Source.html")
-EXPECTED_GIT_BLOB_SHA = "31e5b8cc50a8381610c2364279e595c8f2fa3917"
+EXPECTED_GIT_BLOB_SHA = "a0749c9caadf4e1acdcff00ea109d5c0ca36933e"
 MIN_PYTHON = (3, 14)
 MAX_PYTHON_INCLUSIVE = (3, 15, 3)
 PINNED_PACKAGES = {
