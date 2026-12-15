@@ -86,3 +86,48 @@ Builder 的 BUILD_ID 為 `v71-py315-diag-r3-20261213`，屬 Console 診斷預覽
 - 僅建立本稽核文件；沒有修改 Python Builder、BAT TXT、產品 HTML、玩家資料、v70 FIX8、Google Sites 或任何 EXE。
 - 未產生 EXE，未宣稱 Windows 測試通過。
 - 本文件不取代 D-023 正式發版核准，也不授權發布任何桌面版本。
+
+
+## 六、2026-12-16 追加核對：BAT payload、PR #8 工具鏈與 CI 證據
+
+### DSK-05｜BAT 內嵌 Python 與獨立 PY 已完成位元組比對
+
+本次實際讀取並解碼 main 上 BAT 的 PowerShell -EncodedCommand 與 PYTHON_BUILDER_B64 區塊：
+
+- PowerShell 只從 BAT 標記區抽取 _build_exe.py，另將 PNG 圖示包成 ICO；之後 BAT 呼叫該抽出的 Python 建置程式。
+- 獨立 PY UTF-8 位元組數：82,000。
+- BAT 內嵌 Python payload：82,001 bytes。
+- 內嵌 payload 的前 82,000 bytes 與獨立 PY 完全一致；最後額外多一個 LF（0x0A）。
+- 因末尾換行差異，兩者原始檔案 SHA 不會相同；內容本體一致，並非兩份不同版本的 Builder。
+
+因此，原先「尚未解碼／比對」的敘述已由本次檢查更新。後續若保留單檔 BAT，應將 payload SHA、來源 PY SHA 與生成程序納入自動化驗證，避免人工維護兩份內容。
+
+### DSK-06｜PR #8 已有較新的 Preflight 候選，但尚未成為 main Builder
+
+PR #8 候選分支 work/2026-12-14-v71-rebuild-v70.15-reference 已包含：
+
+- desktop/build/python/ZZZ54Score_v71_Preflight.py：鎖定 canonical HTML Git Blob SHA a0749c9caadf4e1acdcff00ea109d5c0ca36933e，支援範圍設定為 64-bit CPython 3.14.x 至 3.15.3，並檢查套件、import、pip check、WebView2 Runtime。
+- desktop/build/python/ZZZ54Score_v71_Artifact_Verifier.py：比對來源 HTML、封裝 HTML、Manifest 的 Git Blob SHA 與 SHA-256。
+- desktop/build/requirements-v71-windows.in：pywebview 6.2.1、pythonnet 3.2.1、PyInstaller 6.22.3。
+- .github/workflows/v71-windows-exe-preflight.yml：Windows CPython 3.14 與 3.15.3 矩陣預檢。
+- 另有 requirements-v71-py314.in，其直接依賴與 windows.in 相同；README 又表示目前只保留 windows.in。此檔案定位不一致，應在 PR #8 內確認是否為多餘重複輸入，不應現在直接刪除。
+
+以上均在 PR #8 Draft 分支，未合併 main。main 的舊 R3 Builder 仍只接受 Python 3.15.x，兩者不可混稱同一套已完成 Builder。
+
+### DSK-07｜Windows CI 有實際 Preflight 成功證據，但不是 EXE 建置
+
+PR #8 head commit 158dec5727a26536f3e4070b328abe795e0ebc6e 的 Windows workflow run 49564718885：
+
+- Windows CPython 3.14 job：成功，Preflight 輸出 READY。
+- Windows CPython 3.15.3 job：成功，Preflight 輸出 READY。
+- 兩個 job 均安裝相同候選依賴、檢查／準備 CI runner 的 WebView2 Evergreen Runtime，並完成 canonical source 與環境預檢。
+- 3.14 job artifact ID：16892668103；3.15.3 job artifact ID：16892868036。
+- Workflow run 摘要曾回報整體 conclusion=failure，但取得的兩個 job 均為 success，兩份 log 均輸出 READY。第二個 job 的 pip cache 保存出現「another job may be creating this cache」警告；該警告位於 Post-job cache cleanup，不影響該 job 的 READY 結果。整體 run 狀態與 jobs 狀態不一致，仍需在 GitHub Actions 頁面釐清，不將整體 workflow 標成通過。
+
+這項證據只支持 CPython 3.14.10 x64 與 3.15.3 x64 的依賴／環境 Preflight 成功，不支持其他所有 patch 版本，也不代表 PyInstaller 已成功產生 EXE、GUI 已啟動或 Box 存檔已回歸。
+
+### 本次追加操作界線
+
+- 僅讀取 main 與 PR #8／PR #10 的 Builder、BAT、Preflight、規格及 CI 記錄。
+- 尚未修改 Builder、BAT、HTML、requirements、工作流程或任何玩家資料。
+- 本追加核對尚待寫入本 PR #10 稽核文件；不代表 PR 已合併或產品已發布。
