@@ -55,3 +55,10 @@
 - PR #8 維持 Draft／Open，未合併。
 - 未建立雲端玩家資料保存服務；未提交真實玩家資料。
 - 唯一產品主程式仍為 `shared/app/ZZZ54Score_v70_Source.html`。
+
+
+## 固定 Origin 測試分支同步狀態
+
+- 已將同一份 canonical HTML Blob SHA `31e5b8cc50a8381610c2364279e595c8f2fa3917` 同步到 `test/v71-stable-origin-pages`，commit `07fe6f33bf40e15ff7bdf5133bc0a048bbe3fc68`。
+- 該測試分支原有 Pages workflow 只在 push 指定路徑或手動 workflow_dispatch 時執行；本次 connector 寫入後未觀察到新的 workflow run，因此**尚未部署到 GitHub Pages**，測試 URL 仍可能提供舊候選。
+- 不把測試分支同步誤報為部署完成；需要由具備 Actions workflow_dispatch 能力的操作觸發部署後，才能驗收新提示的線上顯示。
