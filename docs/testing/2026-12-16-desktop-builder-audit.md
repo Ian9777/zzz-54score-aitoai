@@ -143,3 +143,37 @@ PR #8 head commit 158dec5727a26536f3e4070b328abe795e0ebc6e 的 Windows workflow 
 - 因此工具名稱雖為 Artifact Verifier，現階段實際證明的是「封裝內 HTML 與來源／Manifest 一致」，不是「EXE 本體完整性已驗證」。
 
 正式 Builder 候選應另行輸出 EXE SHA-256，並讓驗證器讀取指定 EXE、比對 Manifest 預期值；同時保留 HTML source identity 驗證。此項先列缺口，不在本次直接修改候選程式。
+
+
+## 七、v71 候選分支 EXE 完整性閘門補強（2026-12-16）
+
+本次在 PR #8 候選分支 `work/2026-12-14-v71-rebuild-v70.15-reference` 進行可回退的工具程式與測試補強；未修改 main、唯一產品 HTML、v70 FIX8、玩家資料或 Google Sites。
+
+### 已新增／修改
+- `desktop/build/python/ZZZ54Score_v71_Artifact_Verifier.py`
+  - 新增必要參數 `--exe`。
+  - 讀取最終 EXE 本體並串流計算 SHA-256。
+  - 要求 Manifest 提供 `artifact.exe_sha256`；缺少或不符即驗證失敗。
+  - 保留來源 HTML 與封裝 HTML 的 Git Blob SHA、SHA-256 核對。
+  - 缺檔或 Manifest JSON 無效時回傳明確失敗狀態。
+- `tools/qa/test_v71_artifact_verifier.py`
+  - 新增合成測試：正確產物通過、EXE 修改後拒絕、Manifest 缺少 EXE SHA 拒絕、封裝 HTML 錯配拒絕。
+- `.github/workflows/v71-windows-exe-preflight.yml`
+  - 在 Windows Python 矩陣預檢前加入上述單元測試。
+- `desktop/build/STABLE_BUILDER_SPEC.md` 與 `desktop/build/README.md`
+  - 補上 EXE SHA-256 驗證規則及尚未建置／尚未實測的限制。
+
+### 候選分支最新提交（逐檔更新）
+- Verifier：Commit `f25a77ab4e8a65fcfd0cf477e58847f50e385a42`；Blob `07fe4195c591ce72a1fcc8b6f220461c77955561`。
+- 測試：Commit `4f08f9c393fa5877361680f68b2a86a06b2e6ba9`；Blob `32f3deb1ce223751942ae2383527a1706b873d78`。
+- Workflow：Commit `8e8f3861850ab63b61acbe365b9f0e215202d0df`；Blob `a6232864d99a368eddf0f4d5cd34140482993e82`。
+- Spec：Commit `e9faa56e221a36594a70b7d4b66146d7da2d6ef2`；Blob `a4c6093d106ed35273f6fa4046945b136805e5b9`。
+- README：Commit `c43f128c98679a7e9c6909e30acd1faee75357d5`；Blob `5ba4f3590820a8406ab6d779bda76b54863ff2ab`。
+
+### 驗證狀態
+- GitHub API 已確認 PR #8 head 更新至 `c43f128c98679a7e9c6909e30acd1faee75357d5`，仍為 Draft／未合併。
+- 查詢該 head SHA 的 pull_request workflow runs 時，尚未取得新的 run 記錄；新增單元測試尚未有 CI 成功證據。
+- 本次未在本機執行 Windows 測試；未建置 EXE；未驗證 WebView2 GUI、.NET runtime、存檔 round-trip、Windows 10／11 或 onefile。
+- Manifest 欄位已在規格中定義，但正式 Builder 尚未產生 Manifest；待 Builder 實作時必須輸出相同 `artifact.exe_sha256` 欄位，否則驗證器會拒絕。
+
+因此本次狀態為「候選工具程式修改已提交，CI 待驗證」，不是「EXE 建置完成」或「玩家版可交付」。
