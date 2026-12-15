@@ -6,6 +6,13 @@ on:
       - "desktop/build/**"
       - "shared/app/ZZZ54Score_v70_Source.html"
       - ".github/workflows/v71-windows-exe-preflight.yml"
+  push:
+    branches:
+      - 'work/**'
+    paths:
+      - "desktop/build/**"
+      - "shared/app/ZZZ54Score_v70_Source.html"
+      - ".github/workflows/v71-windows-exe-preflight.yml"
   workflow_dispatch:
 
 permissions:
