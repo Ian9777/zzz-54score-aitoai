@@ -72,3 +72,10 @@ py -3.14 desktop/build/python/ZZZ54Score_v71_Preflight.py
 - `requirements-v71-windows.in` 為目前實際存在的直接依賴清單；不存在的 `requirements-v71-py314.in` 已不再作為檔案引用。
 - CPython 3.15.3 x64 Preflight：READY；CPython 3.14.11 x64：套件與 Python 檢查通過，但 runner 缺 WebView2 Runtime，尚不能宣稱完整 READY。
 - 未建立正式 Builder 或 EXE；尚待完整 transitive lock、Windows GUI／WebView2 實測及資料保存回歸。
+
+
+## Windows CI 的 WebView2 環境準備
+
+- Windows Preflight workflow 先檢查 hosted runner 的 WebView2 Evergreen Runtime 登錄；缺少時使用 Microsoft 官方 Evergreen Bootstrapper 連結並以 `/silent /install` 安裝，安裝後再檢查登錄值。
+- 此安裝只作用於 GitHub-hosted CI runner，不改動使用者電腦、不修改 Preflight 腳本，也不代表 Runtime 已被封裝進 EXE。
+- Microsoft 說明 Evergreen Bootstrapper 會下載符合裝置架構的 Runtime，並支援靜默安裝；正式桌面交付仍須明確說明 Runtime 安裝需求或安裝流程。
