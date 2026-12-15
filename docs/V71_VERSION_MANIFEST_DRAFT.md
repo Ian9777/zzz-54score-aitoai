@@ -3,7 +3,7 @@
 - 狀態：候選識別草案，非正式發布 Manifest。
 - 日期：2026-12-14
 - 唯一來源：`shared/app/ZZZ54Score_v70_Source.html`
-- 來源 Git Blob SHA：`239d95e7244ecfda3f68b6a319d623ab1dd4a45e`
+- 來源 Git Blob SHA：`31e5b8cc50a8381610c2364279e595c8f2fa3917`
 
 | 欄位 | 候選值 | 狀態／說明 |
 |---|---|---|
@@ -12,7 +12,7 @@
 | score_baseline_version | `pending-independent-audit` | v70 FIX8 僅為唯讀回歸參照；候選公式需獨立複核 |
 | save_schema_version | `2` | 桌面 payload 已標記 schemaVersion 2；需完成 v70 舊存檔遷移測試 |
 | canonical_source_path | `shared/app/ZZZ54Score_v70_Source.html` | 唯一產品主程式，不另造平行 HTML |
-| canonical_source_git_blob_sha | `239d95e7244ecfda3f68b6a319d623ab1dd4a45e` | 變更任何位元組均需更新 |
+| canonical_source_git_blob_sha | `31e5b8cc50a8381610c2364279e595c8f2fa3917` | 變更任何位元組均需更新 |
 | html_sha256 | `generated-at-build-time` | 尚未建置產物；Preflight／Builder 需計算 |
 | exe_sha256 | `not-built` | 沒有 v71 EXE |
 | builder | `CPython 3.14.11 x64 candidate` | pywebview 3.14 相容性仍需 Windows 驗證 |
