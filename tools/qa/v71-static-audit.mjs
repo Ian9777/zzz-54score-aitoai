@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 
 const TARGET = 'shared/app/ZZZ54Score_v70_Source.html';
-const EXPECTED_GIT_BLOB_SHA = '239d95e7244ecfda3f68b6a319d623ab1dd4a45e';
+const EXPECTED_GIT_BLOB_SHA = '31e5b8cc50a8381610c2364279e595c8f2fa3917';
 const failures = [];
 const checks = [];
 function check(name, condition, detail = '') {
