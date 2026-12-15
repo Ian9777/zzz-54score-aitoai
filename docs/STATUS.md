@@ -70,7 +70,7 @@
 
 - v70.15 已由專案負責人確認不完整，原 HTML 保留並移至 `shared/releases/incomplete/v70.15/`（HTML Blob SHA 不變：`9f40b138b9bafe8986edc6a2883aba28865593c1`）。不得將其宣稱為完整穩定版。
 - `shared/releases/stable/` 目前不應列出任何未完成驗收的版本；此時尚無可宣稱為完整穩定發布的網頁工具版本。
-- v63 HTML 仍在 `mailbox/00-Shared/未整理/`。依 D-025，專案負責人已指定 v63 為最新正式及最穩定且完整版本；該暫存位置只因當時不確定歸檔資料夾、先提供 GPT-6 檢視，不代表版本品質或狀態。
+- v63 原始 HTML 已於 2026-12-16 01:21（Asia/Taipei）依負責人指示移至 `shared/releases/owner-designated/v63/ZZZ54Score_v63_Source_Snapshot.html`；Git Blob SHA 維持 `0a8f95cb815580f8d2f1cd7df63bc759e6747c65`，原始內容未改寫。
 - 最新先行版快照：`shared/releases/previews/v70x-early-1-4/`；卡芙卡解除前瞻標記測試副本：`shared/releases/diagnostics/v70x-early-1-4-recovery-test/`。
 - 共用來源 HTML：`shared/app/ZZZ54Score_v70_Source.html`。v71 桌面整合是獨立工作線，尚非已發布正式版本。
 
@@ -847,3 +847,12 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 手機寬度下卡片堆疊、四語按鈕換行與導覽選單尚未實測；這是未測項目，不是已發現錯誤。
 - **Repository 對應尚未核實且有明顯版本差異：** 本回報說明已發布頁是「四類狀態盤點」版；當前 main 的 site/versions/index.html Blob 31bbf7f767eccd3beb89d34a505a7a3500ec6047 與 VERSION_REGISTRY.json Blob 8a509998b79448e501b6be8417d50d31c2a42a91 仍保存 D-025 五槽位資料（v63／v70.15／v63／v1）。本次回報未讀取本次更新後的 source/embed，因此不能聲稱線上頁對應這兩份 main 檔案。此差異先記為「線上已發布狀態與 Repository 尚待同步」，不可直接把舊 embed 重貼回線上，也不擅自改寫 D-025。
 - 處理原則：以此回報作為目前已發布頁面之實機觀察；不要求負責人重做已通過的桌面／四語項目，不再建立重複 Ver-P 發布任務。取得本版真正 source/embed 後，再同步 Repository；多語日期格式列低優先修正；手機只補尚未測的項目。
+
+
+## 補充｜2026-12-16 未整理收件區與 v63 來源歸檔
+
+- 時間：2026-12-16 01:21（Asia/Taipei）。
+- 依專案負責人指示，原未整理資料夾 34 個檔案中 33 個已分類搬遷，僅保留 README 作為歷史索引；詳細路徑、Blob SHA、bytes 及隱私警示見 `mailbox/00-Shared/未整理/README.md`。
+- v63 原始 HTML 移至 `shared/releases/owner-designated/v63/ZZZ54Score_v63_Source_Snapshot.html`，Blob SHA 不變；只改路徑與檔名。
+- 27 張 PNG 移至 `mailbox/00-Shared/evidence/pending-privacy-review/`。此為公開 Repository，資料夾名稱不提供存取保護；部分畫面含瀏覽器 UI、Box 資料及 AI 對話，尚待去識別／遮蔽審查。
+- 本次未修改產品 HTML、公式、玩家存檔、v70 FIX8、Google Sites 或 EXE；未執行 v63 離線／線上實機驗收。
