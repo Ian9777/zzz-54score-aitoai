@@ -130,4 +130,16 @@ PR #8 head commit 158dec5727a26536f3e4070b328abe795e0ebc6e 的 Windows workflow 
 
 - 僅讀取 main 與 PR #8／PR #10 的 Builder、BAT、Preflight、規格及 CI 記錄。
 - 尚未修改 Builder、BAT、HTML、requirements、工作流程或任何玩家資料。
-- 本追加核對尚待寫入本 PR #10 稽核文件；不代表 PR 已合併或產品已發布。
+- 本次追加核對已寫入本 PR #10 稽核文件；PR 仍未合併，產品亦未發布。
+
+
+### DSK-08｜Artifact Verifier 尚未驗證 EXE 本體 SHA-256
+
+對 PR #8 的 ZZZ54Score_v71_Artifact_Verifier.py 逐段檢查後確認：
+
+- 目前會核對 canonical source HTML、封裝目錄內 app/ZZZ54Score_v70_Source.html 與 Manifest 的 Git Blob SHA／SHA-256。
+- 會確認 Manifest product_version 為 v71。
+- **目前沒有讀取或計算 EXE 檔案本體 SHA-256，也沒有比對 Manifest 中的 EXE SHA-256。**
+- 因此工具名稱雖為 Artifact Verifier，現階段實際證明的是「封裝內 HTML 與來源／Manifest 一致」，不是「EXE 本體完整性已驗證」。
+
+正式 Builder 候選應另行輸出 EXE SHA-256，並讓驗證器讀取指定 EXE、比對 Manifest 預期值；同時保留 HTML source identity 驗證。此項先列缺口，不在本次直接修改候選程式。
