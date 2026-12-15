@@ -279,7 +279,7 @@
 
 - [x] 專案負責人同意網站版不以跨重整／關閉瀏覽器後自動回復作為必要發版條件；依 docs/DECISIONS.md D-027。
 - [x] 網站版 LocalStorage 等本機保存保留為 best-effort，不宣稱 iframe Origin／session 一定穩定。
-- [x] 已在唯一 canonical HTML 的 Box 區域新增網站版 best-effort 保存及完整 JSON 備份提醒，四語 key 均已加入；Blob SHA `31e5b8cc50a8381610c2364279e595c8f2fa3917`。此項僅代表原始碼已加入，瀏覽器四語顯示、手機版排版及實際匯出流程仍未實機驗收。
+- [x] 已在唯一 canonical HTML 的 Box 區域新增網站資料保存及 JSON 備份提醒（四語精簡版），四語 key 均已加入；Blob SHA `a0749c9caadf4e1acdcff00ea109d5c0ca36933e`。此項僅代表原始碼已加入，瀏覽器四語顯示、手機版排版及實際匯出流程仍未實機驗收。
 - [ ] 靜態檢查確認網站資料流程沒有新增遠端玩家存檔、帳號綁定、背景同步或第三方追蹤。
 - [ ] Windows EXE／桌面離線工具仍須獨立完成存檔重開回復與資料路徑實機驗收。
 - [ ] 本次決策未授權修改 Google Sites、正式部署、PR 合併或發布。
