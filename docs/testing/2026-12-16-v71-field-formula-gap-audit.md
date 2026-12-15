@@ -178,3 +178,10 @@
 - 佩洛伊斯與希格莉德使用 `isPen5=true` 固定 24% PEN Ratio，但其推薦配置同時使用河豚 2 件套（+8% PEN Ratio），目前固定值未反映完整 32% 基準。
 - 4／5／6 號主詞條合法池、PEN 與 PEN Ratio、異常精通與異常掌控、Impact／衝擊力應分開處理。詳見 `docs/testing/2026-12-16-v71-pen-ratio-model-audit.md`。
 - 外部參考：Pity.gg 槽位主詞條池、Gachabase 河豚 2 件套、日文 ZZZ 傷害公式（Lv60 Level Factor 794、Lv70 Boss DEF 952.8）、Ether Core Labs 防禦乘區。
+
+## 2026-12-16 追加核實（命破 Sheer Force 基準）
+
+- 重新核對現行角色資料後，不能把 `0.1 × HP` 判為只適用儀玄：Prydwen 現行角色資料明確列出儀玄、伊德海莉、般岳、真斗、星徽·比利均以最大生命每 1 點轉換 0.1 Sheer Force，並共同使用 30% ATK 轉換。候選 `makeRuptureAgent()` 的 `0.3 × ATK + 0.1 × HP` 因此符合目前這五位角色的轉換規則。
+- `+900` 是盧西婭的全隊 Sheer Force Buff（需達 24,000 初始 HP、Buff 生效），不是命破角色的基礎 Sheer Force。候選 `makeRuptureAgent()` 的 benchmarkText 與 reason 明確寫「配 0+1 盧西婭」，所以目前將其分類為固定隊伍基準假設，而非已證實的公式錯誤。
+- 但此模型沒有隊友選擇／Buff 啟用條件；若玩家使用潘引壺而非盧西婭，固定 +900 不能代表潘引壺的 Buff。Prydwen 現行資料列潘引壺 M0–M5 上限 540，M6 上限 720，並依其攻擊力與核心等級決定實際值。後續需決定產品是否只提供固定 0+1 盧西婭基準，或增加隊伍 Buff 模式。
+- 參考來源：Prydwen 儀玄、伊德海莉、般岳、真斗、星徽·比利角色頁；Prydwen 盧西婭與潘引壺角色頁。
