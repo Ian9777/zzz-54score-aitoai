@@ -37,7 +37,7 @@ jobs:
         run: |
           mkdir -p dist
           cp shared/app/ZZZ54Score_v70_Source.html dist/index.html
-          printf '%s\\n' '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./index.html"><title>ZZZ 54 Score v71 Test</title>' > dist/redirect.html
+          printf '%s\n' '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./index.html"><title>ZZZ 54 Score v71 Test</title>' > dist/redirect.html
           test -s dist/index.html
           sha256sum dist/index.html | tee dist/SOURCE_SHA256.txt
 
