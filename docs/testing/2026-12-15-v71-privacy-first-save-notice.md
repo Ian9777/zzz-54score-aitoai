@@ -107,3 +107,14 @@
 - 最新 push static QA run `49564718744`：success。最新 PR Chromium pretest run `49564727467`：success，pageErrors 為空。
 - 此為 hosted CI runner 的工具鏈預檢與 Chromium 自動化測試，不是 EXE 編譯，不是 Windows 10／11 玩家實機測試；尚未交付 EXE。
 - 最新工作分支 HEAD（本次文件更新前）：`47f135aee7096db3f63d347e326ea69ea7cb697c`；後續 README／Spec／本紀錄更新會再推進 HEAD。
+
+
+## 2026-12-15 最終交付快照
+
+- 最新工作分支 HEAD：`b069e14dced24e2716a1d565ae0aeb9fdd920ca5`。
+- 完整 HTML 已從 static QA artifact 匯出為 `/mnt/data/ZZZ54Score_v71_Candidate.html`；838,388 bytes；Git Blob SHA `a0749c9caadf4e1acdcff00ea109d5c0ca36933e`；SHA-256 `e04c63985ec979cd6c463634e107e2c227fc14ebbe7fe0ac7f77fadf739cff52`。已確認包含精簡繁中提示且不含「盡力」。
+- 最新 static QA push run `49564718744`：success，33/33；artifact ID `16892837792`。
+- 最新 Chromium pretest PR run `49564727467`：success，browser job 完成，`pageErrors=[]`。
+- 最新 Windows Preflight push run `49564718885`：CPython 3.14.10 x64 與 3.15.3 x64 均 success／READY；artifact IDs `16892668103`、`16892868036`。
+- 固定 Origin Pages test run `49564022116`：success，部署 commit `262242ff1fda43971dbc6ab6394a3c7dab2c6363`，測試網址 `https://srvsziwei.github.io/zzz-54score-aitoai/`。
+- 完整 HTML 已交付；尚未部署 Google Sites、未合併 PR #8、未建置 EXE，也未完成 Windows 10／11 GUI／資料保存實機驗收。
