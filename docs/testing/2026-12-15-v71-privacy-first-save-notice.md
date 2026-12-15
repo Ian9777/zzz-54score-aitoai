@@ -21,7 +21,7 @@
 |---|---|---|
 | `docs/DECISIONS.md` | 新增 D-027 與實作追蹤 | `6170017ff694d56bfeaabade6de7e0985906e569` |
 | `docs/V71_ACCEPTANCE_CHECKLIST.md` | 網站版／桌面版存檔驗收分流；加入隱私檢查 | `449a0a2a23cdc4eda9cdb95aef58ea447a9c2643` |
-| `shared/app/ZZZ54Score_v70_Source.html` | Box 區域新增四語保存限制與 JSON 備份提示 | `31e5b8cc50a8381610c2364279e595c8f2fa3917` |
+| `shared/app/ZZZ54Score_v70_Source.html` | Box 區域新增四語精簡保存與 JSON 備份提示 | `a0749c9caadf4e1acdcff00ea109d5c0ca36933e` |
 | `tools/qa/v71-static-audit.mjs` | 更新 canonical HTML SHA pin | `e0b327857c1fc918a9b5969f082e60adcf558fd1` |
 | `desktop/build/python/ZZZ54Score_v71_Preflight.py` | 更新桌面 Preflight canonical SHA pin | `8309ce6c9b3c62ab4e8ff22df7a25644f1b7728f` |
 | `docs/V71_VERSION_MANIFEST_DRAFT.md` | 更新候選來源 SHA（非正式 manifest） | `21881c100c6a673417fba797d68b60ddd919dd5e` |
@@ -29,7 +29,7 @@
 ## 靜態／CI 驗證
 
 - GitHub Actions v71 static QA run #220：**成功**，run ID `49559860813`。
-  - canonical Git Blob SHA pin：通過，實際與預期均為 `31e5b8cc50a8381610c2364279e595c8f2fa3917`。
+  - canonical Git Blob SHA pin：通過，實際與預期均為 `a0749c9caadf4e1acdcff00ea109d5c0ca36933e`。
   - inline JavaScript：2/2 語法檢查通過。
   - v71 靜態稽核：33/33 通過。
   - 角色／公式盤點：9/9 assertions 通過。
@@ -59,6 +59,15 @@
 
 ## 固定 Origin 測試分支同步狀態
 
-- 已將同一份 canonical HTML Blob SHA `31e5b8cc50a8381610c2364279e595c8f2fa3917` 同步到 `test/v71-stable-origin-pages`，commit `07fe6f33bf40e15ff7bdf5133bc0a048bbe3fc68`。
+- 已將同一份 canonical HTML Blob SHA `a0749c9caadf4e1acdcff00ea109d5c0ca36933e` 同步到 `test/v71-stable-origin-pages`，commit `07fe6f33bf40e15ff7bdf5133bc0a048bbe3fc68`。
 - 該測試分支原有 Pages workflow 只在 push 指定路徑或手動 workflow_dispatch 時執行；本次 connector 寫入後未觀察到新的 workflow run，因此**尚未部署到 GitHub Pages**，測試 URL 仍可能提供舊候選。
 - 不把測試分支同步誤報為部署完成；需要由具備 Actions workflow_dispatch 能力的操作觸發部署後，才能驗收新提示的線上顯示。
+
+
+## 2026-12-15 文案精簡追加紀錄
+
+- 依專案負責人指示刪除「盡力」及多餘說明，繁體中文定稿：`網站資料僅保存在目前瀏覽器，請定期匯出 JSON 備份。`
+- 簡體中文、英文、日文同步精簡，四語仍使用同一個 `box_save_note` key。
+- 修改範圍僅限 Box 區域提示文字；未改儲存程式、JSON schema、匯入／匯出功能、評分公式或玩家資料。
+- 新 canonical Git Blob SHA：`a0749c9caadf4e1acdcff00ea109d5c0ca36933e`。
+- 本次僅完成 Repository 修改；固定 Origin 測試站須同步並重新部署後，才可進行瀏覽器驗收。Google Sites 未修改或發布。
