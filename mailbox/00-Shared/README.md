@@ -37,3 +37,9 @@
 
 ## 公開倉庫安全規則
 這是公開倉庫，所有內容都可能被任何人閱讀。不得放入密碼、API 金鑰、個人聯絡資料、私人玩家回饋原文、未公開存檔或其他敏感資訊。需要保密的內容不得投遞到這裡。
+
+
+## 已整理的證據素材
+
+- 歷史網站截圖及測試畫面統一歸檔於 [`evidence/pending-privacy-review/`](evidence/pending-privacy-review/)，依日期及測試主題分類。
+- 此目錄仍位於公開 Repository；`pending-privacy-review` 只是待審標記，不是權限保護。未完成遮蔽前，不應當作可對外展示素材。

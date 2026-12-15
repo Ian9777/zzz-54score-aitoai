@@ -4,7 +4,7 @@
 
 ## 目前狀態
 
-- **版本狀態：目前沒有可宣稱為完整穩定版的工具版本。** v70.15 已確認不完整，保存在 [`shared/releases/incomplete/v70.15/`](shared/releases/incomplete/v70.15/)；v63 仍在 [`mailbox/00-Shared/未整理/`](mailbox/00-Shared/未整理/) 作為舊版本留存，不代表推薦或正式備援。
+- **版本狀態：** 依 D-025，v63 由專案負責人指定為最新正式及最穩定且完整版本；其來源快照已歸檔於 [`shared/releases/owner-designated/v63/`](shared/releases/owner-designated/v63/)。此為版本定位與來源整理，不代表本次重新完成離線、瀏覽器或 Google Sites 驗收。v70.15 已確認不完整，保存在 [`shared/releases/incomplete/v70.15/`](shared/releases/incomplete/v70.15/)。
 - 版本索引：[`site/versions/index.html`](site/versions/index.html)；最新 Google Sites 嵌入片段待專案負責人手動重新發布。
 
 - 網站首頁草稿：[`site/index.html`](site/index.html)

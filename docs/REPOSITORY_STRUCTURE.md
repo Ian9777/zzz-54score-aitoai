@@ -24,7 +24,8 @@
 │  ├─ app/                     # 共用評分工具 HTML 正式來源
 │  ├─ data/                    # 未來抽離的共用角色／計算資料；不可先複製出第二份
 │  └─ releases/
-│     ├─ stable/               # 目前沒有已核准完整穩定版
+│     ├─ owner-designated/      # 依 D-025 由負責人指定版本槽位的來源快照
+│     ├─ stable/               # 依完整驗收／核准流程建立的發布快照
 │     ├─ incomplete/            # 不完整留存快照（v70.15）
 │     ├─ previews/             # 先行版快照
 │     ├─ diagnostics/          # 特定問題的診斷／恢復測試副本
@@ -93,9 +94,16 @@
 - BAT .txt 檢查副本已移除機器專用 Python 絕對路徑 fallback；仍只供檢查，不可改名或執行。若未來另交付可執行 BAT，須獨立審查及明確提供操作步驟。
 - 網站首頁目前仍是前端草稿，包含 Tailwind Play CDN 依賴與 localStorage 草稿流程；搬遷不代表已修復既有初審問題或完成 Google Sites 實際嵌入驗證。
 - 共用 HTML 的網站／桌面／診斷模式切換仍是決策規格，尚未實作。
-- v63 目前保留在 `mailbox/00-Shared/未整理/`，不視為正式備援或推薦版；v70.15 已重新分類至 `shared/releases/incomplete/`。穩定版發版及回退關卡見 D-023（流程提案，待核准）。
+- v63 依 D-025 由專案負責人指定為最新正式及最穩定且完整版本；原始來源快照於 2026-12-16 歸檔至 `shared/releases/owner-designated/v63/`，保留原始 Blob SHA。此目錄表示負責人指定的版本槽位，不等同於重新執行完整驗收或建立新的 GitHub Release。v70.15 維持 `incomplete/`。穩定版發版及回退關卡仍見 D-023（流程提案，待核准）。
 
 
 ## 8. 歷史來源檔登錄區
 
 `shared/releases/legacy/` 用於保留不再作為目前共用來源、但仍需追溯的歷史來源檔。新增檔案必須保留原始檔名、來源、版本映射及 SHA-256；只有確認 byte-exact 後才可標記為正本。若目前只能取得文字抽取／重建副本，應明確標記為 review-only，不得當成可發布或建置的正本。v70 FIX8 原始 HTML 已從專案負責人的 ChatGPT 檔案庫取回並實際核驗大小與 SHA-256；但目前尚未 byte-exact 歸檔到 GitHub。`shared/releases/legacy/v70-fix8/README.md` 登錄了可重現的校驗值。
+
+
+## 9. 2026-12-16｜未整理收件區歸檔更新
+
+- v63 原始來源已移至 `shared/releases/owner-designated/v63/ZZZ54Score_v63_Source_Snapshot.html`，Git Blob SHA 維持 `0a8f95cb815580f8d2f1cd7df63bc759e6747c65`。
+- 27 張歷史截圖已移至 `mailbox/00-Shared/evidence/pending-privacy-review/`；3 個 JS 腳本、1 份審查報告及 1 個 ZIP 已歸檔至 `mailbox/03-Claude-Sonnet-5.5/`。
+- 詳細搬遷對照、時間、逐檔 SHA 與隱私警示見 `mailbox/00-Shared/未整理/README.md`。
