@@ -10,7 +10,7 @@
 
 | 元件 | 候選版本 | 選擇依據 | 限制 |
 |---|---|---|---|
-| CPython | 3.14.x–3.15.3 x64 | 不鎖單一 patch；Windows CI 矩陣實測 3.14.11 與 3.15.3 | 其他 patch 仍依套件相容與環境檢查 |
+| CPython | 3.14.x–3.15.3 x64 | 不鎖單一 patch；Windows CI 矩陣實測 3.14.10 與 3.15.3 | 其他 patch 仍依套件相容與環境檢查 |
 | pywebview | 6.2.1 | PyPI Requires-Python >=3.8，Windows 支援 | PyPI classifiers 目前列到 3.13，未明列 3.14；必須做 import／WebView2 實測 |
 | pythonnet | 3.2.1 | PyPI wheel tags 包含 CPython 3.14 | 需驗證 .NET runtime 載入 |
 | PyInstaller | 6.22.3 | PyInstaller 6.22.3 支援 Python 3.8+ | Windows onedir／onefile 均須實際驗收 |
