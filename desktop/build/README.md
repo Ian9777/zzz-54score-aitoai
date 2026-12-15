@@ -45,3 +45,12 @@
 - Windows CI 的 Preflight workflow 會先檢查 hosted runner 是否已有 WebView2 Evergreen Runtime；缺少時只在該次 CI runner 下載並靜默安裝，再執行唯讀 Preflight。這不會修改專案負責人的電腦，也不會自動把 Runtime 併入玩家 EXE。
 
 - 最新 Windows Preflight run `49564718885`：CPython 3.14.10 x64、3.15.3 x64 兩個 job 均成功，兩者 `ready_for_windows_build=true`；這只代表工具鏈預檢，不代表 EXE 已建置或 GUI／存檔已驗收。
+
+
+## EXE 產物完整性驗證（2026-12-16）
+
+正式 Builder 未建立前，先補齊驗證閘門：
+- Artifact Verifier 必須同時比對 canonical HTML、封裝 HTML、Manifest，以及最終 EXE 本體 SHA-256。
+- Manifest 的 `artifact.exe_sha256` 不可缺漏。
+- Windows CI 以合成檔測試正確產物、EXE 被修改、缺少 EXE digest、封裝 HTML 錯配。
+- 這些測試不會建立正式 EXE，也不構成玩家實機驗收。
