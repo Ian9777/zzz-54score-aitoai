@@ -50,7 +50,10 @@ class ArtifactVerifierTests(unittest.TestCase):
                         "sha256": hashlib.sha256(self.source_bytes).hexdigest(),
                     },
                     "artifact": {
-                        "exe_sha256": exe_sha or hashlib.sha256(self.exe_bytes).hexdigest()
+                        "exe_sha256": (
+                            hashlib.sha256(self.exe_bytes).hexdigest()
+                            if exe_sha is None else exe_sha
+                        )
                     },
                 }
             ),
