@@ -14,7 +14,7 @@
       "publicUrl": "https://sites.google.com/view/zzz-54score-all/v63",
       "visibility": "public-page",
       "approvedByOwner": true,
-      "evidence": "專案負責人於 2026-12-14 指定 v63 為最新正式版。可追溯 HTML 位於 mailbox/00-Shared/未整理/zzz-54score-v63-offline.html（Git Blob SHA 0a8f95cb815580f8d2f1cd7df63bc759e6747c65，714400 bytes）。該暫存位置是因負責人當時不確定應放置哪裡，先提供 GPT-6 檢視；不代表版本品質或狀態。Google Sites 對應頁由負責人提供為 https://sites.google.com/view/zzz-54score-all/v63；精確正式發布日期未核實。本輪未執行頁面內容／發布狀態檢驗。 2026-12-16 01:21（Asia/Taipei）依專案負責人指示，原始檔由 mailbox/00-Shared/未整理/zzz-54score-v63-offline.html 移至 shared/releases/owner-designated/v63/ZZZ54Score_v63_Source_Snapshot.html；Git Blob SHA 與 714400 bytes 均保持不變。此次僅為歸檔與改名，未改寫 HTML，未重新驗收離線執行或 Google Sites 頁面。"
+      "evidence": "專案負責人於 2026-12-14 指定 v63 為最新正式版。可追溯 HTML 已歸檔於 shared/releases/owner-designated/v63/ZZZ54Score_v63_Source_Snapshot.html（Git Blob SHA 0a8f95cb815580f8d2f1cd7df63bc759e6747c65，714400 bytes）。原始檔已依負責人指示完成歸檔；搬遷不改變檔案內容。Google Sites 對應頁由負責人提供為 https://sites.google.com/view/zzz-54score-all/v63；精確正式發布日期未核實。依專案負責人 2026-12-16 指示，v63 為歷史舊版本，不再安排實測，亦不列為目前待辦。 2026-12-16 01:21（Asia/Taipei）依專案負責人指示，原始檔由 mailbox/00-Shared/未整理/zzz-54score-v63-offline.html 移至 shared/releases/owner-designated/v63/ZZZ54Score_v63_Source_Snapshot.html；Git Blob SHA 與 714400 bytes 均保持不變。此次僅為歸檔與改名，未改寫 HTML，未重新驗收離線執行或 Google Sites 頁面。"
     },
     "latestSemi": {
       "id": "v70.15",
@@ -40,7 +40,7 @@
       "repositoryPath": "shared/releases/owner-designated/v63/ZZZ54Score_v63_Source_Snapshot.html",
       "publicUrl": "https://sites.google.com/view/zzz-54score-all/v63",
       "approvedByOwner": true,
-      "evidence": "專案負責人於 2026-12-14 指定 v63 為最穩定且完整版本；此欄位與最新正式共用同一份檔案紀錄。原始檔目前仍放在暫存路徑，是因當時不確定資料夾歸屬並先提供 GPT-6 檢視，不代表品質或完整性問題。Google Sites 對應頁由負責人提供為 https://sites.google.com/view/zzz-54score-all/v63；本輪未執行頁面內容／發布狀態檢驗。 2026-12-16 01:21（Asia/Taipei）依專案負責人指示，原始檔由 mailbox/00-Shared/未整理/zzz-54score-v63-offline.html 移至 shared/releases/owner-designated/v63/ZZZ54Score_v63_Source_Snapshot.html；Git Blob SHA 與 714400 bytes 均保持不變。此次僅為歸檔與改名，未改寫 HTML，未重新驗收離線執行或 Google Sites 頁面。"
+      "evidence": "專案負責人於 2026-12-14 指定 v63 為最穩定且完整版本；此欄位與最新正式共用同一份檔案紀錄。原始檔已於 2026-12-16 01:21（Asia/Taipei）歸檔至 shared/releases/owner-designated/v63/ZZZ54Score_v63_Source_Snapshot.html；搬遷前後 Blob SHA 相同，不代表重新驗收。Google Sites 對應頁由負責人提供為 https://sites.google.com/view/zzz-54score-all/v63；依專案負責人 2026-12-16 指示，v63 為歷史舊版本，不再安排實測，亦不列為目前待辦。 2026-12-16 01:21（Asia/Taipei）依專案負責人指示，原始檔由 mailbox/00-Shared/未整理/zzz-54score-v63-offline.html 移至 shared/releases/owner-designated/v63/ZZZ54Score_v63_Source_Snapshot.html；Git Blob SHA 與 714400 bytes 均保持不變。此次僅為歸檔與改名，未改寫 HTML，未重新驗收離線執行或 Google Sites 頁面。"
     },
     "initial": {
       "id": "v1",
@@ -53,7 +53,7 @@
       "visibility": "public-page",
       "approvedByOwner": true,
       "sourceVerified": false,
-      "evidence": "專案負責人確認 v1 為最初版本，並於 2026-12-14 直接提供 Google Sites 對應頁 https://sites.google.com/view/zzz-54score-all/v1。原始 HTML 檔案與 Blob SHA 仍待核實；本輪未執行頁面內容／發布狀態檢驗。"
+      "evidence": "專案負責人確認 v1 為最初版本，並於 2026-12-14 直接提供 Google Sites 對應頁 https://sites.google.com/view/zzz-54score-all/v1。原始 HTML 檔案與 Blob SHA 仍待核實；依專案負責人 2026-12-16 指示，v63 為歷史舊版本，不再安排實測，亦不列為目前待辦。"
     }
   },
   "derived": {

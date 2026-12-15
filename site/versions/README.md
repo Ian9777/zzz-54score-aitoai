@@ -12,7 +12,7 @@
 ## 目前已核實的資訊
 
 - v70.15：**不完整留存版**，不屬於完整穩定版。HTML 快照與版本說明位於 `shared/releases/incomplete/v70.15/`；Google Sites 舊頁仍可查閱，但頁面存在不代表內容完整：<https://sites.google.com/view/zzz-54score-all/v70-15>。
-- 依專案負責人 2026-12-14 的 D-025 確認，v63 是版本中心的最新正式版及最穩定且完整版本。其原始檔仍在 `mailbox/00-Shared/未整理/`，只是當時尚未決定歸檔資料夾，並已提供 GPT-6 檢視；該位置不代表品質或狀態。v63 Google Sites 對應頁 URL 尚未核實，因此不建立猜測連結。
+- 依專案負責人 2026-12-14 的 D-025 確認，v63 是版本中心的最新正式版及最穩定且完整版本。其原始檔已於 2026-12-16 01:21（Asia/Taipei）歸檔至 `shared/releases/owner-designated/v63/ZZZ54Score_v63_Source_Snapshot.html`，Git Blob SHA 保持 `0a8f95cb815580f8d2f1cd7df63bc759e6747c65`。v63 為歷史舊版本；依專案負責人指示，不再安排離線或 Google Sites 實測，也不列為目前待辦。
 - Windows 桌面版：目前 Repository 沒有已核實的正式 EXE／安裝包發布檔；GitHub Releases 目前為空。
 - Preview／開發分支：不列入一般玩家下載入口，不得標成正式版本。
 - 版本導覽仍依 D-013，以 Google Sites 側邊欄當下的正式入口為準；本頁不宣告永久最新版。
@@ -20,7 +20,7 @@
 ## 更新方式
 
 1. 先確認 Google Sites 側邊欄當下正式版本入口及對應頁面。
-2. 更新本頁來源與版本說明，不要猜測 v63、v1 等尚未核實的頁面網址。
+2. 更新本頁來源與版本說明；歷史版本不因存檔位置而自動產生新的驗收工作。
 3. 來源有修改後，重新產生嵌入片段並更新來源 SHA 註記。
 4. 貼回 Google Sites 對應的版本總覽頁，完成桌面／手機預覽後再發布。
 5. EXE 僅在正式 GitHub Release 附件實際存在、Windows 實機驗收完成後，才加入公開下載入口。
