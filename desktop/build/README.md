@@ -41,3 +41,5 @@
 - 目前仍是 Preflight／工具鏈相容性驗證階段，沒有正式 Builder、沒有 EXE 產物、沒有 Windows 玩家實機驗收。
 - CPython 3.15.3 x64 Windows Preflight READY；CPython 3.14.11 x64 的 Python 與依賴檢查通過，但該 CI runner 缺少 WebView2 Runtime，完整建置閘門仍未通過。
 - 依賴清單只保留 `requirements-v71-windows.in` 作為直接依賴輸入；它不是完整鎖檔，不可當成可重現的正式發行依賴清單。
+
+- Windows CI 的 Preflight workflow 會先檢查 hosted runner 是否已有 WebView2 Evergreen Runtime；缺少時只在該次 CI runner 下載並靜默安裝，再執行唯讀 Preflight。這不會修改專案負責人的電腦，也不會自動把 Runtime 併入玩家 EXE。
