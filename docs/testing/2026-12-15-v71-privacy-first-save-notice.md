@@ -1,0 +1,57 @@
+# v71 網站版本機保存提示與隱私決策執行紀錄
+
+- 日期：2026-12-15（台灣時間）
+- 分支：`work/2026-12-14-v71-rebuild-v70.15-reference`
+- PR：[#8](https://github.com/SRVSZiwei/zzz-54score-aitoai/pull/8)（Draft／Open）
+- 本紀錄只涵蓋網站版保存驗收範圍調整及備份提示，不代表正式發版或 Google Sites 部署。
+
+## 正式決策
+
+依專案負責人同意新增 D-027：
+- 網站版瀏覽器本機保存改列 best-effort，不要求 Google Sites iframe 跨重整／關閉瀏覽器後自動回復。
+- 重要玩家資料由玩家自行匯出完整 JSON 並保管。
+- 不新增雲端玩家資料庫、伺服端存檔、帳號綁定、背景同步或第三方追蹤。
+- 不清空既有資料、不更動存檔 schema、不移除現有匯入／匯出。
+- Windows EXE／桌面離線工具仍須獨立驗收關閉重開回復與 Portable／System 資料路徑。
+- 固定 Origin GitHub Pages 僅為測試環境，不自動成為正式入口。
+
+## 修改檔案
+
+| 檔案 | 變更 | 最終 Blob SHA |
+|---|---|---|
+| `docs/DECISIONS.md` | 新增 D-027 與實作追蹤 | `6170017ff694d56bfeaabade6de7e0985906e569` |
+| `docs/V71_ACCEPTANCE_CHECKLIST.md` | 網站版／桌面版存檔驗收分流；加入隱私檢查 | `449a0a2a23cdc4eda9cdb95aef58ea447a9c2643` |
+| `shared/app/ZZZ54Score_v70_Source.html` | Box 區域新增四語保存限制與 JSON 備份提示 | `31e5b8cc50a8381610c2364279e595c8f2fa3917` |
+| `tools/qa/v71-static-audit.mjs` | 更新 canonical HTML SHA pin | `e0b327857c1fc918a9b5969f082e60adcf558fd1` |
+| `desktop/build/python/ZZZ54Score_v71_Preflight.py` | 更新桌面 Preflight canonical SHA pin | `8309ce6c9b3c62ab4e8ff22df7a25644f1b7728f` |
+| `docs/V71_VERSION_MANIFEST_DRAFT.md` | 更新候選來源 SHA（非正式 manifest） | `21881c100c6a673417fba797d68b60ddd919dd5e` |
+
+## 靜態／CI 驗證
+
+- GitHub Actions v71 static QA run #220：**成功**，run ID `49559860813`。
+  - canonical Git Blob SHA pin：通過，實際與預期均為 `31e5b8cc50a8381610c2364279e595c8f2fa3917`。
+  - inline JavaScript：2/2 語法檢查通過。
+  - v71 靜態稽核：33/33 通過。
+  - 角色／公式盤點：9/9 assertions 通過。
+  - Python unittest：19 tests，全部通過。
+  - Python QA／Preflight 工具 py_compile：通過。
+  - canonical HTML artifact：已上傳，artifact ID `16889805142`，名稱 `v71-pretest-html-14cb5d8bd0997a613d51e6bf437224e75652831d`。
+- GitHub Actions v71 pretest run #136：成功（run ID `49559551221`）。
+- GitHub Actions homepage static QA run #199：成功（run ID `49559860867`）。
+- 曾有一次靜態 QA 32/33 失敗，原因是 audit 與 Preflight 仍鎖定修改前 SHA；已同步更新兩處 active pin，後續 v71 static QA 33/33 通過。不是忽略或隱藏該次失敗。
+
+## 未完成／未驗證
+
+- 尚未在實際瀏覽器驗證四語提示顯示、窄螢幕排版、JSON 下載／匯入操作。
+- 尚未更新 GitHub Pages 測試部署站；先前通過的三項固定 Origin 測試仍對應舊 canonical SHA。
+- Google Sites 尚未重新嵌入或發布；依 D-026，若要進行 Google Sites 線上實機檢驗，須先交接 1-2 並通知專案負責人。
+- Windows EXE 尚未建置或實機驗收；本次 Preflight 僅更新來源 SHA pin 並通過 Python 編譯檢查，不代表 EXE 可用。
+- CI 通過不等於瀏覽器、手機、Google Sites、Windows 實機驗收。
+
+## 變更界線
+
+- 未修改 v70 FIX8；未修改 main。
+- 未修改 Google Sites；未更新正式網站。
+- PR #8 維持 Draft／Open，未合併。
+- 未建立雲端玩家資料保存服務；未提交真實玩家資料。
+- 唯一產品主程式仍為 `shared/app/ZZZ54Score_v70_Source.html`。
