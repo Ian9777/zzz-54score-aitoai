@@ -34,7 +34,18 @@ A separate branch was created from PR #8 head:
 Upstream pip-tools 7.7.0 changelog states Python 3.15 support and that its CI tests against pip 26.3:
 https://pip-tools.pypa.io/en/stable/changelog/
 
-This is a reasoned candidate fix, not yet a verified fix for the repository's Windows matrix. The PR #13 workflow result had not yet appeared at the time this report was written.
+## PR #13 CI result
+
+Workflow run `50115789733` (run #85) completed with mixed results:
+- CPython 3.14 dependency-lock job: PASS; generated lock passed `pip install --dry-run --require-hashes`.
+- CPython 3.15.3 dependency-lock job: PASS; generated lock passed `pip install --dry-run --require-hashes`.
+- Both lock artifacts were uploaded:
+  - 3.14 artifact `17145465500`, SHA-256 digest `73e24cc9a386f0350c1445a1586165b595b5a54ba29b7611f574b51261c9b424`.
+  - 3.15.3 artifact `17145621432`, SHA-256 digest `2626b907709cdad60a31360f67375fa78a79cbfb7881cc310d3e844a348d32c4`.
+- Both lock files contain 137 SHA-256 package hashes and retain direct pins pywebview 6.2.1, pythonnet 3.2.1, and PyInstaller 6.22.3.
+- The separate Preflight jobs failed on both versions because `webview2_runtime.status=not-found`, even though the workflow's WebView2 installer/registry step passed. This is recorded as a separate false-negative detection issue and is being handled in draft PR #14.
+
+Therefore the F-115 pip-tools incompatibility is **remediated in the candidate CI lock-generation path**, but the overall workflow is not green yet and EXE build/GUI acceptance remains outstanding.
 
 ## Scope and safety
 
