@@ -314,3 +314,11 @@
 - F-134 浮波柚葉：3,000 ATK 與 200 AM 的目標可對應 Core／Additional Ability 門檻；但 Buff 由 EX／Ultimate 命中觸發、持續 40 秒，Additional Ability 還要求異常隊友或同陣營及 Sweet Scare 條件。Prydwen 頁記載 +600 ATK，而 Gachabase 3.4.3 beta 記載 +1,200 ATK，版本差異未釐清，候選未鎖定資料版本。
 - 詳見 `docs/testing/2026-12-17-v71-support-buff-skill-mindscape-audit.md`。
 - 本輪只新增稽核文件；產品 HTML、main、v70 FIX8、Google Sites 與玩家資料均未修改。專項文件 Commit：`5a310d0d3fb0e2d1160f044c80e562413650099e`。
+
+
+## 2026-12-17 追加核實（F-135～F-136：耀嘉音／知更鳥）
+
+- F-135 耀嘉音：3,429 ATK × Core Passive Lv.7 的 35% ≈ 1,200，門檻有依據，但隱含 Core Skill Lv.7。Buff 在 Idyllic Cadenza 中，透過 Quick Assist／Chain／Defensive Assist／Evasive Assist 進場且耀嘉音消耗 Energy 釋放 Tremolo 時，給耀嘉音與該名進場角色；20 秒、重複觸發最多延長至 30 秒。Additional Ability 要求隊伍有 Attack／Anomaly／Rupture。候選沒有技能等級、隊伍資格、進場事件或受益對象欄位。
+- F-136 知更鳥：26,000 初始 HP 對應 Guardian Aria +800 DEF 上限，並非直接傷害 Buff。全隊 DEF 增益只在 Backstage Concerto 狀態中，該狀態 80 秒，離開後 DEF Buff 延續 15 秒。候選未表達狀態、觸發及延續時間，應避免把 HP 門檻直接描述成全隊傷害滿拐。
+- 詳見 `docs/testing/2026-12-17-v71-astra-robin-buff-condition-audit.md`。
+- 本輪新增文件 Commit：`965fdc2cab165979430fb8fff31d0f1b4167a1ce`。產品 HTML、main、v70 FIX8、Google Sites、玩家資料均未修改。
