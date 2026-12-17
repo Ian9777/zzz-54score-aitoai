@@ -78,3 +78,9 @@ The preset change handler copies the preset's complete `deltas` object into `sta
 - main unchanged; v70 FIX8 untouched.
 - Google Sites unchanged and unpublished.
 - This report is an audit finding and proposed acceptance contract, not a code fix.
+
+
+## Follow-up findings
+
+- [F-169｜W0 custom preset zero-delta entries require per-agent signature baselines](2026-12-18-v71-f169-custom-w0-zero-delta-baseline-audit.md): seven of 43 presets contain a zero delta for a labelled non-zero weapon main stat; each requires per-agent signature-baseline verification.
+- [F-170｜Anomaly W0 Compiler preset maps PEN Ratio to flat PEN](2026-12-18-v71-f170-compiler-pen-ratio-key-mismatch.md): confirmed semantic mismatch, `+24% PEN Ratio` label stored as `pen: 120` (flat PEN), not `pen_p`.
