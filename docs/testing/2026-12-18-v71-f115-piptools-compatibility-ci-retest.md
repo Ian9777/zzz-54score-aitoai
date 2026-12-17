@@ -62,3 +62,16 @@ Therefore the F-115 pip-tools incompatibility is **remediated in the candidate C
 3. Each generated lock validates with `pip install --dry-run --require-hashes`.
 4. Generated artifacts are retained and their package versions / hashes are inspected.
 5. Only then mark F-115's pip-tools CI blocker as remediated. EXE build and Windows GUI remain separate acceptance items.
+
+
+## Combined PR #14 CI confirmation
+
+After PR #14 was retargeted onto the PR #13 branch (so both candidate changes were present), workflow run `50116357652` (run #89) completed with **overall success**:
+- CPython 3.14 Preflight: PASS.
+- CPython 3.15.3 Preflight: PASS.
+- CPython 3.14 dependency-lock generation and `--require-hashes` validation: PASS.
+- CPython 3.15.3 dependency-lock generation and `--require-hashes` validation: PASS.
+
+The combined run uploaded both lock artifacts and both Preflight JSON reports. Both lock files contain 137 SHA-256 hashes and preserve the pinned runtime dependencies. Both Preflight JSON reports identify WebView2 Runtime 158.0.4370.61, report `ready_for_windows_build=true`, and confirm the canonical HTML Blob SHA `a0749c9caadf4e1acdcff00ea109d5c0ca36933e`.
+
+Run #89 is CI preflight and hashed-lock validation only. It does not compile an EXE or validate the Windows desktop GUI, persistence, or player workflow. PR #13 and PR #14 remain Draft/Open and unmerged pending owner review.
