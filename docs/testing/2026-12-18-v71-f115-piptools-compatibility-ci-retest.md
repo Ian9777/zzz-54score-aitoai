@@ -1,0 +1,53 @@
+# F-115｜Windows dependency-lock CI retest and candidate remediation
+
+- Date: 2026-12-18 (Asia/Taipei)
+- Scope: CI workflow / dependency-lock generator only
+- Candidate source: PR #8 head `43a19eddda002c9af56676b39a98e3bacd2437ad`
+- Candidate HTML Blob SHA: `a0749c9caadf4e1acdcff00ea109d5c0ca36933e`
+
+## Reproduced CI failure
+
+GitHub Actions run `49623279532` (workflow: v71 Windows EXE toolchain compatibility preflight) completed with failure.
+
+Both dependency-lock jobs failed at the same step:
+- CPython 3.14.10 x64, job `152824107564`
+- CPython 3.15.3 x64, job `152824108368`
+
+The workflow installed `pip-tools==7.5.2` after upgrading pip to 26.3.1. Both failed while importing `piptools.scripts.sync`:
+
+```
+ImportError: cannot import name 'stdlib_pkgs' from 'pip._internal.utils.compat'
+```
+
+The independent Windows preflight jobs for CPython 3.14 and 3.15.3 passed, as did the synthetic artifact-verifier tests. Those passes do not validate dependency-lock generation or EXE compilation.
+
+## Candidate remediation opened
+
+A separate branch was created from PR #8 head:
+- Branch: `work/f115-piptools-compat-2026-12-18`
+- Commit: `c7288d0864cb066755f67c530ad6d555dfe0aca9`
+- Changed file: `.github/workflows/v71-windows-exe-preflight.yml`
+- Change: pin lock generator from `pip-tools==7.5.2` to `pip-tools==7.7.0`, with a compatibility comment.
+- Draft PR #13: https://github.com/SRVSZiwei/zzz-54score-aitoai/pull/13
+- PR #13 targets the v71 candidate branch, not main.
+
+Upstream pip-tools 7.7.0 changelog states Python 3.15 support and that its CI tests against pip 26.3:
+https://pip-tools.pypa.io/en/stable/changelog/
+
+This is a reasoned candidate fix, not yet a verified fix for the repository's Windows matrix. The PR #13 workflow result had not yet appeared at the time this report was written.
+
+## Scope and safety
+
+- No product HTML, scoring formula, Builder, BAT, EXE, player data, or Google Sites changes.
+- main unchanged.
+- v70 FIX8 untouched.
+- PR #13 remains Draft/Open; do not merge until both dependency-lock jobs complete successfully and generated locks pass pip hash enforcement.
+- No Windows desktop GUI, actual EXE build, or player save/reopen verification was performed.
+
+## Acceptance criteria
+
+1. CPython 3.14.x x64 dependency-lock job passes.
+2. CPython 3.15.3 x64 dependency-lock job passes.
+3. Each generated lock validates with `pip install --dry-run --require-hashes`.
+4. Generated artifacts are retained and their package versions / hashes are inspected.
+5. Only then mark F-115's pip-tools CI blocker as remediated. EXE build and Windows GUI remain separate acceptance items.
