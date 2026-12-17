@@ -156,12 +156,35 @@ def webview2_runtime_probe() -> dict:
         import winreg
     except Exception as exc:
         return {"ok": False, "status": "registry-unavailable", "error": repr(exc)}
+
+    # Prefer the documented EdgeUpdate client GUID used by the CI installer.
+    # Some Windows images expose the product version (pv) but omit the optional
+    # display-name value; requiring "name" alone creates a false negative.
+    runtime_guid = "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
+    guid_roots = (
+        (winreg.HKEY_LOCAL_MACHINE, rf"SOFTWARE\Microsoft\EdgeUpdate\Clients\{runtime_guid}"),
+        (winreg.HKEY_LOCAL_MACHINE, rf"SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{runtime_guid}"),
+        (winreg.HKEY_CURRENT_USER, rf"SOFTWARE\Microsoft\EdgeUpdate\Clients\{runtime_guid}"),
+    )
+    found = []
+    for hive, path in guid_roots:
+        try:
+            with winreg.OpenKey(hive, path) as item:
+                version = str(winreg.QueryValueEx(item, "pv")[0])
+            if version not in ("", "0.0.0.0"):
+                found.append({"name": "Microsoft Edge WebView2 Runtime", "version": version,
+                              "key": runtime_guid, "detection": "known-guid"})
+        except OSError:
+            continue
+    if found:
+        return {"ok": True, "status": "found", "matches": found[:5]}
+
+    # Fallback for installations whose EdgeUpdate client uses a different GUID.
     roots = (
         (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\EdgeUpdate\Clients"),
         (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients"),
         (winreg.HKEY_CURRENT_USER, r"SOFTWARE\Microsoft\EdgeUpdate\Clients"),
     )
-    found = []
     for hive, path in roots:
         try:
             with winreg.OpenKey(hive, path) as root:
@@ -173,7 +196,8 @@ def webview2_runtime_probe() -> dict:
                             name = winreg.QueryValueEx(item, "name")[0]
                             version = winreg.QueryValueEx(item, "pv")[0]
                         if "webview2" in str(name).lower() and str(version) not in ("", "0.0.0.0"):
-                            found.append({"name": str(name), "version": str(version), "key": subkey})
+                            found.append({"name": str(name), "version": str(version),
+                                          "key": subkey, "detection": "display-name"})
                     except OSError:
                         continue
         except OSError:
