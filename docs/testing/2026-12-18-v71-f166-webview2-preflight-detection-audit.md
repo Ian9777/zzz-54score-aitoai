@@ -28,7 +28,19 @@ Changed only `desktop/build/python/ZZZ54Score_v71_Preflight.py`:
 - Preserve the previous display-name enumeration as a fallback for other client GUIDs.
 - No Builder, BAT, EXE, product HTML, scoring formula, player data, main, v70 FIX8, or Google Sites changes.
 
-PR #14 Windows matrix validation was queued at report time; no success is claimed.
+## PR #14 CI result
+
+Workflow run `50116108085` (run #87) completed:
+- CPython 3.14 Preflight: PASS.
+- CPython 3.15.3 Preflight: PASS.
+- Both JSON reports show WebView2 Runtime `status=found`, version `158.0.4370.61`, detection `known-guid`, and `ready_for_windows_build=true`.
+- Artifacts:
+  - 3.14: `17143858921`, SHA-256 digest `45a9c4e324de66358443e1182f241f0a91592c3ebfa36e1adb9681c4507ce2f4`.
+  - 3.15.3: `17144592410`, SHA-256 digest `dea70736069287b56712f7ae5ebff7366947d6de52bde702b9c9aa4096ce25cb`.
+
+The same run's dependency-lock jobs failed because that run was created before PR #14 was retargeted onto the PR #13 branch containing the pip-tools 7.7.0 change. PR #14 now targets `work/f115-piptools-compat-2026-12-18`; a combined rerun is still required before the whole workflow can be called green.
+
+The Preflight success only means the candidate source and environment checks passed. It does not build or certify an EXE.
 
 ## Acceptance criteria
 
