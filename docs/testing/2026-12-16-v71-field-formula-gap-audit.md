@@ -256,3 +256,19 @@
 - 5b0610667a818a801e258725a4fe8c72c8066998
 
 最新稽核分支 HEAD：5b0610667a818a801e258725a4fe8c72c8066998。最新文件提交沒有 workflow runs 或 combined status；不可宣稱 CI 通過。
+
+
+## 2026-12-17 追加核實（F-120、F-121 異常公式）
+
+- F-120：確認 makeAnomalyAgent() 將 AM 作為通用直接傷害倍率。法厄同角色使用 0.88 + 0.12 × clamp(AM/164,0.65,1)；菲歐妮使用 clamp(AM/255,0.65,1)。AM 一般影響異常積蓄效率，不是通用直接傷害倍率。
+- 菲歐妮確有角色專屬 AM→異常暴擊率：基礎 30% CR、12.5% CD；初始 AM 超過 155 後，每點增加 0.7% CR，255 達 100%。候選未實作 Sear、異常暴擊、Core AP +43，卻將 AM/255 當成直接傷害乘數。
+- 普羅米婭 AM>150 後每點轉為自身 +1.5 AP、全隊 Abloom DMG +0.35%；候選只給通用 12% AM 權重，沒有 AP 轉換及團隊增益。
+- 愛芮的 Abloom 係數依屬性、原始異常來源 AM、重擊觸發與 Stun 條件而變；候選只給通用 12% AM 權重，無法模擬其專屬 Abloom。
+- F-121：異常模型沒有元素 DMG Bonus、Attribute Anomaly／Abloom DMG Bonus、目標 RES／DMG Taken／Stun 等區段，也無法比較 5 號元素傷害主詞條與 ATK% 主詞條。固定同敵人時部分乘區可能相消，但角色專屬被動與配裝差異不會自動相消。
+- 詳見 `docs/testing/2026-12-17-v71-anomaly-mastery-formula-audit.md`。
+- 本輪只新增文件，未修改產品 HTML、main、v70 FIX8、Google Sites 或玩家資料。
+
+## 本輪新增文件
+
+- `docs/testing/2026-12-17-v71-anomaly-mastery-formula-audit.md`
+- 新增文件 Commit：`f0dc173b0ca53f854091f909b14b7aca335e4715`
