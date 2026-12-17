@@ -52,3 +52,14 @@ The Preflight success only means the candidate source and environment checks pas
 ## Scope
 
 This is a static/CI tooling defect, not a player-facing scoring formula defect. PR #14 remains Draft/Open and must not be merged until its matrix is green and both JSON reports are inspected.
+
+
+## Combined CI confirmation
+
+After retargeting PR #14 onto the PR #13 branch (which contains the pip-tools 7.7.0 fix), combined workflow run `50116357652` (run #89) completed **overall success** across all four jobs:
+- CPython 3.14 Preflight: PASS; WebView2 158.0.4370.61 found; `ready_for_windows_build=true`.
+- CPython 3.15.3 Preflight: PASS; WebView2 158.0.4370.61 found; `ready_for_windows_build=true`.
+- CPython 3.14 hashed dependency lock: PASS.
+- CPython 3.15.3 hashed dependency lock: PASS.
+
+Both Preflight reports confirm canonical HTML Blob SHA `a0749c9caadf4e1acdcff00ea109d5c0ca36933e`. The generated lock artifacts contain 137 SHA-256 hashes each. This validates the candidate CI preflight/lock path only; no EXE was built.
