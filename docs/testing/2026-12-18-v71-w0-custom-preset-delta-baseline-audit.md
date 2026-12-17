@@ -162,3 +162,17 @@ SenseOS 標示其武器資料取自 HoYoLAB Wiki；GachaBase 提供版本 3.4 �
 - 青衣／萊特 × 燃獄齒輪／拘縛者：相同 18% 衝擊主屬性仍有 29 點基礎攻擊差，通用 `imp:0` 未反映 `atk` 差值。
 
 這些案例證明通用預設不是單純「可能有 49／82 組欄位不相容」；即使差值 key 存在，也可能因角色自己的專武基準不同而給錯值。修正方向應改為角色 × 音擎的面板差資料，不能只修補欄位相容性。
+
+
+## 新增外部 Lv.60 資料來源索引
+
+- Qingming Birdcage（儀玄專武，743 ATK／30% HP）：https://senseos.gg/wiki/zenless-zone-zero/w-engines/qingming-birdcage/
+- Cauldron of Clarity／青漪靈鼎（594 ATK／25% HP）：https://zzz.gachabase.net/w-engines/13019/cauldron-of-clarity/
+- Radiowave Journey／電波漫步（594 ATK／25% HP）：https://zzz.gachabase.net/w-engines/13014/radiowave-journey/release/3.4.0/21229610?lang=en
+- Ice-Jade Teapot／玉壺青冰（青衣專武，713 ATK／18% Impact）：https://senseos.gg/wiki/zenless-zone-zero/w-engines/ice-jade-teapot/
+- Blazing Laurel／燭火（萊特專武，713 ATK／18% Impact）：https://senseos.gg/wiki/zenless-zone-zero/w-engines/blazing-laurel/
+- Hellfire Gears／燃獄齒輪（684 ATK／18% Impact）：https://senseos.gg/wiki/zenless-zone-zero/w-engines/hellfire-gears/
+- Spectral Gaze／索魂影瞳（713 ATK／24% CR）：https://senseos.gg/wiki/zenless-zone-zero/w-engines/spectral-gaze/
+- Yesterday Calls／昨夜來電（713 ATK／24% CR）：https://senseos.gg/wiki/zenless-zone-zero/w-engines/yesterday-calls/
+
+資料來源以 Lv.60 武器數值為限；武器被動、角色面板換算、遊戲內實際顯示仍須另行驗證。
