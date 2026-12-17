@@ -284,3 +284,13 @@
 - F-124：多名支援角色的分數以隊伍 Buff 門檻（ATK、HP、PEN Ratio、Sheer Force、DMG 等）作個人分數，但未輸入隊伍主 C、屬性、Buff 覆蓋時間與傷害佔比。分數語義需界定為養成門檻完成度或隊伍收益，避免混為一談。
 - 詳見 `docs/testing/2026-12-17-v71-support-defense-energy-model-audit.md`。
 - 本輪只新增稽核文件，未修改產品 HTML、main、v70 FIX8、Google Sites 或玩家資料。新增文件 Commit：`c92697f7672a0a9c4b7f84c2ca432c4c2933b68a`。
+
+
+## 2026-12-17 追加核實（F-125～F-128：支援角色隊伍 Buff 條件）
+
+- F-125 麗娜：72% PEN Ratio 封頂 30% 團隊 PEN Buff 的門檻有依據；但 Potential Awakening 另提供最高 +576 ATK／+468 DEF，且只在 Drusilla／Anastella 部署、Core Passive Buff 生效時提供。候選提示只列 30% PEN，未呈現額外 ATK／DEF 與部署 uptime。M1、Spotless 會影響維持時間。
+- F-126 照：27,000 初始 HP 對應最高 40% 全隊 DMG Bonus 的門檻有依據，但 Additional Ability 還要求隊伍有 Attack／Anomaly／Support 角色，且照需處於任意 Ether Veil。候選只看 HP 就宣告 40% Buff 達標，未表達隊伍資格及 Ether Veil uptime。Ether Veil 的 +5% Max HP（40s）及 +100 ATK（50s）也應與 40% DMG Bonus 分開。
+- F-127 蒼角：2,500 ATK 是消耗 Vortex 時達 +1,000 ATK 上限的面板門檻，但該 ATK Buff 經 Fly the Flag 觸發的 Quick Assist／Chain Attack 傳給切入角色，不是全隊每名角色同時獲得。冰傷 Additional Ability 另有隊伍同屬性／同陣營及 Vortex／展旗條件。
+- F-128 橘福福：3,400 ATK 的 Core Tiger's Roar 與 50% CR 的 King of the Summit 4pc 是兩個不同 Buff 事件。Core 需累積 Might、Hu Wei 命中且橘福福不在前台的 Aftershock Chain Attack 才啟動，持續 30s；山大王 4pc 需 Stun 角色使用 EX Special／Chain Attack，50% CR 才額外 +15% 團隊暴傷，持續 15s。同名套裝被動不疊加。候選目前只顯示門檻，未表達觸發與 uptime。
+- 來源及逐項說明見 `docs/testing/2026-12-17-v71-team-buff-condition-audit.md`。
+- 本輪只新增稽核文件，產品 HTML、main、v70 FIX8、Google Sites、玩家資料均未修改。新增文件 Commit：`4a57fc6c7f3269a3089b8e3b190a108ad660395a`。
