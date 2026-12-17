@@ -96,3 +96,39 @@
 - 產品 HTML Diff：無。
 - Google Sites：未修改、未發布。
 - 修正策略：先完成全 variant 矩陣及基準核驗，再提出最小修正與回歸測試；本輪不改產品程式。
+
+
+## 五、全影畫 variant 追加重算
+
+後續已將每個角色的多個 `variants[].fields`，以及程式後段以 `AGENTS.<id>.variants.push()` 追加的變體納入靜態比對。最新 main 的來源宣告共整理出 **37 個角色、42 個 variant**。
+
+- **82 組 variant × 同職業預設**至少有一個差值 key 不存在。
+- 去重後為 **69 組角色 × 預設配對**，代表同一角色的多個 variant 可能重複遇到同一缺欄位問題。
+- 其中 **51 組 variant 配對**涉及非零差值缺欄位；**31 組**涉及零差值 key 缺欄位。
+- 這些是欄位相容性問題，不代表 82 個獨立公式錯誤。
+
+| 預設 ID | 缺欄位 variant 數 | 涉及角色配對數 |
+|---|---:|---:|
+| `tusks_of_fury`（零差值） | 5 | 4 |
+| `spectral_gaze` | 1 | 1 |
+| `dream_lit_hearth`（零差值） | 8 | 7 |
+| `drill_rig` | 1 | 1 |
+| `compiler` | 2 | 1 |
+| `hellfire`（零差值） | 5 | 4 |
+| `restrained`（零差值） | 5 | 4 |
+| `steam` | 8 | 8 |
+| `fossil` | 5 | 4 |
+| `demara` | 5 | 4 |
+| `six_shooter` | 5 | 4 |
+| `cradle`（零差值） | 8 | 7 |
+| `bashful_demon` | 1 | 1 |
+| `slice` | 8 | 7 |
+| `transmorpher` | 2 | 2 |
+| `peacekeeper` | 3 | 2 |
+| `tremor_trigram` | 2 | 2 |
+| `reel_projector` | 5 | 4 |
+| `spring_embrace` | 3 | 2 |
+
+額外 variant 數量主要來自星見雅、儀玄、洛克茜、千夏、知更鳥；各自的欄位已按 source 中宣告的每個 variant 分開計算。知更鳥的生命 variant 欄位比一般 variant 少回能欄位，故必須按 variant 驗證，不能只按角色做一次判斷。
+
+**本次靜態全 variant 矩陣已完成。** 尚待瀏覽器實機驗證：選取不相容預設時的 UI 表現、切換影畫後是否仍顯示已套用，以及實際分數是否完全未變。若後續程式新增角色或 variant，矩陣需重新生成。
