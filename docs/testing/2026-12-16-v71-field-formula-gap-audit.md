@@ -330,3 +330,22 @@
 - 估算依據：本輪完成六名支援角色（潘引壺、賽斯、妮可、露西、盧西婭、浮波柚葉）及耀嘉音、知更鳥的技能等級／Mindscape／Buff 受益對象／持續時間核查，新增 F-129～F-136，並完成主報告追加；候選 24 個支援／防禦角色的靜態定義清單亦已重新盤點。
 - 這是已完成稽核工作範圍的估算，不是 Bug 修復率、公式正確率、CI 通過率或實機驗收率。尚未完成其餘角色與所有配裝／技能條件的逐一核查，也未進行遊戲內實測。
 - 本輪候選 HTML SHA 仍為 `a0749c9caadf4e1acdcff00ea109d5c0ca36933e`；main HTML SHA 仍為 `1923bfe9ea6e1d892a9ec2630f064ed207fd97db`。產品未修改。
+
+
+## 2026-12-17 追加核實（F-137～F-142：擊破／防護角色轉換與隊伍 Buff）
+
+- F-137 諾姆：候選暴率滿額目標88%，但Core Lv.7的初始暴率超過50%後，每額外1%增加1.7%暴傷與0.8%特定技能Daze，兩者各需額外50%，即100%初始暴率才封頂。另缺Sheer Force→ATK（每點1.25、上限+1,200）、Tech Divide最多10層（每層+3% Stun DMG Multiplier）、En-Nah Barrage期間全隊+20% DMG與+870 ATK。
+- F-138 琉音：候選100%暴率吃滿Impact轉換隱含高Core Skill等級；Core Lv.1每超過50%初始暴率增加1.4 Impact，100%只增加70，尚非+100上限。Additional Ability需Attack／Rupture／同陣營，EX／Ultimate啟動全隊+40% DMG 15秒，並可延長；候選未呈現隊伍Buff及Positive Reviews循環。
+- F-139 凱撒：170 Impact可作配裝建議，但技能資料未支持「170即滿盾」；最高級護盾公式為1,400% Base Impact +1,400。護盾值全隊共享，但+1,000 ATK與抗打斷只給當前盾持有者。Additional Ability另需隊伍資格，觸發後對7m內敵人+25% DMG Taken 30秒。
+- F-140 波可娜：Hunter's Gait由EX／Assist Follow-Up／Chain／Ultimate觸發，Daze +15%（Core Lv.1）／最高+30%、6秒；切出後狀態保留。Binding Trap需隊伍Attack／Rupture／同陣營，命中指定技能後使目標承受+30% Aftershock DMG、15秒；M6才擴展至所有傷害類型。候選未呈現技能等級、M6與觸發條件。
+- F-141 南宮羽：候選只評AM／AP／ATK／PEN，漏掉Core命中後全隊DMG、異常積蓄率與Daze增益（Lv.1分別+13%／+17%／+11%，30秒），以及失衡期間Vibrato／Abloom觸發；Additional Ability需Anomaly／同陣營。M1另有RES -18% 40秒，不應默認0+1。
+- F-142 洛克茜：候選3.12 ER與+960 ATK／+76.8 Impact隱含高Core Skill等級；Core Lv.1只到+480 ATK／+40 Impact。76%局外CR再加專武戰鬥+24%才可能達100%，有武器前提。Cleanse／Contamination觸發後的隊伍暴傷或Laceration增益、屬性／Armor分類與50秒持續均未建模。
+- 詳見 `docs/testing/2026-12-17-v71-stun-defense-conversion-team-buff-audit.md`。
+- 專項文件 Commit：`5d76fb67e653ba42e16b9025723b5c8caf14b00c`。本輪只新增稽核文件，產品 HTML、main、v70 FIX8、Google Sites與玩家資料均未修改。
+
+## 2026-12-17 P0 進度估算更新
+
+- P0 全面稽核估算：**68%**（前次65%，增加3個百分點）。
+- 估算依據：完成六名擊破／防護角色的程式欄位與技能條件比對，新增F-137～F-142；包含角色面板門檻、技能等級、觸發、受益對象、持續時間與Mindscape差異。
+- 這是稽核工作範圍估算，不是Bug修復率、公式正確率、CI通過率或實機驗收率。剩餘角色家族、完整配裝組合、數值測試向量與遊戲內實測尚未完成。
+- 本輪候選HTML SHA仍為 `a0749c9caadf4e1acdcff00ea109d5c0ca36933e`；main HTML SHA仍為 `1923bfe9ea6e1d892a9ec2630f064ed207fd97db`。產品未修改。
