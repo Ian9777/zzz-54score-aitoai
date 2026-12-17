@@ -196,3 +196,19 @@
 獨立紀錄：`docs/testing/2026-12-18-v71-w0-zero-delta-preset-scope-audit.md`。
 
 F-169（數值基準）、F-170（跨角色狀態隔離）、F-171（預設適用範圍）是三個不同根因，需分開修正與回歸驗收。
+
+
+## 十、評分核心與 W0 文字基準核對（F-172）
+
+本批追蹤 `getEffectiveVariant()` → `ratioMap` → `baseV.score(mappedVals)` → `updateScore()` 的靜態路徑。
+
+初步結論：
+- W0 delta 確實進入 `newFields.maxVal`，再透過 `ratioMap` 映射到原角色分數函式；不是只改 UI。
+- 對以原始基準比例計算的公式，`baseMax / adjustedMax` 映射可能是維持 W0 調整後滿分基準的設計，不能僅憑這段程式判定分數比例錯誤。
+- 但 `getEffectiveVariant()` 回傳時沒有更新 `benchmarkText`、`reason`，score notes 也沿用原角色公式的固定武器敘述。評分頁直接顯示 `v.benchmarkText`，因此 W0 可能顯示已失去的專武被動／進戰門檻。
+
+已建立 **F-172**：柚葉選 W0 啜泣搖籃時，W0 rank shift 只有 `er:-0.72`，但基準行及 score notes 仍可能顯示「專武 +30 異常掌控，進戰 201，吃滿 200 天賦」。這是狀態文字與實際武器不一致；尚不能據此判定百分比分數本身錯誤。
+
+獨立紀錄：`docs/testing/2026-12-18-v71-w0-score-benchmark-display-audit.md`。
+
+尚未完成 40 個角色 score 函式的絕對門檻／條件分支逐一盤點；不可宣稱評分核心全面通過。修正前需先分清「數值比例映射」與「武器相依敘述」兩類問題。
