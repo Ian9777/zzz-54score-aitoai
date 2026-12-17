@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "discs": [
+    {
+      "slot": "I",
+      "set": "setA",
+      "main_stat": "hpFlat",
+      "start_lines": 4,
+      "substats": [
+        {
+          "stat": "atkFlat",
+          "rolls": 2
+        },
+        {
+          "stat": "defFlat",
+          "rolls": 2
+        },
+        {
+          "stat": "atkPct",
+          "rolls": 2
+        },
+        {
+          "stat": "critRate",
+          "rolls": 3
+        }
+      ]
+    },
+    {
+      "slot": "II",
+      "set": "setA",
+      "main_stat": "atkFlat",
+      "start_lines": 4,
+      "substats": [
+        {
+          "stat": "hpFlat",
+          "rolls": 2
+        },
+        {
+          "stat": "defFlat",
+          "rolls": 2
+        },
+        {
+          "stat": "atkPct",
+          "rolls": 2
+        },
+        {
+          "stat": "critRate",
+          "rolls": 3
+        }
+      ]
+    },
+    {
+      "slot": "III",
+      "set": "setA",
+      "main_stat": "defFlat",
+      "start_lines": 4,
+      "substats": [
+        {
+          "stat": "hpFlat",
+          "rolls": 2
+        },
+        {
+          "stat": "atkFlat",
+          "rolls": 2
+        },
+        {
+          "stat": "atkPct",
+          "rolls": 2
+        },
+        {
+          "stat": "critRate",
+          "rolls": 3
+        }
+      ]
+    },
+    {
+      "slot": "IV",
+      "set": "setA",
+      "main_stat": "critRate",
+      "start_lines": 4,
+      "substats": [
+        {
+          "stat": "hpFlat",
+          "rolls": 2
+        },
+        {
+          "stat": "atkFlat",
+          "rolls": 2
+        },
+        {
+          "stat": "defFlat",
+          "rolls": 2
+        },
+        {
+          "stat": "critDmg",
+          "rolls": 3
+        }
+      ]
+    },
+    {
+      "slot": "V",
+      "set": "setB",
+      "main_stat": "elementDmg",
+      "start_lines": 4,
+      "substats": [
+        {
+          "stat": "hpFlat",
+          "rolls": 2
+        },
+        {
+          "stat": "atkFlat",
+          "rolls": 2
+        },
+        {
+          "stat": "defFlat",
+          "rolls": 2
+        },
+        {
+          "stat": "critRate",
+          "rolls": 3
+        }
+      ]
+    },
+    {
+      "slot": "VI",
+      "set": "setB",
+      "main_stat": "atkPct",
+      "start_lines": 4,
+      "substats": [
+        {
+          "stat": "hpFlat",
+          "rolls": 2
+        },
+        {
+          "stat": "defFlat",
+          "rolls": 2
+        },
+        {
+          "stat": "critRate",
+          "rolls": 2
+        },
+        {
+          "stat": "critDmg",
+          "rolls": 3
+        }
+      ]
+    }
+  ]
+}
