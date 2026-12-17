@@ -77,3 +77,7 @@ The role-only filtering pattern may affect other custom presets and characters w
 - No formula or weapon data changed.
 - main unchanged; v70 FIX8 untouched.
 - Google Sites unchanged and unpublished.
+
+## Related follow-up
+
+The role-wide compatibility expansion is documented separately in F-168: `docs/testing/2026-12-18-v71-f168-custom-w0-preset-compatibility-matrix.md`.
