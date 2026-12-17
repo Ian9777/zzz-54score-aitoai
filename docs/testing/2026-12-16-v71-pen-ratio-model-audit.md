@@ -84,3 +84,16 @@
 - `applyLazyToValues()` 把 d4／d5／d6 結果合併成單一 `mainBonus`（推薦時分別 +0.10／+0.08／+0.10，錯誤時分別 -0.08／-0.06／-0.08），再套用到變體的所有輸入欄位；沒有依槽位合法主詞條、角色模型與對應屬性增量逐一計算。
 - UI 同時明示這是「快速估算，非實際驅動盤逐條模擬」，因此目前將它列為已知近似模型／功能邊界，不單獨定性為程式故障；但不可把懶人快選分數當成實際主詞條收益比較或合法詞條驗收。
 - 建議後續若要升級，需先建立每個變體的 slot4／slot5／slot6 合法主詞條與實際數值增量，再由具體選擇映射到對應欄位；不應只調整通用權重。
+
+## 2026-12-17 來源複核（PEN Ratio 與隊伍條件）
+
+- Puffer Electro 2 件套 +8% PEN Ratio 已由 Gachabase v3.4.0 Release 資料再次確認。候選 `pelois`、`sigrid` 使用 `isPen5=true`，程式防禦乘區 `953 × 0.76` 只代表 24% PEN Ratio；兩角色配置同時使用河豚 2 件套時，若 8% 未在其他地方計入，對應基準應為 32%，不是 24%。本候選目前沒有其他套裝欄位或加算路徑可見，故維持 F-110 高優先修正項。
+- 麗娜（Rina）Core Passive 的 PEN Ratio Buff 有條件：Drusilla 或 Anastella 在場時生效；Buff 以 Rina 自身 PEN Ratio 的 25% 加上 Core Passive 固定值計算，並有 30% 上限。Prydwen 頁面指出 Core 6 固定加值為 12%，故 72% Rina PEN Ratio 可達 30% 隊伍 Buff。候選麗娜模型的 `pen_p` 欄位及 72% 目標是加權指標，並非直接計算敵方有效 DEF，也沒有表示隊友／召喚物在場的 Buff 覆蓋條件；不能將此 72% 直接等同敵人 DEF 減少 72%。
+- PEN Ratio 與固定 PEN（pen）仍需分別套用於有效敵方 DEF；DEF shred、角色特定 DEF ignore 與條件式隊伍 Buff 亦須分開，不得把所有百分比合併成單一欄位。
+
+來源：
+- Gachabase Puffer Electro v3.4.0 Release：https://zzz.gachabase.net/drive-discs/31100/puffer-electro/release/3.4.0/21075041
+- Prydwen Rina（Core Passive 與 72%／30% 條件）：https://www.prydwen.gg/zenless/characters/rina
+- Prydwen Stats（角色基礎 PEN Ratio）：https://www.prydwen.gg/zenless/stats
+
+本節只補來源與適用條件；未修改任何角色公式或產品 HTML。
