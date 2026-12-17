@@ -294,3 +294,11 @@
 - F-128 橘福福：3,400 ATK 的 Core Tiger's Roar 與 50% CR 的 King of the Summit 4pc 是兩個不同 Buff 事件。Core 需累積 Might、Hu Wei 命中且橘福福不在前台的 Aftershock Chain Attack 才啟動，持續 30s；山大王 4pc 需 Stun 角色使用 EX Special／Chain Attack，50% CR 才額外 +15% 團隊暴傷，持續 15s。同名套裝被動不疊加。候選目前只顯示門檻，未表達觸發與 uptime。
 - 來源及逐項說明見 `docs/testing/2026-12-17-v71-team-buff-condition-audit.md`。
 - 本輪只新增稽核文件，產品 HTML、main、v70 FIX8、Google Sites、玩家資料均未修改。新增文件 Commit：`4a57fc6c7f3269a3089b8e3b190a108ad660395a`。
+
+
+## 2026-12-17 P0 進度估算更新
+
+- P0 全面稽核估算：**62%**（前次 60%，增加 2 個百分點）。
+- 估算依據：本輪完成 4 個支援角色隊伍 Buff 的觸發／受益對象／持續時間／隊伍資格核對，新增 F-125～F-128 並完成主報告與專項文件回讀；前述公式家族與異常模型成果持續計入。
+- 這是「已完成稽核範圍／待查範圍」的工作量估算，不是 Bug 修復率、公式正確率、CI 通過率或實機驗收率。尚未完成其餘支援角色與所有角色家族、完整測試向量及遊戲內實測。
+- 本輪候選 HTML SHA 仍為 `a0749c9caadf4e1acdcff00ea109d5c0ca36933e`；main HTML SHA 仍為 `1923bfe9ea6e1d892a9ec2630f064ed207fd97db`。產品未修改。
