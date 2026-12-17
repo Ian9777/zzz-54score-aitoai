@@ -322,3 +322,11 @@
 - F-136 知更鳥：26,000 初始 HP 對應 Guardian Aria +800 DEF 上限，並非直接傷害 Buff。全隊 DEF 增益只在 Backstage Concerto 狀態中，該狀態 80 秒，離開後 DEF Buff 延續 15 秒。候選未表達狀態、觸發及延續時間，應避免把 HP 門檻直接描述成全隊傷害滿拐。
 - 詳見 `docs/testing/2026-12-17-v71-astra-robin-buff-condition-audit.md`。
 - 本輪新增文件 Commit：`965fdc2cab165979430fb8fff31d0f1b4167a1ce`。產品 HTML、main、v70 FIX8、Google Sites、玩家資料均未修改。
+
+
+## 2026-12-17 P0 進度估算更新
+
+- P0 全面稽核估算：**65%**（前次 62%，增加 3 個百分點）。
+- 估算依據：本輪完成六名支援角色（潘引壺、賽斯、妮可、露西、盧西婭、浮波柚葉）及耀嘉音、知更鳥的技能等級／Mindscape／Buff 受益對象／持續時間核查，新增 F-129～F-136，並完成主報告追加；候選 24 個支援／防禦角色的靜態定義清單亦已重新盤點。
+- 這是已完成稽核工作範圍的估算，不是 Bug 修復率、公式正確率、CI 通過率或實機驗收率。尚未完成其餘角色與所有配裝／技能條件的逐一核查，也未進行遊戲內實測。
+- 本輪候選 HTML SHA 仍為 `a0749c9caadf4e1acdcff00ea109d5c0ca36933e`；main HTML SHA 仍為 `1923bfe9ea6e1d892a9ec2630f064ed207fd97db`。產品未修改。
