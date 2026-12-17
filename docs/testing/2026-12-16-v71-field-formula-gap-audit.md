@@ -272,3 +272,15 @@
 
 - `docs/testing/2026-12-17-v71-anomaly-mastery-formula-audit.md`
 - 新增文件 Commit：`f0dc173b0ca53f854091f909b14b7aca335e4715`
+
+
+## 2026-12-17 追加核實（F-107、F-122～F-124 支援／防禦模型）
+
+- 24 個 makeSupportDefenseAgent() 呼叫點的 fields 與 score(v) 靜態比對：24/24 欄位皆有被 score 讀取；15 名角色將 ER 放入 score。欄位接線存在不代表權重或遊戲收益已驗證。
+- F-107 更正：ER wrapper 的 1.44/s 有數值依據。珂蕾妲 Lv.60 基礎 ER 1.2/s，搖擺爵士 2 件 +20%，因此 1.44/s。24 個呼叫點中只有珂蕾妲符合「無原始 ER 欄位 + 指定套裝」wrapper 條件。
+- F-122：珂蕾妲原始 score 為 Impact 50%、ATK 20%、CR 15%、CD 15%；wrapper 再乘 0.94 + 0.06 × clamp(ER/1.44)。ER=0、0.72、1.44 時分別乘 0.94、0.97、1.00。ER 影響被動能量恢復與 EX Special／Daze 循環，並非固定 6% 直接傷害或失衡加成。6% 是未見技能依據的 heuristic 權重，需確認分數語義。
+- 珂蕾妲 M2 另有 EX Special 命中回復 60 Energy、每 45 秒一次；候選無 M2 開關或循環模型。她的 3.2 Potential Awakening 另按 Armorer／非 Armorer 提供 Laceration DMG／CRIT DMG，與 ER wrapper 不同。
+- F-123：多名支援角色把 ER 以不同權重計入分數（例如妮可 72%、露西 36%、耀嘉音 22%、麗娜 10%）；程式沒有共同戰鬥時間／技能成本／能量來源／Buff uptime 模型。這是模型可解釋性缺口，不能逕稱每個權重均錯。
+- F-124：多名支援角色的分數以隊伍 Buff 門檻（ATK、HP、PEN Ratio、Sheer Force、DMG 等）作個人分數，但未輸入隊伍主 C、屬性、Buff 覆蓋時間與傷害佔比。分數語義需界定為養成門檻完成度或隊伍收益，避免混為一談。
+- 詳見 `docs/testing/2026-12-17-v71-support-defense-energy-model-audit.md`。
+- 本輪只新增稽核文件，未修改產品 HTML、main、v70 FIX8、Google Sites 或玩家資料。新增文件 Commit：`c92697f7672a0a9c4b7f84c2ca432c4c2933b68a`。
