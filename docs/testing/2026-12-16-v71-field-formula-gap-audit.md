@@ -208,3 +208,51 @@
 - 新增 F-114：奧菲絲 Zeroed In 應有全隊基礎 +280 ATK，初始 ER 達 1.6 後每 0.1 增加 +20，總上限 +700。候選曲線卻在 ER=1.56 給 0、ER=3.68 才給 +700，漏掉基礎 +280；Prydwen 約 3.744 的滿額建議與文字公式推導的 3.7 仍需核實。此為程式差異已確認，最終計分口徑待核實。
 - F-114 亦需區分單角與全隊價值；不能把全隊增益無條件灌入單角分數，亦不能把候選公式既有 +1000 常數假定為 Zeroed In +280。
 - 完整技能資料、逐點測試向量與限制見 `docs/testing/2026-12-17-v71-energy-regen-model-audit.md`。
+
+
+## 2026-12-17 追加核實（F-110、F-115、F-116 與穿透模型）
+
+- F-110 深入核實：候選 ATTACK_CONFIGS 中只有佩洛伊斯與希格莉德設 isPen5=true，兩者均使用河豚電音 2 件套並以 5 號位穿透率為推薦條件。一般攻擊模型以 953 × 0.76 − pen 計算，只包含 24% PEN Ratio；河豚 2 件另有 +8%，兩者合計應為 32%。在候選固定常數 953／794、Flat PEN 27 下，DEF Multiplier 由約 0.53243 變為 0.56111（約 +5.39% 相對變化）；此為模型常數下的乘區差，不是實戰總傷害增幅。
+- F-116 麗娜：72% 自身 PEN Ratio 配裝總量可由 Core 節點 14.4%、5 號位 24%、Weeping Cradle 24%、河豚 2 件 8%、Potential 1.6% 組成。現有 pen_p/72 線性權重可作支援指標代理，但沒有明示換算後全隊 30% PEN Ratio 與 Bangboo 部署期間；若分數要代表隊伍傷害，仍需 Buff uptime 與隊伍輸出模型。此項列待驗證，不直接判定為數學錯誤。
+- PEN Ratio、Flat PEN 與 DEF Reduction／DEF ignore 應分開建模；一般有效 DEF 可表示為 Enemy DEF × (1 − DEF Reduction) × (1 − PEN Ratio) − Flat PEN。
+- 詳見 docs/testing/2026-12-17-v71-penetration-model-audit.md。
+
+## 2026-12-17 追加核實（挽晝 Sharp／Fire DMG）
+
+- F-106 範圍擴大並確認：挽晝目前輸入只有 DEF、CR、CD、Flat PEN，沒有 Fire DMG／Fire Sharp DMG 欄位；score 沒有 DMG%／SharpDMG% 等獨立乘區。專武 Dragonfire Mirage R1 同時提供 Fire DMG +20% 與 Fire Sharp DMG +10%，兩者不可合併。
+- F-117：挽晝 Core F Eternal Day 有 20% DEF ignore；Monument of the Star 4 件套另對 Fire Sharp DMG 提供 20% DEF ignore。候選只出現一個 0.80，沒有分別表達兩個來源。兩個效果的實際堆疊方式及不同傷害段適用範圍仍待實測，不得擅自把整體公式改成 0.60 或 0.64。
+- F-118：effDef = s.def × 1.15 沒有來源註解；既有敏感度腳本使用 DEF 3023 與 Lucia／Robin 類固定 DEF 假設，與產品公式不一致。需先查明 1.15 的來源。
+- 現有 sunbringer_affinity_sensitivity.py CI 在 Python 3.14 與 3.15.3 均成功，但只驗證腳本自身的假設與數值，不是產品 HTML 回歸或遊戲內實測。腳本的 +10% Fire DMG 8.333% 只在既有 Fire DMG Bonus +20% 且未計入 5 號 Fire DMG 主詞條等條件下成立。
+- 完整差異與回歸向量見 docs/testing/2026-12-17-v71-sunbringer-sharp-fire-audit.md。
+
+## 2026-12-17 追加核實（命破 Sheer Force 更正）
+
+- 更正早期 F-104 文件術語：Lucia 的 +900 是 Darkbreaker 全隊 Sheer Force，不是 PEN Ratio／Flat PEN，也不是降低敵方 DEF 的穿透。Rupture Sheer DMG 不套用一般敵方 DEF 乘區。
+- 候選 makeRuptureAgent() 的 0.3 × ATK + 0.1 × HP + 900 將 Lucia +900 固定寫入所有命破角色，且 reason 指定配 0+1 Lucia。這只能代表固定 Lucia +900 Sheer Force 的隊伍假設；其條件為 Lucia 初始 HP 約 24,000、Core F 並且 Darkbreaker 已啟動。
+- Lucia 另有全隊 Max HP +5% Ether Veil；這個戰鬥 HP 增益會轉化為 Rupture Sheer Force。候選 HP 欄位是否輸入 Buff 前或 Buff 後數值不明。候選亦有 cd + 100 固定暴傷來源未註明。
+- Pan Yinhu 是不同的 Sheer Force 支援：Core F M0–M5 上限 +540；M6 上限 +720，依其初始 ATK、Mindscape、Quick Assist／Chain Attack 入場條件與 25 秒 Buff 計算。候選目前沒有替代隊伍模式。
+- F-104 更正與 F-119 詳見 docs/testing/2026-12-17-v71-rupture-sheer-force-support-audit.md。
+
+## 2026-12-17 追加核實（F-109 與 F-115）
+
+- F-109：953／794 已找到合理對應：Lv.60 攻擊者 Level Factor 794；Lv.70 標準 Boss DEF 952.8（程式取 953）。常數本身不直接判錯，但產品應標示固定比較基準；特殊敵人可能有更高 DEF（例如 Lv.70 DEF 1590），目前不能切換敵人條件。詳見 docs/testing/2026-12-17-v71-defense-baseline-audit.md。
+- F-115：PR #8 workflow run 49623279532 中 CPython 3.14 與 3.15.3 Preflight 均成功，但兩個 Hashed dependency lock jobs 均因 pip-tools 7.5.2 與升級後 pip 私有 API 不相容而失敗，錯誤為找不到 pip._internal.utils.compat.stdlib_pkgs。pip-tools 7.7.0 的 changelog 已列出 Python 3.15 支援及 pip 26.2.2 相容性；建議更新後重跑，尚未修改 PR #8 workflow。
+- 完整來源、根因與建議見 docs/testing/2026-12-17-v71-er-model-correction-and-ci-blocker.md。
+
+## 本輪新增文件與 Git 狀態
+
+以下文件均新增於 audit/v71-formula-field-gaps-2026-12-16，只含稽核紀錄，未修改產品 HTML：
+- docs/testing/2026-12-17-v71-er-model-correction-and-ci-blocker.md
+- docs/testing/2026-12-17-v71-penetration-model-audit.md
+- docs/testing/2026-12-17-v71-sunbringer-sharp-fire-audit.md
+- docs/testing/2026-12-17-v71-rupture-sheer-force-support-audit.md
+- docs/testing/2026-12-17-v71-defense-baseline-audit.md
+
+本輪文件提交依序：
+- 452f2d27b6eb5c62896e36aab9a6053923c1f871
+- 409605bfaff8e978a3343b925ffe0c0d574494af
+- 98a70eab281a605432c4c29356a695adb46379d3
+- 7f898fd270cc29444fe6d1a8c1b0cae4d941ac8f
+- 5b0610667a818a801e258725a4fe8c72c8066998
+
+最新稽核分支 HEAD：5b0610667a818a801e258725a4fe8c72c8066998。最新文件提交沒有 workflow runs 或 combined status；不可宣稱 CI 通過。
