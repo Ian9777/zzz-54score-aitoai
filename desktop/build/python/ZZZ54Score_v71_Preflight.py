@@ -157,6 +157,7 @@ def webview2_runtime_probe() -> dict:
     except Exception as exc:
         return {"ok": False, "status": "registry-unavailable", "error": repr(exc)}
 
+    # Keep this probe aligned with the CI workflow's GUID-based Runtime verification.
     # Prefer the documented EdgeUpdate client GUID used by the CI installer.
     # Some Windows images expose the product version (pv) but omit the optional
     # display-name value; requiring "name" alone creates a false negative.
