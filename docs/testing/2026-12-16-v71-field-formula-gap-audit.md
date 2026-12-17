@@ -302,3 +302,15 @@
 - 估算依據：本輪完成 4 個支援角色隊伍 Buff 的觸發／受益對象／持續時間／隊伍資格核對，新增 F-125～F-128 並完成主報告與專項文件回讀；前述公式家族與異常模型成果持續計入。
 - 這是「已完成稽核範圍／待查範圍」的工作量估算，不是 Bug 修復率、公式正確率、CI 通過率或實機驗收率。尚未完成其餘支援角色與所有角色家族、完整測試向量及遊戲內實測。
 - 本輪候選 HTML SHA 仍為 `a0749c9caadf4e1acdcff00ea109d5c0ca36933e`；main HTML SHA 仍為 `1923bfe9ea6e1d892a9ec2630f064ed207fd97db`。產品未修改。
+
+
+## 2026-12-17 追加核實（F-129～F-134：支援角色技能等級與 Mindscape 假設）
+
+- F-129 潘引壺：候選將 3,000 ATK +720 Sheer Force 當作「A級 0金」門檻，但 +720 需要 M6；M0–M5 最高 540。Buff 只給 EX Special 觸發 Quick Assist 後，透過 Quick Assist／Chain Attack 進場的下一位角色，持續 25 秒。沒有 M6 輸入會讓低 Mindscape 使用者誤認 +720 已達標。
+- F-130 賽斯：候選把 2,850 ATK 當護盾上限門檻。Prydwen 評論的滿級 Core 為 80% 初始 ATK、護盾上限 3,000，因此需 3,750 初始 ATK 才封頂；2,850×0.8=2,280，未滿盾。+100 AP 只給實際持盾的賽斯與隊伍排序中前一位指定隊友，不是全隊。另有同屬性／同陣營資格及 20 秒敵方異常積蓄抗性 Debuff。
+- F-131 妮可：滿級 40% DEF Shred 僅 3.5 秒；Additional Ability 需隊友同屬性／同陣營，另給該敵人 25% Ether DMG、同樣 3.5 秒。M2 每 15 秒一次回 5 Energy。候選把 2.88 ER 當成門檻，卻沒有減防 uptime／敵人命中／隊伍資格模型。
+- F-132 露西：+600 ATK 需對應技能等級倍率；EX Special 後守衛豬爆炸才施加 Cheer On!，Line Drive 10 秒、Fly Ball 15 秒。M2 允許 Chain／Ultimate 施加，M6 可延長至最多 30 秒。候選沒有技能等級／M2／M6欄位，2,500 ATK 門檻的技能倍率前提不透明。
+- F-133 盧西婭：24,000 初始 HP 對應 +900 Sheer Force 上限，但 Darkbreaker 由 Harmony 觸發、持續 20 秒刷新；技能等級、Harmony uptime 與 ER 輪轉沒有獨立欄位。
+- F-134 浮波柚葉：3,000 ATK 與 200 AM 的目標可對應 Core／Additional Ability 門檻；但 Buff 由 EX／Ultimate 命中觸發、持續 40 秒，Additional Ability 還要求異常隊友或同陣營及 Sweet Scare 條件。Prydwen 頁記載 +600 ATK，而 Gachabase 3.4.3 beta 記載 +1,200 ATK，版本差異未釐清，候選未鎖定資料版本。
+- 詳見 `docs/testing/2026-12-17-v71-support-buff-skill-mindscape-audit.md`。
+- 本輪只新增稽核文件；產品 HTML、main、v70 FIX8、Google Sites 與玩家資料均未修改。專項文件 Commit：`5a310d0d3fb0e2d1160f044c80e562413650099e`。
