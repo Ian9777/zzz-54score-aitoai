@@ -34,13 +34,14 @@ The following results were derived from the actual v71 candidate source, includi
 | 防護 / `tremor_trigram` | `er` | 凱撒 | 1 / 3 |
 | 防護 / `reel_projector` | `imp` | 照、知更鳥 | 2 / 3 |
 
-The other audited same-role preset families have their declared delta keys represented by the corresponding role's field schemas in the current source:
+The matrix contains 49 incompatible agent × preset combinations across the listed same-role groups (counting each preset separately where two presets share the same missing field). These are configuration/UI mismatches, not 49 distinct scoring-formula defects.
+
+The role populations in this source snapshot are: 強攻 14, 擊破 11, 支援 8, 防護 3. The following same-role preset families were also checked and their declared delta keys are represented by the corresponding role's field schemas in this candidate source:
 - 異常: `atk`, `ap`, `pen`
 - 命破: `hp`, `atk`
 - 鋒御: `def`, `cr`
 
-Counts above are scoped to the corresponding role population present in this candidate source; they are not a claim that every in-game W-Engine effect is modeled.
-
+This is a static key-compatibility check. It does not validate the correctness of the underlying weapon stat values, game effects, or delta magnitudes.
 ## Reproduction examples
 
 1. Select 葉瞬光 (`shunguang`), set W0, choose custom, then select `drill_rig`. The selector shows a matching-specialty A-rank alternative with +50% ER, but Shunguang has no `er` field. This is the original F-167 reproduction.
