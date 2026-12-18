@@ -119,3 +119,27 @@ Builder Python 的 pywebview Window event 註冊目前可見 `shown`、`loaded`�
 - **靜態可確認：** native catch 吞掉失敗狀態但顯示 toast；linked JSON debounce 無 flush Promise；未找到關閉前 flush handshake。
 - **未執行：** 尚未做瀏覽器／Windows／pywebview實機測試、延遲寫入測試、強制終止測試。
 - **未修改：** 產品 HTML、Builder、BAT、v70 FIX8 均未修改；Google Sites 未操作；未發布網站；未產生 EXE。
+
+
+## 十、F-231-D 補充｜localStorage 失敗警告在工作階段內不會復位
+
+### 靜態證據（本輪補查）
+
+- `storageBlockedWarned` 在初始化時設為 `false`。
+- `warnStorageWriteFailure()` 一旦進入，若旗標已為 true 就立即 return；首次警告後會將旗標設為 true。
+- 全檔未找到任何將 `storageBlockedWarned` 重設為 false 的成功寫入路徑。
+- 對照同一區域的其他目的地：`desktopDiskSaveWarned` 在 native write 成功後會復位；`linkedFileSaveWarned` 在 linked JSON write 成功後也會復位。
+
+### 判定
+
+若 localStorage 曾發生一次寫入失敗，警告出現後即使稍後儲存空間／權限恢復，之後再次發生寫入失敗，`warnStorageWriteFailure()` 仍會因旗標維持 true 而靜默返回。這不直接證明資料必然遺失，但會使同一工作階段後續的保存故障失去再次提醒，降低玩家察覺資料未保存的機會。
+
+- **性質：** 保存失敗可觀測性／警告生命週期缺口。
+- **去重：** 納入 F-231 的保存失敗回報範圍，不新增獨立 Bug 編號；不與 F-232 的 native load 空字串問題混算。
+- **修正方向（未執行）：** 若採用一次性 toast，應在一次成功的 localStorage 寫入後復位；更完整作法是記錄各 storage key 的最後成功／失敗狀態，並讓 UI 顯示持續性狀態，而非只靠單次 toast。
+
+### 驗證界線
+
+- **靜態確認：** 旗標初始化、首次設值、早退條件，以及全檔沒有成功後復位的程式路徑；native／linked 警告旗標則有成功後復位。
+- **未執行：** 尚未在瀏覽器以 quota／權限故障注入方式測試「失敗→恢復→再次失敗」的 toast 行為。
+- **未修改：** 只更新本稽核文件；產品 HTML、Builder、BAT、EXE、v70 FIX8 與 Google Sites 均未修改。
