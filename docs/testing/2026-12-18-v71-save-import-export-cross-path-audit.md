@@ -77,3 +77,62 @@
 - 未修改 `shared/app/ZZZ54Score_v70_Source.html`。
 - v70 FIX8 保持唯讀。
 - 不執行 merge、rebase、force push 或網站發布。
+
+
+## 追加更正｜綁定 JSON 的 prefs 還原欄位不完整（修正原矩陣描述）
+
+重新逐行核對 btn-bind-local-save 的實際 handler 後，修正本文件前述「綁定 JSON 會套用 agent / variantIdx / view」的描述。該描述不正確，不能沿用。
+
+### 實際程式行為
+
+綁定 JSON 讀取 parsed.prefs 時，目前只套用：
+- raterM
+- raterW
+- raterStage
+- teamSlots
+- desktopLocMode
+
+雖然 buildFullDesktopPayload().prefs 有輸出下列欄位，綁定 JSON handler 卻沒有讀回：
+- agent
+- variantIdx
+- view
+- uiFontScale
+- miniFontScale
+
+對照 hydrateFromPywebview()，native hydrate 會讀取並套用上述五欄（包含 agent、variantIdx、view 與兩種字體縮放）；因此同一份完整 payload 經 native load 與 linked JSON bind，還原結果並不等價。
+
+### 實際後果
+
+綁定 JSON handler 在成功讀入後會呼叫 saveStorage()；該流程接著呼叫 savePrefs()，以目前記憶體中的 state 重建 prefs，並呼叫 syncDesktopDiskSave()。
+
+因為上述五欄未先從來源檔還原，後續 linked JSON debounce 寫入可能把目前畫面的 agent、variant、view、字體縮放值寫回原檔，取代來源 JSON 原本保存的偏好。這不是只有「沒有還原」：它可能造成來源備份中的偏好被改寫。
+
+另外，綁定 JSON handler 仍未讀取 parsed.portraits；這是本文件前段已記錄的頭像漏讀問題。由於後續保存 payload 會包含目前記憶體的 userPortraits，來源檔原有頭像也可能被目前瀏覽器記憶體的頭像集合取代。此點維持原有發現，不另計 Bug。
+
+### 更正後欄位矩陣
+
+| prefs 欄位 | 完整 payload 有輸出 | linked JSON bind 有還原 | native hydrate 有還原 |
+|---|---:|---:|---:|
+| agent | 是 | 否 | 是 |
+| variantIdx | 是 | 否 | 是 |
+| view | 是 | 否 | 是 |
+| raterM / raterW / raterStage | 是 | 是 | 是 |
+| teamSlots | 是 | 是 | 是 |
+| desktopLocMode | 是 | 是 | 是 |
+| uiFontScale | 是 | 否 | 是 |
+| miniFontScale | 是 | 否 | 是 |
+
+### 判定與去重
+
+- **靜態確認：** linked JSON bind handler 未套用上述五個 prefs 欄位；讀入後 saveStorage() 會以目前 state 重建 prefs，並排程寫回 linked JSON。
+- **問題分類：** linked JSON 還原欄位不完整及讀入後回寫來源偏好。
+- **去重：** 納入本文件既有「綁定 JSON 讀取／還原不完整」範圍，並與 F-222 的無效來源覆寫、F-231 的寫入排程缺少 flush 分開描述；不另建立重複 Bug 編號。
+- **修正方向（未執行）：** linked JSON bind 與 native hydrate 應共用同一個經 schema 驗證的 prefs hydration helper；套用完整來源欄位前不得先把目前 state 回寫來源檔。還原成功後應明確區分「讀入完成」與「允許自動保存」。
+- **驗收要求（未執行）：** 建立 agent、variantIdx、view、uiFontScale、miniFontScale 與 portraits 均不同於目前瀏覽器狀態的完整 JSON；綁定後逐欄比對記憶體、localStorage、來源 JSON。應確認來源欄位全部正確還原，且未完成驗證／還原前來源檔 SHA-256 不變。
+
+### 驗證界線
+
+- **已完成：** 對照 buildFullDesktopPayload()、btn-bind-local-save handler、saveStorage()／savePrefs() 與 hydrateFromPywebview()。
+- **靜態確認：** linked JSON 與 native hydrate 的 prefs 還原欄位不一致；linked bind 後會排程回寫。
+- **未執行：** 尚未使用瀏覽器檔案選擇器建立差異化測試 JSON，也未量測寫入前後 SHA-256。
+- **未修改：** 只更新 audit 文件；產品 HTML、Builder、BAT、EXE、v70 FIX8 與 Google Sites 均未修改。
