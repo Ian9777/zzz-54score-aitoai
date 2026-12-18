@@ -20,7 +20,7 @@ F-197 已確認 `makeSupportDefenseAgent(cfg)` 對「原始 fields 沒有 ER、�
 2. Swing Jazz 2 件套效果為 Energy Regen +20%。
    - https://zzz.gachabase.net/drive-discs/31600/swing-jazz/release/2.5.0/13184277?lang=en-US
 3. Moonlight Lullaby 2 件套效果同樣為 Energy Regen +20%。
-   - https://zzz.gachabase.net/drive-discs/33400/moonlight-lullaby/release/3.2.0/18404427?lang=en-US
+   - https://zzz.gachabase.net/drive-discs/33400/moonlight-lullaby/release/3.4.0/20966653?lang=eng
 4. Prydwen 珂蕾妲 3.2 配裝頁亦將 Swing Jazz／Moonlight Lullaby 列為可選 2 件套，並說明回能對 EX Special 使用與循環有幫助。
    - https://www.prydwen.gg/zenless/characters/koleda
 
