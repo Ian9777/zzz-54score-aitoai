@@ -4434,6 +4434,7 @@
     function applyPrefsSnapshot(prefs) {
       if (!isValidPrefsData(prefs)) return false;
       prefsStorageReadBlocked = false;
+      state.raterW0ByVariant = prefs.w0ByVariant ? { ...prefs.w0ByVariant } : {};
       if (prefs.raterM !== undefined) state.raterM = prefs.raterM;
       if (prefs.raterW !== undefined) state.raterW = prefs.raterW;
       if (prefs.raterStage !== undefined) state.raterStage = prefs.raterStage;
@@ -4528,7 +4529,8 @@
           teamSlots: typeof state !== 'undefined' ? state.teamSlots : null,
           desktopLocMode: document.getElementById('desktop-loc-mode')?.value || 'localappdata',
           uiFontScale: typeof uiFontScale !== 'undefined' ? uiFontScale : 1.0,
-          miniFontScale: typeof miniFontScale !== 'undefined' ? miniFontScale : 1.15
+          miniFontScale: typeof miniFontScale !== 'undefined' ? miniFontScale : 1.15,
+          w0ByVariant: typeof state !== 'undefined' ? state.raterW0ByVariant : {}
         }
       };
     }
@@ -7711,6 +7713,8 @@
                 }
                 if (parsed.prefs && typeof parsed.prefs === 'object' && !Array.isArray(parsed.prefs)) {
                   prefsStorageReadBlocked = false;
+                  state.raterW0ByVariant = parsed.prefs.w0ByVariant ? { ...parsed.prefs.w0ByVariant } : {};
+                  activateW0Variant();
                   if (parsed.prefs.raterM !== undefined) state.raterM = Math.max(0, Math.min(6, Number(parsed.prefs.raterM) || 0));
                   if (parsed.prefs.raterW !== undefined) state.raterW = Math.max(0, Math.min(5, Number(parsed.prefs.raterW) || 1));
                   if (['starter', 'mid', 'extreme'].includes(parsed.prefs.raterStage)) state.raterStage = parsed.prefs.raterStage;
@@ -8457,6 +8461,7 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
           miniFontScale = savedPrefs.miniFontScale;
         }
       }
+      state.raterW0ByVariant = savedPrefs?.w0ByVariant ? { ...savedPrefs.w0ByVariant } : {};
       const initAgent = (savedPrefs?.agent && AGENTS[savedPrefs.agent]) ? savedPrefs.agent : 'sunbringer';
       const maxInitVar = Math.max(0, (AGENTS[initAgent]?.variants?.length || 1) - 1);
       const initVar = Number.isInteger(savedPrefs?.variantIdx) ? Math.max(0, Math.min(maxInitVar, savedPrefs.variantIdx)) : 0;
@@ -8469,6 +8474,7 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
         state.agent = initAgent;
         state.variantIdx = initVar;
         state.view = initView;
+        activateW0Variant(initAgent, initVar);
         const initialVariant = getVariant();
         state.values = {};
         if (initialVariant && Array.isArray(initialVariant.fields)) {
@@ -8628,6 +8634,7 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
           if (Object.prototype.hasOwnProperty.call(data, 'prefs')) {
             if (isValidPrefsData(data.prefs)) {
               prefsStorageReadBlocked = false;
+              state.raterW0ByVariant = data.prefs.w0ByVariant ? { ...data.prefs.w0ByVariant } : {};
             if (data.prefs.raterM !== undefined) state.raterM = Math.max(0, Math.min(6, Number(data.prefs.raterM) || 0));
             if (data.prefs.raterW !== undefined) state.raterW = Math.max(0, Math.min(5, Number(data.prefs.raterW) || 1));
             if (['starter', 'mid', 'extreme'].includes(data.prefs.raterStage)) state.raterStage = data.prefs.raterStage;
