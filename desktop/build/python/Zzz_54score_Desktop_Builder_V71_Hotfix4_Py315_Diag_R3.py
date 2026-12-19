@@ -2,7 +2,7 @@
 ZZZ 54 Score v71 (Hotfix 4｜第三輪整合版第二次修正) Desktop Builder
 獨立副本建置腳本：
 - P0-1: 搬遷紀錄同時核對來源 SHA-256 與正規化 destination_path，避免跨資料夾誤判
-- P0-2: 嚴格驗證玩家存檔 JSON 根節點與 box 結構（不猜測或改動欄位）
+- P0-2: 嚴格驗證玩家存檔 JSON 根節點、Box records、notes、portraits、prefs 與版本（不猜測或改動欄位）
 - P0-3: 存檔複製成功但 migration-state.json 寫入失敗時回傳獨立狀態 copied_but_state_write_failed
 - P1: 增加 64 位元 Python 檢查、--preflight 環境預檢、WebView2 儲存與埠衝突診斷
 """
