@@ -8301,12 +8301,15 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
             Promise.resolve(window.pywebview.api.load_save()),
             new Promise((_, reject) => setTimeout(() => reject(new Error('Native save read timed out')), 6000))
           ]);
-          if (!raw) { nativeSaveReadOk = true; return; }
+          if (raw === null || raw === undefined) { nativeSaveReadOk = true; return; }
           const data = JSON.parse(raw);
-          nativeSaveReadOk = true;
+          if (!data || typeof data !== 'object' || Array.isArray(data) ||
+              !data.box || typeof data.box !== 'object' || Array.isArray(data.box)) {
+            throw new Error('Native save root/Box schema is invalid.');
+          }
           isBootstrapping = true;
+          if (Object.keys(data.box).some(k => !AGENTS[k])) throw new Error('Native save contains unrecognized Box records.');
           if (data && data.box && typeof data.box === 'object' && !Array.isArray(data.box)) {
-            if (Object.keys(data.box).some(k => !AGENTS[k])) throw new Error('Native save contains unrecognized Box records.');
             const nativeBox = sanitizeBoxData(data.box);
             if (Object.keys(data.box).length > 0 && Object.keys(nativeBox).length === 0) {
               throw new Error('Native save contains no valid Box records.');
@@ -8316,8 +8319,8 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
             boxStorageRecoveryWarned = false;
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
           }
-          if (data && data.notes && typeof data.notes === 'object') { userNotes = sanitizeNotesData(data.notes); try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) { warnStorageWriteFailure(); } }
-          if (data && data.portraits && typeof data.portraits === 'object') { userPortraits = sanitizePortraitsData(data.portraits); try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); } catch(e) { warnStorageWriteFailure(); } }
+          if (data && data.notes && typeof data.notes === 'object' && !Array.isArray(data.notes)) { userNotes = sanitizeNotesData(data.notes); try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) { warnStorageWriteFailure(); } }
+          if (data && data.portraits && typeof data.portraits === 'object' && !Array.isArray(data.portraits)) { userPortraits = sanitizePortraitsData(data.portraits); try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); } catch(e) { warnStorageWriteFailure(); } }
           if (data.lang && ['zh-TW', 'zh-CN', 'en', 'ja'].includes(data.lang)) currentLang = data.lang;
           if (data.prefs && typeof data.prefs === 'object') {
             if (data.prefs.raterM !== undefined) state.raterM = Math.max(0, Math.min(6, Number(data.prefs.raterM) || 0));
@@ -8347,6 +8350,7 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
             applyLanguage();
             if (state.view === 'box') renderBoxView();
           }
+          nativeSaveReadOk = true;
         } catch(e) {
           showShareToast(currentLang === 'en' ? 'Could not read the desktop save file; browser data will be kept.' : (currentLang === 'ja' ? 'デスクトップ保存を読み込めません。ブラウザー内のデータを保持します。' : localizeText('無法讀取桌面存檔，會保留目前瀏覽器資料。')));
         } finally {
