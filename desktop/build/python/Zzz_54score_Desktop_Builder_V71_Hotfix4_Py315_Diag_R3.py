@@ -521,7 +521,7 @@ def read_migration_state(state_path):
     if not p.exists():
         return None
     try:
-        data = json.loads(p.read_bytes().decode("utf-8"))
+        data = _strict_json_loads(p.read_bytes().decode("utf-8"))
         if not isinstance(data, dict):
             return None
         src_sha = data.get("source_sha256")
