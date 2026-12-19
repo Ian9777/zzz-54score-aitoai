@@ -35,7 +35,10 @@
   `python docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`
   本輪未在 Windows / 正式 Builder 執行環境實際執行此 Python 測試檔，故不列為已通過。
 - WP-08 搬遷 SHA 失敗回復已實作：有備份時還原；無舊目的檔時隔離未驗證檔；備份還原也失敗時再隔離 active destination。新增 `docs/testing/2026-12-19-v71-wp08-migration-rollback-tests.py`（Blob SHA `9727c1be102f01573b1975bbcfb29be0e14a872b`），尚未執行。
-- 已新增 `flushPendingSaves()`：關閉前強制排入最新 native / linked payload，等待兩條 Promise chain；pagehide 另做 best-effort。Builder `window.events.closing` 會等待 JS flush callback，最長 12 秒，未確認成功則取消關閉。\n- V8 實際抽取並執行產品 flush 函式的 mock 測試：成功、native 失敗、linked 失敗、資料封鎖、shared snapshot 共 5 組；5/5 符合預期。Node regression script 整體在 V8 mock host 執行通過。\n- Python AST 測試新增 close flush helper 4 組測試，但尚未在 Python 執行環境執行；pywebview/Windows 實機關閉流程仍未驗證。\n- 尚未完成瀏覽器故障注入、真實玩家存檔往返、Google Sites 線上驗收。
+- 已新增 `flushPendingSaves()`：關閉前強制排入最新 native / linked payload，等待兩條 Promise chain；pagehide 另做 best-effort。Builder `window.events.closing` 會等待 JS flush callback，最長 12 秒，未確認成功則取消關閉。
+- V8 實際抽取並執行產品 flush 函式的 mock 測試：成功、native 失敗、linked 失敗、資料封鎖、shared snapshot 共 5 組；5/5 符合預期。Node regression script 整體在 V8 mock host 執行通過。
+- Python AST 測試新增 close flush helper 4 組測試，但尚未在 Python 執行環境執行；pywebview/Windows 實機關閉流程仍未驗證。
+- 尚未完成瀏覽器故障注入、真實玩家存檔往返、Google Sites 線上驗收。
 
 ## 版本識別
 
