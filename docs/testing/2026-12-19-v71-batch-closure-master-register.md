@@ -81,3 +81,25 @@
 ## 7. 下一個實際交付目標
 
 優先完成可機器重現的完整 agent／variant 欄位 schema inventory，並同時將 WP-15 測試擴充為語法、root schema、field schema、prefs／notes／portraits、teamSlots 數值語意等分層 fixture。候選契約在負責人核定前只作診斷，不寫成正式政策。
+
+
+## 8. 2026-12-19｜WP-07／WP-08 第一批實作更新
+
+本輪實際修改（均在 audit branch，未發布）：
+
+- Builder `load_save()`：讀檔例外改為記錄後拋出 RuntimeError；檔案不存在回傳 None，避免讀取錯誤被偽裝成空存檔。
+- Builder 存檔相關 JSON 解析：改用嚴格 JSON parser，拒絕 NaN／Infinity／-Infinity。
+- HTML `sanitizeTeamSlots()`：統一驗證 JSON import、localStorage、native hydrate、share restore 的三個 team slots；拒絕非有限數值與非法 m/w 範圍。
+- linked JSON：root／Box 驗證通過才綁定寫入目標；驗證失敗顯示錯誤，不再繼續宣稱成功綁定。
+- linked JSON autosave：新增 Promise chain 序列化實際寫入，降低舊 payload 晚完成覆蓋新 payload 的風險。
+- 新增 AST production-method 測試檔：`docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`。
+- 新增實作紀錄：`docs/testing/2026-12-19-v71-wp07-wp08-save-guard-first-implementation.md`。
+
+驗證：
+- v71 HTML inline scripts：V8 編譯 2/2 通過。
+- teamSlots sanitizer：7 組合成案例 7/7 通過。
+- Builder save guard 隔離方法鏡像測試：8/8 通過；此結果不是 AST production-method 測試，也不是 Windows 實機驗收。
+- AST production-method 測試檔已提交，尚未在本執行環境直接執行。
+- pagehide／關閉 flush、localStorage 損壞保護、完整存檔 schema、Windows／pywebview 實機仍未完成。
+
+本更新不改變 WP-07／WP-08 整體狀態：仍為進行中。
