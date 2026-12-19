@@ -7330,7 +7330,8 @@
         }
         for (const key of ['notes', 'portraits', 'prefs']) {
           if (Object.prototype.hasOwnProperty.call(parsed, key) &&
-              (!parsed[key] || typeof parsed[key] !== 'object' || Array.isArray(parsed[key]))) {
+              !(key === 'notes' ? isValidNotesData(parsed[key]) :
+                key === 'portraits' ? isValidPortraitsData(parsed[key]) : isValidPrefsData(parsed[key]))) {
             throw new Error('Invalid player save section: ' + key);
           }
         }
@@ -7345,8 +7346,8 @@
         userBox = cleaned;
         boxStorageReadBlocked = false;
         boxStorageRecoveryWarned = false;
-        if (parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes)) { notesStorageReadBlocked = false; userNotes = sanitizeNotesData(parsed.notes); saveNotes(); }
-        if (parsed.portraits && typeof parsed.portraits === 'object' && !Array.isArray(parsed.portraits)) { portraitsStorageReadBlocked = false; userPortraits = sanitizePortraitsData(parsed.portraits); savePortraits(); }
+        if (isValidNotesData(parsed.notes)) { notesStorageReadBlocked = false; userNotes = sanitizeNotesData(parsed.notes); saveNotes(); }
+        if (isValidPortraitsData(parsed.portraits)) { portraitsStorageReadBlocked = false; userPortraits = sanitizePortraitsData(parsed.portraits); savePortraits(); }
         saveStorage();
         renderBoxView();
         if (state.view === 'team') renderTeamView();
@@ -7525,12 +7526,12 @@
                   currentLang = parsed.lang;
                   try { localStorage.setItem(LANG_KEY, currentLang); } catch(e) {}
                 }
-                if (parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes)) {
+                if (isValidNotesData(parsed.notes)) {
                   notesStorageReadBlocked = false;
                   userNotes = sanitizeNotesData(parsed.notes);
                   try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) { warnStorageWriteFailure(); }
                 }
-                if (parsed.portraits && typeof parsed.portraits === 'object' && !Array.isArray(parsed.portraits)) {
+                if (isValidPortraitsData(parsed.portraits)) {
                   portraitsStorageReadBlocked = false;
                   userPortraits = sanitizePortraitsData(parsed.portraits);
                   try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); } catch(e) { warnStorageWriteFailure(); }
@@ -8438,14 +8439,14 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
           }
           if (Object.prototype.hasOwnProperty.call(data, 'notes')) {
-            if (data.notes && typeof data.notes === 'object' && !Array.isArray(data.notes)) {
+            if (isValidNotesData(data.notes)) {
               notesStorageReadBlocked = false;
               userNotes = sanitizeNotesData(data.notes);
               try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) { warnStorageWriteFailure(); }
             } else notesStorageReadBlocked = true;
           }
           if (Object.prototype.hasOwnProperty.call(data, 'portraits')) {
-            if (data.portraits && typeof data.portraits === 'object' && !Array.isArray(data.portraits)) {
+            if (isValidPortraitsData(data.portraits)) {
               portraitsStorageReadBlocked = false;
               userPortraits = sanitizePortraitsData(data.portraits);
               try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); } catch(e) { warnStorageWriteFailure(); }
@@ -8453,7 +8454,7 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
           }
           if (data.lang && ['zh-TW', 'zh-CN', 'en', 'ja'].includes(data.lang)) currentLang = data.lang;
           if (Object.prototype.hasOwnProperty.call(data, 'prefs')) {
-            if (data.prefs && typeof data.prefs === 'object' && !Array.isArray(data.prefs)) {
+            if (isValidPrefsData(data.prefs)) {
               prefsStorageReadBlocked = false;
             if (data.prefs.raterM !== undefined) state.raterM = Math.max(0, Math.min(6, Number(data.prefs.raterM) || 0));
             if (data.prefs.raterW !== undefined) state.raterW = Math.max(0, Math.min(5, Number(data.prefs.raterW) || 1));
