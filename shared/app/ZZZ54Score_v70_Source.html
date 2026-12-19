@@ -4877,9 +4877,8 @@
         state.raterW0ByVariant = {};
       }
       const custom = state.raterW0Custom || {};
-      const allowedDeltaKeys = new Set(Object.values(AGENTS).flatMap(agent =>
-        (agent.variants || []).flatMap(variant => (variant.fields || []).map(field => field.key))
-      ));
+      const activeVariant = AGENTS[state.agent]?.variants?.[state.variantIdx];
+      const allowedDeltaKeys = new Set((activeVariant?.fields || []).map(field => field.key));
       state.raterW0ByVariant[key] = {
         tier: ['sRank', 'aRank', 'f2pRank', 'custom'].includes(state.raterW0Tier) ? state.raterW0Tier : 'f2pRank',
         custom: {
