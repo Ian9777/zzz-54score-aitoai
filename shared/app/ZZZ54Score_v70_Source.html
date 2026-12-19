@@ -4359,15 +4359,16 @@
       if (Object.keys(rawObj).some(key => !allowed.has(key))) return false;
       if (rawObj.view !== undefined && !['rater', 'team', 'box', 'tier', 'team-tier'].includes(rawObj.view)) return false;
       if (rawObj.agent !== undefined && !AGENTS[rawObj.agent]) return false;
-      if (rawObj.variantIdx !== undefined && (!Number.isInteger(rawObj.variantIdx) || rawObj.variantIdx < 0 ||
-          rawObj.variantIdx >= (AGENTS[rawObj.agent]?.variants?.length || 1))) return false;
+      if (rawObj.variantIdx !== undefined && (!rawObj.agent || !AGENTS[rawObj.agent] ||
+          !Number.isInteger(rawObj.variantIdx) || rawObj.variantIdx < 0 ||
+          rawObj.variantIdx >= (AGENTS[rawObj.agent].variants?.length || 1))) return false;
       if (rawObj.raterM !== undefined && (!Number.isInteger(rawObj.raterM) || rawObj.raterM < 0 || rawObj.raterM > 6)) return false;
       if (rawObj.raterW !== undefined && (!Number.isInteger(rawObj.raterW) || rawObj.raterW < 0 || rawObj.raterW > 5)) return false;
       if (rawObj.raterStage !== undefined && !['starter', 'mid', 'extreme'].includes(rawObj.raterStage)) return false;
       if (rawObj.teamSlots !== undefined && rawObj.teamSlots !== null && !sanitizeTeamSlots(rawObj.teamSlots)) return false;
       if (rawObj.desktopLocMode !== undefined && !['localappdata', 'portable'].includes(rawObj.desktopLocMode)) return false;
-      if (rawObj.uiFontScale !== undefined && (typeof rawObj.uiFontScale !== 'number' || rawObj.uiFontScale < 0.85 || rawObj.uiFontScale > 1.4)) return false;
-      if (rawObj.miniFontScale !== undefined && (typeof rawObj.miniFontScale !== 'number' || rawObj.miniFontScale < 0.85 || rawObj.miniFontScale > 1.6)) return false;
+      if (rawObj.uiFontScale !== undefined && (typeof rawObj.uiFontScale !== 'number' || !Number.isFinite(rawObj.uiFontScale) || rawObj.uiFontScale < 0.85 || rawObj.uiFontScale > 1.4)) return false;
+      if (rawObj.miniFontScale !== undefined && (typeof rawObj.miniFontScale !== 'number' || !Number.isFinite(rawObj.miniFontScale) || rawObj.miniFontScale < 0.85 || rawObj.miniFontScale > 1.6)) return false;
       return true;
     }
 
