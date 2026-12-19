@@ -13,7 +13,7 @@
 - audit 相對 main：ahead 178、behind 2
 - main...audit 差異檔：90（截至本次 compare）；包含本輪產品 HTML 與 Builder 修正，不能再視為純 docs 差異
 - v71 唯一主程式 Blob：`1923bfe9ea6e1d892a9ec2630f064ed207fd97db`
-- Builder Blob：`2227f1a4ff512270fe11127277c336ef99ee4b81`
+- Builder Blob：`846624414b0a0f05dbc9c6ae547a6ac766cc7755`
 - WP-27 C0–C4 政策 Blob：`b6cb906d51d30cf786d96436913ddc5258c2afec`
 - WP-15 執行紀錄 Blob：`6051f2b797a2653bb9cbb9e40fcd08ac318ae0c6`
 - testing 資料夾：78 個檔案（截至本輪查詢）；其中包含 2026-12-18 評分／提示／W0 稽核、2026-12-19 存檔／資料持久性／手動面板稽核與測試工具。
@@ -30,7 +30,7 @@
 | WP-05 W0 custom | 已盤點 tier、preset、apply、delta 與 benchmark 的交互；有跨角色洩漏、零差值範圍及分數／顯示一致性疑點 | 明確隔離每角色／variant／音擎狀態；核對 delta 基準與回退；W0 切換不得覆蓋手動面板 | 進行中 |
 | WP-06 手動面板相容 | `selectAgent` 共 16 命中（含定義），15 個呼叫點；W／W0 同角色也會 max 重設；完整 AGENTS 執行期展開 60 Agent／62 Variant／245 欄位實例；`er` 有 17 個 `/s` 與 3 個空 unit | 解析完整 agent/variant schema；同角色 W/W0 C0 與 Miyabi/Yixuan M variant C1 已實作；跨角色不沿用；ER 單位與其他相容邊界仍需核對及回歸 | 進行中 |
 | WP-07 存檔匯入／匯出 | 已記錄 F-222～F-234：linked JSON 寫入競態、無效來源覆寫、localStorage 損壞覆蓋、schema/version gate 不足、teamSlots 數值污染、分享快照契約差異 | 已實作 JSON section validator、localStorage 損壞封鎖、native/linked 寫入保護及 teamSlots 驗證；來源 revision 仲裁、flush/close、round-trip／故障注入仍待完成 | 進行中 |
-| WP-08 桌面 Builder／遷移 | Builder 只驗 root dict + box dict；Python JSON 接受 NaN/Infinity；LOCALAPPDATA／portable 搬遷回復不足 | 已實作 strict JSON 拒絕 NaN/Infinity、load error 與 not_found 區分；完整 schema gate、搬遷回復與 Windows writer 測試仍待完成 | 進行中 |
+| WP-08 桌面 Builder／遷移 | Builder 只驗 root dict + box dict；Python JSON 接受 NaN/Infinity；LOCALAPPDATA／portable 搬遷回復不足 | 已實作 strict JSON 拒絕 NaN/Infinity、load error 與 not_found 區分、SHA 失敗自動還原／隔離；完整 schema gate 與 Windows writer／搬遷實測仍待完成 | 進行中 |
 | WP-09 既有功能回歸 | v71 全功能尚無完整證據 | 單人／隊伍／Box／備註／頭像／分享／離線／重開／四語逐項回歸 | 未完成 |
 | WP-10 Windows／桌寵 | R3 是診斷 Builder，不是正式 EXE；長時間無響應根因未定；透明／穿透／多螢幕需實機 | 正式建置、產物 SHA、Windows 實機矩陣、長時間與資料安全測試 | 未完成 |
 | WP-11 發布／網站 | Repository 提交不等於 Google Sites 更新；目前無已核實完整穩定版 | 非實作者複核、負責人核准、完整 HTML／嵌入版／SHA／發布後驗收與回退 | 未完成 |
@@ -132,3 +132,13 @@
 - 執行紀錄：`docs/testing/2026-12-19-v71-wp07-save-protection-second-pass-result.md`。
 - 產品 HTML Blob SHA：`e586aae84a8f3c5f1568381f54a89a983c484678`；Builder Blob SHA：`2227f1a4ff512270fe11127277c336ef99ee4b81`。
 - 本次追加不代表整批結案；其餘 WP 仍依原登錄逐項關閉，不宣稱整體百分比。
+
+
+## 2026-12-19｜WP-08 搬遷回復保護追加
+
+- 已修正：舊存檔搬遷目的檔 SHA-256 驗證失敗時，若原目的檔有備份，先驗證備份 SHA 再原子還原。
+- 已修正：備份還原失敗時，嘗試隔離 active destination；首次搬遷無舊目的檔時，隔離未驗證目的檔，不讓下次啟動直接讀取。
+- 新增正式 Builder AST 回歸測試：`docs/testing/2026-12-19-v71-wp08-migration-rollback-tests.py`，涵蓋既有目的檔還原、首次搬遷隔離、還原失敗隔離、正常搬遷。
+- 尚未執行該 Python 測試檔；Windows／portable／LOCALAPPDATA 實機搬遷尚未驗收。
+- Builder Blob SHA：`846624414b0a0f05dbc9c6ae547a6ac766cc7755`。
+- 執行紀錄：`docs/testing/2026-12-19-v71-wp08-migration-rollback-implementation.md`。
