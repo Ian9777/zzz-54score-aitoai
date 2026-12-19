@@ -5721,7 +5721,7 @@
       });
 
       const diagEl = document.getElementById('diag-box');
-      const hasWarn = res.notes.some(n => /尚未|未滿|未達|已溢出|溢出百暴|溢出進戰|偏低|超過|不足|below|overcap|overflows|missing|exceed/i.test(n) && !/無明顯溢出|no overflow|溢れなし/i.test(n));
+      const hasWarn = res.notes.some(n => /尚未|未滿|未達|已溢出|溢出百暴|溢出進戰|超出|超額|偏低|超過|不足|below|overcap|overflows|missing|exceed|exceeding/i.test(n) && !/無明顯溢出|no overflow|溢れなし/i.test(n));
       diagEl.className = `rounded-xl p-3.5 text-xs leading-relaxed border ${hasWarn ? 'bg-amber-500/10 border-amber-500/30 text-amber-200' : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'}`;
       const ov = getOverflowWeightInfo(state.agent, a);
       const ovBox = document.getElementById('overflow-weight-box');
