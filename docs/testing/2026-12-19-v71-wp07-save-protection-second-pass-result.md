@@ -27,7 +27,7 @@
 
 ## 版本識別
 
-- 產品 HTML Blob SHA：`7d80735244fbcf70b67a281dd9737dcc921ea8c7`
+- 產品 HTML Blob SHA：`b1bee7d906e33a1309821f0df5e2dcbf395c4099`
 - Builder Blob SHA：`2227f1a4ff512270fe11127277c336ef99ee4b81`
 - 本紀錄建立時 audit branch HEAD：`219fd1435ad75a815bba7ee610e43635ffd596a8`
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
