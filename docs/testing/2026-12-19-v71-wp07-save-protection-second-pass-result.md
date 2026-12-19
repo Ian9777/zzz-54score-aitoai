@@ -32,15 +32,15 @@
 - Builder 生產方法 AST 測試已新增：`docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`。在 Repository 根目錄執行：
   `python docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`
   本輪未在 Windows / 正式 Builder 執行環境實際執行此 Python 測試檔，故不列為已通過。
-- 尚未完成瀏覽器故障注入、pywebview/Windows 實機、真實玩家存檔往返、關閉時 flush、Google Sites 線上驗收。
+- WP-08 搬遷 SHA 失敗回復已實作：有備份時還原；無舊目的檔時隔離未驗證檔；備份還原也失敗時再隔離 active destination。新增 `docs/testing/2026-12-19-v71-wp08-migration-rollback-tests.py`（Blob SHA `9727c1be102f01573b1975bbcfb29be0e14a872b`），尚未執行。\n- 尚未完成瀏覽器故障注入、pywebview/Windows 實機、真實玩家存檔往返、關閉時 flush、Google Sites 線上驗收。
 
 ## 版本識別
 
 - 產品 HTML Blob SHA：`e586aae84a8f3c5f1568381f54a89a983c484678`
-- Builder Blob SHA：`2227f1a4ff512270fe11127277c336ef99ee4b81`
-- 本紀錄建立時 audit branch HEAD：`bcc97fdd6a9171c7b09fcb2c5ee8b96df3ba41a7`
+- Builder Blob SHA：`846624414b0a0f05dbc9c6ae547a6ac766cc7755`
+- 本紀錄建立時 audit branch HEAD：`0a9a4bfb1799419e3d0e2d163d9ba2ae69709166`
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
-- compare main...audit：ahead 177、behind 2；不得直接 merge / rebase / force-push。
+- compare main...audit：ahead 185、behind 2；不得直接 merge / rebase / force-push。
 
 ## 尚未宣稱完成
 
