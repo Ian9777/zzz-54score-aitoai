@@ -313,7 +313,13 @@ assert.ok(pulchraCritOnly.some(note => note.includes('衝擊力 0')));
 const pulchraImpactOnly = AGENTS.pulchra.variants[0].score({ cr: 0, imp: 168, atk: 0 }).notes;
 assert.ok(pulchraImpactOnly.some(note => note.includes('尚未達 50%')));
 assert.ok(pulchraImpactOnly.some(note => note.includes('衝擊力已達 168')));
-const compoundThresholdCases = 19;
+const piperAtGraduation = AGENTS.piper.variants[0].score({ atk: 2550, ap: 344, pen: 27 }).notes;
+assert.ok(piperAtGraduation.some(note => note.includes('80% 大畢業參考區間') && note.includes('尚未到極限 430')));
+const piperAtCap = AGENTS.piper.variants[0].score({ atk: 2550, ap: 430, pen: 27 }).notes;
+assert.ok(piperAtCap.some(note => note.includes('已達 30 詞理論參考上限 430')));
+const piperBelowGraduation = AGENTS.piper.variants[0].score({ atk: 2550, ap: 343, pen: 27 }).notes;
+assert.ok(piperBelowGraduation.some(note => note.includes('距離大畢業參考線 344')));
+const compoundThresholdCases = 22;
 
 const sectionCases = [
   ['valid minimal desktop payload', validators.isValidDesktopPayload({ box: {} }), true],
