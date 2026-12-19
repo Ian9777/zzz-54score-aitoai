@@ -7321,15 +7321,38 @@
           suggestedName: 'zzz-54score-save.json',
           types: [{ description: 'JSON Save File', accept: { 'application/json': ['.json'] } }]
         });
-        linkedFileHandle = handle;
         try {
           const f = await handle.getFile();
           const txt = (await f.text()).trim();
+          let parsed = null;
+          let cleanedBox = {};
           if (txt) {
-            const parsed = JSON.parse(txt);
-            const rawBox = (parsed && parsed.box && typeof parsed.box === 'object' && !Array.isArray(parsed.box)) ? parsed.box : parsed;
-            const cleanedBox = sanitizeBoxData(rawBox);
-            if (Object.keys(cleanedBox).length > 0 || (parsed && parsed.box)) {
+            parsed = JSON.parse(txt);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+              throw new Error('Linked JSON root must be an object.');
+            }
+            const hasFullBox = Object.prototype.hasOwnProperty.call(parsed, 'box');
+            if (hasFullBox) {
+              if (!parsed.box || typeof parsed.box !== 'object' || Array.isArray(parsed.box)) {
+                throw new Error('Linked JSON box must be an object.');
+              }
+              cleanedBox = sanitizeBoxData(parsed.box);
+            } else {
+              const keys = Object.keys(parsed);
+              if (keys.some(k => !AGENTS[k])) {
+                throw new Error('Unrecognized JSON object; expected a Box export or full player save.');
+              }
+              cleanedBox = sanitizeBoxData(parsed);
+            }
+            const sourceBox = hasFullBox ? parsed.box : parsed;
+            if (Object.keys(sourceBox).length > 0 && Object.keys(cleanedBox).length === 0) {
+              throw new Error('Linked JSON contains no recognized Box records.');
+            }
+          }
+          // Bind only after the existing file has passed JSON and root/Box checks.
+          // Invalid files must never become write targets for later autosaves.
+          linkedFileHandle = handle;
+          if (txt) {
               userBox = cleanedBox;
               isBootstrapping = true;
               try {
