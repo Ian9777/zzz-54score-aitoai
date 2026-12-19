@@ -44,9 +44,9 @@
 
 - 產品 HTML Blob SHA：`aa35eb6596859d568702870928ca42e8cc2f4d46`
 - Builder Blob SHA：`f564865e5bbf68e3ced55860520abd02db6f0003`
-- 本紀錄建立時 audit branch HEAD：`295e18a3a35836fdfa6b51b479ae339765fae279`
+- 本紀錄建立時 audit branch HEAD：`820c7fc20607982706d3595f37cf1d4658e07528`
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
-- compare main...audit：ahead 213、behind 2；不得直接 merge / rebase / force-push。
+- compare main...audit：ahead 219、behind 2；不得直接 merge / rebase / force-push。
 
 ## 尚未宣稱完成
 
