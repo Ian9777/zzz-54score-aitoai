@@ -240,6 +240,18 @@ w0State.variantIdx = 1;
 w0Helpers.activateW0Variant();
 assert.equal(w0State.raterW0Tier, 'f2pRank', 'W0 settings remain isolated by variant');
 assert.equal(w0SaveCalls, 1);
+w0State.agent = 'zhao';
+w0State.variantIdx = 0;
+w0State.raterW0Tier = 'custom';
+w0State.raterW0Custom = {
+  preset: 'tusks_of_fury', presetName: 'Test preset', deltas: { imp: 0 },
+};
+assert.equal(w0Helpers.saveW0VariantSettings(), true);
+assert.equal(Object.hasOwn(w0State.raterW0ByVariant['zhao::m0'].custom.deltas, 'imp'), false,
+  'Role preset fields absent from the active variant must not poison the saved prefs schema');
+assert.equal(validators.isValidW0ByVariant(w0State.raterW0ByVariant), true,
+  'Saved W0 map must pass its own exact-variant schema validator');
+const w0PresetCompatibilityCases = 2;
 const w0MapValid = validators.isValidW0ByVariant({
   'miyabi::m0': { tier: 'custom', custom: { preset: '', presetName: 'Manual', deltas: { ap: 45 } } },
 });
