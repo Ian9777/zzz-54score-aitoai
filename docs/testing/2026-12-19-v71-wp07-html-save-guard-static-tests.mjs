@@ -48,8 +48,8 @@ for (const [name, input, expected] of cases) {
 }
 
 const preservedSameVariantCalls = html.split("selectAgent(state.agent, state.variantIdx, 'keep')").length - 1;
-assert.equal(preservedSameVariantCalls, 4,
-  'W selection and all three W0 same-variant actions must preserve manual panel values');
+assert.equal(preservedSameVariantCalls, 5,
+  'W selection, all three W0 same-variant actions, and language refresh must preserve manual panel values');
 
 for (const token of [
   'notesStorageReadBlocked',
