@@ -497,7 +497,7 @@ def _is_valid_player_save_dict(data):
     allowed_root = {"version", "savedAt", "lang", "box", "notes", "portraits", "prefs"}
     if set(data) - allowed_root:
         return False
-    if data.get("version") not in (None, "v70"):
+    if "version" in data and data["version"] != "v70":
         return False
     if not isinstance(data.get("box"), dict):
         return False
@@ -554,7 +554,8 @@ def _is_valid_player_save_dict(data):
         if "agent" in prefs and not isinstance(prefs["agent"], str):
             return False
         if "variantIdx" in prefs and (
-            isinstance(prefs["variantIdx"], bool) or not isinstance(prefs["variantIdx"], int)
+            not isinstance(prefs.get("agent"), str)
+            or isinstance(prefs["variantIdx"], bool) or not isinstance(prefs["variantIdx"], int)
             or prefs["variantIdx"] < 0
         ):
             return False
@@ -593,7 +594,12 @@ def _is_valid_player_save_dict(data):
             if not isinstance(contexts, dict) or len(contexts) > 128:
                 return False
             for context_key, entry in contexts.items():
-                if not isinstance(context_key, str) or "::" not in context_key or not isinstance(entry, dict):
+                if (
+                    not isinstance(context_key, str)
+                    or context_key.count("::") != 1
+                    or not all(context_key.split("::", 1))
+                    or not isinstance(entry, dict)
+                ):
                     return False
                 if set(entry) - {"tier", "custom"}:
                     return False
