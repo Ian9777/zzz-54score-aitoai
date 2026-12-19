@@ -1134,15 +1134,21 @@
             };
             const maxP = calcP({ atk: cfg.atk, cr: cfg.cr, cd: cfg.cd, er: cfg.erReq || 0, pen: cfg.pen });
             const pct = Math.max(0, (calcP(v) / maxP) * 100);
-            const targetCr = Math.max(5, +(100 - cfg.crIn).toFixed(1));
+            const targetCr = Math.max(0, +(100 - cfg.crIn).toFixed(1));
+            const inCombatCr = v.cr + cfg.crIn;
             const notes = [];
             if (cfg.erReq) {
               if ((v.er || 0) < 3.68) notes.push(`能量自動回復 ${(v.er || 0).toFixed(2)} 未滿 3.68 功能閾值，尚未吃滿 +700 攻擊轉化。`);
               else notes.push(`能量自動回復 ${(v.er || 0).toFixed(2)} 已吃滿 3.68 功能閾值（+700 攻擊轉化上限）！`);
             }
-            if (v.cr < targetCr - 2) notes.push(`局外暴率 ${v.cr.toFixed(1)}% 偏低（進戰 ${(v.cr + cfg.crIn).toFixed(1)}%），建議補至 ${targetCr}% 吃滿百暴。`);
-            else if (v.cr > targetCr + 2.5) notes.push(`局外暴率 ${v.cr.toFixed(1)}% 已溢出進戰百暴線（+${cfg.crIn}%），多餘暴率建議改堆暴傷或大攻擊%。`);
-            else notes.push(currentLang === 'en' ? `In-combat CRIT Rate hits ${(v.cr + cfg.crIn).toFixed(1)}% cleanly with no overflow!` : (currentLang === 'ja' ? `戦闘中会心率が ${(v.cr + cfg.crIn).toFixed(1)}% にぴったり到達し、溢れなし！` : `暴率精準踩住進戰百暴線（${(v.cr + cfg.crIn).toFixed(1)}%），無明顯溢出！`));
+            if (inCombatCr < 100) {
+              notes.push(`進戰暴率 ${inCombatCr.toFixed(1)}%，尚未達 100%；仍有未暴擊風險，局外暴率至少需 ${targetCr.toFixed(1)}% 才能滿百。`);
+            } else if (inCombatCr > 100) {
+              const overflow = inCombatCr - 100;
+              notes.push(`進戰暴率 ${inCombatCr.toFixed(1)}%，超出 100% 共 ${overflow.toFixed(1)}%；超額部分不增加暴擊率收益，但不會直接扣分。若要調整，請保留至少 ${targetCr.toFixed(1)}% 局外暴率，避免重新出現未暴擊風險。`);
+            } else {
+              notes.push(currentLang === 'en' ? 'In-combat CRIT Rate is exactly 100%.' : (currentLang === 'ja' ? '戦闘中会心率はちょうど100%です。' : '進戰暴率正好 100%，已滿百暴。'));
+            }
             if (v.cd < cfg.cd * 0.85) notes.push(`暴傷距離 54 詞極限 ${cfg.cd}% 仍有成長空間。`);
             const bars = [
               { name: '攻擊力', cur: v.atk, max: cfg.atk, fmt: (x) => Math.round(x).toLocaleString() },
