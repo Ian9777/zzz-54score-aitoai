@@ -131,6 +131,47 @@ const validatorSource = html.slice(validatorsStart, validatorsEnd);
 const validators = new Function('AGENTS', 'sanitizeTeamSlots',
   validatorSource + '\nreturn { isValidBoxData, isValidNotesData, isValidPortraitsData, isValidPrefsData, isValidDesktopPayload };'
 )(AGENTS, sanitizeTeamSlots);
+const presetsStart = html.indexOf('const W0_CUSTOM_PRESETS = {');
+const presetsEnd = html.indexOf('\\n    };', presetsStart);
+assert.ok(presetsStart >= 0 && presetsEnd > presetsStart, 'W0 preset table must be locatable');
+const W0_CUSTOM_PRESETS = new Function('return (' +
+  html.slice(html.indexOf('{', presetsStart), presetsEnd + 6) + ');')();
+const w0HelperStart = html.indexOf('function getW0ContextKey(');
+const w0HelperEnd = html.indexOf('// 0+0 ~ 6+5', w0HelperStart);
+assert.ok(w0HelperStart >= 0 && w0HelperEnd > w0HelperStart, 'Per-variant W0 helper functions must exist');
+const w0State = {
+  agent: 'miyabi', variantIdx: 0, raterW0Tier: 'f2pRank',
+  raterW0Custom: { preset: '', presetName: '', deltas: {} },
+  raterW0ByVariant: {},
+};
+let w0SaveCalls = 0;
+const w0Helpers = new Function('state', 'AGENTS', 'W0_CUSTOM_PRESETS', 'savePrefs',
+  html.slice(w0HelperStart, w0HelperEnd) +
+  '\nreturn { getW0ContextKey, activateW0Variant, saveW0VariantSettings };'
+)(w0State, AGENTS, W0_CUSTOM_PRESETS, function () { w0SaveCalls += 1; });
+w0State.raterW0Tier = 'custom';
+w0State.raterW0Custom = { preset: '', presetName: 'Manual', deltas: { ap: 45 } };
+assert.equal(w0Helpers.saveW0VariantSettings(), true);
+w0State.agent = 'yixuan';
+w0State.variantIdx = 0;
+w0Helpers.activateW0Variant();
+assert.equal(w0State.raterW0Tier, 'f2pRank', 'W0 settings must not leak to another agent');
+w0State.agent = 'miyabi';
+w0State.variantIdx = 0;
+w0Helpers.activateW0Variant();
+assert.equal(w0State.raterW0Custom.deltas.ap, 45, 'W0 settings restore for the same agent and variant');
+w0State.variantIdx = 1;
+w0Helpers.activateW0Variant();
+assert.equal(w0State.raterW0Tier, 'f2pRank', 'W0 settings remain isolated by variant');
+assert.equal(w0SaveCalls, 1);
+const w0MapValid = validators.isValidW0ByVariant({
+  'miyabi::m0': { tier: 'custom', custom: { preset: '', presetName: 'Manual', deltas: { ap: 45 } } },
+});
+assert.equal(w0MapValid, true);
+assert.equal(validators.isValidW0ByVariant({ 'unknown::m0': { tier: 'custom' } }), false);
+assert.equal(validators.isValidW0ByVariant({ 'miyabi::m0': { tier: 'custom', custom: { deltas: { future: 45 } } } }), false);
+const w0IsolationCases = 6;
+
 const sectionCases = [
   ['valid minimal desktop payload', validators.isValidDesktopPayload({ box: {} }), true],
   ['valid full desktop payload', validators.isValidDesktopPayload({ version: 'v70', box: {}, notes: {}, portraits: {}, prefs: {}, lang: 'zh-TW' }), true],
@@ -204,7 +245,7 @@ for (const token of [
   'Native save root or player-data schema is invalid.',
   '目前數值高於此配置的參考上限；已保留原值，不會自動降低。',
   'canPreserveSameAgentVariantValues',
-  'applyPrefsSnapshot(parsed.prefs)',
+  'applyPrefsSnapshot(parsed.prefs)',\n  'w0ByVariant: typeof state !== \'undefined\' ? state.raterW0ByVariant : {}',\n  'activateW0Variant(key, variantIdx)',
   'window.__ZZZ54_FLUSH_SAVES = flushPendingSaves',
   'await desktopDiskSaveChain',
   'await linkedFileSaveChain',
