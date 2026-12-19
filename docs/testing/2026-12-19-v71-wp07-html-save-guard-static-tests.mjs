@@ -55,6 +55,11 @@ const validators = new Function('AGENTS', 'sanitizeTeamSlots',
   validatorSource + '\nreturn { isValidNotesData, isValidPortraitsData, isValidPrefsData };'
 )(AGENTS, sanitizeTeamSlots);
 const sectionCases = [
+  ['valid minimal desktop payload', validators.isValidDesktopPayload({ box: {} }), true],
+  ['valid full desktop payload', validators.isValidDesktopPayload({ version: 'v70', box: {}, notes: {}, portraits: {}, prefs: {}, lang: 'zh-TW' }), true],
+  ['unknown desktop root field', validators.isValidDesktopPayload({ box: {}, future: true }), false],
+  ['invalid desktop notes section', validators.isValidDesktopPayload({ box: {}, notes: [] }), false],
+  ['invalid desktop prefs section', validators.isValidDesktopPayload({ box: {}, prefs: { uiFontScale: NaN } }), false],
   ['valid Box', validators.isValidBoxData({ miyabi: { owned: true, pct: 75, m: 2, w: 1 } }), true],
   ['empty Box', validators.isValidBoxData({}), true],
   ['unknown Box agent', validators.isValidBoxData({ future_agent: { owned: true } }), false],
@@ -111,7 +116,7 @@ for (const match of prefsWrites) {
 }
 
 for (const token of [
-  'isValidBoxData',
+  'isValidBoxData',\n  'isValidDesktopPayload',
   'notesStorageReadBlocked',
   'portraitsStorageReadBlocked',
   'prefsStorageReadBlocked',
