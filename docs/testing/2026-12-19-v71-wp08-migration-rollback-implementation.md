@@ -29,7 +29,7 @@ Builder：`desktop/build/python/Zzz_54score_Desktop_Builder_V71_Hotfix4_Py315_Di
 
 ## SHA
 
-- Builder Blob SHA：`846624414b0a0f05dbc9c6ae547a6ac766cc7755`
+- Builder Blob SHA：`f564865e5bbf68e3ced55860520abd02db6f0003`
 - 測試檔 Blob SHA：`9727c1be102f01573b1975bbcfb29be0e14a872b`
 
 此修正仍在 audit branch，沒有 merge、部署或發布。
