@@ -4364,16 +4364,15 @@
 
     function isValidW0ByVariant(rawObj) {
       if (!rawObj || typeof rawObj !== 'object' || Array.isArray(rawObj) || Object.keys(rawObj).length > 128) return false;
-      const allowedKeys = new Set(Object.values(AGENTS).flatMap(agent =>
-        (agent.variants || []).flatMap(variant => (variant.fields || []).map(field => field.key))
-      ));
       return Object.entries(rawObj).every(([contextKey, entry]) => {
         const sep = contextKey.indexOf('::');
         if (sep <= 0) return false;
         const agentId = contextKey.slice(0, sep);
         const variantId = contextKey.slice(sep + 2);
         const agent = AGENTS[agentId];
-        if (!agent || !agent.variants.some(variant => variant.id === variantId)) return false;
+        const variant = agent?.variants?.find(item => item.id === variantId);
+        if (!variant) return false;
+        const allowedKeys = new Set((variant.fields || []).map(field => field.key));
         if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return false;
         if (Object.keys(entry).some(key => !['tier', 'custom'].includes(key))) return false;
         if (entry.tier !== undefined && !['sRank', 'aRank', 'f2pRank', 'custom'].includes(entry.tier)) return false;
