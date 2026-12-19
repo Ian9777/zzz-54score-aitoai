@@ -14,7 +14,7 @@
 6. 確認目前主程式的 native hydrate 已有 root/Box schema 檢查、錯誤時保留瀏覽器資料、以及成功旗標延後設定；本輪補齊其他玩家資料區塊的封鎖與回復流程。
 7. Builder 端已拒絕 NaN / Infinity，並在讀取既有存檔發生 I/O 錯誤時拋出錯誤，而不是回傳空字串；缺少存檔仍以 `None` 表示，與讀取失敗區分。
 
-## 可重現測試
+## 同角色同變體輸入保留（C0）\n\n- 已將 W 選擇、W0 tier、W0 custom preset、W0 custom apply 共四個同角色同變體入口由 `max` 改為 `keep`。這些操作不改變欄位定義，符合 WP-27 C0；不再因切換基準／W0 自訂差值而重設手動面板。\n- 跨角色、跨影畫及跨 variant 的值轉移仍依 C0-C4 待完成欄位 schema 對照，不以無差別 `keep` 冒險。\n\n## 可重現測試
 
 - 產品主程式內嵌 JavaScript：以 V8 `new Function` 編譯兩個 inline script，2/2 通過。
 - 直接抽取產品主程式 `sanitizeTeamSlots` 執行合成案例，9/9 通過：合法三槽、槽位數、未知角色、NaN、Infinity、超上限 pct、小數影畫、超上限精煉、陣列槽位。
@@ -27,7 +27,7 @@
 
 ## 版本識別
 
-- 產品 HTML Blob SHA：`b1bee7d906e33a1309821f0df5e2dcbf395c4099`
+- 產品 HTML Blob SHA：`7195670cd72c61a9f3a2691c24c820edc83db275`
 - Builder Blob SHA：`2227f1a4ff512270fe11127277c336ef99ee4b81`
 - 本紀錄建立時 audit branch HEAD：`219fd1435ad75a815bba7ee610e43635ffd596a8`
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
