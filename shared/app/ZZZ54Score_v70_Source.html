@@ -7491,7 +7491,8 @@
             }
             for (const key of ['notes', 'portraits', 'prefs']) {
               if (Object.prototype.hasOwnProperty.call(parsed, key) &&
-                  (!parsed[key] || typeof parsed[key] !== 'object' || Array.isArray(parsed[key]))) {
+                  !(key === 'notes' ? isValidNotesData(parsed[key]) :
+                    key === 'portraits' ? isValidPortraitsData(parsed[key]) : isValidPrefsData(parsed[key]))) {
                 throw new Error('Linked JSON contains an invalid ' + key + ' section.');
               }
             }
