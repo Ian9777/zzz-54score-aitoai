@@ -1152,14 +1152,7 @@
               if ((v.er || 0) < 3.68) notes.push(`能量自動回復 ${(v.er || 0).toFixed(2)} 未滿 3.68 功能閾值，尚未吃滿 +700 攻擊轉化。`);
               else notes.push(`能量自動回復 ${(v.er || 0).toFixed(2)} 已吃滿 3.68 功能閾值（+700 攻擊轉化上限）！`);
             }
-            if (inCombatCr < 100) {
-              notes.push(`進戰暴率 ${inCombatCr.toFixed(1)}%，尚未達 100%；仍有未暴擊風險，局外暴率至少需 ${targetCr.toFixed(1)}% 才能滿百。`);
-            } else if (inCombatCr > 100) {
-              const overflow = inCombatCr - 100;
-              notes.push(`進戰暴率 ${inCombatCr.toFixed(1)}%，超出 100% 共 ${overflow.toFixed(1)}%；超額部分不增加暴擊率收益，但不會直接扣分。若要調整，請保留至少 ${targetCr.toFixed(1)}% 局外暴率，避免重新出現未暴擊風險。`);
-            } else {
-              notes.push(currentLang === 'en' ? 'In-combat CRIT Rate is exactly 100%.' : (currentLang === 'ja' ? '戦闘中会心率はちょうど100%です。' : '進戰暴率正好 100%，已滿百暴。'));
-            }
+            notes.push(getCritRateStatusNote(v.cr, cfg.crIn, targetCr));
             if (v.cd < cfg.cd * 0.85) notes.push(`暴傷距離 54 詞極限 ${cfg.cd}% 仍有成長空間。`);
             const bars = [
               { name: '攻擊力', cur: v.atk, max: cfg.atk, fmt: (x) => Math.round(x).toLocaleString() },
