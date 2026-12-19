@@ -4269,16 +4269,27 @@
     const PREFS_KEY = 'zzz_v34_prefs_v1';
     const NOTES_KEY = 'zzz_v34_notes_v1';
     const PORTRAITS_KEY = 'zzz_v34_portraits_v1';
+    let notesStorageReadBlocked = false;
+    let portraitsStorageReadBlocked = false;
+    let prefsStorageReadBlocked = false;
     let userNotes = {};
     try {
-      const pn = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}');
-      userNotes = (pn && typeof pn === 'object' && !Array.isArray(pn)) ? pn : {};
-    } catch(e) { userNotes = {}; }
+      const rawNotes = localStorage.getItem(NOTES_KEY);
+      if (rawNotes !== null) {
+        const pn = JSON.parse(rawNotes);
+        if (pn && typeof pn === 'object' && !Array.isArray(pn)) userNotes = pn;
+        else notesStorageReadBlocked = true;
+      }
+    } catch(e) { notesStorageReadBlocked = true; }
     let userPortraits = {};
     try {
-      const pp = JSON.parse(localStorage.getItem(PORTRAITS_KEY) || '{}');
-      userPortraits = (pp && typeof pp === 'object' && !Array.isArray(pp)) ? pp : {};
-    } catch(e) { userPortraits = {}; }
+      const rawPortraits = localStorage.getItem(PORTRAITS_KEY);
+      if (rawPortraits !== null) {
+        const pp = JSON.parse(rawPortraits);
+        if (pp && typeof pp === 'object' && !Array.isArray(pp)) userPortraits = pp;
+        else portraitsStorageReadBlocked = true;
+      }
+    } catch(e) { portraitsStorageReadBlocked = true; }
     let userBox = {};
     let savedPrefs = {};
     let boxStorageReadBlocked = false;
@@ -4299,9 +4310,13 @@
       boxStorageReadBlocked = true;
     }
     try {
-      const parsedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
-      savedPrefs = (parsedPrefs && typeof parsedPrefs === 'object' && !Array.isArray(parsedPrefs)) ? parsedPrefs : {};
-    } catch(e) { savedPrefs = {}; }
+      const rawPrefs = localStorage.getItem(PREFS_KEY);
+      if (rawPrefs !== null) {
+        const parsedPrefs = JSON.parse(rawPrefs);
+        if (parsedPrefs && typeof parsedPrefs === 'object' && !Array.isArray(parsedPrefs)) savedPrefs = parsedPrefs;
+        else prefsStorageReadBlocked = true;
+      }
+    } catch(e) { prefsStorageReadBlocked = true; }
 
     let storageBlockedWarned = false;
     let desktopDiskSaveWarned = false;
@@ -4344,6 +4359,10 @@
 
     function savePortraits() {
       if (isBootstrapping) return;
+      if (portraitsStorageReadBlocked) {
+        showShareToast(localizeText('頭像存檔無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入包含頭像的有效完整存檔。'));
+        return;
+      }
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
       const portraitJson = JSON.stringify(userPortraits);
       if (portraitJson.length > 3500000) {
@@ -4359,6 +4378,10 @@
 
     function saveNotes() {
       if (isBootstrapping) return;
+      if (notesStorageReadBlocked) {
+        showShareToast(localizeText('備註存檔無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入包含備註的有效完整存檔。'));
+        return;
+      }
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
       try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) { warnStorageWriteFailure(); }
       syncDesktopDiskSave();
@@ -4389,7 +4412,7 @@
 
     function syncDesktopDiskSave() {
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
-      if (boxStorageReadBlocked) {
+      if (boxStorageReadBlocked || notesStorageReadBlocked || portraitsStorageReadBlocked || prefsStorageReadBlocked) {
         if (!boxStorageRecoveryWarned) {
           boxStorageRecoveryWarned = true;
           showShareToast(localizeText('Box 本機存檔無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入有效備份或綁定有效存檔。'));
@@ -4487,6 +4510,10 @@
 
     function savePrefs() {
       if (isBootstrapping) return;
+      if (prefsStorageReadBlocked) {
+        showShareToast(localizeText('偏好設定存檔無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入有效完整存檔。'));
+        return;
+      }
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
       try {
         localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs));
@@ -4496,7 +4523,7 @@
 
     function saveStorage() {
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
-      if (boxStorageReadBlocked) {
+      if (boxStorageReadBlocked || notesStorageReadBlocked || portraitsStorageReadBlocked || prefsStorageReadBlocked) {
         if (!boxStorageRecoveryWarned) {
           boxStorageRecoveryWarned = true;
           showShareToast(localizeText('Box 本機存檔無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入有效備份或綁定有效存檔。'));
