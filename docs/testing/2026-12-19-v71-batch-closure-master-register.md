@@ -1,0 +1,83 @@
+# v71 一次性整批收斂總登錄（執行主控表）
+
+日期：2026-12-19  
+主線：A｜v71 糾錯稽核  
+分支：`audit/w0-custom-state-flow-2026-12-18`  
+唯一產品主程式：`shared/app/ZZZ54Score_v70_Source.html`  
+本文件用途：把既有稽核結果、待修問題、驗收門檻集中為單一執行主控表；不取代各專題證據，不代表任何尚未執行項目已完成。
+
+## 1. 本輪重新核對的 Repository 基線
+
+- main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
+- audit HEAD（本文件提交前）：`3ba4733d387b09342da467977734693c618a650b`
+- audit 相對 main：ahead 118、behind 2
+- main...audit 差異檔：82，均為 docs；非 docs 差異 0
+- v71 唯一主程式 Blob：`1923bfe9ea6e1d892a9ec2630f064ed207fd97db`
+- Builder Blob：`a95ebc29c80dc1f88666efabe88109102c19c533`
+- WP-27 C0–C4 政策 Blob：`b6cb906d51d30cf786d96436913ddc5258c2afec`
+- WP-15 執行紀錄 Blob：`6051f2b797a2653bb9cbb9e40fcd08ac318ae0c6`
+- testing 資料夾：78 個檔案（截至本輪查詢）；其中包含 2026-12-18 評分／提示／W0 稽核、2026-12-19 存檔／資料持久性／手動面板稽核與測試工具。
+
+## 2. 整批工作包與完成條件
+
+| 工作包 | 已有證據／已知問題 | 必須完成的修正與驗收 | 當前狀態 |
+|---|---|---|---|
+| WP-00 基準與版本線 | FIX8 唯讀；main v71 source 唯一；audit branch 落後 main 2 commits | 鎖定來源、版本／資料／存檔 schema、manifest；比對正式基準；保留回退點 | 進行中 |
+| WP-01 評分公式 | 已盤點強攻、異常、支援、防護等公式與固定加成疑點 | 逐角色／variant 公式卡、外部依據、邊界與獨立複核 | 進行中 |
+| WP-02 暴率與溢出 | 已識別有效暴率封頂、超額不應直接扣分、低於封頂有未暴擊風險、raw/display clamp 混用 | rawPct／displayPct／有效收益／提示分離；固定其他屬性的單變數測試；提示不得鼓勵不合理降暴率 | 進行中 |
+| WP-03 notes／門檻提示 | 多份角色稽核指出只檢單一條件卻宣稱多條全達標；支援隊伍門檻與個人分數不同 | 每段提示的每個宣稱條件都必須逐一判斷；補齊回歸 fixture；區分隊伍增益門檻與個人滿分 | 進行中 |
+| WP-04 54 詞合法性 | 已有 roll、槽位、主副詞條與算術稽核 | 可重現 validator、合法／非法／邊界／缺資料 fixture；不可改寫正式基準 | 進行中 |
+| WP-05 W0 custom | 已盤點 tier、preset、apply、delta 與 benchmark 的交互；有跨角色洩漏、零差值範圍及分數／顯示一致性疑點 | 明確隔離每角色／variant／音擎狀態；核對 delta 基準與回退；W0 切換不得覆蓋手動面板 | 進行中 |
+| WP-06 手動面板相容 | `selectAgent` 共 16 命中（含定義），15 個呼叫點；W／W0 同角色也會 max 重設；欄位盤點 159 片段、11 keys | 解析完整 agent/variant schema；建立穩定 variantId／semanticId；實作逐欄 C0–C4；跨角色不得污染；完整入口回歸 | 進行中 |
+| WP-07 存檔匯入／匯出 | 已記錄 F-222～F-234：linked JSON 寫入競態、無效來源覆寫、localStorage 損壞覆蓋、schema/version gate 不足、teamSlots 數值污染、分享快照契約差異 | schema validator、來源仲裁、備份／原子寫入、寫入錯誤可觀測、flush/close 排空、round-trip／故障注入 | 進行中 |
+| WP-08 桌面 Builder／遷移 | Builder 只驗 root dict + box dict；Python JSON 接受 NaN/Infinity；LOCALAPPDATA／portable 搬遷回復不足 | 嚴格解析及 schema 分層；備份 hash；原子替換後驗證失敗自動回復；實際 writer／migration 測試 | 進行中 |
+| WP-09 既有功能回歸 | v71 全功能尚無完整證據 | 單人／隊伍／Box／備註／頭像／分享／離線／重開／四語逐項回歸 | 未完成 |
+| WP-10 Windows／桌寵 | R3 是診斷 Builder，不是正式 EXE；長時間無響應根因未定；透明／穿透／多螢幕需實機 | 正式建置、產物 SHA、Windows 實機矩陣、長時間與資料安全測試 | 未完成 |
+| WP-11 發布／網站 | Repository 提交不等於 Google Sites 更新；目前無已核實完整穩定版 | 非實作者複核、負責人核准、完整 HTML／嵌入版／SHA／發布後驗收與回退 | 未完成 |
+
+## 3. 已有測試證據，不可過度解讀
+
+### WP-15
+- 13 個 Python 合成測試：13 PASS、0 FAIL、0 ERROR。
+- 驗證的是測試檔本身描述的 JSON／writer gate 行為。
+- **不是**正式 Builder 的 `write_save()` 執行，不是 Windows 實測，也不是完整存檔流程通過。
+
+### WP-27
+- 靜態確認 `selectAgent` 預設 max 會逐欄把 `state.values` 設為目標 `maxVal`。
+- 已確認 W 音擎、W0 tier、W0 preset、W0 apply 等同角色入口可觸發重設。
+- 欄位全文 regex 命中 159 片段、11 keys；這不是完整 variant schema。
+- 尚未完成 AST／執行期 schema 抽取、瀏覽器測試、Windows／pywebview 測試。
+
+## 4. 整批實作順序（不可跳關）
+
+1. **基準鎖定：** 重新確認 main/audit、FIX8、唯一 source、Builder、版本與 schema 版本。
+2. **公式與資料規格：** 完成 raw score、display score、有效封頂、提示門檻、54 詞 validator 的明確契約。
+3. **純函式測試：** 建立角色／variant fixtures，涵蓋公式端點、門檻、NaN／Infinity、缺欄、超限與未知欄位。
+4. **資料安全修正：** 先實作讀取驗證、來源仲裁、寫入佇列、錯誤回報、flush 與備份／回復。
+5. **面板／W0 修正：** 依 schema 相容性保留手動值，W0 不得意外重設；跨角色隔離。
+6. **產品主程式整合：** 僅修改唯一主程式；每個工作包分開 commit，保留可回退點。
+7. **瀏覽器與桌面驗證：** 靜態／fixture／瀏覽器／Windows／pywebview 分層記錄。
+8. **交付與發布：** 完整 HTML、適用的嵌入版、來源 SHA、產物 SHA-256、測試紀錄；網站發布另行驗收。
+
+## 5. 必須維持的安全原則
+
+- 不覆寫 v70 FIX8。
+- 不建立平行產品 HTML；v71 唯一主程式維持 `shared/app/ZZZ54Score_v70_Source.html`。
+- 不把 `keep` 無差別套用所有切換；欄位 key 相同不是語意相容證明。
+- 不把未知／損壞存檔清理成空資料後自動回寫。
+- 不把不同來源的舊資料混合後直接覆蓋；先驗證、仲裁、備份、再寫入。
+- 不以 13 項合成測試或靜態掃描宣稱存檔安全、Windows 穩定或產品驗收完成。
+- 不 merge／rebase／force push，不部署 Google Sites，不發布未核准版本。
+- 所有玩家資料測試使用合成資料，不讀取或外傳真實玩家存檔。
+
+## 6. 本輪結論
+
+目前已完成的是：Repository 基線重核、既有 78 份 testing 文件清點、WP-15／WP-27 證據邊界重核，以及整批工作包集中登錄。
+
+目前尚未完成的是：產品 HTML 修正、Builder 修正、完整公式與 schema 驗證、瀏覽器／Windows 實測、正式交付與發布。
+
+**不得填寫整體完成百分比。** 現有資料沒有經負責人核定的完整測試案例分母，也尚未完成所有工作包的執行；以文件數或已知問題數計算百分比會造成假進度。
+
+## 7. 下一個實際交付目標
+
+優先完成可機器重現的完整 agent／variant 欄位 schema inventory，並同時將 WP-15 測試擴充為語法、root schema、field schema、prefs／notes／portraits、teamSlots 數值語意等分層 fixture。候選契約在負責人核定前只作診斷，不寫成正式政策。
