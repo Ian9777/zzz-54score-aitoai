@@ -121,10 +121,10 @@
 - 已完成：Builder 對存檔 JSON 使用 strict parser，拒絕 NaN / Infinity；native read I/O error 不再偽裝成空存檔。
 - 已完成：唯一產品 HTML 增加 notes / portraits / prefs 損壞讀取封鎖；任何區塊無法安全讀取時，暫停完整 native / linked payload 寫入。
 - 已完成：完整匯入及 linked JSON 綁定對明確存在但型別錯誤的 notes / portraits / prefs 欄位拒絕處理。
-- 已完成：teamSlots 嚴格數值驗證。
+- 已完成：teamSlots 嚴格數值驗證。\n- 已完成：同角色同 variant 的 W 變更、W0 tier、W0 custom preset 與 apply 四個操作改採 `keep`，符合 C0 欄位定義不變原則；不再將手動面板值重設成 max。跨角色／M／variant 仍需完整 schema mapping，不盲目沿用。
 - 靜態驗證：產品 HTML 兩個 inline script 均可編譯；抽取正式 sanitizeTeamSlots 執行 9 組合成案例，9/9 通過。
 - 已新增可重跑測試：`docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs`、`docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`。
-- 已完成：Node 測試檔語法編譯檢查，並在 V8 重跑核心邏輯（inline scripts 2/2、teamSlots fixtures 9/9）。\n- 尚未實測：Node CLI 在 Repository 工作目錄執行、Builder AST 測試實際執行、瀏覽器 localStorage 故障注入、linked JSON 真實寫入競速、pywebview / Windows、關閉 flush、Google Sites。
+- 已完成：Node 測試檔語法編譯檢查，並在 V8 重跑核心邏輯（inline scripts 2/2、teamSlots fixtures 9/9、same-variant keep 呼叫點 5）。\n- 尚未實測：Node CLI 在 Repository 工作目錄執行、Builder AST 測試實際執行、瀏覽器 localStorage 故障注入、linked JSON 真實寫入競速、pywebview / Windows、關閉 flush、Google Sites。
 - 執行紀錄：`docs/testing/2026-12-19-v71-wp07-save-protection-second-pass-result.md`。
-- 產品 HTML Blob SHA：`b1bee7d906e33a1309821f0df5e2dcbf395c4099`；Builder Blob SHA：`2227f1a4ff512270fe11127277c336ef99ee4b81`。
+- 產品 HTML Blob SHA：`7195670cd72c61a9f3a2691c24c820edc83db275`；Builder Blob SHA：`2227f1a4ff512270fe11127277c336ef99ee4b81`。
 - 本次追加不代表整批結案；其餘 WP 仍依原登錄逐項關閉，不宣稱整體百分比。
