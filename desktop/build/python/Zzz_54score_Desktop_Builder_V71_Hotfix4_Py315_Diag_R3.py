@@ -709,6 +709,21 @@ def copy_and_verify_legacy_save(src_path, dst_path, overwrite=False, state_path=
             except Exception as restore_exc:
                 rollback_status = "restore_failed"
                 log_stage("LEGACY_SAVE_ROLLBACK_ERR", repr(restore_exc), category="error")
+                if dst.exists():
+                    ts = datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+                    seq = 0
+                    while True:
+                        candidate = dst.with_name(f"zzz-54score-save.unverified.{ts}-{seq:02d}.json")
+                        if not candidate.exists():
+                            quarantine_path = str(candidate)
+                            break
+                        seq += 1
+                    try:
+                        os.replace(dst, quarantine_path)
+                        rollback_status = "restore_failed_quarantined"
+                    except Exception as quarantine_exc:
+                        rollback_status = "restore_and_quarantine_failed"
+                        log_stage("LEGACY_SAVE_QUARANTINE_ERR", repr(quarantine_exc), category="error")
         elif dst.exists():
             # First migration has no prior destination to restore. Preserve the
             # unverified replacement under a quarantine name instead of leaving
