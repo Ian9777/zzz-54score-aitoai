@@ -1224,8 +1224,14 @@
             const pct = Math.max(0, (calcP(v) / maxP) * 100);
             const notes = [];
             if (hasAm && (v.am || 0) < amTarget * 0.9) notes.push(`局外異常掌控 ${v.am || 0} 低於目標 ${amTarget}，建議確認 6 號掌控盤與法厄同 2 件套。`);
-            if (v.ap < cfg.ap * 0.8) notes.push(`目前精通 ${v.ap} 距離 30 詞極限 ${cfg.ap} 仍有空間，副詞條優先追異常精通。`);
-            else notes.push(`異常精通 ${v.ap} 已達大畢業／極限水準！`);
+            const apGraduationLine = cfg.ap * 0.8;
+            if (v.ap < apGraduationLine) {
+              notes.push(`目前精通 ${v.ap}，距離大畢業參考線 ${apGraduationLine.toFixed(0)}（30 詞理論上限 ${cfg.ap}）仍有空間，副詞條優先追異常精通。`);
+            } else if (v.ap < cfg.ap) {
+              notes.push(`異常精通 ${v.ap} 已達 30 詞理論上限的 80% 大畢業參考區間，但尚未到極限 ${cfg.ap}。`);
+            } else {
+              notes.push(`異常精通 ${v.ap} 已達 30 詞理論參考上限 ${cfg.ap}。`);
+            }
             const bars = [
               { name: '攻擊力', cur: v.atk, max: cfg.atk, fmt: (x) => Math.round(x).toLocaleString() },
               { name: '異常精通（30 詞極限）', cur: v.ap, max: cfg.ap, fmt: (x) => Math.round(x) },
