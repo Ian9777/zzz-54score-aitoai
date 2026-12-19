@@ -324,6 +324,15 @@ const preservedSameVariantCalls = html.split("selectAgent(state.agent, state.var
 assert.equal(preservedSameVariantCalls, 5,
   'W selection, three W0 same-variant actions, and language refresh preserve panel values');
 
+for (const saveFunction of ['savePrefs', 'saveStorage', 'savePortraits', 'saveNotes']) {
+  const start = html.indexOf('function ' + saveFunction + '(');
+  const end = html.indexOf('\n    }', start);
+  assert.ok(start >= 0 && end > start &&
+    html.slice(start, end).includes('storageBlockedWarned = false;'),
+  saveFunction + ' must reset the browser storage warning after a successful write');
+}
+const storageWarningRecoveryCases = 4;
+
 const prefsWrites = [...html.matchAll(/localStorage\.setItem\(PREFS_KEY/g)];
 assert.equal(prefsWrites.length, 2, 'Expected only savePrefs and native-hydrate prefs writes');
 for (const match of prefsWrites) {
