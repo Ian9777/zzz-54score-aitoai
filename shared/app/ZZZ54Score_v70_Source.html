@@ -7118,10 +7118,17 @@
     document.getElementById('rater-m-select').addEventListener('change', (e) => {
       state.raterM = parseInt(e.target.value, 10) || 0;
       const nextVar = getRecommendedVariantIdx(state.agent, state.raterM);
-      selectAgent(state.agent, nextVar, 'max');
+      // Same agent + same variant is C0: M changes must not erase manual inputs.
+      const presetMode = nextVar === state.variantIdx ? 'keep' : 'max';
+      selectAgent(state.agent, nextVar, presetMode);
     });
 
-    document.getElementById('mindscape-select').addEventListener('change', (e) => selectAgent(state.agent, parseInt(e.target.value, 10), 'max'));
+    document.getElementById('mindscape-select').addEventListener('change', (e) => {
+      const nextVar = parseInt(e.target.value, 10);
+      // Re-selecting the active variant is C0; a genuinely different variant
+      // still follows the pending C0-C4 field compatibility policy.
+      selectAgent(state.agent, nextVar, nextVar === state.variantIdx ? 'keep' : 'max');
+    });
     document.getElementById('btn-fill-max').addEventListener('click', () => {
       getVariant().fields.forEach(f => { state.values[f.key] = f.maxVal; });
       renderInputs(); updateScore();
