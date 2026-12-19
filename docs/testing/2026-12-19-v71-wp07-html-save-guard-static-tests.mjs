@@ -128,6 +128,10 @@ for (const token of [
   '目前數值高於此配置的參考上限；已保留原值，不會自動降低。',
   'canPreserveSameAgentVariantValues',
   'applyPrefsSnapshot(parsed.prefs)',
+  'window.__ZZZ54_FLUSH_SAVES = flushPendingSaves',
+  'await desktopDiskSaveChain',
+  'await linkedFileSaveChain',
+  "window.addEventListener('pagehide'",
 ]) {
   assert.ok(html.includes(token), 'Missing save protection invariant: ' + token);
 }
