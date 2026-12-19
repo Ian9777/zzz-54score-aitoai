@@ -1,13 +1,11 @@
 #!/usr/bin/env node
 /**
  * v71 HTML save-guard static regression checks.
- *
  * Run from repository root:
  *   node docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs
  *
- * These checks compile inline JavaScript and execute the production
- * sanitizeTeamSlots function with synthetic inputs. They do not replace
- * browser, pywebview, Windows, or real-player-save acceptance testing.
+ * Compiles inline JavaScript and executes the production sanitizeTeamSlots
+ * function with synthetic inputs. Not a substitute for browser/Windows tests.
  */
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
@@ -20,12 +18,12 @@ const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
 
 assert.ok(scripts.length > 0, 'Expected inline application scripts');
 scripts.forEach((body, index) => {
-  assert.doesNotThrow(() => new Function(body), \`Inline script \${index} must parse\`);
+  assert.doesNotThrow(() => new Function(body), 'Inline script ' + index + ' must parse');
 });
 
 const helperMatch = html.match(/function sanitizeTeamSlots\(rawSlots\) \{[\s\S]*?\n    \}/);
 assert.ok(helperMatch, 'Production sanitizeTeamSlots function must exist');
-const buildHelper = new Function('AGENTS', \`return (\${helperMatch[0]});\`);
+const buildHelper = new Function('AGENTS', 'return (' + helperMatch[0] + ');');
 const sanitizeTeamSlots = buildHelper({ alpha: {}, beta: {}, gamma: {} });
 const valid = [
   { id: 'alpha', pct: 85, m: 2, w: 1 },
@@ -49,17 +47,17 @@ for (const [name, input, expected] of cases) {
   assert.equal(Boolean(sanitizeTeamSlots(input)), expected, name);
 }
 
-// Source-level invariants for fail-closed persistence across every player-data section.
 for (const token of [
   'notesStorageReadBlocked',
   'portraitsStorageReadBlocked',
   'prefsStorageReadBlocked',
   'if (boxStorageReadBlocked || notesStorageReadBlocked || portraitsStorageReadBlocked || prefsStorageReadBlocked)',
-  "Invalid player save section:",
-  "Linked JSON contains an invalid ",
-  "Native save root/Box schema is invalid.",
+  'Invalid player save section:',
+  'Linked JSON contains an invalid ',
+  'Native save root/Box schema is invalid.',
 ]) {
-  assert.ok(html.includes(token), \`Missing save protection invariant: \${token}\`);
+  assert.ok(html.includes(token), 'Missing save protection invariant: ' + token);
 }
 
-console.log(\`PASS: \${scripts.length} inline scripts parse; \${cases.length} team-slot fixtures pass; save guards present.\`);
+console.log('PASS: ' + scripts.length + ' inline scripts parse; ' +
+  cases.length + ' team-slot fixtures pass; save guards present.');
