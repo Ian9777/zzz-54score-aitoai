@@ -7258,6 +7258,12 @@
         if (hasFullBox && (!parsed.box || typeof parsed.box !== 'object' || Array.isArray(parsed.box))) {
           throw new Error(currentLang === 'en' ? 'The save box must be an object' : (currentLang === 'ja' ? 'セーブのBoxはオブジェクト形式が必要です' : localizeText('存檔中的 Box 必須是物件')));
         }
+        for (const key of ['notes', 'portraits', 'prefs']) {
+          if (Object.prototype.hasOwnProperty.call(parsed, key) &&
+              (!parsed[key] || typeof parsed[key] !== 'object' || Array.isArray(parsed[key]))) {
+            throw new Error('Invalid player save section: ' + key);
+          }
+        }
         if (!hasFullBox && Object.keys(parsed).some(k => !AGENTS[k])) {
           throw new Error(currentLang === 'en' ? 'Unrecognized object; expected a Box export or full player save' : (currentLang === 'ja' ? 'Box出力または完全なセーブデータではありません' : localizeText('無法辨識的物件；請匯入 Box 匯出檔或完整玩家存檔')));
         }
@@ -7412,6 +7418,12 @@
             parsed = JSON.parse(txt);
             if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
               throw new Error('Linked JSON root must be an object.');
+            }
+            for (const key of ['notes', 'portraits', 'prefs']) {
+              if (Object.prototype.hasOwnProperty.call(parsed, key) &&
+                  (!parsed[key] || typeof parsed[key] !== 'object' || Array.isArray(parsed[key]))) {
+                throw new Error('Linked JSON contains an invalid ' + key + ' section.');
+              }
             }
             const hasFullBox = Object.prototype.hasOwnProperty.call(parsed, 'box');
             if (hasFullBox) {
