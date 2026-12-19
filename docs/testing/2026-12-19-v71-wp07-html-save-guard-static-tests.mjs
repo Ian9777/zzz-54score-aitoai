@@ -102,8 +102,16 @@ const preservedSameVariantCalls = html.split("selectAgent(state.agent, state.var
 assert.equal(preservedSameVariantCalls, 5,
   'W selection, three W0 same-variant actions, and language refresh preserve panel values');
 
+const prefsWrites = [...html.matchAll(/localStorage\\.setItem\\(PREFS_KEY/g)];
+assert.equal(prefsWrites.length, 2, 'Expected only savePrefs and native-hydrate prefs writes');
+for (const match of prefsWrites) {
+  const prefix = html.slice(Math.max(0, match.index - 260), match.index);
+  assert.ok(prefix.includes('prefsStorageReadBlocked'),
+    'Every direct prefs write must be protected by the corruption guard');
+}
+
 for (const token of [
-  'notesStorageReadBlocked',
+  'isValidBoxData',\n  'notesStorageReadBlocked',
   'portraitsStorageReadBlocked',
   'prefsStorageReadBlocked',
   'if (boxStorageReadBlocked || notesStorageReadBlocked || portraitsStorageReadBlocked || prefsStorageReadBlocked)',
