@@ -11,6 +11,7 @@ import datetime
 import hashlib
 import importlib.metadata
 import json
+import math
 import os
 import platform
 import subprocess
@@ -490,11 +491,134 @@ def _strict_json_loads(payload):
 
 
 def _is_valid_player_save_dict(data):
-    """
-    符合 HTML buildFullDesktopPayload() 實際結構：
-    根節點必須為 dict，且必須包含 dict 型別的 'box' 欄位；不猜測或改動任何欄位。
-    """
-    return isinstance(data, dict) and isinstance(data.get("box"), dict)
+    """Validate the structural v70 player-save contract before native writes or migration."""
+    if not isinstance(data, dict):
+        return False
+    allowed_root = {"version", "savedAt", "lang", "box", "notes", "portraits", "prefs"}
+    if set(data) - allowed_root:
+        return False
+    if data.get("version") not in (None, "v70"):
+        return False
+    if not isinstance(data.get("box"), dict):
+        return False
+
+    for agent_id, record in data["box"].items():
+        if not isinstance(agent_id, str) or not isinstance(record, dict):
+            return False
+        if set(record) - {"owned", "pct", "m", "w"}:
+            return False
+        if "owned" in record and not isinstance(record["owned"], bool):
+            return False
+        if "pct" in record:
+            value = record["pct"]
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 <= value <= 105:
+                return False
+        for key, upper in (("m", 6), ("w", 5)):
+            if key in record:
+                value = record[key]
+                if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= upper:
+                    return False
+
+    if "savedAt" in data and not isinstance(data["savedAt"], str):
+        return False
+    if "lang" in data and data["lang"] not in ("zh-TW", "zh-CN", "en", "ja"):
+        return False
+
+    if "notes" in data:
+        notes = data["notes"]
+        if not isinstance(notes, dict) or any(
+            not isinstance(key, str) or not isinstance(value, str) or len(value) > 500
+            for key, value in notes.items()
+        ):
+            return False
+
+    if "portraits" in data:
+        portraits = data["portraits"]
+        if not isinstance(portraits, dict) or any(
+            not isinstance(key, str) or not isinstance(value, str)
+            or not value.startswith("data:image/") or len(value) >= 2_200_000
+            for key, value in portraits.items()
+        ):
+            return False
+
+    if "prefs" in data:
+        prefs = data["prefs"]
+        allowed_prefs = {
+            "view", "agent", "variantIdx", "raterM", "raterW", "raterStage",
+            "teamSlots", "desktopLocMode", "uiFontScale", "miniFontScale", "w0ByVariant",
+        }
+        if not isinstance(prefs, dict) or set(prefs) - allowed_prefs:
+            return False
+        if "view" in prefs and prefs["view"] not in ("rater", "team", "box", "tier", "team-tier"):
+            return False
+        if "agent" in prefs and not isinstance(prefs["agent"], str):
+            return False
+        if "variantIdx" in prefs and (
+            isinstance(prefs["variantIdx"], bool) or not isinstance(prefs["variantIdx"], int)
+            or prefs["variantIdx"] < 0
+        ):
+            return False
+        for key, upper in (("raterM", 6), ("raterW", 5)):
+            if key in prefs:
+                value = prefs[key]
+                if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= upper:
+                    return False
+        if "raterStage" in prefs and prefs["raterStage"] not in ("starter", "mid", "extreme"):
+            return False
+        if "desktopLocMode" in prefs and prefs["desktopLocMode"] not in ("localappdata", "portable"):
+            return False
+        for key, lower, upper in (("uiFontScale", 0.85, 1.4), ("miniFontScale", 0.85, 1.6)):
+            if key in prefs:
+                value = prefs[key]
+                if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not lower <= value <= upper:
+                    return False
+        if "teamSlots" in prefs and prefs["teamSlots"] is not None:
+            slots = prefs["teamSlots"]
+            if not isinstance(slots, list) or len(slots) != 3:
+                return False
+            for slot in slots:
+                if not isinstance(slot, dict) or not isinstance(slot.get("id"), str):
+                    return False
+                pct = slot.get("pct")
+                m = slot.get("m", 0)
+                w = slot.get("w", 1)
+                if isinstance(pct, bool) or not isinstance(pct, (int, float)) or not math.isfinite(pct) or not 0 <= pct <= 105:
+                    return False
+                if isinstance(m, bool) or not isinstance(m, int) or not 0 <= m <= 6:
+                    return False
+                if isinstance(w, bool) or not isinstance(w, int) or not 0 <= w <= 5:
+                    return False
+        if "w0ByVariant" in prefs:
+            contexts = prefs["w0ByVariant"]
+            if not isinstance(contexts, dict) or len(contexts) > 128:
+                return False
+            for context_key, entry in contexts.items():
+                if not isinstance(context_key, str) or "::" not in context_key or not isinstance(entry, dict):
+                    return False
+                if set(entry) - {"tier", "custom"}:
+                    return False
+                if "tier" in entry and entry["tier"] not in ("sRank", "aRank", "f2pRank", "custom"):
+                    return False
+                if "custom" in entry:
+                    custom = entry["custom"]
+                    if not isinstance(custom, dict) or set(custom) - {"preset", "presetName", "deltas"}:
+                        return False
+                    if "preset" in custom and (not isinstance(custom["preset"], str) or len(custom["preset"]) > 64):
+                        return False
+                    if "presetName" in custom and (not isinstance(custom["presetName"], str) or len(custom["presetName"]) > 120):
+                        return False
+                    if "deltas" in custom:
+                        deltas = custom["deltas"]
+                        if not isinstance(deltas, dict) or len(deltas) > 32:
+                            return False
+                        if any(
+                            not isinstance(key, str) or isinstance(value, bool)
+                            or not isinstance(value, (int, float)) or not math.isfinite(value)
+                            or abs(value) > 1000
+                            for key, value in deltas.items()
+                        ):
+                            return False
+    return True
 
 
 def _inspect_player_save_file(path):
