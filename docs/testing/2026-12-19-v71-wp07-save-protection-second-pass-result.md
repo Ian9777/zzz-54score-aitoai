@@ -12,7 +12,9 @@
 4. 各區塊只有在匯入或 hydrate 得到有效對應資料後才解除封鎖；Box-only 匯入不會錯誤解除 notes、portraits 或 prefs 的封鎖。
 5. 完整 JSON 匯入及 linked JSON 綁定時，若明確存在 notes、portraits、prefs 欄位但型別不正確，拒絕整份匯入／綁定，不將它當成可安全寫入的目標。
 6. 確認目前主程式的 native hydrate 已有 root/Box schema 檢查、錯誤時保留瀏覽器資料、以及成功旗標延後設定；本輪補齊其他玩家資料區塊的封鎖與回復流程。
-7. Box record 已新增嚴格欄位驗證，套用於 localStorage、native hydrate、JSON import、linked JSON；拒絕未知 agent、未知 record 欄位、NaN/Infinity、越界 pct/m/w，避免 sanitize 後靜默清空或夾限。\n8. prefs、notes、portraits 也依實際 agent/schema 驗證；native hydrate 的 PREFS_KEY 直接寫入加上封鎖檢查；完整玩家存檔匯入會套用有效 prefs。\n9. Builder 端已拒絕 NaN / Infinity，並在讀取既有存檔發生 I/O 錯誤時拋出錯誤，而不是回傳空字串；缺少存檔仍以 `None` 表示，與讀取失敗區分。
+7. Box record 已新增嚴格欄位驗證，套用於 localStorage、native hydrate、JSON import、linked JSON；拒絕未知 agent、未知 record 欄位、NaN/Infinity、越界 pct/m/w，避免 sanitize 後靜默清空或夾限。
+8. prefs、notes、portraits 也依實際 agent/schema 驗證；native hydrate 的 PREFS_KEY 直接寫入加上封鎖檢查；完整玩家存檔匯入會套用有效 prefs。
+9. Builder 端已拒絕 NaN / Infinity，並在讀取既有存檔發生 I/O 錯誤時拋出錯誤，而不是回傳空字串；缺少存檔仍以 `None` 表示，與讀取失敗區分。
 
 ## 同角色同變體輸入保留（C0）
 
@@ -32,7 +34,8 @@
 - Builder 生產方法 AST 測試已新增：`docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`。在 Repository 根目錄執行：
   `python docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`
   本輪未在 Windows / 正式 Builder 執行環境實際執行此 Python 測試檔，故不列為已通過。
-- WP-08 搬遷 SHA 失敗回復已實作：有備份時還原；無舊目的檔時隔離未驗證檔；備份還原也失敗時再隔離 active destination。新增 `docs/testing/2026-12-19-v71-wp08-migration-rollback-tests.py`（Blob SHA `9727c1be102f01573b1975bbcfb29be0e14a872b`），尚未執行。\n- 尚未完成瀏覽器故障注入、pywebview/Windows 實機、真實玩家存檔往返、關閉時 flush、Google Sites 線上驗收。
+- WP-08 搬遷 SHA 失敗回復已實作：有備份時還原；無舊目的檔時隔離未驗證檔；備份還原也失敗時再隔離 active destination。新增 `docs/testing/2026-12-19-v71-wp08-migration-rollback-tests.py`（Blob SHA `9727c1be102f01573b1975bbcfb29be0e14a872b`），尚未執行。
+- 尚未完成瀏覽器故障注入、pywebview/Windows 實機、真實玩家存檔往返、關閉時 flush、Google Sites 線上驗收。
 
 ## 版本識別
 
