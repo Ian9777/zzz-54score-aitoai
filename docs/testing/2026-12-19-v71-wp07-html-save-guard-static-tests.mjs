@@ -32,6 +32,29 @@ assert.ok(helperStart >= 0 && agentEnd > helperStart,
   'Production AGENTS data factories and generated agent configs must be locatable');
 const agentSource = html.slice(helperStart, agentEnd);
 const AGENTS = new Function(agentSource + '\nreturn AGENTS;')();
+const critHelperStart = html.indexOf('function getCritRateStatusNote(');
+const critHelperEnd = html.indexOf('\n    }', critHelperStart) + 6;
+assert.ok(critHelperStart >= 0 && critHelperEnd > critHelperStart,
+  'Shared CRIT status helper must exist');
+const getCritRateStatusNote = new Function(
+  'return (' + html.slice(critHelperStart, critHelperEnd) + ');'
+)();
+const critUnderNote = getCritRateStatusNote(84.9, 15, 85);
+const critExactNote = getCritRateStatusNote(85, 15, 85);
+const critOverNote = getCritRateStatusNote(87, 15, 85);
+assert.ok(critUnderNote.includes('未暴擊風險'), 'CRIT below 100% must warn about missed critical hits');
+assert.ok(critExactNote.includes('正好 100%'), 'CRIT at 100% must be described as exact');
+assert.ok(critOverNote.includes('超出 100%') && critOverNote.includes('不會直接扣分'),
+  'CRIT over 100% must explain overflow without inventing a score penalty');
+const variantCritNotes = [
+  'getCritRateStatusNote(v.cr, 12, 88)',
+  'getCritRateStatusNote(v.cr, 27, 73)',
+  'getCritRateStatusNote(v.cr, 32, 68)',
+  'getCritRateStatusNote(v.cr, 42, 58)',
+];
+variantCritNotes.forEach(token => assert.ok(html.includes(token), 'Missing CRIT helper use: ' + token));
+const sharedCritStatusCases = 7;
+
 const attackFactoryStart = html.indexOf('function makeAttackAgent(');
 const attackFactoryEnd = html.indexOf('function makeAnomalyAgent(', attackFactoryStart);
 assert.ok(attackFactoryStart >= 0 && attackFactoryEnd > attackFactoryStart,
