@@ -1497,7 +1497,14 @@
             };
             const maxP = calcP({ atk: 3997, ap: 574, pen: 54 });
             const pct = Math.max(0, (calcP(v) / maxP) * 100);
-            const notes = [v.atk > 4000 ? `局外攻擊 ${Math.round(v.atk)} 已超過 4,000 核心上限！` : `局外攻擊壓在 4,000 內，吃滿異常精通與穿透補傷！`];
+            const notes = [];
+            if (v.atk > 4000) notes.push(`局外攻擊 ${Math.round(v.atk)} 已超過 4,000 核心上限，並進入超額衰減。`);
+            else if (v.atk < 3997) notes.push(`局外攻擊 ${Math.round(v.atk)}，距離 3,997 參考基準尚差 ${(3997 - v.atk).toFixed(0)}；4,000 為核心上限。`);
+            else notes.push(`局外攻擊 ${Math.round(v.atk)} 已達 3,997 參考基準，仍須留意 4,000 核心上限。`);
+            if (v.ap < 574) notes.push(`異常精通 ${Math.round(v.ap)}，距離 28 詞參考上限 574 尚有空間。`);
+            else notes.push('異常精通已達 574 參考上限。');
+            if (v.pen < 54) notes.push(`穿透值 ${Math.round(v.pen)}，距離 6 詞補傷參考值 54 尚有空間。`);
+            else notes.push('穿透值已達 54 參考值。');
             return { pct, notes, bars: [
               { name: '局外攻擊力（目標 3,997 / 上限 4,000）', cur: v.atk, max: 3997, fmt: (x) => Math.round(x).toLocaleString(), warnOver: 4000 },
               { name: '異常精通（28 詞極限）', cur: v.ap, max: 574, fmt: (x) => Math.round(x) },
@@ -1530,7 +1537,11 @@
             };
             const maxP = calcP({ atk: 2999, ap: 518, er: 2.16, pen: 54 });
             const pct = Math.max(0, (calcP(v) / maxP) * 100);
-            const notes = [v.ap < 420 ? `異常精通 ${Math.round(v.ap)} 仍有成長空間，副詞條優先追異常精通。` : `異常精通 ${Math.round(v.ap)} 與回能 2.16 皆已達前瞻畢業基準！`];
+            const notes = [];
+            if (v.ap < 518) notes.push(`異常精通 ${Math.round(v.ap)}，距離前瞻參考基準 518 尚差 ${(518 - v.ap).toFixed(0)}。`);
+            else notes.push('異常精通已達前瞻參考基準 518。');
+            if ((v.er || 0) < 2.16) notes.push(`能量自動回復 ${(v.er || 0).toFixed(2)}，距離前瞻參考基準 2.16 尚有空間。`);
+            else notes.push('能量自動回復已達前瞻參考基準 2.16。');
             return { pct, notes, bars: [
               { name: '攻擊力', cur: v.atk, max: 2999, fmt: (x) => Math.round(x).toLocaleString() },
               { name: '異常精通', cur: v.ap, max: 518, fmt: (x) => Math.round(x) },
@@ -1921,9 +1932,11 @@
           const atkBase = Math.min(1.0, v.atk / 3429);
           const atkOver = v.atk > 3429 ? Math.min(0.04, ((v.atk - 3429) / 221) * 0.04) : 0;
           const pct = Math.min(105, ((0.68 * atkBase + atkOver) + 0.22 * Math.min(1.0, (v.er || 0) / 2.40) + 0.03 * Math.min(1.05, (v.cr || 0) / 50) + 0.03 * Math.min(1.05, (v.cd || 0) / 100)) * 100);
-          const notes = v.atk < 3429
-            ? [`攻擊力 ${Math.round(v.atk)} 尚未達 3,429 滿拐門檻，優先補大攻%與小攻。`]
-            : ['已達 3,429 攻吃滿 +1,200 攻拐與循環需求！'];
+          const notes = [];
+          if (v.atk < 3429) notes.push(`攻擊力 ${Math.round(v.atk)} 尚未達 3,429 滿拐門檻，優先補大攻%與小攻。`);
+          else notes.push('攻擊力已達 3,429，吃滿 +1,200 攻擊增益。');
+          if ((v.er || 0) < 2.40) notes.push(`能量自動回復 ${(v.er || 0).toFixed(2)}，尚未達 2.40 循環參考門檻。`);
+          else notes.push('能量自動回復已達 2.40 循環參考門檻。');
           return { pct, notes, bars: [
             { name: '局外攻擊力（3,429 滿拐）', cur: v.atk, max: 3650, fmt: (x) => Math.round(x).toLocaleString() },
             { name: '能量自動回復（2.40）', cur: v.er || 0, max: 2.40, fmt: (x) => x.toFixed(2) },
@@ -2077,7 +2090,12 @@
           const crScore = Math.min(1.05, (v.cr || 0) / 52.6);
           const cdScore = Math.min(1.05, (v.cd || 0) / 115);
           const pct = Math.min(105, (0.72 * hpBase + 0.18 * erScore + 0.04 * hpOver + 0.03 * crScore + 0.03 * cdScore) * 100);
-          const notes = [v.hp < 26000 ? `生命 ${Math.round(v.hp).toLocaleString()} 未達 26,000 滿拐門檻，4/5/6 號先全帶生命%。` : '已達 26,000 生命滿拐與回能門檻！剩餘副詞條補暴率/暴傷強化追擊與登場技輸出。'];
+          const notes = [];
+          if (v.hp < 26000) notes.push(`生命 ${Math.round(v.hp).toLocaleString()} 未達 26,000 滿拐門檻，4/5/6 號先全帶生命%。`);
+          else notes.push('生命已達 26,000 滿拐門檻。');
+          if ((v.er || 0) < 1.92) notes.push(`能量自動回復 ${(v.er || 0).toFixed(2)}，尚未達 1.92 循環門檻。`);
+          else notes.push('能量自動回復已達 1.92 循環門檻。');
+          if (v.hp >= 26000 && (v.er || 0) >= 1.92) notes.push('生命與回能條件均已達標；剩餘副詞條可補暴率/暴傷強化追擊與登場技輸出。');
           return { pct, notes, bars: [
             { name: '最大生命值（26,000 滿拐 / 極限 29,860）', cur: v.hp, max: 29860, fmt: (x) => Math.round(x).toLocaleString() },
             { name: '能量自動回復（6號回能 1.92）', cur: v.er || 0, max: 1.92, fmt: (x) => x.toFixed(2) },
