@@ -24,7 +24,9 @@
 ## 可重現測試
 
 - 產品主程式內嵌 JavaScript：以 V8 `new Function` 編譯兩個 inline script，2/2 通過。
-- 直接抽取產品主程式 `sanitizeTeamSlots` 執行合成案例，9/9 通過：合法三槽、槽位數、未知角色、NaN、Infinity、超上限 pct、小數影畫、超上限精煉、陣列槽位。
+- 直接抽取產品主程式 `sanitizeTeamSlots` 執行 9 組合成案例，9/9 通過：合法三槽、槽位數、未知角色、NaN、Infinity、超上限 pct、小數影畫、超上限精煉、陣列槽位。
+- 抽取正式 `isValidNotesData`、`isValidPortraitsData`、`isValidPrefsData`，執行 10 組資料契約案例，10/10 通過，包含未知角色、超長備註、錯誤頭像、未知偏好欄位、NaN 字體值、孤立 variant index、異常 teamSlots。
+- 抽取正式 AGENTS 工廠與完整設定初始化，確認 60 Agent、62 Variant、245 欄位實例；Miyabi/Yixuan C1 pair 四方向 4/4 通過，非法 variant 會拒絕保留。
 - 新增 Node 測試檔：`docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs`（Blob SHA `c2dbb12fa5a4ad412391b281ef263972730256f3`）。在 Repository 根目錄執行：
   `node docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs`
 - Builder 生產方法 AST 測試已新增：`docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`。在 Repository 根目錄執行：
@@ -36,9 +38,9 @@
 
 - 產品 HTML Blob SHA：`e586aae84a8f3c5f1568381f54a89a983c484678`
 - Builder Blob SHA：`2227f1a4ff512270fe11127277c336ef99ee4b81`
-- 本紀錄建立時 audit branch HEAD：`219fd1435ad75a815bba7ee610e43635ffd596a8`
+- 本紀錄建立時 audit branch HEAD：`bcc97fdd6a9171c7b09fcb2c5ee8b96df3ba41a7`
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
-- compare main...audit：ahead 140、behind 2；不得直接 merge / rebase / force-push。
+- compare main...audit：ahead 177、behind 2；不得直接 merge / rebase / force-push。
 
 ## 尚未宣稱完成
 
