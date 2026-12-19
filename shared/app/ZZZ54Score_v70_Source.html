@@ -4277,7 +4277,7 @@
       const rawNotes = localStorage.getItem(NOTES_KEY);
       if (rawNotes !== null) {
         const pn = JSON.parse(rawNotes);
-        if (pn && typeof pn === 'object' && !Array.isArray(pn)) userNotes = pn;
+        if (isValidNotesData(pn)) userNotes = pn;
         else notesStorageReadBlocked = true;
       }
     } catch(e) { notesStorageReadBlocked = true; }
@@ -4286,7 +4286,7 @@
       const rawPortraits = localStorage.getItem(PORTRAITS_KEY);
       if (rawPortraits !== null) {
         const pp = JSON.parse(rawPortraits);
-        if (pp && typeof pp === 'object' && !Array.isArray(pp)) userPortraits = pp;
+        if (isValidPortraitsData(pp)) userPortraits = pp;
         else portraitsStorageReadBlocked = true;
       }
     } catch(e) { portraitsStorageReadBlocked = true; }
@@ -4313,7 +4313,7 @@
       const rawPrefs = localStorage.getItem(PREFS_KEY);
       if (rawPrefs !== null) {
         const parsedPrefs = JSON.parse(rawPrefs);
-        if (parsedPrefs && typeof parsedPrefs === 'object' && !Array.isArray(parsedPrefs)) savedPrefs = parsedPrefs;
+        if (isValidPrefsData(parsedPrefs)) savedPrefs = parsedPrefs;
         else prefsStorageReadBlocked = true;
       }
     } catch(e) { prefsStorageReadBlocked = true; }
@@ -4333,6 +4333,42 @@
         ? 'Browser storage is full or blocked. Export JSON to back up your data.'
         : (currentLang === 'ja' ? 'ブラウザー保存領域が満杯または制限されています。JSONをエクスポートしてバックアップしてください。'
           : localizeText('瀏覽器本機儲存空間已滿或遭限制，請匯出 JSON 備份資料。')));
+    }
+
+    function isValidNotesData(rawObj) {
+      if (!rawObj || typeof rawObj !== 'object' || Array.isArray(rawObj)) return false;
+      return Object.entries(rawObj).every(([key, value]) =>
+        !!AGENTS[key] && typeof value === 'string' && value.length <= 500
+      );
+    }
+
+    function isValidPortraitsData(rawObj) {
+      if (!rawObj || typeof rawObj !== 'object' || Array.isArray(rawObj)) return false;
+      return Object.entries(rawObj).every(([key, value]) =>
+        !!AGENTS[key] && typeof value === 'string' &&
+        value.startsWith('data:image/') && value.length < 2200000
+      );
+    }
+
+    function isValidPrefsData(rawObj) {
+      if (!rawObj || typeof rawObj !== 'object' || Array.isArray(rawObj)) return false;
+      const allowed = new Set([
+        'view', 'agent', 'variantIdx', 'raterM', 'raterW', 'raterStage',
+        'teamSlots', 'desktopLocMode', 'uiFontScale', 'miniFontScale'
+      ]);
+      if (Object.keys(rawObj).some(key => !allowed.has(key))) return false;
+      if (rawObj.view !== undefined && !['rater', 'team', 'box', 'tier', 'team-tier'].includes(rawObj.view)) return false;
+      if (rawObj.agent !== undefined && !AGENTS[rawObj.agent]) return false;
+      if (rawObj.variantIdx !== undefined && (!Number.isInteger(rawObj.variantIdx) || rawObj.variantIdx < 0 ||
+          rawObj.variantIdx >= (AGENTS[rawObj.agent]?.variants?.length || 1))) return false;
+      if (rawObj.raterM !== undefined && (!Number.isInteger(rawObj.raterM) || rawObj.raterM < 0 || rawObj.raterM > 6)) return false;
+      if (rawObj.raterW !== undefined && (!Number.isInteger(rawObj.raterW) || rawObj.raterW < 0 || rawObj.raterW > 5)) return false;
+      if (rawObj.raterStage !== undefined && !['starter', 'mid', 'extreme'].includes(rawObj.raterStage)) return false;
+      if (rawObj.teamSlots !== undefined && rawObj.teamSlots !== null && !sanitizeTeamSlots(rawObj.teamSlots)) return false;
+      if (rawObj.desktopLocMode !== undefined && !['localappdata', 'portable'].includes(rawObj.desktopLocMode)) return false;
+      if (rawObj.uiFontScale !== undefined && (typeof rawObj.uiFontScale !== 'number' || rawObj.uiFontScale < 0.85 || rawObj.uiFontScale > 1.4)) return false;
+      if (rawObj.miniFontScale !== undefined && (typeof rawObj.miniFontScale !== 'number' || rawObj.miniFontScale < 0.85 || rawObj.miniFontScale > 1.6)) return false;
+      return true;
     }
 
     function sanitizeNotesData(rawObj) {
