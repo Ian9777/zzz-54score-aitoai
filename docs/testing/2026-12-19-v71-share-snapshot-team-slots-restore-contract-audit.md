@@ -53,13 +53,14 @@
 | localStorage prefs 啟動還原 | 陣列長度=3、每格存在且 agent ID 有效；之後直接指定原物件 | pct/m/w 未正規化（F-233） |
 | native hydrate | 同上；直接指定原物件 | pct/m/w 未正規化（F-233） |
 | linked JSON bind | 同上；直接指定原物件 | pct/m/w 未正規化（F-233） |
-| 一般 JSON 完整存檔 bind | 同上；直接指定原物件 | pct/m/w 未正規化（F-233） |
+| 一般 Box JSON 匯入 | 只匯入 Box，另可匯入 notes/portraits；不讀取 parsed.prefs.teamSlots | teamSlots 不受此入口更新 |
+| linked JSON 檔案 bind | 三格與 agent ID 檢查後直接指定原物件 | pct/m/w 未正規化（F-233） |
 | 分享快照 decoder | 三格與 agent ID 檢查後，Number coercion、有限值檢查、夾限及部分 fallback | 有數值轉換，但非嚴格型別驗證 |
 | Box-only JSON 匯入 | 匯入/匯出對象是 userBox；不還原 prefs.teamSlots | 不應視為完整存檔匯入 |
 
 因此不能把「分享快照已有數值處理」等同於「全產品共用且一致的 teamSlots schema」。相同來源資料經不同入口，可能得到不同結果：例如 pct=`"120"` 在分享快照會變成 105，在 prefs/native/linked bind 則保留字串 "120"；pct=null 在分享快照會變成 0，其他入口保留 null。後者可延續 F-233 所述的計分污染風險。
 
-一般 JSON bind 的程式位置約第 7325 行；Box-only JSON 匯出約第 7095 行。分享快照進入 app 後，在約第 8036 行將 decoder 回傳的 teamSlots 指派到 state。
+一般 Box JSON 匯入的程式位置約第 7125–7165 行：它會取 parsed.box 或根節點作為 Box，清理後寫入 userBox；可選擇讀取 notes/portraits，但完全不讀取 parsed.prefs.teamSlots。即使使用者把完整桌面 payload 貼入這個 Box 匯入器，它也不是完整還原器，且不會更新隊伍欄位。linked JSON 檔案 bind 約第 7290–7355 行，才會檢查並直接指派 parsed.prefs.teamSlots。Box-only JSON 匯出約第 7095 行。分享快照進入 app 後，在約第 8036 行將 decoder 回傳的 teamSlots 指派到 state。
 
 ## 四、F-234-C｜分享快照並非完整玩家存檔
 
@@ -94,7 +95,7 @@
 - [ ] m/w 為字串、null、布林值、小數、負值、超上限時，所有入口結果一致。
 - [ ] slot 缺欄、非物件、agent ID 無效、陣列不足/超過三格時，均按同一政策處理。
 - [ ] 重複 agent 的處理遵循既有產品決策，不由本修正擅自限制。
-- [ ] 分享快照、Box-only JSON、完整桌面存檔的資料範圍與 UI 文案一致。
+- [ ] 分享快照、Box-only JSON 匯入/匯出、linked JSON bind、完整桌面存檔的資料範圍與 UI 文案一致；Box-only importer 不得被描述為會還原完整 prefs。
 - [ ] 修復後執行實際瀏覽器匯入、分享連結載入/套用、Windows pywebview native hydrate 與 linked JSON 讀寫測試。
 
 ## 八、測試界線
