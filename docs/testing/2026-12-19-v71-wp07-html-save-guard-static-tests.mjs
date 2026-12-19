@@ -56,6 +56,9 @@ const variantCritNotes = [
   'getCritRateStatusNote(v.cr, 24, 76)',
   'getCritThresholdStatusNote(v.cr, 44, 200, \'二次銳暴率\')',
   'getCritThresholdStatusNote(v.cr, 43, 200, \'二次銳暴率\')',
+  '超出|超額',
+  '局外 50.6% 對應進戰 100.6%',
+  '局外 43.4% 對應進戰 100.4%',
 ];
 variantCritNotes.forEach(token => assert.ok(html.includes(token), 'Missing CRIT helper use: ' + token));
 const sharedCritStatusCases = 7;
