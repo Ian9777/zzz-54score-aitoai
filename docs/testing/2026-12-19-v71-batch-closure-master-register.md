@@ -9,11 +9,11 @@
 ## 1. 本輪重新核對的 Repository 基線
 
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
-- audit HEAD（本文件提交前）：`a19b3b7dee80cccca1cd3cd2bd87efe219affb45`
-- audit 相對 main：ahead 205、behind 2
+- audit HEAD（本文件提交前）：`295e18a3a35836fdfa6b51b479ae339765fae279`
+- audit 相對 main：ahead 213、behind 2
 - main...audit 差異檔：90（截至本次 compare）；包含本輪產品 HTML 與 Builder 修正，不能再視為純 docs 差異
-- v71 唯一主程式 Blob：`b685a5aca07c532037eb31fbc26505ed31dd16b1`
-- Builder Blob：`846624414b0a0f05dbc9c6ae547a6ac766cc7755`
+- v71 唯一主程式 Blob：`aa35eb6596859d568702870928ca42e8cc2f4d46`
+- Builder Blob：`f564865e5bbf68e3ced55860520abd02db6f0003`
 - WP-27 C0–C4 政策 Blob：`b6cb906d51d30cf786d96436913ddc5258c2afec`
 - WP-15 執行紀錄 Blob：`6051f2b797a2653bb9cbb9e40fcd08ac318ae0c6`
 - testing 資料夾：78 個檔案（截至本輪查詢）；其中包含 2026-12-18 評分／提示／W0 稽核、2026-12-19 存檔／資料持久性／手動面板稽核與測試工具。
@@ -164,3 +164,14 @@
 - Native hydrate 的 PREFS_KEY finally write 只有在 `prefsStorageReadBlocked === false` 時執行；不再繞過 prefs corruption guard。
 - V8 合成驗證：Box／notes／portraits／prefs／full payload schema 24/24；兩個 inline scripts compile 2/2；prefs direct-write guard 2/2。
 - 最新產品 HTML Blob SHA：`b685a5aca07c532037eb31fbc26505ed31dd16b1`；Node regression script Blob SHA：`de841476cec997854e5c2d3ca5e24aed8131988d`。
+
+
+## 2026-12-19｜WP-07 / WP-10 close-time flush 追加
+
+- HTML 新增 `flushPendingSaves()`，關閉前排入最新 native / linked JSON payload，等待 native write chain 與 linked write chain 完成並檢查結果；pagehide 另做 best-effort。
+- Builder 新增 `flush_window_saves_before_close()`，接入 pywebview `window.events.closing`；等 JS flush callback，最多 12 秒，未確認成功即取消關閉，避免未寫完就退出。
+- V8 抽取並執行正式 flush 函式 mock：成功、native write fail、linked write fail、資料封鎖、shared snapshot 共 5/5 通過。
+- Node regression script 全部測項在 V8 mock host 執行通過；Python AST close helper 測試已新增但未實際執行。
+- 尚未驗證：真實 Chromium／pywebview callback、Windows 關閉流程、WebView2、實際檔案系統權限與關閉競速。
+- HTML Blob SHA：`aa35eb6596859d568702870928ca42e8cc2f4d46`；Builder Blob SHA：`f564865e5bbf68e3ced55860520abd02db6f0003`。
+- Node test Blob SHA：`50571cc2c9b73381f7eb673fc4cc9be49035a17a`；Python test Blob SHA：`8bea71973d3251b13a169893c088f5202df4dbec`。
