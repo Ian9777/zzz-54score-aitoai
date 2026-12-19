@@ -12,7 +12,7 @@
 4. 各區塊只有在匯入或 hydrate 得到有效對應資料後才解除封鎖；Box-only 匯入不會錯誤解除 notes、portraits 或 prefs 的封鎖。
 5. 完整 JSON 匯入及 linked JSON 綁定時，若明確存在 notes、portraits、prefs 欄位但型別不正確，拒絕整份匯入／綁定，不將它當成可安全寫入的目標。
 6. 確認目前主程式的 native hydrate 已有 root/Box schema 檢查、錯誤時保留瀏覽器資料、以及成功旗標延後設定；本輪補齊其他玩家資料區塊的封鎖與回復流程。
-7. Builder 端已拒絕 NaN / Infinity，並在讀取既有存檔發生 I/O 錯誤時拋出錯誤，而不是回傳空字串；缺少存檔仍以 `None` 表示，與讀取失敗區分。
+7. Box record 已新增嚴格欄位驗證，套用於 localStorage、native hydrate、JSON import、linked JSON；拒絕未知 agent、未知 record 欄位、NaN/Infinity、越界 pct/m/w，避免 sanitize 後靜默清空或夾限。\n8. prefs、notes、portraits 也依實際 agent/schema 驗證；native hydrate 的 PREFS_KEY 直接寫入加上封鎖檢查；完整玩家存檔匯入會套用有效 prefs。\n9. Builder 端已拒絕 NaN / Infinity，並在讀取既有存檔發生 I/O 錯誤時拋出錯誤，而不是回傳空字串；缺少存檔仍以 `None` 表示，與讀取失敗區分。
 
 ## 同角色同變體輸入保留（C0）
 
@@ -38,9 +38,9 @@
 
 - 產品 HTML Blob SHA：`e0dc2de17934be8ed8a753f30cd26c83eaded322`
 - Builder Blob SHA：`846624414b0a0f05dbc9c6ae547a6ac766cc7755`
-- 本紀錄建立時 audit branch HEAD：`0a9a4bfb1799419e3d0e2d163d9ba2ae69709166`
+- 本紀錄建立時 audit branch HEAD：`0597bc7d9b2998574abfb1dafd944a38bd728af4`
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
-- compare main...audit：ahead 185、behind 2；不得直接 merge / rebase / force-push。
+- compare main...audit：ahead 195、behind 2；不得直接 merge / rebase / force-push。
 
 ## 尚未宣稱完成
 
