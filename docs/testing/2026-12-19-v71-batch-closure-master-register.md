@@ -45,8 +45,10 @@
 ### WP-27
 - 靜態確認 `selectAgent` 預設 max 會逐欄把 `state.values` 設為目標 `maxVal`。
 - 已確認 W 音擎、W0 tier、W0 preset、W0 apply 等同角色入口可觸發重設。
-- 欄位全文 regex 命中 159 片段、11 keys；這不是完整 variant schema。
-- 尚未完成 AST／執行期 schema 抽取、瀏覽器測試、Windows／pywebview 測試。
+- 完整 AGENTS 執行期展開已完成：60 Agent／62 Variant／245 欄位實例；只有 Miyabi m0/m2 與 Yixuan m0/m1 兩組多 variant。
+- 同角色 W/W0 C0 與兩組 M variant C1 保留修正已實作；跨角色不沿用。
+- ER 單位 17 筆為 `/s`、3 筆為空，仍待官方欄位契約核實。
+- V8 inline script compile 2/2、teamSlots 9/9、Box／notes／portraits／prefs 19/19、C1 pair 4/4；瀏覽器互動及 Windows／pywebview 未測。
 
 ## 4. 整批實作順序（不可跳關）
 
