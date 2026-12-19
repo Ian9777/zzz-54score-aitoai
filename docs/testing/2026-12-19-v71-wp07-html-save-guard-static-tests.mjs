@@ -357,6 +357,46 @@ assert.equal(runtimeFieldCount, 245, 'Runtime field-instance count changed; refr
 assert.equal(runtimeScoreChecks, 124, 'Each variant must pass zero/max score fixtures');
 const fullRuntimeSmokeCases = runtimeScoreChecks;
 
+const rollBreakdownStart = html.indexOf('const AGENT_ROLL_BREAKDOWNS =');
+const rollObjectStart = html.indexOf('{', rollBreakdownStart);
+assert.ok(rollBreakdownStart >= 0 && rollObjectStart > rollBreakdownStart,
+  'AGENT_ROLL_BREAKDOWNS source must be locatable');
+let rollDepth = 0;
+let rollQuote = null;
+let rollEscape = false;
+let rollObjectEnd = -1;
+for (let i = rollObjectStart; i < html.length; i += 1) {
+  const ch = html[i];
+  if (rollQuote) {
+    if (rollEscape) rollEscape = false;
+    else if (ch === '\\') rollEscape = true;
+    else if (ch === rollQuote) rollQuote = null;
+    continue;
+  }
+  if (ch === "'" || ch === '"' || ch === '`') { rollQuote = ch; continue; }
+  if (ch === '{') rollDepth += 1;
+  else if (ch === '}') {
+    rollDepth -= 1;
+    if (rollDepth === 0) { rollObjectEnd = i + 1; break; }
+  }
+}
+assert.ok(rollObjectEnd > rollObjectStart, 'Roll breakdown object must parse');
+const rollBreakdowns = new Function('return (' +
+  html.slice(rollObjectStart, rollObjectEnd) + ');')();
+let rollBreakdownCount = 0;
+for (const [agentId, entry] of Object.entries(rollBreakdowns)) {
+  rollBreakdownCount += 1;
+  const counts = [...entry.text.matchAll(/(\\d+)(?=(?:大攻|小攻|大防|小防|大生|小生|暴率|暴傷|暴擊率|暴擊傷害|精通|掌控|穿透值|穿透率|生命|防禦|衝擊力|回能))/g)]
+    .map(match => Number(match[1]));
+  assert.ok(counts.length > 0, agentId + ' must expose numeric roll breakdown');
+  assert.equal(counts.reduce((sum, value) => sum + value, 0), entry.total,
+    agentId + ' displayed roll counts must equal its declared total');
+  assert.ok(Number.isInteger(entry.total) && entry.total >= 0 && entry.total <= 54,
+    agentId + ' roll total must be within the 54-roll cap');
+}
+assert.equal(rollBreakdownCount, 62, 'Roll breakdown inventory count changed');
+const rollArithmeticCases = rollBreakdownCount;
+
 const sectionCases = [
   ['valid minimal desktop payload', validators.isValidDesktopPayload({ box: {} }), true],
   ['valid full desktop payload', validators.isValidDesktopPayload({ version: 'v70', box: {}, notes: {}, portraits: {}, prefs: {}, lang: 'zh-TW' }), true],
