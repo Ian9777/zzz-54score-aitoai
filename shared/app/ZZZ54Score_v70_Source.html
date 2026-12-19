@@ -4382,6 +4382,20 @@
       return true;
     }
 
+    function isValidDesktopPayload(rawObj) {
+      if (!rawObj || typeof rawObj !== 'object' || Array.isArray(rawObj)) return false;
+      const allowed = new Set(['version', 'savedAt', 'lang', 'box', 'notes', 'portraits', 'prefs']);
+      if (Object.keys(rawObj).some(key => !allowed.has(key))) return false;
+      if (!isValidBoxData(rawObj.box)) return false;
+      if (rawObj.version !== undefined && typeof rawObj.version !== 'string') return false;
+      if (rawObj.savedAt !== undefined && typeof rawObj.savedAt !== 'string') return false;
+      if (rawObj.lang !== undefined && !['zh-TW', 'zh-CN', 'en', 'ja'].includes(rawObj.lang)) return false;
+      if (Object.prototype.hasOwnProperty.call(rawObj, 'notes') && !isValidNotesData(rawObj.notes)) return false;
+      if (Object.prototype.hasOwnProperty.call(rawObj, 'portraits') && !isValidPortraitsData(rawObj.portraits)) return false;
+      if (Object.prototype.hasOwnProperty.call(rawObj, 'prefs') && !isValidPrefsData(rawObj.prefs)) return false;
+      return true;
+    }
+
     function applyPrefsSnapshot(prefs) {
       if (!isValidPrefsData(prefs)) return false;
       prefsStorageReadBlocked = false;
@@ -7362,8 +7376,8 @@
           throw new Error(currentLang === 'en' ? 'Must be a JSON object' : (currentLang === 'ja' ? 'JSONオブジェクト形式が必要です' : localizeText('格式需為 JSON 物件')));
         }
         const hasFullBox = Object.prototype.hasOwnProperty.call(parsed, 'box');
-        if (hasFullBox && !isValidBoxData(parsed.box)) {
-          throw new Error(currentLang === 'en' ? 'The save box has an invalid schema' : (currentLang === 'ja' ? 'セーブのBox形式が無効です' : localizeText('存檔中的 Box 欄位格式無效')));
+        if (hasFullBox && !isValidDesktopPayload(parsed)) {
+          throw new Error(currentLang === 'en' ? 'The full player save has an invalid schema' : (currentLang === 'ja' ? 'プレイヤーセーブの形式が無効です' : localizeText('完整玩家存檔的欄位格式無效')));
         }
         for (const key of ['notes', 'portraits', 'prefs']) {
           if (Object.prototype.hasOwnProperty.call(parsed, key) &&
@@ -7542,8 +7556,8 @@
             }
             const hasFullBox = Object.prototype.hasOwnProperty.call(parsed, 'box');
             if (hasFullBox) {
-              if (!isValidBoxData(parsed.box)) {
-                throw new Error('Linked JSON box schema is invalid.');
+              if (!isValidDesktopPayload(parsed)) {
+                throw new Error('Linked JSON full player-save schema is invalid.');
               }
               cleanedBox = sanitizeBoxData(parsed.box);
             } else {
@@ -8467,9 +8481,8 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
           ]);
           if (raw === null || raw === undefined) { nativeSaveReadOk = true; return; }
           const data = JSON.parse(raw);
-          if (!data || typeof data !== 'object' || Array.isArray(data) ||
-              !isValidBoxData(data.box)) {
-            throw new Error('Native save root/Box schema is invalid.');
+          if (!isValidDesktopPayload(data)) {
+            throw new Error('Native save root or player-data schema is invalid.');
           }
           isBootstrapping = true;
           if (Object.keys(data.box).some(k => !AGENTS[k])) throw new Error('Native save contains unrecognized Box records.');
