@@ -9,11 +9,11 @@
 ## 1. 本輪重新核對的 Repository 基線
 
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
-- audit HEAD（本文件提交前）：`3ba4733d387b09342da467977734693c618a650b`
-- audit 相對 main：ahead 118、behind 2
-- main...audit 差異檔：82，均為 docs；非 docs 差異 0
+- audit HEAD（本文件提交前）：`7ab97ab6072358b75c9f39d4842ac238d6474b10`
+- audit 相對 main：ahead 178、behind 2
+- main...audit 差異檔：90（截至本次 compare）；包含本輪產品 HTML 與 Builder 修正，不能再視為純 docs 差異
 - v71 唯一主程式 Blob：`1923bfe9ea6e1d892a9ec2630f064ed207fd97db`
-- Builder Blob：`a95ebc29c80dc1f88666efabe88109102c19c533`
+- Builder Blob：`2227f1a4ff512270fe11127277c336ef99ee4b81`
 - WP-27 C0–C4 政策 Blob：`b6cb906d51d30cf786d96436913ddc5258c2afec`
 - WP-15 執行紀錄 Blob：`6051f2b797a2653bb9cbb9e40fcd08ac318ae0c6`
 - testing 資料夾：78 個檔案（截至本輪查詢）；其中包含 2026-12-18 評分／提示／W0 稽核、2026-12-19 存檔／資料持久性／手動面板稽核與測試工具。
@@ -28,9 +28,9 @@
 | WP-03 notes／門檻提示 | 多份角色稽核指出只檢單一條件卻宣稱多條全達標；支援隊伍門檻與個人分數不同 | 每段提示的每個宣稱條件都必須逐一判斷；補齊回歸 fixture；區分隊伍增益門檻與個人滿分 | 進行中 |
 | WP-04 54 詞合法性 | 已有 roll、槽位、主副詞條與算術稽核 | 可重現 validator、合法／非法／邊界／缺資料 fixture；不可改寫正式基準 | 進行中 |
 | WP-05 W0 custom | 已盤點 tier、preset、apply、delta 與 benchmark 的交互；有跨角色洩漏、零差值範圍及分數／顯示一致性疑點 | 明確隔離每角色／variant／音擎狀態；核對 delta 基準與回退；W0 切換不得覆蓋手動面板 | 進行中 |
-| WP-06 手動面板相容 | `selectAgent` 共 16 命中（含定義），15 個呼叫點；W／W0 同角色也會 max 重設；欄位盤點 159 片段、11 keys | 解析完整 agent/variant schema；建立穩定 variantId／semanticId；實作逐欄 C0–C4；跨角色不得污染；完整入口回歸 | 進行中 |
-| WP-07 存檔匯入／匯出 | 已記錄 F-222～F-234：linked JSON 寫入競態、無效來源覆寫、localStorage 損壞覆蓋、schema/version gate 不足、teamSlots 數值污染、分享快照契約差異 | schema validator、來源仲裁、備份／原子寫入、寫入錯誤可觀測、flush/close 排空、round-trip／故障注入 | 進行中 |
-| WP-08 桌面 Builder／遷移 | Builder 只驗 root dict + box dict；Python JSON 接受 NaN/Infinity；LOCALAPPDATA／portable 搬遷回復不足 | 嚴格解析及 schema 分層；備份 hash；原子替換後驗證失敗自動回復；實際 writer／migration 測試 | 進行中 |
+| WP-06 手動面板相容 | `selectAgent` 共 16 命中（含定義），15 個呼叫點；W／W0 同角色也會 max 重設；完整 AGENTS 執行期展開 60 Agent／62 Variant／245 欄位實例；`er` 有 17 個 `/s` 與 3 個空 unit | 解析完整 agent/variant schema；同角色 W/W0 C0 與 Miyabi/Yixuan M variant C1 已實作；跨角色不沿用；ER 單位與其他相容邊界仍需核對及回歸 | 進行中 |
+| WP-07 存檔匯入／匯出 | 已記錄 F-222～F-234：linked JSON 寫入競態、無效來源覆寫、localStorage 損壞覆蓋、schema/version gate 不足、teamSlots 數值污染、分享快照契約差異 | 已實作 JSON section validator、localStorage 損壞封鎖、native/linked 寫入保護及 teamSlots 驗證；來源 revision 仲裁、flush/close、round-trip／故障注入仍待完成 | 進行中 |
+| WP-08 桌面 Builder／遷移 | Builder 只驗 root dict + box dict；Python JSON 接受 NaN/Infinity；LOCALAPPDATA／portable 搬遷回復不足 | 已實作 strict JSON 拒絕 NaN/Infinity、load error 與 not_found 區分；完整 schema gate、搬遷回復與 Windows writer 測試仍待完成 | 進行中 |
 | WP-09 既有功能回歸 | v71 全功能尚無完整證據 | 單人／隊伍／Box／備註／頭像／分享／離線／重開／四語逐項回歸 | 未完成 |
 | WP-10 Windows／桌寵 | R3 是診斷 Builder，不是正式 EXE；長時間無響應根因未定；透明／穿透／多螢幕需實機 | 正式建置、產物 SHA、Windows 實機矩陣、長時間與資料安全測試 | 未完成 |
 | WP-11 發布／網站 | Repository 提交不等於 Google Sites 更新；目前無已核實完整穩定版 | 非實作者複核、負責人核准、完整 HTML／嵌入版／SHA／發布後驗收與回退 | 未完成 |
@@ -80,7 +80,7 @@
 
 ## 7. 下一個實際交付目標
 
-優先完成可機器重現的完整 agent／variant 欄位 schema inventory，並同時將 WP-15 測試擴充為語法、root schema、field schema、prefs／notes／portraits、teamSlots 數值語意等分層 fixture。候選契約在負責人核定前只作診斷，不寫成正式政策。
+下一步優先完成 WP-07 剩餘來源仲裁、linked/native flush 與故障注入；同時將 60 Agent／62 Variant 欄位 schema 套入逐入口相容回歸。公式／提示工作包持續獨立處理，不把靜態盤點視為驗收。
 
 
 ## 8. 2026-12-19｜WP-07／WP-08 第一批實作更新
