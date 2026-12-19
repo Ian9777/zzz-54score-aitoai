@@ -7375,8 +7375,12 @@
                   currentLang = parsed.lang;
                   try { localStorage.setItem(LANG_KEY, currentLang); } catch(e) {}
                 }
-                if (parsed.notes && typeof parsed.notes === 'object') userNotes = sanitizeNotesData(parsed.notes);
+                if (parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes)) userNotes = sanitizeNotesData(parsed.notes);
+                if (parsed.portraits && typeof parsed.portraits === 'object' && !Array.isArray(parsed.portraits)) {
+                  userPortraits = sanitizePortraitsData(parsed.portraits);
+                }
                 try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) {}
+                try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); } catch(e) {}
                 if (parsed.prefs && typeof parsed.prefs === 'object') {
                   if (parsed.prefs.raterM !== undefined) state.raterM = Math.max(0, Math.min(6, Number(parsed.prefs.raterM) || 0));
                   if (parsed.prefs.raterW !== undefined) state.raterW = Math.max(0, Math.min(5, Number(parsed.prefs.raterW) || 1));
