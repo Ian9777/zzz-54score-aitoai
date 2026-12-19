@@ -4287,8 +4287,12 @@
       const rawBoxSave = localStorage.getItem(STORAGE_KEY);
       if (rawBoxSave !== null) {
         const parsedBox = JSON.parse(rawBoxSave);
-        if (parsedBox && typeof parsedBox === 'object' && !Array.isArray(parsedBox)) userBox = parsedBox;
-        else boxStorageReadBlocked = true;
+        if (parsedBox && typeof parsedBox === 'object' && !Array.isArray(parsedBox)) {
+          userBox = parsedBox;
+          if (Object.entries(parsedBox).some(([k, v]) =>
+            !AGENTS[k] || !v || typeof v !== 'object' || Array.isArray(v)
+          )) boxStorageReadBlocked = true;
+        } else boxStorageReadBlocked = true;
       }
     } catch(e) {
       userBox = {};
