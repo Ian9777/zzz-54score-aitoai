@@ -14,18 +14,18 @@ const assert = require('node:assert/strict');
 
 const htmlPath = 'shared/app/ZZZ54Score_v70_Source.html';
 const html = fs.readFileSync(htmlPath, 'utf8');
-const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1])
   .filter(body => body.trim());
 
 assert.ok(scripts.length > 0, 'Expected inline application scripts');
 scripts.forEach((body, index) => {
-  assert.doesNotThrow(() => new Function(body), `Inline script ${index} must parse`);
+  assert.doesNotThrow(() => new Function(body), \`Inline script \${index} must parse\`);
 });
 
-const helperMatch = html.match(/function sanitizeTeamSlots\\(rawSlots\\) \\{[\\s\\S]*?\\n    \\}/);
+const helperMatch = html.match(/function sanitizeTeamSlots\(rawSlots\) \{[\s\S]*?\n    \}/);
 assert.ok(helperMatch, 'Production sanitizeTeamSlots function must exist');
-const buildHelper = new Function('AGENTS', `return (${helperMatch[0]});`);
+const buildHelper = new Function('AGENTS', \`return (\${helperMatch[0]});\`);
 const sanitizeTeamSlots = buildHelper({ alpha: {}, beta: {}, gamma: {} });
 const valid = [
   { id: 'alpha', pct: 85, m: 2, w: 1 },
@@ -59,7 +59,7 @@ for (const token of [
   "Linked JSON contains an invalid ",
   "Native save root/Box schema is invalid.",
 ]) {
-  assert.ok(html.includes(token), `Missing save protection invariant: ${token}`);
+  assert.ok(html.includes(token), \`Missing save protection invariant: \${token}\`);
 }
 
-console.log(`PASS: ${scripts.length} inline scripts parse; ${cases.length} team-slot fixtures pass; save guards present.`);
+console.log(\`PASS: \${scripts.length} inline scripts parse; \${cases.length} team-slot fixtures pass; save guards present.\`);
