@@ -4298,12 +4298,8 @@
       const rawBoxSave = localStorage.getItem(STORAGE_KEY);
       if (rawBoxSave !== null) {
         const parsedBox = JSON.parse(rawBoxSave);
-        if (parsedBox && typeof parsedBox === 'object' && !Array.isArray(parsedBox)) {
-          userBox = parsedBox;
-          if (Object.entries(parsedBox).some(([k, v]) =>
-            !AGENTS[k] || !v || typeof v !== 'object' || Array.isArray(v)
-          )) boxStorageReadBlocked = true;
-        } else boxStorageReadBlocked = true;
+        if (isValidBoxData(parsedBox)) userBox = parsedBox;
+        else boxStorageReadBlocked = true;
       }
     } catch(e) {
       userBox = {};
@@ -4333,6 +4329,20 @@
         ? 'Browser storage is full or blocked. Export JSON to back up your data.'
         : (currentLang === 'ja' ? 'ブラウザー保存領域が満杯または制限されています。JSONをエクスポートしてバックアップしてください。'
           : localizeText('瀏覽器本機儲存空間已滿或遭限制，請匯出 JSON 備份資料。')));
+    }
+
+    function isValidBoxData(rawObj) {
+      if (!rawObj || typeof rawObj !== 'object' || Array.isArray(rawObj)) return false;
+      const allowedFields = new Set(['owned', 'pct', 'm', 'w']);
+      return Object.entries(rawObj).every(([agentId, record]) => {
+        if (!AGENTS[agentId] || !record || typeof record !== 'object' || Array.isArray(record)) return false;
+        if (Object.keys(record).some(key => !allowedFields.has(key))) return false;
+        if (record.owned !== undefined && typeof record.owned !== 'boolean') return false;
+        if (record.pct !== undefined && (typeof record.pct !== 'number' || !Number.isFinite(record.pct) || record.pct < 0 || record.pct > 105)) return false;
+        if (record.m !== undefined && (!Number.isInteger(record.m) || record.m < 0 || record.m > 6)) return false;
+        if (record.w !== undefined && (!Number.isInteger(record.w) || record.w < 0 || record.w > 5)) return false;
+        return true;
+      });
     }
 
     function isValidNotesData(rawObj) {
@@ -7352,8 +7362,8 @@
           throw new Error(currentLang === 'en' ? 'Must be a JSON object' : (currentLang === 'ja' ? 'JSONオブジェクト形式が必要です' : localizeText('格式需為 JSON 物件')));
         }
         const hasFullBox = Object.prototype.hasOwnProperty.call(parsed, 'box');
-        if (hasFullBox && (!parsed.box || typeof parsed.box !== 'object' || Array.isArray(parsed.box))) {
-          throw new Error(currentLang === 'en' ? 'The save box must be an object' : (currentLang === 'ja' ? 'セーブのBoxはオブジェクト形式が必要です' : localizeText('存檔中的 Box 必須是物件')));
+        if (hasFullBox && !isValidBoxData(parsed.box)) {
+          throw new Error(currentLang === 'en' ? 'The save box has an invalid schema' : (currentLang === 'ja' ? 'セーブのBox形式が無効です' : localizeText('存檔中的 Box 欄位格式無效')));
         }
         for (const key of ['notes', 'portraits', 'prefs']) {
           if (Object.prototype.hasOwnProperty.call(parsed, key) &&
@@ -7366,6 +7376,7 @@
           throw new Error(currentLang === 'en' ? 'Unrecognized object; expected a Box export or full player save' : (currentLang === 'ja' ? 'Box出力または完全なセーブデータではありません' : localizeText('無法辨識的物件；請匯入 Box 匯出檔或完整玩家存檔')));
         }
         const boxSource = hasFullBox ? parsed.box : parsed;
+        if (!isValidBoxData(boxSource)) throw new Error('Invalid Box record schema');
         const cleaned = sanitizeBoxData(boxSource);
         if (Object.keys(boxSource).length > 0 && Object.keys(cleaned).length === 0) {
           throw new Error(currentLang === 'en' ? 'No recognized Box records were found' : (currentLang === 'ja' ? '認識可能なBoxデータがありません' : localizeText('找不到可辨識的 Box 角色資料')));
@@ -7531,14 +7542,14 @@
             }
             const hasFullBox = Object.prototype.hasOwnProperty.call(parsed, 'box');
             if (hasFullBox) {
-              if (!parsed.box || typeof parsed.box !== 'object' || Array.isArray(parsed.box)) {
-                throw new Error('Linked JSON box must be an object.');
+              if (!isValidBoxData(parsed.box)) {
+                throw new Error('Linked JSON box schema is invalid.');
               }
               cleanedBox = sanitizeBoxData(parsed.box);
             } else {
               const keys = Object.keys(parsed);
-              if (keys.some(k => !AGENTS[k])) {
-                throw new Error('Unrecognized JSON object; expected a Box export or full player save.');
+              if (keys.some(k => !AGENTS[k]) || !isValidBoxData(parsed)) {
+                throw new Error('Unrecognized or invalid JSON object; expected valid Box records or a full player save.');
               }
               cleanedBox = sanitizeBoxData(parsed);
             }
@@ -8457,7 +8468,7 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
           if (raw === null || raw === undefined) { nativeSaveReadOk = true; return; }
           const data = JSON.parse(raw);
           if (!data || typeof data !== 'object' || Array.isArray(data) ||
-              !data.box || typeof data.box !== 'object' || Array.isArray(data.box)) {
+              !isValidBoxData(data.box)) {
             throw new Error('Native save root/Box schema is invalid.');
           }
           isBootstrapping = true;
