@@ -53,6 +53,7 @@ const variantCritNotes = [
   'getCritRateStatusNote(v.cr, 42, 58)',
   'getCritRateStatusNote(v.cr, crInBonus, targetCr)',
   'getCritRateStatusNote(v.cr, 50, 50)',
+  'getCritRateStatusNote(v.cr, 24, 76)',
 ];
 variantCritNotes.forEach(token => assert.ok(html.includes(token), 'Missing CRIT helper use: ' + token));
 const sharedCritStatusCases = 7;
