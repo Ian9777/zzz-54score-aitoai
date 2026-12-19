@@ -7711,19 +7711,8 @@
                   userPortraits = sanitizePortraitsData(parsed.portraits);
                   try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); } catch(e) { warnStorageWriteFailure(); }
                 }
-                if (parsed.prefs && typeof parsed.prefs === 'object' && !Array.isArray(parsed.prefs)) {
-                  prefsStorageReadBlocked = false;
-                  state.raterW0ByVariant = parsed.prefs.w0ByVariant ? { ...parsed.prefs.w0ByVariant } : {};
-                  activateW0Variant();
-                  if (parsed.prefs.raterM !== undefined) state.raterM = Math.max(0, Math.min(6, Number(parsed.prefs.raterM) || 0));
-                  if (parsed.prefs.raterW !== undefined) state.raterW = Math.max(0, Math.min(5, Number(parsed.prefs.raterW) || 1));
-                  if (['starter', 'mid', 'extreme'].includes(parsed.prefs.raterStage)) state.raterStage = parsed.prefs.raterStage;
-                  const restoredTeamSlots = sanitizeTeamSlots(parsed.prefs.teamSlots);
-                  if (restoredTeamSlots) state.teamSlots = restoredTeamSlots;
-                  if (['localappdata', 'portable'].includes(parsed.prefs.desktopLocMode)) {
-                    const locEl = document.getElementById('desktop-loc-mode');
-                    if (locEl) locEl.value = parsed.prefs.desktopLocMode;
-                  }
+                if (Object.prototype.hasOwnProperty.call(parsed, 'prefs') && !applyPrefsSnapshot(parsed.prefs)) {
+                  throw new Error('Linked JSON preferences schema is invalid.');
                 }
               } finally {
                 isBootstrapping = false;
