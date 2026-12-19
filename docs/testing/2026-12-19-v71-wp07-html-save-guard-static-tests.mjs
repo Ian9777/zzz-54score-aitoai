@@ -386,7 +386,7 @@ const rollBreakdowns = new Function('return (' +
 let rollBreakdownCount = 0;
 for (const [agentId, entry] of Object.entries(rollBreakdowns)) {
   rollBreakdownCount += 1;
-  const counts = [...entry.text.matchAll(/(\\d+)(?=(?:大攻|小攻|大防|小防|大生|小生|暴率|暴傷|暴擊率|暴擊傷害|精通|掌控|穿透值|穿透率|生命|防禦|衝擊力|回能))/g)]
+  const counts = [...entry.text.matchAll(/(\d+)(?=(?:大攻|小攻|大防|小防|大生|小生|暴率|暴傷|暴擊率|暴擊傷害|精通|掌控|穿透值|穿透率|生命|防禦|衝擊力|回能))/g)]
     .map(match => Number(match[1]));
   assert.ok(counts.length > 0, agentId + ' must expose numeric roll breakdown');
   assert.equal(counts.reduce((sum, value) => sum + value, 0), entry.total,
