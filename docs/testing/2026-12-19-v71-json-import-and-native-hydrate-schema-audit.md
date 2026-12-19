@@ -30,6 +30,23 @@
 
 注意：`raw` 為空字串時目前程式也標記讀取成功並回傳，之後 finally 會以目前狀態初始化 native save。這可能是首次啟動的預期初始化流程，單獨不列為 Bug；需要與「非空但不相容 JSON」分開處理。
 
+
+## 補充：Python native writer 的 schema gate 也僅驗證 root/box
+
+本輪讀取 Builder 實際檔案：
+`desktop/build/python/Zzz_54score_Desktop_Builder_V71_Hotfix4_Py315_Diag_R3.py`，Blob SHA：`a95ebc29c80dc1f88666efabe88109102c19c533`。
+
+- `_is_valid_player_save_dict(data)` 僅回傳 `isinstance(data, dict) and isinstance(data.get("box"), dict)`。
+- `ApiController.write_save(payload)` 先要求 payload 是字串、可被 `json.loads` 解析，再呼叫上述 validator；通過就進入暫存檔、flush/fsync、`os.replace` 原子寫入。
+- 因此 Python writer 雖然比完全不驗證好，但它只保護 JSON 語法、根節點 dict 與 box dict；不驗證 version/schemaVersion、box 內部角色鍵與欄位、prefs/teamSlots/notes/portraits 型別及完整性。
+- 例如 `{"box":{}}`、`{"box":{},"prefs":"wrong-type"}` 仍符合目前 writer 的最低 gate。這是依實際 predicate 推導的接受條件，未在 Windows 實機呼叫 writer 做故障注入。
+- 此項與本文既有「native hydrate parse 成功即標記成功」屬同一個完整存檔 schema/version gate 修正控制點，不另計獨立 Bug。前端 reader 與 Python writer 必須共用同一份契約，否則可能出現「前端以為成功、後端只做最低限度接受」的不一致。
+
+建議修正方向補充：
+1. 定義完整桌面 payload schema，並由 HTML reader、Python load/write、migration source/destination inspector 共用一致的版本與必要欄位規則。
+2. writer 不應只驗證 box 是 dict；至少逐欄驗證 prefs/teamSlots、notes、portraits、語言與版本，且未知版本不得原子覆蓋現有檔案。
+3. 對合法空 Box 的情境，仍需依正式格式標記辨識，不可以「box 是 dict」單獨推斷這是可信的完整存檔。
+
 ## 與 F-222 的區別
 
 - F-222：綁定 JSON 檔案的讀取失敗／結構不相容後，仍將 handle 用於自動寫入；另有 linked JSON 寫入競態。
