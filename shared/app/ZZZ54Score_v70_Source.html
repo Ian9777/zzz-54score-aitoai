@@ -1127,6 +1127,24 @@
       return '進戰暴率正好 100%，已滿百暴。';
     }
 
+    function getCritThresholdStatusNote(currentRate, inCombatBonus, threshold, thresholdLabel) {
+      const effectiveRate = currentRate + inCombatBonus;
+      const lang = typeof currentLang !== 'undefined' ? currentLang : 'zh-TW';
+      if (effectiveRate < threshold) {
+        if (lang === 'en') return `${thresholdLabel}: ${effectiveRate.toFixed(1)}%, below the ${threshold}% conversion cap by ${(threshold - effectiveRate).toFixed(1)}%.`;
+        if (lang === 'ja') return `${thresholdLabel}は${effectiveRate.toFixed(1)}%で、上限${threshold}%まであと${(threshold - effectiveRate).toFixed(1)}%です。`;
+        return `${thresholdLabel}目前 ${effectiveRate.toFixed(1)}%，距離 ${threshold}% 轉化上限還差 ${(threshold - effectiveRate).toFixed(1)}%。`;
+      }
+      if (effectiveRate > threshold) {
+        if (lang === 'en') return `${thresholdLabel}: ${effectiveRate.toFixed(1)}%, exceeding the ${threshold}% cap by ${(effectiveRate - threshold).toFixed(1)}%. Excess adds no conversion benefit and does not directly reduce score.`;
+        if (lang === 'ja') return `${thresholdLabel}は${effectiveRate.toFixed(1)}%で、上限${threshold}%を${(effectiveRate - threshold).toFixed(1)}%超過しています。超過分に追加効果はなく、スコアも直接減点されません。`;
+        return `${thresholdLabel}目前 ${effectiveRate.toFixed(1)}%，超出 ${threshold}% 轉化上限 ${(effectiveRate - threshold).toFixed(1)}%；超額不增加轉化收益，也不會直接扣分。`;
+      }
+      if (lang === 'en') return `${thresholdLabel} exactly reaches the ${threshold}% conversion cap.`;
+      if (lang === 'ja') return `${thresholdLabel}はちょうど${threshold}%の変換上限に到達しています。`;
+      return `${thresholdLabel}正好達到 ${threshold}% 轉化上限。`;
+    }
+
     function makeAttackAgent(cfg) {
       return {
         name: cfg.name, tag: cfg.tag, role: cfg.role, accent: cfg.accent, isVH: false, crIn: cfg.crIn,
@@ -1585,8 +1603,7 @@
             };
             const maxP = calcP({ def: 3023, cr: 129.3, cd: 78.8, pen: 27 });
             const pct = Math.max(0, (calcP(v) / maxP) * 100);
-            const effCr = v.cr + 44;
-            const notes = [effCr < 198 ? `局外面板暴率（含 0.35 轉化）+ 進戰增益(+44%) = ${effCr.toFixed(1)}%，尚未滿 200% 二次銳暴門檻。` : `局外面板暴率（含 0.35 轉化）+ 進戰增益(+44%) = ${effCr.toFixed(1)}%，已觸及 200% 二次銳暴上限！`];
+            const notes = [getCritThresholdStatusNote(v.cr, 44, 200, '二次銳暴率')];
             return { pct, notes, bars: [
               { name: '防禦力', cur: v.def, max: 3023, fmt: (x) => Math.round(x).toLocaleString() },
               { name: '局外暴擊率（已含 0.35 轉化）', cur: v.cr, max: 129.3, fmt: (x) => x.toFixed(1) + '%', warnOver: 135 },
@@ -1622,8 +1639,7 @@
             };
             const maxP = calcP({ def: 2980, cr: 130.5, cd: 78.8, pen: 27 });
             const pct = Math.max(0, (calcP(v) / maxP) * 100);
-            const effCr = v.cr + 43;
-            const notes = [effCr < 198 ? `局外面板暴率（含 0.35 轉化）+ 進戰增益(+43%) = ${effCr.toFixed(1)}%，尚未滿 200% 二次銳暴門檻。` : `局外面板暴率（含 0.35 轉化）+ 進戰增益(+43%) = ${effCr.toFixed(1)}%，已吃滿 200% 二次銳暴！`];
+            const notes = [getCritThresholdStatusNote(v.cr, 43, 200, '二次銳暴率')];
             return { pct, notes, bars: [
               { name: '防禦力', cur: v.def, max: 2980, fmt: (x) => Math.round(x).toLocaleString() },
               { name: '局外暴擊率（已含 0.35 轉化）', cur: v.cr, max: 130.5, fmt: (x) => x.toFixed(1) + '%' },
