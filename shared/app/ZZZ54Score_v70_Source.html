@@ -4821,6 +4821,45 @@
     ]};
 
 
+    function getW0ContextKey(agentId = state.agent, variantIdx = state.variantIdx) {
+      const variant = AGENTS[agentId]?.variants?.[variantIdx];
+      return variant ? agentId + '::' + variant.id : '';
+    }
+
+    function activateW0Variant(agentId = state.agent, variantIdx = state.variantIdx) {
+      const key = getW0ContextKey(agentId, variantIdx);
+      const saved = key ? state.raterW0ByVariant?.[key] : null;
+      state.raterW0Tier = ['sRank', 'aRank', 'f2pRank', 'custom'].includes(saved?.tier) ? saved.tier : 'f2pRank';
+      const custom = saved?.custom;
+      const preset = custom?.preset && W0_CUSTOM_PRESETS[custom.preset] ? custom.preset : '';
+      state.raterW0Custom = {
+        preset,
+        presetName: preset ? W0_CUSTOM_PRESETS[preset].label : (typeof custom?.presetName === 'string' ? custom.presetName : ''),
+        deltas: custom?.deltas && typeof custom.deltas === 'object' && !Array.isArray(custom.deltas) ? { ...custom.deltas } : {}
+      };
+    }
+
+    function saveW0VariantSettings() {
+      const key = getW0ContextKey();
+      if (!key) return false;
+      if (!state.raterW0ByVariant || typeof state.raterW0ByVariant !== 'object' || Array.isArray(state.raterW0ByVariant)) {
+        state.raterW0ByVariant = {};
+      }
+      const custom = state.raterW0Custom || {};
+      state.raterW0ByVariant[key] = {
+        tier: ['sRank', 'aRank', 'f2pRank', 'custom'].includes(state.raterW0Tier) ? state.raterW0Tier : 'f2pRank',
+        custom: {
+          preset: typeof custom.preset === 'string' ? custom.preset.slice(0, 64) : '',
+          presetName: typeof custom.presetName === 'string' ? custom.presetName.slice(0, 120) : '',
+          deltas: Object.fromEntries(Object.entries(custom.deltas || {}).filter(([k, v]) =>
+            typeof k === 'string' && typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= 1000
+          ))
+        }
+      };
+      savePrefs();
+      return true;
+    }
+
     // 0+0 ~ 6+5 Investment Multiplier & Sig Warnings
     const STANDARD_AGENTS = new Set(['nekomata', 's11', 'koleda', 'lycaon', 'grace', 'rina']);
     function getAgentGoldCost(id, m, w) {
@@ -5214,6 +5253,7 @@
     function selectAgent(key, variantIdx = 0, presetMode = 'max') {
       state.agent = key;
       state.variantIdx = variantIdx;
+      activateW0Variant(key, variantIdx);
       const dn = document.getElementById('desktop-agent-note');
       if (dn) dn.value = userNotes[key] || '';
       const ds = document.getElementById('desktop-note-status');
@@ -5330,6 +5370,7 @@
         w0Box.querySelectorAll('.w0-pick').forEach(btn => {
           btn.addEventListener('click', () => {
             state.raterW0Tier = btn.dataset.w0Tier;
+            saveW0VariantSettings();
             selectAgent(state.agent, state.variantIdx, 'keep');
           });
         });
@@ -5339,6 +5380,7 @@
             const pk = e.target.value;
             const pObj = W0_CUSTOM_PRESETS[pk] || W0_CUSTOM_PRESETS[''];
             state.raterW0Custom = { preset: pk, presetName: pk ? pObj.label : '', deltas: { ...(pObj.deltas || {}) } };
+            saveW0VariantSettings();
             selectAgent(state.agent, state.variantIdx, 'keep');
           });
         }
@@ -5351,6 +5393,7 @@
               if (!isNaN(v) && v !== 0) nextDeltas[inp.dataset.customKey] = v;
             });
             state.raterW0Custom = { ...(state.raterW0Custom || {}), deltas: nextDeltas };
+            saveW0VariantSettings();
             selectAgent(state.agent, state.variantIdx, 'keep');
           });
         }
