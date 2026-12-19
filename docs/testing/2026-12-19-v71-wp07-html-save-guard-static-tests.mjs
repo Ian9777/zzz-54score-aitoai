@@ -59,6 +59,10 @@ const variantCritNotes = [
   '超出|超額',
   '局外 50.6% 對應進戰 100.6%',
   '局外 43.4% 對應進戰 100.4%',
+  '局外74.6%加進戰25%為99.6%',
+  '進戰為99.0%，仍差1.0%',
+  '局外33.8%對應進戰99.8%',
+  '局外80.2%對應進戰100.2%',
 ];
 variantCritNotes.forEach(token => assert.ok(html.includes(token), 'Missing CRIT helper use: ' + token));
 const sharedCritStatusCases = 7;
