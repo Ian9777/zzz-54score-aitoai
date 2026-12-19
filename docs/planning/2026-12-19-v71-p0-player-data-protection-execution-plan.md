@@ -517,3 +517,15 @@ Box-only key、prefs key、notes key、portraits key 必須分別驗證；不能
 5. WP-18 的來源權威政策未決前，不得自動把 linked JSON、localStorage、native 互相合併或以其中一方覆蓋另一方。
 
 **本輪驗證界線：** WP-16、WP-20 現況為產品主程式靜態確認；測試向量、狀態機及安全流程是規格推導，尚未在瀏覽器 File System Access API 或真實檔案上故障注入。未修改產品 HTML、Builder、BAT、EXE、v70 FIX8 或 Google Sites。
+
+
+## 14. WP-15 存檔格式盤點與共用 Validator 契約（2026-12-19）
+
+已完成唯讀格式盤點與驗證契約草案，獨立稽核文件：
+
+- `docs/testing/2026-12-19-v71-wp15-save-format-and-validator-contract-audit.md`
+- 涵蓋完整桌面 payload、Box-only JSON、分享快照、四個 localStorage key、Python native save。
+- 已整理各入口驗證差異、完整 payload 欄位候選表、teamSlots 子驗證、V-01～V-20跨入口測試矩陣。
+- 已列出8項待負責人核定決策：schemaVersion/version、v70 legacy、空 Box、optional欄位、未知欄位、teamSlots非法處理、多來源權威、手動面板/W0 custom存檔範圍。
+
+**狀態：** 格式盤點與契約草案完成；WP-15整體未完成。未建立可執行 Validator，未執行fixture自動化或實機故障注入。未修改產品HTML、Builder、BAT、EXE。所有未核定政策維持待決，不得由實作端自行選定。
