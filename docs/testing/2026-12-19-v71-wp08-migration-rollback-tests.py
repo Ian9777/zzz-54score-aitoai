@@ -74,14 +74,14 @@ class MigrationRollbackTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def inject_post_replace_mismatch(self, fail_call):
+    def inject_post_replace_mismatch(self, fail_calls):
         original = PROD["_atomic_write_verified_bytes"]
         state = {"calls": 0}
 
         def injected(target, raw_bytes, expected_sha256):
             state["calls"] += 1
             result = original(target, raw_bytes, expected_sha256)
-            if state["calls"] == fail_call:
+            if state["calls"] in set(fail_calls):
                 raise IOError("injected post-replace readback mismatch")
             return result
 
@@ -91,7 +91,7 @@ class MigrationRollbackTests(unittest.TestCase):
     def test_existing_destination_is_restored_from_verified_backup(self):
         previous = b'{"version":"v70","box":{"keep":{"pct":88}}}'
         self.dst.write_bytes(previous)
-        original, state = self.inject_post_replace_mismatch(fail_call=2)
+        original, state = self.inject_post_replace_mismatch({2})
         try:
             result = PROD["copy_and_verify_legacy_save"](self.src, self.dst, overwrite=True)
         finally:
@@ -108,7 +108,7 @@ class MigrationRollbackTests(unittest.TestCase):
         self.assertEqual(state["calls"], 3)
 
     def test_first_migration_quarantines_unverified_destination(self):
-        original, state = self.inject_post_replace_mismatch(fail_call=1)
+        original, state = self.inject_post_replace_mismatch({1})
         try:
             result = PROD["copy_and_verify_legacy_save"](self.src, self.dst, overwrite=False)
         finally:
@@ -122,6 +122,24 @@ class MigrationRollbackTests(unittest.TestCase):
         self.assertEqual(quarantine.read_bytes(), self.source_bytes)
         self.assertEqual(self.src.read_bytes(), self.source_bytes)
         self.assertEqual(state["calls"], 1)
+
+    def test_restore_failure_quarantines_active_destination_and_keeps_backup(self):
+        previous = b'{"version":"v70","box":{"keep":{"pct":88}}}'
+        self.dst.write_bytes(previous)
+        original, state = self.inject_post_replace_mismatch({2, 3})
+        try:
+            result = PROD["copy_and_verify_legacy_save"](self.src, self.dst, overwrite=True)
+        finally:
+            PROD["_atomic_write_verified_bytes"] = original
+
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["rollback_status"], "restore_failed_quarantined")
+        self.assertFalse(self.dst.exists())
+        self.assertTrue(Path(result["quarantine_path"]).exists())
+        self.assertTrue(Path(result["backup_path"]).exists())
+        self.assertEqual(Path(result["backup_path"]).read_bytes(), previous)
+        self.assertEqual(self.src.read_bytes(), self.source_bytes)
+        self.assertEqual(state["calls"], 3)
 
     def test_normal_first_migration_keeps_verified_destination(self):
         result = PROD["copy_and_verify_legacy_save"](self.src, self.dst, overwrite=False)
