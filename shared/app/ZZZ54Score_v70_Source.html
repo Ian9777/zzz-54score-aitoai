@@ -4372,6 +4372,33 @@
       return true;
     }
 
+    function applyPrefsSnapshot(prefs) {
+      if (!isValidPrefsData(prefs)) return false;
+      prefsStorageReadBlocked = false;
+      if (prefs.raterM !== undefined) state.raterM = prefs.raterM;
+      if (prefs.raterW !== undefined) state.raterW = prefs.raterW;
+      if (prefs.raterStage !== undefined) state.raterStage = prefs.raterStage;
+      const safeTeamSlots = sanitizeTeamSlots(prefs.teamSlots);
+      if (safeTeamSlots) state.teamSlots = safeTeamSlots;
+      if (prefs.desktopLocMode !== undefined) {
+        const locEl = document.getElementById('desktop-loc-mode');
+        if (locEl) locEl.value = prefs.desktopLocMode;
+      }
+      if (prefs.uiFontScale !== undefined) {
+        uiFontScale = prefs.uiFontScale;
+        applyUiFontScale();
+      }
+      if (prefs.miniFontScale !== undefined) miniFontScale = prefs.miniFontScale;
+      const agentId = prefs.agent && AGENTS[prefs.agent] ? prefs.agent : state.agent;
+      const maxVariant = Math.max(0, (AGENTS[agentId]?.variants?.length || 1) - 1);
+      const variantIdx = Number.isInteger(prefs.variantIdx) ? Math.max(0, Math.min(maxVariant, prefs.variantIdx)) : 0;
+      const view = ['rater', 'team', 'box', 'tier', 'team-tier'].includes(prefs.view) ? prefs.view : state.view;
+      applyLanguage();
+      selectAgent(agentId, variantIdx, 'max');
+      switchView(view);
+      return true;
+    }
+
     function sanitizeNotesData(rawObj) {
       const cleaned = {};
       if (!rawObj || typeof rawObj !== 'object' || Array.isArray(rawObj)) return cleaned;
@@ -7348,6 +7375,12 @@
         boxStorageRecoveryWarned = false;
         if (isValidNotesData(parsed.notes)) { notesStorageReadBlocked = false; userNotes = sanitizeNotesData(parsed.notes); saveNotes(); }
         if (isValidPortraitsData(parsed.portraits)) { portraitsStorageReadBlocked = false; userPortraits = sanitizePortraitsData(parsed.portraits); savePortraits(); }
+        if (Object.prototype.hasOwnProperty.call(parsed, 'prefs')) {
+          const wasBootstrapping = isBootstrapping;
+          isBootstrapping = true;
+          try { applyPrefsSnapshot(parsed.prefs); }
+          finally { isBootstrapping = wasBootstrapping; }
+        }
         saveStorage();
         renderBoxView();
         if (state.view === 'team') renderTeamView();
