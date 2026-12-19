@@ -9,7 +9,7 @@ Builder Blob SHA：`a95ebc29c80dc1f88666efabe88109102c19c533`
 
 ## 1. 執行結果
 
-<badge>13 / 13 PASS</badge>
+**13 / 13 PASS**
 
 已從 GitHub 讀取測試檔完整內容，並在隔離 Python 執行環境按該 Blob 的原始程式碼執行 unittest 測試案例。
 
