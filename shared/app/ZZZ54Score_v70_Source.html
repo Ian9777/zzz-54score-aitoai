@@ -1110,7 +1110,7 @@
     };
 
     function getCritRateStatusNote(outOfCombatRate, inCombatBonus, targetOutOfCombatRate) {
-      const inCombatRate = outOfCombatRate + inCombatBonus;
+      const inCombatRate = Math.round((outOfCombatRate + inCombatBonus) * 10) / 10;
       const lang = typeof currentLang !== 'undefined' ? currentLang : 'zh-TW';
       if (inCombatRate < 100) {
         if (lang === 'en') return `In-combat CRIT Rate is ${inCombatRate.toFixed(1)}%, below 100%; non-critical hits remain possible. Reach at least ${targetOutOfCombatRate.toFixed(1)}% out of combat to guarantee 100%.`;
@@ -1128,7 +1128,7 @@
     }
 
     function getCritThresholdStatusNote(currentRate, inCombatBonus, threshold, thresholdLabel) {
-      const effectiveRate = currentRate + inCombatBonus;
+      const effectiveRate = Math.round((currentRate + inCombatBonus) * 10) / 10;
       const lang = typeof currentLang !== 'undefined' ? currentLang : 'zh-TW';
       if (effectiveRate < threshold) {
         if (lang === 'en') return `${thresholdLabel}: ${effectiveRate.toFixed(1)}%, below the ${threshold}% conversion cap by ${(threshold - effectiveRate).toFixed(1)}%.`;
