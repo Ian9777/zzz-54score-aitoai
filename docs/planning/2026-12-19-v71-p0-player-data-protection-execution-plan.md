@@ -245,3 +245,135 @@ WP-15 必須先於大範圍資料保存修改。WP-18 的權威來源／衝突�
 - [ ] JSON writer 是否必須保留未知欄位，或明確拒絕寫入未知 schema。
 
 **本節結論：** 現有程式可以提供欄位現況與候選邊界，但尚不足以直接宣告完整 schema。負責人核定上述決策前，WP-15 仍是規格未完成，不應開始會改變存檔格式的產品程式修改。
+
+
+## 10. WP-19 Native load status：介面契約與失敗保護
+
+依目前 Python `ApiController.load_save()` 與 HTML `hydrateFromPywebview()` 靜態追查，這兩端的問題不是單純缺少錯誤訊息，而是 API 回傳值無法表達來源狀態。
+
+### 10.1 現況路徑
+
+| Native 實際狀態 | Python 現況回傳 | HTML 現況解讀 | 風險 |
+|---|---|---|---|
+| 檔案不存在 | `""` | falsy → `nativeSaveReadOk=true` | 可能以 browser 記憶體資料初始化 native |
+| 檔案存在且正常、有內容 | JSON 字串 | JSON.parse 成功即成功 | 未通過完整 schema/version gate |
+| 檔案存在但零位元組 | `""` | 與不存在相同 | 損壞檔可能被當首次啟動 |
+| 檔案存在但 JSON malformed | JSON 字串 | JSON.parse throw；成功旗標維持 false | finally 仍寫 localStorage Box/prefs |
+| 讀取權限／I/O 例外 | `""` | falsy → `nativeSaveReadOk=true` | 可能把 browser 狀態回寫覆蓋原 native |
+| 等待超過 6 秒 | Promise timeout reject | catch；成功旗標 false | finally 仍寫 localStorage Box/prefs；native 不寫 |
+
+### 10.2 建議 API 回傳 envelope（待核定介面）
+
+建議成功與失敗均回傳明確 object，而不是以空字串代表多種狀態：
+
+- `{status:"ok", data:"...", exists:true}`：檔案可讀、JSON 語法及 schema/version gate 通過。
+- `{status:"not_found", data:null, exists:false}`：確定路徑不存在。
+- `{status:"error", data:null, exists:null, errorCode:"..."}`：權限、I/O、鎖定或其他讀取失敗。
+- `{status:"corrupt", data:null, exists:true, errorCode:"empty_or_invalid_json"}`：零位元組或 JSON 語法損壞。
+- `{status:"incompatible", data:"...", exists:true, schemaVersion:"..."}`：可讀可解析，但格式或 schema 不受支援。
+
+實際欄位命名及 errorCode enum 待核定；以上是語意契約，不是已實作 API。
+
+### 10.3 Hydrate 的原子套用與寫入規則
+
+1. 先讀取並保存原始結果；不得在驗證完成前修改 userBox、userNotes、userPortraits、state 或 localStorage。
+2. 只有 `status:"ok"` 才能把完整 payload 一次性套用；不得逐欄與 localStorage 混合。
+3. `not_found` 僅進入首次初始化／建立新存檔政策；不得把它與空字串、error 或 corrupt 混為一談。
+4. `error`、`corrupt`、`incompatible` 一律禁止 native write；也不得由 hydrate finally 自動把預設／混合資料寫回 localStorage。
+5. timeout 必須等同 error 保護狀態；不能在 timeout 後假設檔案不存在。
+6. Native 讀取失敗時，可考慮以 browser 資料提供唯讀檢視及匯出，但在來源衝突／恢復政策完成前不可啟動跨目的地自動同步。
+7. 每個目的地都要保留獨立狀態；native 讀取成功不等於 localStorage 寫入成功，反之亦然。
+
+### 10.4 WP-19 回歸測試向量
+
+| ID | 測試輸入／故障 | 預期 API 狀態 | 不可發生的副作用 |
+|---|---|---|---|
+| N-01 | 路徑確定不存在 | not_found | 不可標記為讀取 ok；不可略過首次初始化政策直接覆寫 |
+| N-02 | 合法且支援版本完整 payload | ok | 套用前不得先寫任何目的地 |
+| N-03 | 零位元組檔案 | corrupt | 原檔 SHA 不變；native/local/linked 均不自動寫入 |
+| N-04 | malformed JSON | corrupt | 同 N-03 |
+| N-05 | JSON root 為 null、array 或 scalar | incompatible／corrupt，依正式分類核定 | 不得因 JSON.parse 成功而標記 ok |
+| N-06 | JSON 合法但缺少必要欄位或未知未來版本 | incompatible | 不得降級後覆寫原檔 |
+| N-07 | read_text 權限拒絕 | error | 不得轉成 not_found；原檔不變 |
+| N-08 | 檔案鎖定／I/O error | error | 不得以 browser 舊資料回寫 native |
+| N-09 | 讀取超過 6 秒 timeout | error | timeout 後遲到的舊結果不得改變已進入的保護狀態 |
+| N-10 | hydrate 中途欄位驗證失敗 | incompatible | 記憶體狀態不得留下半套用 payload |
+| N-11 | Native ok、localStorage 寫入失敗 | native=ok、local=failed | 不得顯示全部保存成功；不得重試時覆蓋 native 較新版本 |
+| N-12 | Native error、browser 有有效舊資料 | native=error、browser=ok | browser 可唯讀檢視／匯出；不得自動寫 native |
+
+---
+
+## 11. WP-17 localStorage 損壞隔離：逐 key 狀態與保留要求
+
+### 11.1 目前四個 key 的啟動行為（靜態確認）
+
+| Key | 記憶體變數 | JSON parse／型別不符現況 | 後續可能寫入點 |
+|---|---|---|---|
+| `zzz_v34_box_v1` | `userBox` | catch 或非 object／array → `{}` | `saveStorage()`、native hydrate finally |
+| `zzz_v34_prefs_v1` | `savedPrefs` | catch 或非 object／array → `{}` | `savePrefs()`、native hydrate finally |
+| `zzz_v34_notes_v1` | `userNotes` | catch 或非 object／array → `{}` | `saveNotes()`、native hydrate |
+| `zzz_v34_portraits_v1` | `userPortraits` | catch 或非 object／array → `{}` | `savePortraits()`、native hydrate |
+
+目前流程沒有記錄原始 raw value、parse error、key 是否存在或讀取是否遭 SecurityError 阻擋。空字串與 key 不存在也會因 `getItem(...) || '{}'` 被當成空資料。
+
+### 11.2 建議的逐 key 讀取狀態
+
+每個 key 都要獨立記錄下列狀態，且狀態物件與原始 raw value 在 hydrate／保存期間保持可用：
+
+- `not_found`：getItem 明確回傳 null；代表尚無該 key，不代表讀取失敗。
+- `ok`：raw 非空、JSON 可解析且通過該 key 對應 schema。
+- `corrupt`：raw 為空字串、JSON malformed、root 型別錯誤或資料結構損壞。
+- `error`：getItem 本身拋出例外，例如儲存區被瀏覽器封鎖。
+
+Box-only key、prefs key、notes key、portraits key 必須分別驗證；不能只用「JSON 可解析」當成完整資料有效。
+
+### 11.3 安全隔離規則（不依賴來源權威政策）
+
+1. 啟動時先取得 raw value，再解析；任何 `corrupt` 都必須保留該 key 的原始 raw value，不能只保留解析後的空物件。
+2. `error` 代表儲存區讀取狀態未知；不得初始化成空資料，也不得呼叫任何 localStorage setItem。
+3. `corrupt` key 不得被一般 autosave、prefs autosave、notes／portrait save 或 hydrate finally 覆寫。
+4. 如果損壞的是 Box 或 prefs，因完整桌面 payload 會把多個 key 合併成同一份 native／linked payload，在資料來源尚未恢復前應暫停跨目的地自動同步；不能只保護 localStorage key、卻把空值寫到 native／linked。
+5. 若只有 notes 或 portraits 損壞，也不能在未確認其原始資料保留方式前，將空集合包進完整 payload 寫到 native／linked；需使用逐欄完整性標記或整體保護模式。
+6. `not_found` 可按首次使用預設值處理，但要與 `corrupt`、`error` 分開記錄；不得因一個 key 不存在就推論其他 key 也不存在。
+7. 使用者明確選擇「以另一份有效備份取代」時，先保留舊 raw（例如由使用者下載 recovery export），確認後才允許替換；不要把原始損壞 raw 存回同一個可能已滿／被封鎖的 localStorage。
+8. 若 localStorage 整體不可讀／不可寫，提供明確錯誤狀態及可用的匯出／復原路徑；不得顯示已保存。
+
+### 11.4 WP-17 回歸測試向量
+
+| ID | 測試輸入／故障 | 預期狀態 | 不可發生的副作用 |
+|---|---|---|---|
+| L-01 | 四個 key 全部不存在 | 各自 not_found | 不得把缺 key 記錄為 parse error |
+| L-02 | Box key malformed JSON | Box=corrupt | 原始字串保留；saveStorage 不得覆寫 Box key |
+| L-03 | prefs key 為空字串 | prefs=corrupt | 不得將空 prefs 回寫 |
+| L-04 | notes key root 是 array／string | notes=corrupt | 不得 sanitize 成空物件後保存 |
+| L-05 | portraits key malformed／非 object | portraits=corrupt | 不得丟棄原始 data URI 字串 |
+| L-06 | Box 合法、prefs corrupt | Box=ok、prefs=corrupt | 不得將混合 payload 自動寫到 native／linked |
+| L-07 | notes corrupt、其他三 key 合法 | notes=corrupt、其餘 ok | 不得以空 notes 覆蓋完整桌面 payload 中舊 notes |
+| L-08 | getItem 拋 SecurityError | 該 key=error；若全域存取阻擋則整體 error | 不得 setItem 或初始化空資料 |
+| L-09 | setItem 拋 QuotaExceededError | 該目的地 write=failed | 不得把記憶體更新誤報為持久化成功 |
+| L-10 | 只有 portraits 超過容量限制 | portraits write=failed | 不得宣稱完整 payload 已完整保存 |
+| L-11 | 啟動讀取 corrupt 後立即關閉 | corrupt 保護狀態持續 | 不得由 finally／unload 自動覆寫原始 key |
+| L-12 | 使用者取消復原／匯入 | 原始 key 與目前畫面狀態不變 | 不得提前清除、覆蓋或解除保護 |
+
+### 11.5 WP-17／WP-19 共同驗收紀錄格式
+
+每次故障注入使用匿名化測試 fixture，不讀取或上傳真實玩家資料。至少記錄：
+- 測試 fixture ID、來源類型、原始 key／檔案 SHA-256。
+- 讀取狀態（ok/not_found/error/corrupt/incompatible）。
+- 套用前後的記憶體摘要 hash；不記錄玩家敏感內容。
+- localStorage、native、linked JSON 各目的地是否有寫入嘗試、結果及前後 SHA-256。
+- 是否出現 toast／保護模式／復原操作；取消操作是否保持原始資料。
+- 測試環境、瀏覽器版本、Windows／pywebview 版本及測試時間。
+
+### 11.6 可先實作而不改變產品資料政策的工程候選（僅列候選）
+
+下列工作可在正式核定 schemaVersion、來源權威、空 Box 清空政策之前先做隔離分支驗證；本輪未修改產品程式：
+
+- **候選 A：讀取結果封套與狀態記錄。** 將 Python 檔案讀取的存在性、成功文字、例外分開回報；不決定誰是權威來源。
+- **候選 B：localStorage raw-first reader。** 讀取時保留每個 key 的 raw／狀態；不改變任何合法資料內容。
+- **候選 C：寫入保護閘。** 若任何必要來源狀態為 error/corrupt/incompatible，阻止自動覆寫該來源及其依賴的完整 payload 目的地；只回報 failed/protected，不自行選擇替代來源。
+- **候選 D：純測試 fixture 與故障注入 harness。** 使用臨時目錄、獨立 browser profile 和匿名化 JSON，驗證 error/not_found/corrupt 分流；不得對玩家正式存檔測試。
+
+候選 A～D 的「不改變政策」是指只實作狀態辨識、保留及阻止破壞性寫入；任何自動復原、來源優先順序、資料合併、清空確認及 schema migration 仍須負責人核定。
+
+**本輪驗證界線：** 本節所有現況是程式靜態確認；測試向量與安全規則是規格推導，尚未執行瀏覽器或 Windows／pywebview 故障注入。沒有修改 HTML、Python Builder、BAT、EXE、v70 FIX8 或 Google Sites。
