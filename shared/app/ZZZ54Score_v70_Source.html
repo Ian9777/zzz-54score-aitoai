@@ -4281,10 +4281,19 @@
     } catch(e) { userPortraits = {}; }
     let userBox = {};
     let savedPrefs = {};
+    let boxStorageReadBlocked = false;
+    let boxStorageRecoveryWarned = false;
     try {
-      const parsedBox = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      userBox = (parsedBox && typeof parsedBox === 'object' && !Array.isArray(parsedBox)) ? parsedBox : {};
-    } catch(e) { userBox = {}; }
+      const rawBoxSave = localStorage.getItem(STORAGE_KEY);
+      if (rawBoxSave !== null) {
+        const parsedBox = JSON.parse(rawBoxSave);
+        if (parsedBox && typeof parsedBox === 'object' && !Array.isArray(parsedBox)) userBox = parsedBox;
+        else boxStorageReadBlocked = true;
+      }
+    } catch(e) {
+      userBox = {};
+      boxStorageReadBlocked = true;
+    }
     try {
       const parsedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
       savedPrefs = (parsedPrefs && typeof parsedPrefs === 'object' && !Array.isArray(parsedPrefs)) ? parsedPrefs : {};
@@ -4376,6 +4385,13 @@
 
     function syncDesktopDiskSave() {
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
+      if (boxStorageReadBlocked) {
+        if (!boxStorageRecoveryWarned) {
+          boxStorageRecoveryWarned = true;
+          showShareToast(localizeText('Box 本機存檔無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入有效備份或綁定有效存檔。'));
+        }
+        return;
+      }
       const payloadStr = JSON.stringify(buildFullDesktopPayload(), null, 2);
       const nativeApi = window.pywebview && window.pywebview.api;
       if (nativeApi && typeof nativeApi.write_save === 'function') {
@@ -4476,6 +4492,13 @@
 
     function saveStorage() {
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
+      if (boxStorageReadBlocked) {
+        if (!boxStorageRecoveryWarned) {
+          boxStorageRecoveryWarned = true;
+          showShareToast(localizeText('Box 本機存檔無法解析，為避免覆蓋原始資料，已暫停自動寫入；請先匯入有效備份或綁定有效存檔。'));
+        }
+        return;
+      }
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
       savePrefs();
     }
@@ -7213,6 +7236,8 @@
           throw new Error(currentLang === 'en' ? 'No recognized Box records were found' : (currentLang === 'ja' ? '認識可能なBoxデータがありません' : localizeText('找不到可辨識的 Box 角色資料')));
         }
         userBox = cleaned;
+        boxStorageReadBlocked = false;
+        boxStorageRecoveryWarned = false;
         if (parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes)) { userNotes = sanitizeNotesData(parsed.notes); saveNotes(); }
         if (parsed.portraits && typeof parsed.portraits === 'object' && !Array.isArray(parsed.portraits)) { userPortraits = sanitizePortraitsData(parsed.portraits); savePortraits(); }
         saveStorage();
@@ -7377,6 +7402,8 @@
           // Bind only after the existing file has passed JSON and root/Box checks.
           // Invalid files must never become write targets for later autosaves.
           linkedFileHandle = handle;
+          boxStorageReadBlocked = false;
+          boxStorageRecoveryWarned = false;
           if (txt) {
               userBox = cleanedBox;
               isBootstrapping = true;
@@ -8278,8 +8305,15 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
           const data = JSON.parse(raw);
           nativeSaveReadOk = true;
           isBootstrapping = true;
-          if (data && data.box && typeof data.box === 'object') {
-            userBox = sanitizeBoxData(data.box);
+          if (data && data.box && typeof data.box === 'object' && !Array.isArray(data.box)) {
+            if (Object.keys(data.box).some(k => !AGENTS[k])) throw new Error('Native save contains unrecognized Box records.');
+            const nativeBox = sanitizeBoxData(data.box);
+            if (Object.keys(data.box).length > 0 && Object.keys(nativeBox).length === 0) {
+              throw new Error('Native save contains no valid Box records.');
+            }
+            userBox = nativeBox;
+            boxStorageReadBlocked = false;
+            boxStorageRecoveryWarned = false;
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
           }
           if (data && data.notes && typeof data.notes === 'object') { userNotes = sanitizeNotesData(data.notes); try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) { warnStorageWriteFailure(); } }
