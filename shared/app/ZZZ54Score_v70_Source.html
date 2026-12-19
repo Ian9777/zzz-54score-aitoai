@@ -7269,8 +7269,9 @@
         userBox = cleaned;
         boxStorageReadBlocked = false;
         boxStorageRecoveryWarned = false;
-        if (parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes)) { userNotes = sanitizeNotesData(parsed.notes); saveNotes(); }
-        if (parsed.portraits && typeof parsed.portraits === 'object' && !Array.isArray(parsed.portraits)) { userPortraits = sanitizePortraitsData(parsed.portraits); savePortraits(); }
+        if (parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes)) { notesStorageReadBlocked = false; userNotes = sanitizeNotesData(parsed.notes); saveNotes(); }
+        if (parsed.portraits && typeof parsed.portraits === 'object' && !Array.isArray(parsed.portraits)) { portraitsStorageReadBlocked = false; userPortraits = sanitizePortraitsData(parsed.portraits); savePortraits(); }
+        if (parsed.prefs && typeof parsed.prefs === 'object' && !Array.isArray(parsed.prefs)) prefsStorageReadBlocked = false;
         saveStorage();
         renderBoxView();
         if (state.view === 'team') renderTeamView();
@@ -7443,13 +7444,18 @@
                   currentLang = parsed.lang;
                   try { localStorage.setItem(LANG_KEY, currentLang); } catch(e) {}
                 }
-                if (parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes)) userNotes = sanitizeNotesData(parsed.notes);
-                if (parsed.portraits && typeof parsed.portraits === 'object' && !Array.isArray(parsed.portraits)) {
-                  userPortraits = sanitizePortraitsData(parsed.portraits);
+                if (parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes)) {
+                  notesStorageReadBlocked = false;
+                  userNotes = sanitizeNotesData(parsed.notes);
+                  try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) { warnStorageWriteFailure(); }
                 }
-                try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) {}
-                try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); } catch(e) {}
-                if (parsed.prefs && typeof parsed.prefs === 'object') {
+                if (parsed.portraits && typeof parsed.portraits === 'object' && !Array.isArray(parsed.portraits)) {
+                  portraitsStorageReadBlocked = false;
+                  userPortraits = sanitizePortraitsData(parsed.portraits);
+                  try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); } catch(e) { warnStorageWriteFailure(); }
+                }
+                if (parsed.prefs && typeof parsed.prefs === 'object' && !Array.isArray(parsed.prefs)) {
+                  prefsStorageReadBlocked = false;
                   if (parsed.prefs.raterM !== undefined) state.raterM = Math.max(0, Math.min(6, Number(parsed.prefs.raterM) || 0));
                   if (parsed.prefs.raterW !== undefined) state.raterW = Math.max(0, Math.min(5, Number(parsed.prefs.raterW) || 1));
                   if (['starter', 'mid', 'extreme'].includes(parsed.prefs.raterStage)) state.raterStage = parsed.prefs.raterStage;
@@ -8350,10 +8356,24 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
             boxStorageRecoveryWarned = false;
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
           }
-          if (data && data.notes && typeof data.notes === 'object' && !Array.isArray(data.notes)) { userNotes = sanitizeNotesData(data.notes); try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) { warnStorageWriteFailure(); } }
-          if (data && data.portraits && typeof data.portraits === 'object' && !Array.isArray(data.portraits)) { userPortraits = sanitizePortraitsData(data.portraits); try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); } catch(e) { warnStorageWriteFailure(); } }
+          if (Object.prototype.hasOwnProperty.call(data, 'notes')) {
+            if (data.notes && typeof data.notes === 'object' && !Array.isArray(data.notes)) {
+              notesStorageReadBlocked = false;
+              userNotes = sanitizeNotesData(data.notes);
+              try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) { warnStorageWriteFailure(); }
+            } else notesStorageReadBlocked = true;
+          }
+          if (Object.prototype.hasOwnProperty.call(data, 'portraits')) {
+            if (data.portraits && typeof data.portraits === 'object' && !Array.isArray(data.portraits)) {
+              portraitsStorageReadBlocked = false;
+              userPortraits = sanitizePortraitsData(data.portraits);
+              try { localStorage.setItem(PORTRAITS_KEY, JSON.stringify(userPortraits)); } catch(e) { warnStorageWriteFailure(); }
+            } else portraitsStorageReadBlocked = true;
+          }
           if (data.lang && ['zh-TW', 'zh-CN', 'en', 'ja'].includes(data.lang)) currentLang = data.lang;
-          if (data.prefs && typeof data.prefs === 'object') {
+          if (Object.prototype.hasOwnProperty.call(data, 'prefs')) {
+            if (data.prefs && typeof data.prefs === 'object' && !Array.isArray(data.prefs)) {
+              prefsStorageReadBlocked = false;
             if (data.prefs.raterM !== undefined) state.raterM = Math.max(0, Math.min(6, Number(data.prefs.raterM) || 0));
             if (data.prefs.raterW !== undefined) state.raterW = Math.max(0, Math.min(5, Number(data.prefs.raterW) || 1));
             if (['starter', 'mid', 'extreme'].includes(data.prefs.raterStage)) state.raterStage = data.prefs.raterStage;
@@ -8377,6 +8397,9 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
             applyLanguage();
             selectAgent(aId, vId, 'max');
             switchView(vw);
+            } else {
+              prefsStorageReadBlocked = true;
+            }
           } else {
             applyLanguage();
             if (state.view === 'box') renderBoxView();
