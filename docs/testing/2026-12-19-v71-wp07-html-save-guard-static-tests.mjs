@@ -26,12 +26,13 @@ assert.ok(helperMatch, 'Production sanitizeTeamSlots function must exist');
 const buildHelper = new Function('AGENTS', 'return (' + helperMatch[0] + ');');
 const sanitizeTeamSlots = buildHelper({ alpha: {}, beta: {}, gamma: {} });
 
+const sharedHelperStart = html.indexOf('function getCritRateStatusNote(');
 const helperStart = html.indexOf('function makeAttackAgent(');
 const agentEnd = html.indexOf('const ROLES =', helperStart);
-assert.ok(helperStart >= 0 && agentEnd > helperStart,
-  'Production AGENTS data factories and generated agent configs must be locatable');
-const agentSource = html.slice(helperStart, agentEnd);
-const AGENTS = new Function(agentSource + '\nreturn AGENTS;')();
+assert.ok(sharedHelperStart >= 0 && helperStart > sharedHelperStart && agentEnd > helperStart,
+  'Production CRIT helpers, AGENTS factories and generated agent configs must be locatable');
+const agentSource = html.slice(sharedHelperStart, agentEnd);
+const AGENTS = new Function('currentLang', agentSource + '\nreturn AGENTS;')('zh-TW');
 const critHelperStart = html.indexOf('function getCritRateStatusNote(');
 const critHelperEnd = html.indexOf('\n    }', critHelperStart) + 6;
 assert.ok(critHelperStart >= 0 && critHelperEnd > critHelperStart,
@@ -268,6 +269,30 @@ if (foreignVariantKey) {
   }), false, 'W0 deltas must be valid for the exact agent variant');
 }
 const w0IsolationCases = 7;
+
+const remielNotes = (values) => AGENTS.remiel.variants[0].score(values).notes;
+const remielLowAp = remielNotes({ atk: 3997, ap: 0, pen: 54 });
+assert.ok(remielLowAp.some(note => note.includes('異常精通 0') && note.includes('尚有空間')));
+assert.ok(remielLowAp.some(note => note.includes('穿透值已達 54')));
+const kafkaApOnly = AGENTS.kafka.variants[0].score({ atk: 2999, ap: 518, er: 1.2, pen: 54 }).notes;
+assert.ok(kafkaApOnly.some(note => note.includes('異常精通已達 518')));
+assert.ok(kafkaApOnly.some(note => note.includes('尚有空間') && note.includes('2.16')));
+const kafkaErOnly = AGENTS.kafka.variants[0].score({ atk: 2999, ap: 0, er: 2.16, pen: 54 }).notes;
+assert.ok(kafkaErOnly.some(note => note.includes('異常精通 0')));
+assert.ok(kafkaErOnly.some(note => note.includes('能量自動回復已達 2.16')));
+const astraAtkOnly = AGENTS.astra.variants[0].score({ atk: 3429, er: 0, cr: 0, cd: 0 }).notes;
+assert.ok(astraAtkOnly.some(note => note.includes('吃滿 +1,200 攻擊增益')));
+assert.ok(astraAtkOnly.some(note => note.includes('尚未達 2.40')));
+const astraErOnly = AGENTS.astra.variants[0].score({ atk: 0, er: 2.4, cr: 0, cd: 0 }).notes;
+assert.ok(astraErOnly.some(note => note.includes('尚未達 3,429')));
+assert.ok(astraErOnly.some(note => note.includes('已達 2.40')));
+const robinHpOnly = AGENTS.robin.variants[0].score({ hp: 26000, er: 0, cr: 0, cd: 0 }).notes;
+assert.ok(robinHpOnly.some(note => note.includes('生命已達 26,000')));
+assert.ok(robinHpOnly.some(note => note.includes('尚未達 1.92')));
+const robinErOnly = AGENTS.robin.variants[0].score({ hp: 0, er: 1.92, cr: 0, cd: 0 }).notes;
+assert.ok(robinErOnly.some(note => note.includes('未達 26,000')));
+assert.ok(robinErOnly.some(note => note.includes('回能已達 1.92')));
+const compoundThresholdCases = 11;
 
 const sectionCases = [
   ['valid minimal desktop payload', validators.isValidDesktopPayload({ box: {} }), true],
