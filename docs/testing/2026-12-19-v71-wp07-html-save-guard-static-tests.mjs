@@ -43,7 +43,7 @@ for (const [agent, from, to] of [
 ]) {
   assert.equal(canPreserve(agent, from, to), true, agent + ' compatible M variant transition');
 }
-assert.equal(canPreserve('miyabi', 0, 8), false, 'Invalid variant must not preserve values');
+assert.equal(canPreserve('miyabi', 0, 8), false, 'Invalid variant must not preserve values');\nconst compatibleVariantCases = 4;
 
 const valid = [
   { id: 'alpha', pct: 85, m: 2, w: 1 },
@@ -78,10 +78,10 @@ for (const token of [
   'if (boxStorageReadBlocked || notesStorageReadBlocked || portraitsStorageReadBlocked || prefsStorageReadBlocked)',
   'Invalid player save section:',
   'Linked JSON contains an invalid ',
-  'Native save root/Box schema is invalid.',
+  'Native save root/Box schema is invalid.',\n  '目前數值高於此配置的參考上限；已保留原值，不會自動降低。',\n  'canPreserveSameAgentVariantValues',
 ]) {
   assert.ok(html.includes(token), 'Missing save protection invariant: ' + token);
 }
 
 console.log('PASS: ' + scripts.length + ' inline scripts parse; ' +
-  cases.length + ' team-slot fixtures pass; save guards present.');
+  cases.length + ' team-slot fixtures pass; ' + compatibleVariantCases + ' C1 variant pairs pass; save guards present.');
