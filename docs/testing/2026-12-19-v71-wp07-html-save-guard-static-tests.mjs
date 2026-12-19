@@ -272,6 +272,7 @@ const w0IsolationCases = 7;
 const sectionCases = [
   ['valid minimal desktop payload', validators.isValidDesktopPayload({ box: {} }), true],
   ['valid full desktop payload', validators.isValidDesktopPayload({ version: 'v70', box: {}, notes: {}, portraits: {}, prefs: {}, lang: 'zh-TW' }), true],
+  ['unsupported desktop payload version', validators.isValidDesktopPayload({ version: 'v71', box: {} }), false],
   ['valid per-variant W0 save', validators.isValidDesktopPayload({ box: {}, prefs: { w0ByVariant: { 'miyabi::m0': { tier: 'custom', custom: { deltas: { ap: 45 } } } } } }), true],
   ['invalid per-variant W0 save', validators.isValidDesktopPayload({ box: {}, prefs: { w0ByVariant: { 'unknown::m0': { tier: 'custom' } } } }), false],
   ['unknown desktop root field', validators.isValidDesktopPayload({ box: {}, future: true }), false],
