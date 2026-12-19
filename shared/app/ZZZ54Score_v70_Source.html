@@ -4524,7 +4524,7 @@
           : (currentLang === 'ja' ? '画像コレクションがブラウザー保存容量を超えています。GIFを減らすか小さい画像を使用してください。'
             : localizeText('自訂頭像總容量過大，瀏覽器可能無法保存；請減少 GIF 數量或改用較小圖片。')));
       } else {
-        try { localStorage.setItem(PORTRAITS_KEY, portraitJson); } catch(e) { warnStorageWriteFailure(); }
+        try { localStorage.setItem(PORTRAITS_KEY, portraitJson); storageBlockedWarned = false; } catch(e) { warnStorageWriteFailure(); }
       }
       syncDesktopDiskSave();
     }
@@ -4536,7 +4536,7 @@
         return;
       }
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
-      try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch(e) { warnStorageWriteFailure(); }
+      try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); storageBlockedWarned = false; } catch(e) { warnStorageWriteFailure(); }
       syncDesktopDiskSave();
     }
 
@@ -4707,6 +4707,7 @@
       if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return;
       try {
         localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs));
+        storageBlockedWarned = false;
       } catch(e) { warnStorageWriteFailure(); }
       syncDesktopDiskSave();
     }
@@ -4720,7 +4721,7 @@
         }
         return;
       }
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); storageBlockedWarned = false; } catch(e) { warnStorageWriteFailure(); }
       savePrefs();
     }
 
