@@ -4294,6 +4294,7 @@
     let desktopDiskSaveWarned = false;
     let linkedFileSaveWarned = false;
     let desktopDiskSaveChain = Promise.resolve();
+    let linkedFileSaveChain = Promise.resolve();
     let linkedFileHandle = null;
     let fileSaveTimer = null;
 
@@ -4397,14 +4398,28 @@
           });
       }
       if (linkedFileHandle) {
+        const targetHandle = linkedFileHandle;
         clearTimeout(fileSaveTimer);
-        fileSaveTimer = setTimeout(async () => {
-          try {
-            const writable = await linkedFileHandle.createWritable();
-            await writable.write(payloadStr);
-            await writable.close();
+        fileSaveTimer = setTimeout(() => {
+          fileSaveTimer = null;
+          // Serialize linked-file writes too: a slower earlier write must never
+          // finish after and overwrite a newer payload.
+          linkedFileSaveChain = linkedFileSaveChain.then(async () => {
+            let writable = null;
+            try {
+              writable = await targetHandle.createWritable();
+              await writable.write(payloadStr);
+              await writable.close();
+              writable = null;
+            } catch (e) {
+              if (writable && typeof writable.abort === 'function') {
+                try { await writable.abort(); } catch (_) {}
+              }
+              throw e;
+            }
+          }).then(() => {
             linkedFileSaveWarned = false;
-          } catch(e) {
+          }).catch(e => {
             if (!linkedFileSaveWarned) {
               linkedFileSaveWarned = true;
               showShareToast(currentLang === 'en'
@@ -4412,7 +4427,7 @@
                 : (currentLang === 'ja' ? 'リンク済みJSONを更新できません。権限を確認してバックアップしてください。'
                   : localizeText('綁定的 JSON 檔案無法更新，請檢查權限並另行匯出備份。')));
             }
-          }
+          });
         }, 250);
       }
     }
