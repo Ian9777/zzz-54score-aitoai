@@ -1109,6 +1109,17 @@
       grace: { tScore: 62, cost: 66, flex: 60, env: 60, future: 56, why: 'T3 常駐電異常，已被月城柳／主流異常核全面替代，建議暫緩' }
     };
 
+    function getCritRateStatusNote(outOfCombatRate, inCombatBonus, targetOutOfCombatRate) {
+      const inCombatRate = outOfCombatRate + inCombatBonus;
+      if (inCombatRate < 100) {
+        return `進戰暴率 ${inCombatRate.toFixed(1)}%，尚未達 100%；仍有未暴擊風險，局外暴率至少需 ${targetOutOfCombatRate.toFixed(1)}% 才能滿百。`;
+      }
+      if (inCombatRate > 100) {
+        return `進戰暴率 ${inCombatRate.toFixed(1)}%，超出 100% 共 ${(inCombatRate - 100).toFixed(1)}%；超額部分不增加暴擊率收益，但不會直接扣分。若要調整，請保留至少 ${targetOutOfCombatRate.toFixed(1)}% 局外暴率，避免重新出現未暴擊風險。`;
+      }
+      return '進戰暴率正好 100%，已滿百暴。';
+    }
+
     function makeAttackAgent(cfg) {
       return {
         name: cfg.name, tag: cfg.tag, role: cfg.role, accent: cfg.accent, isVH: false, crIn: cfg.crIn,
@@ -1306,10 +1317,9 @@
               const pct = Math.max(0, (calcP(v) / maxP) * 100);
               const notes = [];
               const crIn = v.cr + 12;
-              if (crIn < 80) notes.push(`進戰暴率 ${crIn.toFixed(1)}% 未達 80% 寒炎轉化上限，優先補暴率。`);
-              else if (v.cr < 88) notes.push(`已滿 80% 寒炎轉化；暴率補至 88%（進戰百暴）期望更高。`);
-              else if (v.cr > 90.5) notes.push(`局外暴率 ${v.cr.toFixed(1)}% 已溢過 88% 百暴線。`);
-              else notes.push(currentLang === 'en' ? 'In-combat CRIT Rate hits 100% cleanly with no overflow!' : (currentLang === 'ja' ? '戦闘中会心率100%にぴったり到達し、溢れなし！' : '暴率精準踩住進戰百暴線，無明顯溢出！'));
+              if (crIn < 80) notes.push(`進戰暴率 ${crIn.toFixed(1)}% 未達 80% 寒炎轉化上限，且尚未滿百暴。`);
+              else notes.push(`已滿 80% 寒炎轉化。`);
+              notes.push(getCritRateStatusNote(v.cr, 12, 88));
               return { pct, notes, bars: [
                 { name: '攻擊力', cur: v.atk, max: 2951, fmt: (x) => Math.round(x).toLocaleString() },
                 { name: '局外暴擊率（目標 88%–89.8%）', cur: v.cr, max: 89.8, fmt: (x) => x.toFixed(1) + '%', warnOver: 90.5 },
@@ -1341,7 +1351,7 @@
               };
               const maxP = calcP({ atk: 3048, cr: 74.6, cd: 214.8, ap: 292 });
               const pct = Math.max(0, (calcP(v) / maxP) * 100);
-              const notes = [v.cr + 27 < 100 ? `2 畫進戰總暴率 ${(v.cr + 27).toFixed(1)}%，局外補到 73%～74.6% 即可滿百暴。` : `2 畫進戰暴率精準滿百暴！`];
+              const notes = [getCritRateStatusNote(v.cr, 27, 73)];
               return { pct, notes, bars: [
                 { name: '攻擊力', cur: v.atk, max: 3048, fmt: (x) => Math.round(x).toLocaleString() },
                 { name: '局外暴擊率（目標 73%–74.6%）', cur: v.cr, max: 74.6, fmt: (x) => x.toFixed(1) + '%', warnOver: 76.0 },
@@ -1376,7 +1386,7 @@
               };
               const maxP = calcP({ hp: 18250, atk: 2076, cr: 69.8, cd: 210.0 });
               const pct = Math.max(0, (calcP(v) / maxP) * 100);
-              const notes = [v.cr < 68 ? `0+1 進戰暴率 ${(v.cr + 32).toFixed(1)}% 尚未百暴，局外補至 68% 即可滿百暴。` : `已達 0+1 進戰滿百暴！`];
+              const notes = [getCritRateStatusNote(v.cr, 32, 68)];
               return { pct, notes, bars: [
                 { name: '最大生命值', cur: v.hp, max: 18250, fmt: (x) => Math.round(x).toLocaleString() },
                 { name: '攻擊力', cur: v.atk, max: 2076, fmt: (x) => Math.round(x).toLocaleString() },
@@ -1405,7 +1415,7 @@
               };
               const maxP = calcP({ hp: 18250, atk: 2076, cr: 60.2, cd: 229.2 });
               const pct = Math.max(0, (calcP(v) / maxP) * 100);
-              const notes = [v.cr < 58 ? `1+1 進戰暴率 ${(v.cr + 42).toFixed(1)}%，局外補至 58%–60.2% 即滿百暴。` : `1+1 進戰暴率精準滿百暴！`];
+              const notes = [getCritRateStatusNote(v.cr, 42, 58)];
               return { pct, notes, bars: [
                 { name: '最大生命值', cur: v.hp, max: 18250, fmt: (x) => Math.round(x).toLocaleString() },
                 { name: '攻擊力', cur: v.atk, max: 2076, fmt: (x) => Math.round(x).toLocaleString() },
