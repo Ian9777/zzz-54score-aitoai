@@ -46,6 +46,83 @@ for (const [agent, from, to] of [
 assert.equal(canPreserve('miyabi', 0, 8), false, 'Invalid variant must not preserve values');
 const compatibleVariantCases = 4;
 
+const persistenceStart = html.indexOf('function syncDesktopDiskSave()');
+const persistenceEnd = html.indexOf('let isBootstrapping = true;', persistenceStart);
+assert.ok(persistenceStart >= 0 && persistenceEnd > persistenceStart,
+  'Production native/linked persistence queue functions must be locatable');
+const persistenceSource = html.slice(persistenceStart, persistenceEnd);
+
+function makeFlushHarness(options) {
+  const state = { nativeWrites: 0, linkedWrites: 0, cleared: [], timers: [], toasts: [] };
+  const nativeApi = {
+    write_save: async function () {
+      state.nativeWrites += 1;
+      return options.nativeFail ? false : true;
+    },
+  };
+  const linkedHandle = {
+    createWritable: async function () {
+      return {
+        write: async function () {
+          state.linkedWrites += 1;
+          if (options.linkedFail) throw new Error('synthetic linked write failure');
+        },
+        close: async function () {},
+        abort: async function () {},
+      };
+    },
+  };
+  const deps = {
+    window: {
+      pywebview: { api: nativeApi },
+      addEventListener: function (name, callback) { state.listeners = state.listeners || {}; state.listeners[name] = callback; },
+    },
+    isViewingSharedSnapshot: !!options.snapshot,
+    boxStorageReadBlocked: !!options.blocked,
+    notesStorageReadBlocked: false,
+    portraitsStorageReadBlocked: false,
+    prefsStorageReadBlocked: false,
+    boxStorageRecoveryWarned: false,
+    desktopDiskSaveWarned: false,
+    linkedFileSaveWarned: false,
+    desktopDiskSaveLastOk: true,
+    linkedFileSaveLastOk: true,
+    desktopDiskSaveChain: Promise.resolve(),
+    linkedFileSaveChain: Promise.resolve(),
+    linkedFileHandle: linkedHandle,
+    fileSaveTimer: null,
+    setTimeout: function (callback) { state.timers.push(callback); return 42; },
+    clearTimeout: function (id) { state.cleared.push(id); },
+    showShareToast: function (message) { state.toasts.push(message); },
+    currentLang: 'zh-TW',
+    localizeText: function (message) { return message; },
+    buildFullDesktopPayload: function () { return { box: { synthetic: true } }; },
+  };
+  const factory = new Function('deps',
+    'const {window,isViewingSharedSnapshot,boxStorageReadBlocked,notesStorageReadBlocked,portraitsStorageReadBlocked,prefsStorageReadBlocked,boxStorageRecoveryWarned}=deps;' +
+    'let {desktopDiskSaveWarned,linkedFileSaveWarned,desktopDiskSaveLastOk,linkedFileSaveLastOk,desktopDiskSaveChain,linkedFileSaveChain,linkedFileHandle,fileSaveTimer}=deps;' +
+    'const {setTimeout,clearTimeout,showShareToast,currentLang,localizeText,buildFullDesktopPayload}=deps;' +
+    persistenceSource +
+    'return {flushPendingSaves,getStatus:function(){return {desktopDiskSaveLastOk,linkedFileSaveLastOk};}};');
+  return { api: factory(deps), state: state };
+}
+
+const flushSuccess = makeFlushHarness({});
+assert.equal(await flushSuccess.api.flushPendingSaves(), true, 'Native and linked flush success');
+assert.equal(flushSuccess.state.nativeWrites, 1);
+assert.equal(flushSuccess.state.linkedWrites, 1);
+const flushNativeFailure = makeFlushHarness({ nativeFail: true });
+assert.equal(await flushNativeFailure.api.flushPendingSaves(), false, 'Native write failure blocks close');
+const flushLinkedFailure = makeFlushHarness({ linkedFail: true });
+assert.equal(await flushLinkedFailure.api.flushPendingSaves(), false, 'Linked write failure blocks close');
+const flushBlocked = makeFlushHarness({ blocked: true });
+assert.equal(await flushBlocked.api.flushPendingSaves(), true, 'Corruption guard does not issue overwrite writes');
+assert.equal(flushBlocked.state.nativeWrites + flushBlocked.state.linkedWrites, 0);
+const flushSnapshot = makeFlushHarness({ snapshot: true });
+assert.equal(await flushSnapshot.api.flushPendingSaves(), true, 'Shared snapshot close does not write player data');
+assert.equal(flushSnapshot.state.nativeWrites + flushSnapshot.state.linkedWrites, 0);
+const flushCases = 5;
+
 const validatorsStart = html.indexOf('function isValidBoxData(');
 const validatorsEnd = html.indexOf('function sanitizeNotesData(', validatorsStart);
 assert.ok(validatorsStart >= 0 && validatorsEnd > validatorsStart,
