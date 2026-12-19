@@ -26,12 +26,11 @@ assert.ok(helperMatch, 'Production sanitizeTeamSlots function must exist');
 const buildHelper = new Function('AGENTS', 'return (' + helperMatch[0] + ');');
 const sanitizeTeamSlots = buildHelper({ alpha: {}, beta: {}, gamma: {} });
 
-const helperStart = html.indexOf('function makeRuptureAgent(');
-const agentStart = html.indexOf('const AGENTS = {', helperStart);
-const agentEnd = html.indexOf('\n    };', agentStart);
-assert.ok(helperStart >= 0 && agentStart > helperStart && agentEnd > agentStart,
-  'Production AGENTS data and helper functions must be locatable');
-const agentSource = html.slice(helperStart, agentEnd + 7);
+const helperStart = html.indexOf('function makeAttackAgent(');
+const agentEnd = html.indexOf('const ROLES =', helperStart);
+assert.ok(helperStart >= 0 && agentEnd > helperStart,
+  'Production AGENTS data factories and generated agent configs must be locatable');
+const agentSource = html.slice(helperStart, agentEnd);
 const AGENTS = new Function(agentSource + '\nreturn AGENTS;')();
 const compatibilityStart = html.indexOf('function canPreserveSameAgentVariantValues(');
 const compatibilityEnd = html.indexOf('\n    }', compatibilityStart) + 6;
@@ -46,6 +45,30 @@ for (const [agent, from, to] of [
 }
 assert.equal(canPreserve('miyabi', 0, 8), false, 'Invalid variant must not preserve values');
 const compatibleVariantCases = 4;
+
+const validatorsStart = html.indexOf('function isValidNotesData(');
+const validatorsEnd = html.indexOf('function sanitizeNotesData(', validatorsStart);
+assert.ok(validatorsStart >= 0 && validatorsEnd > validatorsStart,
+  'Production player-data section validators must exist');
+const validatorSource = html.slice(validatorsStart, validatorsEnd);
+const validators = new Function('AGENTS', 'sanitizeTeamSlots',
+  validatorSource + '\nreturn { isValidNotesData, isValidPortraitsData, isValidPrefsData };'
+)(AGENTS, sanitizeTeamSlots);
+const sectionCases = [
+  ['valid notes', validators.isValidNotesData({ miyabi: 'test note' }), true],
+  ['unknown notes agent', validators.isValidNotesData({ future_agent: 'note' }), false],
+  ['oversized note', validators.isValidNotesData({ miyabi: 'x'.repeat(501) }), false],
+  ['valid portrait', validators.isValidPortraitsData({ miyabi: 'data:image/png;base64,abc' }), true],
+  ['invalid portrait data', validators.isValidPortraitsData({ miyabi: 'file:///portrait.png' }), false],
+  ['unknown portrait agent', validators.isValidPortraitsData({ future_agent: 'data:image/png;base64,abc' }), false],
+  ['valid prefs', validators.isValidPrefsData({ agent: 'miyabi', variantIdx: 0, raterM: 0, raterW: 1, raterStage: 'extreme', view: 'rater' }), true],
+  ['unknown prefs field', validators.isValidPrefsData({ agent: 'miyabi', unknown: true }), false],
+  ['nonfinite prefs', validators.isValidPrefsData({ uiFontScale: NaN }), false],
+  ['orphan variant index', validators.isValidPrefsData({ variantIdx: 1 }), false],
+];
+for (const [name, actual, expected] of sectionCases) {
+  assert.equal(actual, expected, name);
+}
 
 const valid = [
   { id: 'alpha', pct: 85, m: 2, w: 1 },
