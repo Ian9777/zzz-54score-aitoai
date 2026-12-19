@@ -12,7 +12,7 @@
 - audit HEAD（本文件提交前）：`3280768ed0bf2925c6533f208736e1fbcd5b6f34`
 - audit 相對 main：ahead 197、behind 2
 - main...audit 差異檔：90（截至本次 compare）；包含本輪產品 HTML 與 Builder 修正，不能再視為純 docs 差異
-- v71 唯一主程式 Blob：`e0dc2de17934be8ed8a753f30cd26c83eaded322`
+- v71 唯一主程式 Blob：`b685a5aca07c532037eb31fbc26505ed31dd16b1`
 - Builder Blob：`846624414b0a0f05dbc9c6ae547a6ac766cc7755`
 - WP-27 C0–C4 政策 Blob：`b6cb906d51d30cf786d96436913ddc5258c2afec`
 - WP-15 執行紀錄 Blob：`6051f2b797a2653bb9cbb9e40fcd08ac318ae0c6`
@@ -129,7 +129,7 @@
 - 已完成：同角色同 variant 的 W 變更、W0 tier、W0 custom preset 與 apply 四個操作改採 `keep`，符合 C0 欄位定義不變原則；不再將手動面板值重設成 max。跨角色不沿用；兩組已知 M variant pair 已有欄位逐欄比對與 C1 保留。
 - 靜態驗證：產品 HTML 兩個 inline script 均可編譯；抽取正式 sanitizeTeamSlots 執行 9 組合成案例，9/9 通過。
 - 已新增可重跑測試：`docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs`、`docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`。
-- 已完成：Node 測試檔語法編譯檢查，並在 V8 重跑核心邏輯（inline scripts 2/2、teamSlots fixtures 9/9、Box/notes/portraits/prefs section schema fixtures 19/19、C1 變體 pair 4/4、same-variant keep 呼叫點 5）。
+- 已完成：Node 測試檔語法編譯檢查，並在 V8 重跑核心邏輯（inline scripts 2/2、teamSlots fixtures 9/9、Box/notes/portraits/prefs section schema fixtures 24/24、C1 變體 pair 4/4、same-variant keep 呼叫點 5）。
 - 尚未實測：Node CLI 在 Repository 工作目錄執行、Builder AST 測試實際執行、瀏覽器 localStorage 故障注入、linked JSON 真實寫入競速、pywebview / Windows、關閉 flush、Google Sites。
 - 執行紀錄：`docs/testing/2026-12-19-v71-wp07-save-protection-second-pass-result.md`。
 - 產品 HTML Blob SHA：`e0dc2de17934be8ed8a753f30cd26c83eaded322`；Builder Blob SHA：`846624414b0a0f05dbc9c6ae547a6ac766cc7755`。
@@ -151,7 +151,7 @@
 - Box record validator 已套用至 localStorage、native hydrate、JSON import、linked JSON；驗證 agent id、record object、owned/pct/m/w 型別與範圍、拒絕未知 record 欄位。
 - native hydrate 的 PREFS_KEY 直接寫入已受 `prefsStorageReadBlocked` 保護；損壞 prefs 不會在 finally 被預設值覆蓋。
 - 完整玩家存檔匯入會套用經驗證的 prefs；notes／portraits／prefs 各自通過對應 validator 才解除封鎖。
-- 合成資料驗證：Box／notes／portraits／prefs section fixtures 19/19；teamSlots 9/9；C1 變體 pair 4/4；inline script compile 2/2；prefs 寫入守門 2/2。
+- 合成資料驗證：Box／notes／portraits／prefs／full-payload schema fixtures 24/24；teamSlots 9/9；C1 變體 pair 4/4；inline script compile 2/2；prefs 寫入守門 2/2。
 - WP-08 搬遷 SHA 核對失敗時，有備份則先核對備份再還原；無舊目的檔或還原失敗時隔離未驗證 destination。
 - 新增 `docs/testing/2026-12-19-v71-wp08-migration-rollback-tests.py`，尚未實際執行；Windows / portable / LOCALAPPDATA 實機搬遷仍未驗收。
 - 最新產品 HTML Blob SHA：`e0dc2de17934be8ed8a753f30cd26c83eaded322`；Builder Blob SHA：`846624414b0a0f05dbc9c6ae547a6ac766cc7755`。
