@@ -46,7 +46,7 @@ for (const [agent, from, to] of [
 assert.equal(canPreserve('miyabi', 0, 8), false, 'Invalid variant must not preserve values');
 const compatibleVariantCases = 4;
 
-const validatorsStart = html.indexOf('function isValidNotesData(');
+const validatorsStart = html.indexOf('function isValidBoxData(');
 const validatorsEnd = html.indexOf('function sanitizeNotesData(', validatorsStart);
 assert.ok(validatorsStart >= 0 && validatorsEnd > validatorsStart,
   'Production player-data section validators must exist');
@@ -55,6 +55,14 @@ const validators = new Function('AGENTS', 'sanitizeTeamSlots',
   validatorSource + '\nreturn { isValidNotesData, isValidPortraitsData, isValidPrefsData };'
 )(AGENTS, sanitizeTeamSlots);
 const sectionCases = [
+  ['valid Box', validators.isValidBoxData({ miyabi: { owned: true, pct: 75, m: 2, w: 1 } }), true],
+  ['empty Box', validators.isValidBoxData({}), true],
+  ['unknown Box agent', validators.isValidBoxData({ future_agent: { owned: true } }), false],
+  ['NaN Box percentage', validators.isValidBoxData({ miyabi: { pct: NaN } }), false],
+  ['Box percentage over cap', validators.isValidBoxData({ miyabi: { pct: 106 } }), false],
+  ['fractional Box mindscape', validators.isValidBoxData({ miyabi: { m: 2.5 } }), false],
+  ['Box refinement over cap', validators.isValidBoxData({ miyabi: { w: 6 } }), false],
+  ['unknown Box record field', validators.isValidBoxData({ miyabi: { owned: true, future: 1 } }), false],
   ['valid notes', validators.isValidNotesData({ miyabi: 'test note' }), true],
   ['unknown notes agent', validators.isValidNotesData({ future_agent: 'note' }), false],
   ['oversized note', validators.isValidNotesData({ miyabi: 'x'.repeat(501) }), false],
