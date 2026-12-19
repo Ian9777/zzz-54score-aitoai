@@ -321,6 +321,38 @@ const piperBelowGraduation = AGENTS.piper.variants[0].score({ atk: 2550, ap: 343
 assert.ok(piperBelowGraduation.some(note => note.includes('距離大畢業參考線 344')));
 const compoundThresholdCases = 22;
 
+let runtimeAgentCount = 0;
+let runtimeVariantCount = 0;
+let runtimeFieldCount = 0;
+let runtimeScoreChecks = 0;
+for (const [agentId, agent] of Object.entries(AGENTS)) {
+  runtimeAgentCount += 1;
+  for (const variant of agent.variants || []) {
+    runtimeVariantCount += 1;
+    runtimeFieldCount += (variant.fields || []).length;
+    for (const mode of ['zero', 'max']) {
+      const values = Object.fromEntries((variant.fields || []).map(field => [
+        field.key, mode === 'zero' ? 0 : field.maxVal,
+      ]));
+      const result = variant.score(values);
+      runtimeScoreChecks += 1;
+      assert.ok(Number.isFinite(result.pct),
+        agentId + '/' + variant.id + ' ' + mode + ' score must be finite');
+      assert.ok(Array.isArray(result.notes),
+        agentId + '/' + variant.id + ' ' + mode + ' notes must be an array');
+      for (const bar of result.bars || []) {
+        assert.ok(Number.isFinite(bar.cur) && Number.isFinite(bar.max),
+          agentId + '/' + variant.id + ' ' + mode + ' bar values must be finite');
+      }
+    }
+  }
+}
+assert.equal(runtimeAgentCount, 60, 'Runtime AGENTS count changed; refresh the inventory baseline');
+assert.equal(runtimeVariantCount, 62, 'Runtime variant count changed; refresh the inventory baseline');
+assert.equal(runtimeFieldCount, 245, 'Runtime field-instance count changed; refresh the inventory baseline');
+assert.equal(runtimeScoreChecks, 124, 'Each variant must pass zero/max score fixtures');
+const fullRuntimeSmokeCases = runtimeScoreChecks;
+
 const sectionCases = [
   ['valid minimal desktop payload', validators.isValidDesktopPayload({ box: {} }), true],
   ['valid full desktop payload', validators.isValidDesktopPayload({ version: 'v70', box: {}, notes: {}, portraits: {}, prefs: {}, lang: 'zh-TW' }), true],
