@@ -9,8 +9,8 @@
 ## 1. 本輪重新核對的 Repository 基線
 
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
-- audit HEAD（本文件提交前）：`3280768ed0bf2925c6533f208736e1fbcd5b6f34`
-- audit 相對 main：ahead 197、behind 2
+- audit HEAD（本文件提交前）：`a19b3b7dee80cccca1cd3cd2bd87efe219affb45`
+- audit 相對 main：ahead 205、behind 2
 - main...audit 差異檔：90（截至本次 compare）；包含本輪產品 HTML 與 Builder 修正，不能再視為純 docs 差異
 - v71 唯一主程式 Blob：`b685a5aca07c532037eb31fbc26505ed31dd16b1`
 - Builder Blob：`846624414b0a0f05dbc9c6ae547a6ac766cc7755`
@@ -132,7 +132,7 @@
 - 已完成：Node 測試檔語法編譯檢查，並在 V8 重跑核心邏輯（inline scripts 2/2、teamSlots fixtures 9/9、Box/notes/portraits/prefs section schema fixtures 24/24、C1 變體 pair 4/4、same-variant keep 呼叫點 5）。
 - 尚未實測：Node CLI 在 Repository 工作目錄執行、Builder AST 測試實際執行、瀏覽器 localStorage 故障注入、linked JSON 真實寫入競速、pywebview / Windows、關閉 flush、Google Sites。
 - 執行紀錄：`docs/testing/2026-12-19-v71-wp07-save-protection-second-pass-result.md`。
-- 產品 HTML Blob SHA：`e0dc2de17934be8ed8a753f30cd26c83eaded322`；Builder Blob SHA：`846624414b0a0f05dbc9c6ae547a6ac766cc7755`。
+- 產品 HTML Blob SHA：`b685a5aca07c532037eb31fbc26505ed31dd16b1`；Builder Blob SHA：`846624414b0a0f05dbc9c6ae547a6ac766cc7755`。
 - 本次追加不代表整批結案；其餘 WP 仍依原登錄逐項關閉，不宣稱整體百分比。
 
 
@@ -155,3 +155,12 @@
 - WP-08 搬遷 SHA 核對失敗時，有備份則先核對備份再還原；無舊目的檔或還原失敗時隔離未驗證 destination。
 - 新增 `docs/testing/2026-12-19-v71-wp08-migration-rollback-tests.py`，尚未實際執行；Windows / portable / LOCALAPPDATA 實機搬遷仍未驗收。
 - 最新產品 HTML Blob SHA：`e0dc2de17934be8ed8a753f30cd26c83eaded322`；Builder Blob SHA：`846624414b0a0f05dbc9c6ae547a6ac766cc7755`。
+
+
+## 2026-12-19｜完整 native payload schema 再追加
+
+- 新增 `isValidDesktopPayload`：完整驗證 root keys、Box records、notes、portraits、prefs、lang 等欄位；native hydrate、完整 JSON import、linked full JSON bind 共用此 gate。
+- 未知 root 欄位或任何已知區塊格式錯誤時，拒絕整份 full payload；避免只還原可辨識部分後把未知資料靜默丟棄。
+- Native hydrate 的 PREFS_KEY finally write 只有在 `prefsStorageReadBlocked === false` 時執行；不再繞過 prefs corruption guard。
+- V8 合成驗證：Box／notes／portraits／prefs／full payload schema 24/24；兩個 inline scripts compile 2/2；prefs direct-write guard 2/2。
+- 最新產品 HTML Blob SHA：`b685a5aca07c532037eb31fbc26505ed31dd16b1`；Node regression script Blob SHA：`de841476cec997854e5c2d3ca5e24aed8131988d`。
