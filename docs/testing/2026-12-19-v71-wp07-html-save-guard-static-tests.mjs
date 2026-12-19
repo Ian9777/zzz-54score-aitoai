@@ -21,19 +21,23 @@ scripts.forEach((body, index) => {
   assert.doesNotThrow(() => new Function(body), 'Inline script ' + index + ' must parse');
 });
 
-const helperMatch = html.match(/function sanitizeTeamSlots\(rawSlots\) \{[\s\S]*?\n    \}/);
+const helperMatch = html.match(/function sanitizeTeamSlots\(rawSlots\) \{[\s\S]*?
+    \}/);
 assert.ok(helperMatch, 'Production sanitizeTeamSlots function must exist');
 const buildHelper = new Function('AGENTS', 'return (' + helperMatch[0] + ');');
 const sanitizeTeamSlots = buildHelper({ alpha: {}, beta: {}, gamma: {} });
 const helperStart = html.indexOf('function makeRuptureAgent(');
 const agentStart = html.indexOf('const AGENTS = {', helperStart);
-const agentEnd = html.indexOf('\n    };', agentStart);
+const agentEnd = html.indexOf('
+    };', agentStart);
 assert.ok(helperStart >= 0 && agentStart > helperStart && agentEnd > agentStart,
   'Production AGENTS data and helper functions must be locatable');
 const agentSource = html.slice(helperStart, agentEnd + 7);
-const AGENTS = new Function(agentSource + '\nreturn AGENTS;')();
+const AGENTS = new Function(agentSource + '
+return AGENTS;')();
 const compatibilityStart = html.indexOf('function canPreserveSameAgentVariantValues(');
-const compatibilityEnd = html.indexOf('\n    }', compatibilityStart) + 6;
+const compatibilityEnd = html.indexOf('
+    }', compatibilityStart) + 6;
 assert.ok(compatibilityStart >= 0 && compatibilityEnd > compatibilityStart,
   'Production variant compatibility helper must exist');
 const canPreserve = new Function('AGENTS',
@@ -43,7 +47,8 @@ for (const [agent, from, to] of [
 ]) {
   assert.equal(canPreserve(agent, from, to), true, agent + ' compatible M variant transition');
 }
-assert.equal(canPreserve('miyabi', 0, 8), false, 'Invalid variant must not preserve values');\nconst compatibleVariantCases = 4;
+assert.equal(canPreserve('miyabi', 0, 8), false, 'Invalid variant must not preserve values');
+const compatibleVariantCases = 4;
 
 const valid = [
   { id: 'alpha', pct: 85, m: 2, w: 1 },
@@ -78,7 +83,9 @@ for (const token of [
   'if (boxStorageReadBlocked || notesStorageReadBlocked || portraitsStorageReadBlocked || prefsStorageReadBlocked)',
   'Invalid player save section:',
   'Linked JSON contains an invalid ',
-  'Native save root/Box schema is invalid.',\n  '目前數值高於此配置的參考上限；已保留原值，不會自動降低。',\n  'canPreserveSameAgentVariantValues',
+  'Native save root/Box schema is invalid.',
+  '目前數值高於此配置的參考上限；已保留原值，不會自動降低。',
+  'canPreserveSameAgentVariantValues',
 ]) {
   assert.ok(html.includes(token), 'Missing save protection invariant: ' + token);
 }
