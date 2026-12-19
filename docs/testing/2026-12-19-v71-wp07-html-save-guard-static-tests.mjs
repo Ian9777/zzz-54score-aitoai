@@ -129,10 +129,10 @@ assert.ok(validatorsStart >= 0 && validatorsEnd > validatorsStart,
   'Production player-data section validators must exist');
 const validatorSource = html.slice(validatorsStart, validatorsEnd);
 const validators = new Function('AGENTS', 'sanitizeTeamSlots',
-  validatorSource + '\nreturn { isValidBoxData, isValidNotesData, isValidPortraitsData, isValidPrefsData, isValidDesktopPayload };'
+  validatorSource + '\nreturn { isValidBoxData, isValidNotesData, isValidPortraitsData, isValidPrefsData, isValidDesktopPayload, isValidW0ByVariant };'
 )(AGENTS, sanitizeTeamSlots);
 const presetsStart = html.indexOf('const W0_CUSTOM_PRESETS = {');
-const presetsEnd = html.indexOf('\\n    };', presetsStart);
+const presetsEnd = html.indexOf('\n    };', presetsStart);
 assert.ok(presetsStart >= 0 && presetsEnd > presetsStart, 'W0 preset table must be locatable');
 const W0_CUSTOM_PRESETS = new Function('return (' +
   html.slice(html.indexOf('{', presetsStart), presetsEnd + 6) + ');')();
@@ -245,7 +245,8 @@ for (const token of [
   'Native save root or player-data schema is invalid.',
   '目前數值高於此配置的參考上限；已保留原值，不會自動降低。',
   'canPreserveSameAgentVariantValues',
-  'applyPrefsSnapshot(parsed.prefs)',\n  'w0ByVariant: typeof state !== \'undefined\' ? state.raterW0ByVariant : {}',\n  'activateW0Variant(key, variantIdx)',
+  'applyPrefsSnapshot(parsed.prefs)',
+  'w0ByVariant: typeof state !== \'undefined\' ? state.raterW0ByVariant : {}',\n  'activateW0Variant(key, variantIdx)',
   'window.__ZZZ54_FLUSH_SAVES = flushPendingSaves',
   'await desktopDiskSaveChain',
   'await linkedFileSaveChain',
