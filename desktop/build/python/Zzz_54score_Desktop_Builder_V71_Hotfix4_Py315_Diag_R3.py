@@ -1319,7 +1319,7 @@ class ApiController:
         return None
 
     def write_save(self, payload):
-        """Reject non-standard JSON constants and require the existing root/box gate; keep atomic write."""
+        """Reject non-standard JSON constants and invalid player-save schemas; keep atomic write."""
         if not isinstance(payload, str):
             log_stage("PY_WRITE_SAVE_INVALID_TYPE", f"type={type(payload).__name__}", category="error")
             return False
