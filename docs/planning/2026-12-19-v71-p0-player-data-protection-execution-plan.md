@@ -156,3 +156,92 @@ WP-15 必須先於大範圍資料保存修改。WP-18 的權威來源／衝突�
 - v71 主程式 Blob SHA：1923bfe9ea6e1d892a9ec2630f064ed207fd97db
 - Builder Blob SHA：a95ebc29c80dc1f88666efabe88109102c19c533
 - 本次只新增本規劃文件；不合併、不 rebase、不 force push。
+
+
+## 9. 完整桌面 payload 欄位級盤點（依目前實際 builder／hydrate 靜態抽查）
+
+本節是**實作前候選規格**，用來讓 WP-15 能逐欄核定；不是已批准 schema，也不授權改變既有存檔行為。依據 audit branch 主程式 `buildFullDesktopPayload()`、`sanitizeBoxData()`、`sanitizeNotesData()`、`sanitizePortraitsData()` 及 `hydrateFromPywebview()`，並對照 Python `_is_valid_player_save_dict()`、`load_save()`、`write_save()`。
+
+### 9.1 根節點與版本欄位
+
+| 欄位 | 目前 builder 輸出 | 候選驗證要求 | 目前缺口／決策 |
+|---|---|---|---|
+| root | 一般 JS object | 必須為 JSON object；拒絕 null、array、scalar | Python writer 只要求 dict + box dict；HTML hydrate parse 成功即標成功 |
+| version | 固定字串 `v70` | 保留舊產品格式識別；不可單獨充當 schema version | 是否改名／保留待核定 |
+| schemaVersion | 無 | 新增獨立格式版本；明確定義舊版 mapping | 整數或字串格式、起始版本待核定 |
+| savedAt | `toISOString()` | 若存在必須是可解析且標準化的時間字串 | 舊檔缺失時是否接受待核定 |
+| lang | zh-TW／zh-CN／en／ja 其中之一 | 限定四個目前支援值；未知值可否 fallback 待核定 | hydrate 會忽略未知值，但沒有整份 schema gate |
+
+### 9.2 完整 payload 主要資料欄位
+
+| 欄位 | 目前 builder／sanitizer 行為 | 候選驗證要求 | 風險與注意 |
+|---|---|---|---|
+| box | 角色 ID 對應角色資料物件；sanitize 只保留已知 AGENTS | root 必須是 object；每個角色 ID 必須有效；每筆值必須 object；owned 必須依核定規則為 boolean；pct 為有限數字 0–105；m 為有限整數 0–6；w 為有限整數 0–5 | 現有 sanitizer 使用 Boolean()／Number() coercion，空字串、null、布林等可能被轉成數值，不適合直接當嚴格 schema gate |
+| notes | 已知角色 ID 對應非空字串，截至 500 字元 | root object；key 為有效角色 ID；value 為字串且長度上限 500 | 現有 sanitizer 會丟棄無效項目；嚴格 gate 應先回報不相容，不應靜默清空 |
+| portraits | 已知角色 ID 對應 data:image/ 字串，單筆長度小於 2,200,000 | root object；key 有效；value 符合允許的 image data URI 格式與單筆容量；總容量另訂 | localStorage 保存另有約 3,500,000 字元總量檢查；完整 payload／native 的總量限制需核定，不能把單筆與總量混為一談 |
+| prefs | builder 固定輸出以下子欄位 | prefs 必須為 object；各子欄位依 9.3 驗證 | Python writer 目前不驗證 prefs；HTML hydrate 只逐欄寬鬆讀取 |
+| 未知欄位 | JSON 可能帶有額外欄位 | 未知欄位採 reject、preserve 或 ignore 必須明確決定；未知未來 schema 不可降級寫回 | 不得因忽略未知欄位而把較新版本存檔重寫成舊格式 |
+
+### 9.3 prefs 子欄位
+
+| 欄位 | builder 現況／hydrate 接受條件 | 候選驗證要求 | 備註 |
+|---|---|---|---|
+| view | rater／team／box／tier／team-tier | 僅接受列舉值 | 目前未知值沿用既有 state.view |
+| agent | builder 預設 sunbringer；hydrate 僅在 AGENTS 存在時採用 | 必須為已知 agent ID | 不存在時目前 fallback，不代表完整 payload 有效 |
+| variantIdx | builder 輸出整數；hydrate 夾在該角色 variant 範圍 | 必須為有限整數，且在指定 agent 的有效 variant 範圍 | 先驗證 agent，再驗證 variantIdx；不得跨角色沿用錯誤索引 |
+| raterM | 0 | 有限整數 0–6 | hydrate 目前 Number() coercion + clamp |
+| raterW | 1 | 有限整數 0–5 | hydrate 目前 Number() coercion + clamp |
+| raterStage | starter／mid／extreme | 僅接受列舉值 | 未知值目前忽略 |
+| teamSlots | state.teamSlots | 依第 4 節共用 sanitizer | 目前僅三格與 agent ID 檢查；pct/m/w 未完整驗證 |
+| desktopLocMode | localappdata／portable | 僅接受列舉值 | UI 設定值；需核定 web-only 環境缺省策略 |
+| uiFontScale | builder fallback 1.0；hydrate 接受 0.85–1.4 | 有限數字 0.85–1.4 | 目前只檢 typeof number 與範圍 |
+| miniFontScale | builder fallback 1.15；hydrate 接受 0.85–1.6 | 有限數字 0.85–1.6 | 目前只檢 typeof number 與範圍 |
+
+### 9.4 嚴格驗證與資料正規化必須分成兩階段
+
+建議未來讀取管線固定為：
+
+1. **原始來源檢查：** 保留原始 bytes／字串及來源識別，不修改來源。
+2. **語法解析：** 僅判斷 JSON 語法是否有效。
+3. **格式辨識：** 區分完整桌面 payload、Box-only JSON、分享快照、legacy 舊版及未知格式。
+4. **schema 驗證：** 嚴格檢查型別、必要欄位、範圍、版本；不得先用現有寬鬆 sanitizer 把非法值轉成看似合法的預設值。
+5. **migration：** 僅對明確支援的舊版執行純轉換，保留原始來源。
+6. **轉換結果再次驗證：** migration 輸出必須通過目前 schema。
+7. **套用：** 將完整驗證結果一次性套用到記憶體；不得逐欄混入另一個來源。
+8. **回寫授權：** 只有明確選定的有效來源才可成為寫入目標；失敗／不相容來源永不自動覆寫。
+
+現有 `sanitizeBoxData()`、`sanitizeNotesData()`、`sanitizePortraitsData()` 可作「清理／轉換」參考，但不能直接取代嚴格 validator。否則可能出現「驗證前先丟棄無效欄位，最後把殘缺資料當成合法資料」的假通過。
+
+### 9.5 WP-15 可重現的欄位級測試向量（尚未執行）
+
+以匿名化 fixture 為準，不使用真實玩家資料。每個拒絕案例都需確認來源原始 SHA-256 不變、沒有觸發任何自動寫入。
+
+| 向量 | 輸入變化 | 預期 |
+|---|---|---|
+| S-01 | 完整目前版本 payload，所有欄位合法 | schema 通過；往返後資料等價 |
+| S-02 | root 為 array／null／string | 拒絕；不得 hydrate 或 write |
+| S-03 | box 為 array／null／string | 拒絕；不得把它清成空 Box |
+| S-04 | box 角色 ID 未知，或角色值不是 object | 依未知角色欄位政策拒絕或明確隔離；不可靜默丟棄後當完整成功 |
+| S-05 | pct 為 null／true／""／"85"／NaN／Infinity／-1／105.5／106 | 嚴格拒絕非法型別或超界；不可 Number() coercion 後通過 |
+| S-06 | m/w 為小數、字串、布林、負數或超界 | 拒絕；不得 round／clamp 假裝有效 |
+| S-07 | notes 有未知角色 key、非字串或超過 500 字元 | 依核定的 reject/preserve 規則處理；不得未提示丟棄 |
+| S-08 | portraits 非 data:image、單筆超限或總量超限 | 拒絕或進入明確容量處理；原始來源保留 |
+| S-09 | prefs.teamSlots 缺少、不是三格或 slot 欄位非法 | 依舊版 migration mapping 或拒絕；不可直接把非法值放進 state |
+| S-10 | variantIdx 小於 0、超出角色 variant 數、非整數 | 僅由明確舊版 mapping 修復；未知格式拒絕 |
+| S-11 | uiFontScale／miniFontScale 為 NaN、Infinity、字串或超範圍 | 拒絕或按核定舊版規則遷移；不可直接套用 |
+| S-12 | schemaVersion 大於程式支援版本 | incompatible；唯讀保留／匯出；禁止降版覆寫 |
+| S-13 | version 是 v70 但缺 schemaVersion | 僅可套用明確定義的 legacy mapping；不得推測等於目前 schema |
+| S-14 | 合法空 Box 的正式備份 | 只有格式辨識成功後，交由 WP-16 的清空確認政策處理 |
+
+### 9.6 實作前決策清單（負責人核定）
+
+- [ ] schemaVersion 的表示法、第一個正式版本值及與 `version:'v70'` 的關係。
+- [ ] 舊版 v70 完整 payload 的必要／可選欄位與 migration mapping。
+- [ ] box／notes／portraits 的未知角色 ID、未知欄位採拒絕、保留或隔離。
+- [ ] teamSlots 非法資料採拒絕整組或隔離單格；重複 agent 沿用何種既有規則。
+- [ ] portrait 單筆／總量容量限制與 native、linked JSON、localStorage 的一致性。
+- [ ] 完整 payload 缺少 savedAt、lang、prefs 子欄位時是否屬可遷移舊檔。
+- [ ] 未知未來版本的唯讀、匯出及復原介面。
+- [ ] JSON writer 是否必須保留未知欄位，或明確拒絕寫入未知 schema。
+
+**本節結論：** 現有程式可以提供欄位現況與候選邊界，但尚不足以直接宣告完整 schema。負責人核定上述決策前，WP-15 仍是規格未完成，不應開始會改變存檔格式的產品程式修改。
