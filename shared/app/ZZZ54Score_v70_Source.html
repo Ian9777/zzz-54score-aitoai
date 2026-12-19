@@ -4317,6 +4317,8 @@
     let storageBlockedWarned = false;
     let desktopDiskSaveWarned = false;
     let linkedFileSaveWarned = false;
+    let desktopDiskSaveLastOk = true;
+    let linkedFileSaveLastOk = true;
     let desktopDiskSaveChain = Promise.resolve();
     let linkedFileSaveChain = Promise.resolve();
     let linkedFileHandle = null;
@@ -4517,8 +4519,10 @@
           .then((ok) => {
             if (ok === false) throw new Error('Native save returned false');
             desktopDiskSaveWarned = false;
+            desktopDiskSaveLastOk = true;
           })
           .catch(() => {
+            desktopDiskSaveLastOk = false;
             if (!desktopDiskSaveWarned) {
               desktopDiskSaveWarned = true;
               showShareToast(currentLang === 'en'
@@ -4533,35 +4537,69 @@
         clearTimeout(fileSaveTimer);
         fileSaveTimer = setTimeout(() => {
           fileSaveTimer = null;
-          // Serialize linked-file writes too: a slower earlier write must never
-          // finish after and overwrite a newer payload.
-          linkedFileSaveChain = linkedFileSaveChain.then(async () => {
-            let writable = null;
-            try {
-              writable = await targetHandle.createWritable();
-              await writable.write(payloadStr);
-              await writable.close();
-              writable = null;
-            } catch (e) {
-              if (writable && typeof writable.abort === 'function') {
-                try { await writable.abort(); } catch (_) {}
-              }
-              throw e;
-            }
-          }).then(() => {
-            linkedFileSaveWarned = false;
-          }).catch(e => {
-            if (!linkedFileSaveWarned) {
-              linkedFileSaveWarned = true;
-              showShareToast(currentLang === 'en'
-                ? 'Linked JSON could not be updated. Check file permission and export a backup.'
-                : (currentLang === 'ja' ? 'リンク済みJSONを更新できません。権限を確認してバックアップしてください。'
-                  : localizeText('綁定的 JSON 檔案無法更新，請檢查權限並另行匯出備份。')));
-            }
-          });
+          queueLinkedFileWrite(targetHandle, payloadStr);
         }, 250);
       }
     }
+
+    function queueLinkedFileWrite(targetHandle, payloadStr) {
+      linkedFileSaveChain = linkedFileSaveChain.then(async () => {
+        let writable = null;
+        try {
+          writable = await targetHandle.createWritable();
+          await writable.write(payloadStr);
+          await writable.close();
+          writable = null;
+        } catch (e) {
+          if (writable && typeof writable.abort === 'function') {
+            try { await writable.abort(); } catch (_) {}
+          }
+          throw e;
+        }
+      }).then(() => {
+        linkedFileSaveWarned = false;
+        linkedFileSaveLastOk = true;
+      }).catch(e => {
+        linkedFileSaveLastOk = false;
+        if (!linkedFileSaveWarned) {
+          linkedFileSaveWarned = true;
+          showShareToast(currentLang === 'en'
+            ? 'Linked JSON could not be updated. Check file permission and export a backup.'
+            : (currentLang === 'ja' ? 'リンク済みJSONを更新できません。権限を確認してバックアップしてください。'
+              : localizeText('綁定的 JSON 檔案無法更新，請檢查權限並另行匯出備份。')));
+        }
+      });
+    }
+
+    async function flushPendingSaves() {
+      if (typeof isViewingSharedSnapshot !== 'undefined' && isViewingSharedSnapshot) return true;
+      const blocked = boxStorageReadBlocked || notesStorageReadBlocked || portraitsStorageReadBlocked || prefsStorageReadBlocked;
+      if (!blocked) {
+        desktopDiskSaveLastOk = true;
+        linkedFileSaveLastOk = true;
+        syncDesktopDiskSave();
+        if (fileSaveTimer) {
+          clearTimeout(fileSaveTimer);
+          fileSaveTimer = null;
+          if (linkedFileHandle) {
+            queueLinkedFileWrite(linkedFileHandle, JSON.stringify(buildFullDesktopPayload(), null, 2));
+          }
+        }
+      } else {
+        clearTimeout(fileSaveTimer);
+        fileSaveTimer = null;
+      }
+      try {
+        await desktopDiskSaveChain;
+        await linkedFileSaveChain;
+      } catch (e) {
+        return false;
+      }
+      return desktopDiskSaveLastOk && linkedFileSaveLastOk;
+    }
+
+    window.__ZZZ54_FLUSH_SAVES = flushPendingSaves;
+    window.addEventListener('pagehide', () => { flushPendingSaves().catch(() => {}); });
 
     let isBootstrapping = true;
     function sanitizeTeamSlots(rawSlots) {
