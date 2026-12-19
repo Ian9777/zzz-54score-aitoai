@@ -5409,6 +5409,7 @@
       grid.innerHTML = '';
       v.fields.forEach(f => {
         const val = state.values[f.key] ?? f.maxVal;
+        const isOverFieldCap = Number.isFinite(val) && val > f.maxVal;
         const wrap = document.createElement('label');
         wrap.className = 'block bg-[#0d0f14] border border-slate-800 rounded-xl p-3 focus-within:border-cyan-400 transition';
         wrap.innerHTML = `
@@ -5416,6 +5417,7 @@
             <span>${localizeStatLabel(f.label)}</span>
             <span class="text-[11px] text-slate-500">${currentLang==="zh-TW"?"極限 ": (currentLang==="zh-CN"?"极限 ": (currentLang==="en"?"Cap ":"上限 "))}${f.maxVal}${f.unit}</span>
           </div>
+          ${isOverFieldCap ? `<div class="text-[10px] text-amber-300 mb-1">${localizeText('目前數值高於此配置的參考上限；已保留原值，不會自動降低。')}</div>` : ''}
           <div class="flex items-center gap-1.5">
             <input type="number" step="${f.step}" min="0" data-key="${f.key}" value="${val}" placeholder="${f.placeholder}"
               class="w-full bg-transparent text-lg font-bold text-white tabular-nums focus:outline-none">
@@ -7115,11 +7117,35 @@
       return 0;
     }
 
+    function canPreserveSameAgentVariantValues(agentId, fromIdx, toIdx) {
+      if (fromIdx === toIdx) return true;
+      const agent = AGENTS[agentId];
+      const fromVariant = agent?.variants?.[fromIdx];
+      const toVariant = agent?.variants?.[toIdx];
+      if (!fromVariant || !toVariant) return false;
+      // These are the only two multi-variant agents in the current data table.
+      // Their M variants retain the same stat semantics; only benchmark targets
+      // and score calculations change. Keep values, then recalculate.
+      const approvedPairs = {
+        miyabi: ['m0:m2', 'm2:m0'],
+        yixuan: ['m0:m1', 'm1:m0']
+      };
+      if (!(approvedPairs[agentId] || []).includes(fromVariant.id + ':' + toVariant.id)) return false;
+      const fromFields = fromVariant.fields || [];
+      const toFields = toVariant.fields || [];
+      if (fromFields.length !== toFields.length) return false;
+      return fromFields.every((field, index) => {
+        const next = toFields[index];
+        return next && field.key === next.key && field.label === next.label &&
+          field.unit === next.unit && field.step === next.step;
+      });
+    }
+
     document.getElementById('rater-m-select').addEventListener('change', (e) => {
       state.raterM = parseInt(e.target.value, 10) || 0;
       const nextVar = getRecommendedVariantIdx(state.agent, state.raterM);
       // Same agent + same variant is C0: M changes must not erase manual inputs.
-      const presetMode = nextVar === state.variantIdx ? 'keep' : 'max';
+      const presetMode = canPreserveSameAgentVariantValues(state.agent, state.variantIdx, nextVar) ? 'keep' : 'max';
       selectAgent(state.agent, nextVar, presetMode);
     });
 
@@ -7127,7 +7153,7 @@
       const nextVar = parseInt(e.target.value, 10);
       // Re-selecting the active variant is C0; a genuinely different variant
       // still follows the pending C0-C4 field compatibility policy.
-      selectAgent(state.agent, nextVar, nextVar === state.variantIdx ? 'keep' : 'max');
+      selectAgent(state.agent, nextVar, canPreserveSameAgentVariantValues(state.agent, state.variantIdx, nextVar) ? 'keep' : 'max');
     });
     document.getElementById('btn-fill-max').addEventListener('click', () => {
       getVariant().fields.forEach(f => { state.values[f.key] = f.maxVal; });
