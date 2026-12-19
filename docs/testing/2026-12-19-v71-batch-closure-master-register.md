@@ -9,10 +9,10 @@
 ## 1. 本輪重新核對的 Repository 基線
 
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
-- audit HEAD（本文件提交前）：`820c7fc20607982706d3595f37cf1d4658e07528`
-- audit 相對 main：ahead 217、behind 2
-- main...audit 差異檔：90（截至本次 compare）；包含本輪產品 HTML 與 Builder 修正，不能再視為純 docs 差異
-- v71 唯一主程式 Blob：`aa35eb6596859d568702870928ca42e8cc2f4d46`
+- audit HEAD（本文件提交前）：`0a07f874805ade3f3d60edc7f1d4695f02c2c9a2`
+- audit 相對 main：ahead 254、behind 2
+- main...audit 差異檔：92（截至本次 compare）；包含本輪產品 HTML 與 Builder 修正，不能再視為純 docs 差異
+- v71 唯一主程式 Blob：`9ba87b74d38489ed4453f89d3e805cf3e411f528`
 - Builder Blob：`f564865e5bbf68e3ced55860520abd02db6f0003`
 - WP-27 C0–C4 政策 Blob：`b6cb906d51d30cf786d96436913ddc5258c2afec`
 - WP-15 執行紀錄 Blob：`6051f2b797a2653bb9cbb9e40fcd08ac318ae0c6`
@@ -24,12 +24,12 @@
 |---|---|---|---|
 | WP-00 基準與版本線 | FIX8 唯讀；main v71 source 唯一；audit branch 落後 main 2 commits | 鎖定來源、版本／資料／存檔 schema、manifest；比對正式基準；保留回退點 | 進行中 |
 | WP-01 評分公式 | 已盤點強攻、異常、支援、防護等公式與固定加成疑點 | 逐角色／variant 公式卡、外部依據、邊界與獨立複核 | 進行中 |
-| WP-02 暴率與溢出 | 已識別有效暴率封頂、超額不應直接扣分、低於封頂有未暴擊風險、raw/display clamp 混用 | rawPct／displayPct／有效收益／提示分離；固定其他屬性的單變數測試；提示不得鼓勵不合理降暴率 | 進行中 |
-| WP-03 notes／門檻提示 | 多份角色稽核指出只檢單一條件卻宣稱多條全達標；支援隊伍門檻與個人分數不同 | 每段提示的每個宣稱條件都必須逐一判斷；補齊回歸 fixture；區分隊伍增益門檻與個人滿分 | 進行中 |
+| WP-02 暴率與溢出 | 已識別有效暴率封頂、超額不應直接扣分、低於封頂有未暴擊風險、raw/display clamp 混用 | 已修正通用強攻、Miyabi/Yixuan 多變體、命破、葉瞬光、洛克茜的100%提示；鋒御二次銳暴200%改精確門檻；超額警告分類修正。raw/display clamp與完整角色公式仍待核對 | 進行中 |
+| WP-03 notes／門檻提示 | 多份角色稽核指出只檢單一條件卻宣稱多條全達標；支援隊伍門檻與個人分數不同 | 已將相關暴率提示改為精確短缺／精確溢出／剛好達標三態，洛克茜暴率與回能拆開判斷；其他角色複合門檻仍待逐一核對 | 進行中 |
 | WP-04 54 詞合法性 | 已有 roll、槽位、主副詞條與算術稽核 | 可重現 validator、合法／非法／邊界／缺資料 fixture；不可改寫正式基準 | 進行中 |
-| WP-05 W0 custom | 已盤點 tier、preset、apply、delta 與 benchmark 的交互；有跨角色洩漏、零差值範圍及分數／顯示一致性疑點 | 明確隔離每角色／variant／音擎狀態；核對 delta 基準與回退；W0 切換不得覆蓋手動面板 | 進行中 |
+| WP-05 W0 custom | 已盤點 tier、preset、apply、delta 與 benchmark 的交互；有跨角色洩漏、零差值範圍及分數／顯示一致性疑點 | 已新增 `w0ByVariant`，以 agentId::variantId 隔離 tier/preset/delta，納入 prefs 完整存檔並驗證 delta key 對應精確 variant；V8隔離 fixture 通過。delta基準／音擎個別保存／benchmarks與notes仍待核對 | 進行中 |
 | WP-06 手動面板相容 | `selectAgent` 共 16 命中（含定義），15 個呼叫點；W／W0 同角色也會 max 重設；完整 AGENTS 執行期展開 60 Agent／62 Variant／245 欄位實例；`er` 有 17 個 `/s` 與 3 個空 unit | 解析完整 agent/variant schema；同角色 W/W0 C0 與 Miyabi/Yixuan M variant C1 已實作；跨角色不沿用；ER 單位與其他相容邊界仍需核對及回歸 | 進行中 |
-| WP-07 存檔匯入／匯出 | 已記錄 F-222～F-234：linked JSON 寫入競態、無效來源覆寫、localStorage 損壞覆蓋、schema/version gate 不足、teamSlots 數值污染、分享快照契約差異 | 已實作 Box record / notes / portraits / prefs validators、localStorage 損壞封鎖、native/linked 寫入保護、prefs hydrate/import 修正及 teamSlots 驗證；來源 revision 仲裁、flush/close、round-trip／瀏覽器故障注入仍待完成 | 進行中 |
+| WP-07 存檔匯入／匯出 | 已記錄 F-222～F-234：linked JSON 寫入競態、無效來源覆寫、localStorage 損壞覆蓋、schema/version gate 不足、teamSlots 數值污染、分享快照契約差異 | 已實作 Box record / notes / portraits / prefs validators、localStorage 損壞封鎖、native/linked 寫入保護、prefs hydrate/import、teamSlots驗證、close flush與W0 prefs持久化；來源revision仲裁、round-trip／瀏覽器故障注入仍待完成 | 進行中 |
 | WP-08 桌面 Builder／遷移 | Builder 只驗 root dict + box dict；Python JSON 接受 NaN/Infinity；LOCALAPPDATA／portable 搬遷回復不足 | 已實作 strict JSON 拒絕 NaN/Infinity、load error 與 not_found 區分、搬遷 SHA 失敗自動還原／隔離；完整 schema gate 與 Windows writer／搬遷實測仍待完成 | 進行中 |
 | WP-09 既有功能回歸 | v71 全功能尚無完整證據 | 單人／隊伍／Box／備註／頭像／分享／離線／重開／四語逐項回歸 | 未完成 |
 | WP-10 Windows／桌寵 | R3 是診斷 Builder，不是正式 EXE；長時間無響應根因未定；透明／穿透／多螢幕需實機 | 正式建置、產物 SHA、Windows 實機矩陣、長時間與資料安全測試 | 未完成 |
@@ -48,7 +48,7 @@
 - 完整 AGENTS 執行期展開已完成：60 Agent／62 Variant／245 欄位實例；只有 Miyabi m0/m2 與 Yixuan m0/m1 兩組多 variant。
 - 同角色 W/W0 C0 與兩組 M variant C1 保留修正已實作；跨角色不沿用。
 - ER 單位 17 筆為 `/s`、3 筆為空，仍待官方欄位契約核實。
-- V8 inline script compile 2/2、teamSlots 9/9、Box／notes／portraits／prefs 19/19、C1 pair 4/4；瀏覽器互動及 Windows／pywebview 未測。
+- V8 inline script compile 2/2、teamSlots 9/9、Box／notes／portraits／prefs 19/19、C1 pair 4/4；W0 per-agent/variant隔離與prefs schema fixture通過；瀏覽器互動及 Windows／pywebview 未測。
 
 ## 4. 整批實作順序（不可跳關）
 
@@ -163,7 +163,7 @@
 - 未知 root 欄位或任何已知區塊格式錯誤時，拒絕整份 full payload；避免只還原可辨識部分後把未知資料靜默丟棄。
 - Native hydrate 的 PREFS_KEY finally write 只有在 `prefsStorageReadBlocked === false` 時執行；不再繞過 prefs corruption guard。
 - V8 合成驗證：Box／notes／portraits／prefs／full payload schema 24/24；兩個 inline scripts compile 2/2；prefs direct-write guard 2/2。
-- 最新產品 HTML Blob SHA：`aa35eb6596859d568702870928ca42e8cc2f4d46`；Node regression script Blob SHA：`50571cc2c9b73381f7eb673fc4cc9be49035a17a`。
+- 最新產品 HTML Blob SHA：`aa35eb6596859d568702870928ca42e8cc2f4d46`；Node regression script Blob SHA：`9a52b85983ef7dce908fc83f3590c46915e33352`。
 
 
 ## 2026-12-19｜WP-07 / WP-10 close-time flush 追加
@@ -175,3 +175,16 @@
 - 尚未驗證：真實 Chromium／pywebview callback、Windows 關閉流程、WebView2、實際檔案系統權限與關閉競速。
 - HTML Blob SHA：`aa35eb6596859d568702870928ca42e8cc2f4d46`；Builder Blob SHA：`f564865e5bbf68e3ced55860520abd02db6f0003`。
 - Node test Blob SHA：`50571cc2c9b73381f7eb673fc4cc9be49035a17a`；Python test Blob SHA：`8bea71973d3251b13a169893c088f5202df4dbec`。
+
+
+## 2026-12-19｜WP-02／WP-03／WP-05 連續修正追加
+
+- W0 custom 新增 `w0ByVariant` prefs map，以 `agentId::variantId` 為 key，分別保存 tier、preset、presetName、delta；切換 agent／variant 時載入對應狀態，不再共用單一全域 custom state。
+- W0 map validator 只接受實際存在的 agent/variant；delta key 必須存在於該 variant.fields，數值必須為有限數字且受長度／數量上限限制；native、linked、browser prefs hydrate 皆經共同 prefs validator。
+- CRIT 提示新增共用狀態函式：低於100%明示未暴擊風險；超過100%列出溢出量並明示超額不加收益、不直接扣分；剛好100%才顯示精準滿百。
+- 修正通用強攻、星見雅 M0/M2、儀玄 M0/M1、命破共用工廠、葉瞬光與洛克茜提示；洛克茜暴率與3.12回能拆開判斷，避免只滿一項卻宣稱全部達標。
+- 鋒御挽晝／克拉蕾200%二次銳暴門檻由198%容忍判定改為精確200%，並明示差距／超額；超出／超額提示會觸發警告樣式。
+- 修正葉瞬光與奧菲絲靜態描述：進戰100.6%／100.4%是溢出，不再稱「不溢出」；星見雅與儀玄描述亦改為符合加成後的實際數值。
+- Regression harness 加入W0隔離、W0 schema、CRIT低於／剛好／超過100%、200%二次銳暴邊界、超額警告與靜態描述檢查；在V8 mock host執行通過，inline scripts compile 2/2。
+- 本輪產品 HTML Blob SHA：`9ba87b74d38489ed4453f89d3e805cf3e411f528`；Node regression test Blob SHA：`9a52b85983ef7dce908fc83f3590c46915e33352`。
+- 本輪尚未完成：真實瀏覽器互動、玩家資料往返、Windows／pywebview實機；W0 delta依據、各角色公式外部依據及其他複合提示仍需整批核對。
