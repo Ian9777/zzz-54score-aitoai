@@ -8632,35 +8632,7 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
           }
           if (data.lang && ['zh-TW', 'zh-CN', 'en', 'ja'].includes(data.lang)) currentLang = data.lang;
           if (Object.prototype.hasOwnProperty.call(data, 'prefs')) {
-            if (isValidPrefsData(data.prefs)) {
-              prefsStorageReadBlocked = false;
-              state.raterW0ByVariant = data.prefs.w0ByVariant ? { ...data.prefs.w0ByVariant } : {};
-            if (data.prefs.raterM !== undefined) state.raterM = Math.max(0, Math.min(6, Number(data.prefs.raterM) || 0));
-            if (data.prefs.raterW !== undefined) state.raterW = Math.max(0, Math.min(5, Number(data.prefs.raterW) || 1));
-            if (['starter', 'mid', 'extreme'].includes(data.prefs.raterStage)) state.raterStage = data.prefs.raterStage;
-            const restoredTeamSlots = sanitizeTeamSlots(data.prefs.teamSlots);
-            if (restoredTeamSlots) state.teamSlots = restoredTeamSlots;
-            if (['localappdata', 'portable'].includes(data.prefs.desktopLocMode)) {
-              const locEl = document.getElementById('desktop-loc-mode');
-              if (locEl) locEl.value = data.prefs.desktopLocMode;
-            }
-            if (typeof data.prefs.uiFontScale === 'number' && data.prefs.uiFontScale >= 0.85 && data.prefs.uiFontScale <= 1.4) {
-              uiFontScale = data.prefs.uiFontScale;
-              applyUiFontScale();
-            }
-            if (typeof data.prefs.miniFontScale === 'number' && data.prefs.miniFontScale >= 0.85 && data.prefs.miniFontScale <= 1.6) {
-              miniFontScale = data.prefs.miniFontScale;
-            }
-            const aId = (data.prefs.agent && AGENTS[data.prefs.agent]) ? data.prefs.agent : state.agent;
-            const maxVar = Math.max(0, (AGENTS[aId]?.variants?.length || 1) - 1);
-            const vId = Number.isInteger(data.prefs.variantIdx) ? Math.max(0, Math.min(maxVar, data.prefs.variantIdx)) : 0;
-            const vw = ['rater', 'team', 'box', 'tier', 'team-tier'].includes(data.prefs.view) ? data.prefs.view : state.view;
-            applyLanguage();
-            selectAgent(aId, vId, 'max');
-            switchView(vw);
-            } else {
-              prefsStorageReadBlocked = true;
-            }
+            if (!applyPrefsSnapshot(data.prefs)) prefsStorageReadBlocked = true;
           } else {
             applyLanguage();
             if (state.view === 'box') renderBoxView();
