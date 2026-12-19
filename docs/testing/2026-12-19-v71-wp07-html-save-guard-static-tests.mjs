@@ -104,6 +104,7 @@ for (const token of [
   'Native save root/Box schema is invalid.',
   '目前數值高於此配置的參考上限；已保留原值，不會自動降低。',
   'canPreserveSameAgentVariantValues',
+  'applyPrefsSnapshot(parsed.prefs)',
 ]) {
   assert.ok(html.includes(token), 'Missing save protection invariant: ' + token);
 }
