@@ -8539,7 +8539,9 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
           if (!boxStorageReadBlocked) {
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
           }
-          try { localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs)); } catch(e) { warnStorageWriteFailure(); }
+          if (!prefsStorageReadBlocked) {
+            try { localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs)); } catch(e) { warnStorageWriteFailure(); }
+          }
           if (nativeSaveReadOk) syncDesktopDiskSave();
           try { if (typeof window.pywebview.api.log_client_stage === 'function') window.pywebview.api.log_client_stage('HYDRATE_DONE', 'ok=' + String(nativeSaveReadOk)); } catch (e) {}
           if (window.__ZZZ_MARK_NATIVE_HYDRATED) window.__ZZZ_MARK_NATIVE_HYDRATED();
