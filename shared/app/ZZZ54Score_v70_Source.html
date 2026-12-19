@@ -4362,11 +4362,43 @@
       );
     }
 
+    function isValidW0ByVariant(rawObj) {
+      if (!rawObj || typeof rawObj !== 'object' || Array.isArray(rawObj)) return false;
+      const allowedKeys = new Set(Object.values(AGENTS).flatMap(agent =>
+        (agent.variants || []).flatMap(variant => (variant.fields || []).map(field => field.key))
+      ));
+      return Object.entries(rawObj).every(([contextKey, entry]) => {
+        const sep = contextKey.indexOf('::');
+        if (sep <= 0) return false;
+        const agentId = contextKey.slice(0, sep);
+        const variantId = contextKey.slice(sep + 2);
+        const agent = AGENTS[agentId];
+        if (!agent || !agent.variants.some(variant => variant.id === variantId)) return false;
+        if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return false;
+        if (Object.keys(entry).some(key => !['tier', 'custom'].includes(key))) return false;
+        if (entry.tier !== undefined && !['sRank', 'aRank', 'f2pRank', 'custom'].includes(entry.tier)) return false;
+        if (entry.custom !== undefined) {
+          const custom = entry.custom;
+          if (!custom || typeof custom !== 'object' || Array.isArray(custom)) return false;
+          if (Object.keys(custom).some(key => !['preset', 'presetName', 'deltas'].includes(key))) return false;
+          if (custom.preset !== undefined && (typeof custom.preset !== 'string' || custom.preset.length > 64)) return false;
+          if (custom.presetName !== undefined && (typeof custom.presetName !== 'string' || custom.presetName.length > 120)) return false;
+          if (custom.deltas !== undefined) {
+            if (!custom.deltas || typeof custom.deltas !== 'object' || Array.isArray(custom.deltas)) return false;
+            if (Object.entries(custom.deltas).some(([key, value]) =>
+              !allowedKeys.has(key) || typeof value !== 'number' || !Number.isFinite(value) || Math.abs(value) > 1000
+            )) return false;
+          }
+        }
+        return true;
+      });
+    }
+
     function isValidPrefsData(rawObj) {
       if (!rawObj || typeof rawObj !== 'object' || Array.isArray(rawObj)) return false;
       const allowed = new Set([
         'view', 'agent', 'variantIdx', 'raterM', 'raterW', 'raterStage',
-        'teamSlots', 'desktopLocMode', 'uiFontScale', 'miniFontScale'
+        'teamSlots', 'desktopLocMode', 'uiFontScale', 'miniFontScale', 'w0ByVariant'
       ]);
       if (Object.keys(rawObj).some(key => !allowed.has(key))) return false;
       if (rawObj.view !== undefined && !['rater', 'team', 'box', 'tier', 'team-tier'].includes(rawObj.view)) return false;
@@ -4378,6 +4410,7 @@
       if (rawObj.raterW !== undefined && (!Number.isInteger(rawObj.raterW) || rawObj.raterW < 0 || rawObj.raterW > 5)) return false;
       if (rawObj.raterStage !== undefined && !['starter', 'mid', 'extreme'].includes(rawObj.raterStage)) return false;
       if (rawObj.teamSlots !== undefined && rawObj.teamSlots !== null && !sanitizeTeamSlots(rawObj.teamSlots)) return false;
+      if (rawObj.w0ByVariant !== undefined && !isValidW0ByVariant(rawObj.w0ByVariant)) return false;
       if (rawObj.desktopLocMode !== undefined && !['localappdata', 'portable'].includes(rawObj.desktopLocMode)) return false;
       if (rawObj.uiFontScale !== undefined && (typeof rawObj.uiFontScale !== 'number' || !Number.isFinite(rawObj.uiFontScale) || rawObj.uiFontScale < 0.85 || rawObj.uiFontScale > 1.4)) return false;
       if (rawObj.miniFontScale !== undefined && (typeof rawObj.miniFontScale !== 'number' || !Number.isFinite(rawObj.miniFontScale) || rawObj.miniFontScale < 0.85 || rawObj.miniFontScale > 1.6)) return false;
@@ -4783,7 +4816,7 @@
       'blood_marrow': { role: '鋒御', label: '[鋒御] 大月卡：血髓秘匣 (+20% 暴率)', deltas: { cr: 10.0 } }
     };
 
-    let state = { view: 'rater', agent: 'sunbringer', variantIdx: 0, raterM: 0, raterW: 1, raterW0Tier: 'f2pRank', raterW0Custom: { preset: '', presetName: '', deltas: {} }, raterStage: 'extreme', raterInputMode: 'manual', raterLazy: { d4: 'auto', d5: 'auto', d6: 'auto', subs: 26 }, tierOnlyFriendly: false, values: {}, roleFilter: '全部', search: '', tierRole: '全部', teamTierRole: '全部', teamSlots: [
+    let state = { view: 'rater', agent: 'sunbringer', variantIdx: 0, raterM: 0, raterW: 1, raterW0Tier: 'f2pRank', raterW0Custom: { preset: '', presetName: '', deltas: {} }, raterW0ByVariant: {}, raterStage: 'extreme', raterInputMode: 'manual', raterLazy: { d4: 'auto', d5: 'auto', d6: 'auto', subs: 26 }, tierOnlyFriendly: false, values: {}, roleFilter: '全部', search: '', tierRole: '全部', teamTierRole: '全部', teamSlots: [
       { id: 'remiel', pct: 85, m: 0, w: 1 }, { id: 'phoenix', pct: 85, m: 0, w: 1 }, { id: 'velina', pct: 85, m: 0, w: 1 }
     ]};
 
