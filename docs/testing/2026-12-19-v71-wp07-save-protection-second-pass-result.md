@@ -1,0 +1,38 @@
+# v71 WP-07 存檔保護第二輪實作紀錄
+
+日期：2026-12-19  
+分支：`audit/w0-custom-state-flow-2026-12-18`  
+範圍：唯一產品主程式 `shared/app/ZZZ54Score_v70_Source.html`；既有 Builder 嚴格 JSON / 讀檔錯誤處理回歸確認。
+
+## 本輪實作
+
+1. 擴大損壞資料保護範圍：除了 Box，另對 notes、portraits、prefs 分別記錄讀取失敗狀態。
+2. notes、portraits、prefs 在 localStorage 解析失敗或根型別錯誤時，不再默默以空物件取代後繼續自動保存。
+3. 任一玩家資料區塊處於讀取封鎖狀態時，暫停完整桌面 payload 寫入，避免一次保存把其他區塊的空預設值覆蓋到 native / linked JSON。
+4. 各區塊只有在匯入或 hydrate 得到有效對應資料後才解除封鎖；Box-only 匯入不會錯誤解除 notes、portraits 或 prefs 的封鎖。
+5. 完整 JSON 匯入及 linked JSON 綁定時，若明確存在 notes、portraits、prefs 欄位但型別不正確，拒絕整份匯入／綁定，不將它當成可安全寫入的目標。
+6. 確認目前主程式的 native hydrate 已有 root/Box schema 檢查、錯誤時保留瀏覽器資料、以及成功旗標延後設定；本輪補齊其他玩家資料區塊的封鎖與回復流程。
+7. Builder 端已拒絕 NaN / Infinity，並在讀取既有存檔發生 I/O 錯誤時拋出錯誤，而不是回傳空字串；缺少存檔仍以 `None` 表示，與讀取失敗區分。
+
+## 可重現測試
+
+- 產品主程式內嵌 JavaScript：以 V8 `new Function` 編譯兩個 inline script，2/2 通過。
+- 直接抽取產品主程式 `sanitizeTeamSlots` 執行合成案例，9/9 通過：合法三槽、槽位數、未知角色、NaN、Infinity、超上限 pct、小數影畫、超上限精煉、陣列槽位。
+- 新增 Node 測試檔：`docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs`。在 Repository 根目錄執行：
+  `node docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs`
+- Builder 生產方法 AST 測試已新增：`docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`。在 Repository 根目錄執行：
+  `python docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`
+  本輪未在 Windows / 正式 Builder 執行環境實際執行此 Python 測試檔，故不列為已通過。
+- 尚未完成瀏覽器故障注入、pywebview/Windows 實機、真實玩家存檔往返、關閉時 flush、Google Sites 線上驗收。
+
+## 版本識別
+
+- 產品 HTML Blob SHA：`7d80735244fbcf70b67a281dd9737dcc921ea8c7`
+- Builder Blob SHA：`2227f1a4ff512270fe11127277c336ef99ee4b81`
+- 本紀錄建立時 audit branch HEAD：`219fd1435ad75a815bba7ee610e43635ffd596a8`
+- main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
+- compare main...audit：ahead 140、behind 2；不得直接 merge / rebase / force-push。
+
+## 尚未宣稱完成
+
+這是 WP-07 / WP-08 玩家資料保護的第二輪實作，不代表整個 v71 糾錯稽核結案。角色欄位相容、W0 custom、評分公式、notes 門檻、所有匯入／分享路徑、桌面生命週期與正式部署仍需完成各自的測試與驗收。未通過實機測試前，不交付為正式發布版。
