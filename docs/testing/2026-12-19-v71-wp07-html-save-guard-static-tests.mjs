@@ -338,6 +338,10 @@ for (const [agentId, agent] of Object.entries(AGENTS)) {
       runtimeScoreChecks += 1;
       assert.ok(Number.isFinite(result.pct),
         agentId + '/' + variant.id + ' ' + mode + ' score must be finite');
+      if (mode === 'max') {
+        assert.ok(Math.abs(result.pct - 100) <= 0.05,
+          agentId + '/' + variant.id + ' theoretical max fields must normalize to 100%');
+      }
       assert.ok(Array.isArray(result.notes),
         agentId + '/' + variant.id + ' ' + mode + ' notes must be an array');
       for (const bar of result.bars || []) {
