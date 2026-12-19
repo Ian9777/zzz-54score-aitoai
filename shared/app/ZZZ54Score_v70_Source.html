@@ -1111,12 +1111,19 @@
 
     function getCritRateStatusNote(outOfCombatRate, inCombatBonus, targetOutOfCombatRate) {
       const inCombatRate = outOfCombatRate + inCombatBonus;
+      const lang = typeof currentLang !== 'undefined' ? currentLang : 'zh-TW';
       if (inCombatRate < 100) {
+        if (lang === 'en') return `In-combat CRIT Rate is ${inCombatRate.toFixed(1)}%, below 100%; non-critical hits remain possible. Reach at least ${targetOutOfCombatRate.toFixed(1)}% out of combat to guarantee 100%.`;
+        if (lang === 'ja') return `戦闘中会心率は${inCombatRate.toFixed(1)}%で100%未満のため、会心が発生しない可能性があります。戦闘外会心率を少なくとも${targetOutOfCombatRate.toFixed(1)}%にしてください。`;
         return `進戰暴率 ${inCombatRate.toFixed(1)}%，尚未達 100%；仍有未暴擊風險，局外暴率至少需 ${targetOutOfCombatRate.toFixed(1)}% 才能滿百。`;
       }
       if (inCombatRate > 100) {
+        if (lang === 'en') return `In-combat CRIT Rate is ${inCombatRate.toFixed(1)}%, exceeding 100% by ${(inCombatRate - 100).toFixed(1)}%. The excess adds no CRIT benefit and does not directly reduce score. If reallocating stats, keep at least ${targetOutOfCombatRate.toFixed(1)}% out-of-combat CRIT to avoid missed critical hits.`;
+        if (lang === 'ja') return `戦闘中会心率は${inCombatRate.toFixed(1)}%で、100%を${(inCombatRate - 100).toFixed(1)}%超過しています。超過分に会心の追加効果はなく、スコアも直接減点されません。調整する場合も、会心漏れを防ぐため戦闘外会心率${targetOutOfCombatRate.toFixed(1)}%以上を維持してください。`;
         return `進戰暴率 ${inCombatRate.toFixed(1)}%，超出 100% 共 ${(inCombatRate - 100).toFixed(1)}%；超額部分不增加暴擊率收益，但不會直接扣分。若要調整，請保留至少 ${targetOutOfCombatRate.toFixed(1)}% 局外暴率，避免重新出現未暴擊風險。`;
       }
+      if (lang === 'en') return 'In-combat CRIT Rate is exactly 100%.';
+      if (lang === 'ja') return '戦闘中会心率はちょうど100%です。';
       return '進戰暴率正好 100%，已滿百暴。';
     }
 
