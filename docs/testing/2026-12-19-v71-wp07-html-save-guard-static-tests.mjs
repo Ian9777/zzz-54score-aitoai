@@ -54,9 +54,26 @@ const variantCritNotes = [
   'getCritRateStatusNote(v.cr, crInBonus, targetCr)',
   'getCritRateStatusNote(v.cr, 50, 50)',
   'getCritRateStatusNote(v.cr, 24, 76)',
+  'getCritThresholdStatusNote(v.cr, 44, 200, \'二次銳暴率\')',
+  'getCritThresholdStatusNote(v.cr, 43, 200, \'二次銳暴率\')',
 ];
 variantCritNotes.forEach(token => assert.ok(html.includes(token), 'Missing CRIT helper use: ' + token));
 const sharedCritStatusCases = 7;
+
+const critThresholdStart = html.indexOf('function getCritThresholdStatusNote(');
+const critThresholdEnd = html.indexOf('\n    }', critThresholdStart) + 6;
+assert.ok(critThresholdStart >= 0 && critThresholdEnd > critThresholdStart,
+  'Generic CRIT conversion threshold helper must exist');
+const getCritThresholdStatusNote = new Function(
+  'return (' + html.slice(critThresholdStart, critThresholdEnd) + ');'
+)();
+assert.ok(getCritThresholdStatusNote(154.5, 44, 200, '二次銳暴率').includes('還差 1.5%'),
+  '198.5% must not be described as reaching a 200% cap');
+assert.ok(getCritThresholdStatusNote(156, 44, 200, '二次銳暴率').includes('正好達到 200%'),
+  'Exactly 200% must be described accurately');
+assert.ok(getCritThresholdStatusNote(157, 44, 200, '二次銳暴率').includes('超額不增加轉化收益'),
+  'Over 200% must explain that excess has no conversion benefit');
+const sharpCritCases = 3;
 
 const attackFactoryStart = html.indexOf('function makeAttackAgent(');
 const attackFactoryEnd = html.indexOf('function makeAnomalyAgent(', attackFactoryStart);
