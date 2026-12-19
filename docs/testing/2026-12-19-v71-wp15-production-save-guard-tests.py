@@ -57,13 +57,18 @@ def load_production_methods():
     module = ast.fix_missing_locations(ast.Module(body=helper_nodes + [harness], type_ignores=[]))
     namespace = {
         "json": json, "os": os, "tempfile": tempfile, "threading": threading,
-        "Path": Path, "log_stage": log_stage,
+        "Path": Path, "math": __import__("math"), "log_stage": log_stage,
     }
     exec(compile(module, str(BUILDER), "exec"), namespace)
-    return namespace["Harness"], namespace["_strict_json_loads"], namespace["flush_window_saves_before_close"]
+    return (
+        namespace["Harness"],
+        namespace["_strict_json_loads"],
+        namespace["flush_window_saves_before_close"],
+        namespace["_is_valid_player_save_dict"],
+    )
 
 
-Harness, strict_json_loads, flush_window_saves_before_close = load_production_methods()
+Harness, strict_json_loads, flush_window_saves_before_close, is_valid_player_save_dict = load_production_methods()
 
 
 class FakeWindow:
@@ -138,6 +143,69 @@ class ProductionSaveGuardTests(unittest.TestCase):
         payload = '{"version":"v70","box":{},"notes":{},"prefs":{}}'
         self.assertTrue(self.api.write_save(payload))
         self.assertEqual(self.save_path.read_text(encoding="utf-8"), payload)
+
+    def test_complete_save_schema_accepts_valid_full_payload(self):
+        payload = {
+            "version": "v70",
+            "savedAt": "2026-12-19T12:00:00.000Z",
+            "lang": "zh-TW",
+            "box": {"synthetic": {"owned": True, "pct": 85, "m": 2, "w": 1}},
+            "notes": {"synthetic": "test"},
+            "portraits": {"synthetic": "data:image/png;base64,AAAA"},
+            "prefs": {
+                "agent": "synthetic", "variantIdx": 0, "raterM": 2, "raterW": 1,
+                "raterStage": "extreme", "teamSlots": [
+                    {"id": "synthetic", "pct": 85, "m": 2, "w": 1},
+                    {"id": "synthetic", "pct": 75, "m": 0, "w": 1},
+                    {"id": "synthetic", "pct": 65, "m": 0, "w": 1},
+                ],
+                "w0ByVariant": {
+                    "synthetic::m0": {
+                        "tier": "custom",
+                        "custom": {"preset": "", "presetName": "Manual", "deltas": {"atk": 25}},
+                    }
+                },
+            },
+        }
+        self.assertTrue(is_valid_player_save_dict(payload))
+
+    def test_complete_save_schema_rejects_unknown_root_and_version(self):
+        self.assertFalse(is_valid_player_save_dict({"box": {}, "unknown": True}))
+        self.assertFalse(is_valid_player_save_dict({"version": "v71", "box": {}}))
+        self.assertFalse(is_valid_player_save_dict({"version": None, "box": {}}))
+
+    def test_complete_save_schema_rejects_invalid_box_record(self):
+        for record in (
+            {"pct": float("nan")},
+            {"pct": 106},
+            {"owned": 1},
+            {"m": True},
+            {"w": 6},
+            {"future": "unknown"},
+        ):
+            with self.subTest(record=record):
+                self.assertFalse(is_valid_player_save_dict({"box": {"synthetic": record}}))
+
+    def test_complete_save_schema_rejects_invalid_sections(self):
+        self.assertFalse(is_valid_player_save_dict({"box": {}, "notes": {"synthetic": 3}}))
+        self.assertFalse(is_valid_player_save_dict({"box": {}, "portraits": {"synthetic": "not-image"}}))
+        self.assertFalse(is_valid_player_save_dict({"box": {}, "prefs": {"raterW": 6}}))
+        self.assertFalse(is_valid_player_save_dict({"box": {}, "prefs": {"variantIdx": 1}}))
+        self.assertFalse(is_valid_player_save_dict({"box": {}, "prefs": {"teamSlots": []}}))
+        self.assertFalse(is_valid_player_save_dict({
+            "box": {}, "prefs": {"w0ByVariant": {"::m0": {"tier": "custom"}}},
+        }))
+        self.assertFalse(is_valid_player_save_dict({
+            "box": {}, "prefs": {"w0ByVariant": {
+                "synthetic::m0": {"tier": "custom", "custom": {"deltas": {"atk": float("inf")}}}
+            }},
+        }))
+
+    def test_write_save_rejects_invalid_schema_without_overwriting(self):
+        original = '{"version":"v70","box":{"synthetic":{"pct":50}}}'
+        self.save_path.write_text(original, encoding="utf-8")
+        self.assertFalse(self.api.write_save('{"version":"v70","box":{},"prefs":{"raterW":9}}'))
+        self.assertEqual(self.save_path.read_text(encoding="utf-8"), original)
 
     def test_write_save_rejects_missing_box(self):
         self.assertFalse(self.api.write_save('{"version":"v70"}'))
