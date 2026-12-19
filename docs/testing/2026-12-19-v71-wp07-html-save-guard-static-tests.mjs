@@ -47,6 +47,9 @@ assert.ok(critUnderNote.includes('未暴擊風險'), 'CRIT below 100% must warn 
 assert.ok(critExactNote.includes('正好 100%'), 'CRIT at 100% must be described as exact');
 assert.ok(critOverNote.includes('超出 100%') && critOverNote.includes('不會直接扣分'),
   'CRIT over 100% must explain overflow without inventing a score penalty');
+assert.ok(getCritRateStatusNote(99.9, 0.1, 99.9).includes('正好 100%'),
+  'One-decimal floating point sums must not misclassify an exact 100% threshold');
+
 const variantCritNotes = [
   'getCritRateStatusNote(v.cr, 12, 88)',
   'getCritRateStatusNote(v.cr, 27, 73)',
@@ -81,7 +84,9 @@ assert.ok(getCritThresholdStatusNote(156, 44, 200, '二次銳暴率').includes('
   'Exactly 200% must be described accurately');
 assert.ok(getCritThresholdStatusNote(157, 44, 200, '二次銳暴率').includes('超額不增加轉化收益'),
   'Over 200% must explain that excess has no conversion benefit');
-const sharpCritCases = 3;
+assert.ok(getCritThresholdStatusNote(199.9, 0.1, 200, '二次銳暴率').includes('正好達到 200%'),
+  'One-decimal sums must not misclassify an exact 200% conversion threshold');
+const sharpCritCases = 4;
 
 const attackFactoryStart = html.indexOf('function makeAttackAgent(');
 const attackFactoryEnd = html.indexOf('function makeAnomalyAgent(', attackFactoryStart);
