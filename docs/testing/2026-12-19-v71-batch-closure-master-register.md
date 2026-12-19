@@ -103,3 +103,14 @@
 - pagehide／關閉 flush、localStorage 損壞保護、完整存檔 schema、Windows／pywebview 實機仍未完成。
 
 本更新不改變 WP-07／WP-08 整體狀態：仍為進行中。
+
+
+### WP-07／WP-08 追加收斂（2026-12-19）
+
+在第一批實作後追加：
+- localStorage Box parse/root/record 異常時啟用 recovery block，阻止 browser／native autosave 覆蓋原始 Box；有效匯入或合法 native hydrate 才解除。
+- native hydrate 嚴格要求 root object + Box object，完整 hydrate 成功後才標記讀取成功；invalid native payload 不觸發 native writeback。
+- 一般 JSON import 拒絕未知 root object、錯誤 Box 型別及非空但無法辨識的 Box。
+- linked full payload 匯入補上 portraits 還原。
+- 最新 inline script V8 syntax compile 2/2 成功。
+- 本追加仍未覆蓋 prefs/notes/portraits 各自損壞保護、close/pagehide flush、完整 schema、Windows／pywebview 實機。
