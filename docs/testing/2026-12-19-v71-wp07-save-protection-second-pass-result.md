@@ -13,7 +13,7 @@
 5. 完整 JSON 匯入及 linked JSON 綁定時，若明確存在 notes、portraits、prefs 欄位但型別不正確，拒絕整份匯入／綁定，不將它當成可安全寫入的目標。
 6. 確認目前主程式的 native hydrate 已有 root/Box schema 檢查、錯誤時保留瀏覽器資料、以及成功旗標延後設定；本輪補齊其他玩家資料區塊的封鎖與回復流程。
 7. Box record 已新增嚴格欄位驗證，套用於 localStorage、native hydrate、JSON import、linked JSON；拒絕未知 agent、未知 record 欄位、NaN/Infinity、越界 pct/m/w，避免 sanitize 後靜默清空或夾限。
-8. prefs、notes、portraits 也依實際 agent/schema 驗證；native hydrate 的 PREFS_KEY 直接寫入加上封鎖檢查；完整玩家存檔匯入會套用有效 prefs。
+8. prefs、notes、portraits 也依實際 agent/schema 驗證；native hydrate 的 PREFS_KEY 直接寫入加上封鎖檢查；完整玩家存檔匯入會套用有效 prefs；native hydrate、完整匯入、linked bind 共用完整 root/section schema 驗證，未知 root 欄位不會被靜默丟棄。
 9. Builder 端已拒絕 NaN / Infinity，並在讀取既有存檔發生 I/O 錯誤時拋出錯誤，而不是回傳空字串；缺少存檔仍以 `None` 表示，與讀取失敗區分。
 
 ## 同角色同變體輸入保留（C0）
@@ -27,9 +27,9 @@
 
 - 產品主程式內嵌 JavaScript：以 V8 `new Function` 編譯兩個 inline script，2/2 通過。
 - 直接抽取產品主程式 `sanitizeTeamSlots` 執行 9 組合成案例，9/9 通過：合法三槽、槽位數、未知角色、NaN、Infinity、超上限 pct、小數影畫、超上限精煉、陣列槽位。
-- 抽取正式 `isValidBoxData`、`isValidNotesData`、`isValidPortraitsData`、`isValidPrefsData`，執行 19 組資料契約案例，19/19 通過，包含未知角色、超長備註、錯誤頭像、未知偏好欄位、NaN 字體值、孤立 variant index、異常 teamSlots。
+- 抽取正式 `isValidBoxData`、`isValidNotesData`、`isValidPortraitsData`、`isValidPrefsData`，執行 24 組資料契約案例，24/24 通過，包含未知角色、超長備註、錯誤頭像、未知偏好欄位、NaN 字體值、孤立 variant index、異常 teamSlots。
 - 抽取正式 AGENTS 工廠與完整設定初始化，確認 60 Agent、62 Variant、245 欄位實例；Miyabi/Yixuan C1 pair 四方向 4/4 通過，非法 variant 會拒絕保留。
-- 新增 Node 測試檔：`docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs`（Blob SHA `9553fdd928daa91de01306adb48bede43d3c90ad`）。在 Repository 根目錄執行：
+- 新增 Node 測試檔：`docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs`（Blob SHA `de841476cec997854e5c2d3ca5e24aed8131988d`）。在 Repository 根目錄執行：
   `node docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs`
 - Builder 生產方法 AST 測試已新增：`docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`。在 Repository 根目錄執行：
   `python docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`
@@ -39,7 +39,7 @@
 
 ## 版本識別
 
-- 產品 HTML Blob SHA：`e0dc2de17934be8ed8a753f30cd26c83eaded322`
+- 產品 HTML Blob SHA：`b685a5aca07c532037eb31fbc26505ed31dd16b1`
 - Builder Blob SHA：`846624414b0a0f05dbc9c6ae547a6ac766cc7755`
 - 本紀錄建立時 audit branch HEAD：`0597bc7d9b2998574abfb1dafd944a38bd728af4`
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
