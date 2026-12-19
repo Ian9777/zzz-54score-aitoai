@@ -98,3 +98,19 @@ python docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py
 6. 逐角色公式／提示及 54 詞驗證器回歸。
 
 **結論：本批已修正幾個明確資料覆蓋與數值污染入口，尚非玩家資料安全整體通過，也不是 v71 發布驗收。**
+
+
+## 5. 後續追加修正（同日）
+
+- localStorage Box 啟動解析失敗、根型別錯誤，或出現未知角色 key／非物件紀錄時，設定 `boxStorageReadBlocked`；保留讀到的原始物件於記憶體，不自動寫回 STORAGE_KEY。
+- `saveStorage()` 與 `syncDesktopDiskSave()` 在 Box recovery flag 未解除時停止寫入，避免空 Box 回寫 native save。
+- 只有成功匯入有效 Box、成功綁定已驗證 JSON，或成功 hydrate 合法 native Box 後，才解除 recovery flag。
+- native hydrate 現在要求 root object 與非陣列 Box object；未知角色 key／無法辨識的非空 Box 會拒絕。只有完整 hydrate 成功後才設定 `nativeSaveReadOk=true`；空字串不再與「檔案不存在」混為一談（僅 `null/undefined` 表示沒有 native save）。
+- native hydrate finally 不會在 Box recovery flag 仍啟用時覆寫 browser STORAGE_KEY。
+- 一般 JSON 匯入也拒絕未知 root object、錯誤 Box 型別及非空但完全無法辨識的 Box，避免清理成空 Box 後覆蓋目前資料。
+- linked full payload 匯入補上 portraits 還原及 localStorage 持久化；notes／portraits 陣列型別不再被當作正常 object 匯入。
+
+追加靜態／語法驗證：
+- 最新 HTML 兩個 inline script 再次 V8 編譯：2/2 成功。
+- 最新 HTML 中三個 teamSlots restore 弱 gate 已全部移除，統一走 `sanitizeTeamSlots`。
+- 以上為靜態／V8 語法檢查；未執行實際瀏覽器 localStorage 故障注入、原生 hydrate、Windows／pywebview 實機。
