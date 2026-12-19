@@ -4451,7 +4451,7 @@
       const allowed = new Set(['version', 'savedAt', 'lang', 'box', 'notes', 'portraits', 'prefs']);
       if (Object.keys(rawObj).some(key => !allowed.has(key))) return false;
       if (!isValidBoxData(rawObj.box)) return false;
-      if (rawObj.version !== undefined && typeof rawObj.version !== 'string') return false;
+      if (rawObj.version !== undefined && rawObj.version !== 'v70') return false;
       if (rawObj.savedAt !== undefined && typeof rawObj.savedAt !== 'string') return false;
       if (rawObj.lang !== undefined && !['zh-TW', 'zh-CN', 'en', 'ja'].includes(rawObj.lang)) return false;
       if (Object.prototype.hasOwnProperty.call(rawObj, 'notes') && !isValidNotesData(rawObj.notes)) return false;
