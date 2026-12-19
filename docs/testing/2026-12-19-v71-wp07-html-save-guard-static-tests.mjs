@@ -257,7 +257,7 @@ for (const token of [
   '目前數值高於此配置的參考上限；已保留原值，不會自動降低。',
   'canPreserveSameAgentVariantValues',
   'applyPrefsSnapshot(parsed.prefs)',
-  'w0ByVariant: typeof state !== \'undefined\' ? state.raterW0ByVariant : {}',\n  'w0ByVariant: typeof state !== \'undefined\' ? state.raterW0ByVariant : {}',
+  'w0ByVariant: typeof state !== \'undefined\' ? state.raterW0ByVariant : {}',
   'activateW0Variant(key, variantIdx)',
   'window.__ZZZ54_FLUSH_SAVES = flushPendingSaves',
   'await desktopDiskSaveChain',
