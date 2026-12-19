@@ -4363,7 +4363,7 @@
     }
 
     function isValidW0ByVariant(rawObj) {
-      if (!rawObj || typeof rawObj !== 'object' || Array.isArray(rawObj)) return false;
+      if (!rawObj || typeof rawObj !== 'object' || Array.isArray(rawObj) || Object.keys(rawObj).length > 128) return false;
       const allowedKeys = new Set(Object.values(AGENTS).flatMap(agent =>
         (agent.variants || []).flatMap(variant => (variant.fields || []).map(field => field.key))
       ));
@@ -4848,14 +4848,17 @@
         state.raterW0ByVariant = {};
       }
       const custom = state.raterW0Custom || {};
+      const allowedDeltaKeys = new Set(Object.values(AGENTS).flatMap(agent =>
+        (agent.variants || []).flatMap(variant => (variant.fields || []).map(field => field.key))
+      ));
       state.raterW0ByVariant[key] = {
         tier: ['sRank', 'aRank', 'f2pRank', 'custom'].includes(state.raterW0Tier) ? state.raterW0Tier : 'f2pRank',
         custom: {
           preset: typeof custom.preset === 'string' ? custom.preset.slice(0, 64) : '',
           presetName: typeof custom.presetName === 'string' ? custom.presetName.slice(0, 120) : '',
           deltas: Object.fromEntries(Object.entries(custom.deltas || {}).filter(([k, v]) =>
-            typeof k === 'string' && typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= 1000
-          ))
+            allowedDeltaKeys.has(k) && typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= 1000
+          ).slice(0, 32))
         }
       };
       savePrefs();
