@@ -25,6 +25,26 @@ const helperMatch = html.match(/function sanitizeTeamSlots\(rawSlots\) \{[\s\S]*
 assert.ok(helperMatch, 'Production sanitizeTeamSlots function must exist');
 const buildHelper = new Function('AGENTS', 'return (' + helperMatch[0] + ');');
 const sanitizeTeamSlots = buildHelper({ alpha: {}, beta: {}, gamma: {} });
+const helperStart = html.indexOf('function makeRuptureAgent(');
+const agentStart = html.indexOf('const AGENTS = {', helperStart);
+const agentEnd = html.indexOf('\\n    };', agentStart);
+assert.ok(helperStart >= 0 && agentStart > helperStart && agentEnd > agentStart,
+  'Production AGENTS data and helper functions must be locatable');
+const agentSource = html.slice(helperStart, agentEnd + 7);
+const AGENTS = new Function(agentSource + '\\nreturn AGENTS;')();
+const compatibilityStart = html.indexOf('function canPreserveSameAgentVariantValues(');
+const compatibilityEnd = html.indexOf('\\n    }', compatibilityStart) + 6;
+assert.ok(compatibilityStart >= 0 && compatibilityEnd > compatibilityStart,
+  'Production variant compatibility helper must exist');
+const canPreserve = new Function('AGENTS',
+  'return (' + html.slice(compatibilityStart, compatibilityEnd) + ');')(AGENTS);
+for (const [agent, from, to] of [
+  ['miyabi', 0, 1], ['miyabi', 1, 0], ['yixuan', 0, 1], ['yixuan', 1, 0],
+]) {
+  assert.equal(canPreserve(agent, from, to), true, agent + ' compatible M variant transition');
+}
+assert.equal(canPreserve('miyabi', 0, 8), false, 'Invalid variant must not preserve values');
+
 const valid = [
   { id: 'alpha', pct: 85, m: 2, w: 1 },
   { id: 'beta', pct: 0, m: 0, w: 0 },
