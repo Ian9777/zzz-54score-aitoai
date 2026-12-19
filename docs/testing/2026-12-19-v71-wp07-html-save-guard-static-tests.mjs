@@ -47,8 +47,8 @@ for (const [name, input, expected] of cases) {
   assert.equal(Boolean(sanitizeTeamSlots(input)), expected, name);
 }
 
-const preservedSameVariantCalls = html.match(/selectAgent\\(state\\.agent, state\\.variantIdx, 'keep'\\)/g) || [];
-assert.equal(preservedSameVariantCalls.length, 4,
+const preservedSameVariantCalls = html.split("selectAgent(state.agent, state.variantIdx, 'keep')").length - 1;
+assert.equal(preservedSameVariantCalls, 4,
   'W selection and all three W0 same-variant actions must preserve manual panel values');
 
 for (const token of [
