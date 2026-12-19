@@ -7385,7 +7385,10 @@
               return;
             }
           }
-        } catch(e) {}
+        } catch(e) {
+          showShareToast(localizeText('JSON 綁定失敗，原有存檔未更動：') + String(e));
+          return;
+        }
         syncDesktopDiskSave();
         showShareToast(currentLang === 'en' ? 'Auto-save bound to JSON!' : (currentLang === 'ja' ? 'JSON自動保存を設定しました！' : localizeText('已綁定本機自動存檔，往後修改即時寫入！')));
         openDesktopModal();
