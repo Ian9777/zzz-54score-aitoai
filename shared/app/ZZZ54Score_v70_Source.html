@@ -7200,11 +7200,21 @@
         if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
           throw new Error(currentLang === 'en' ? 'Must be a JSON object' : (currentLang === 'ja' ? 'JSONオブジェクト形式が必要です' : localizeText('格式需為 JSON 物件')));
         }
-        const boxSource = (parsed.box && typeof parsed.box === 'object' && !Array.isArray(parsed.box)) ? parsed.box : parsed;
+        const hasFullBox = Object.prototype.hasOwnProperty.call(parsed, 'box');
+        if (hasFullBox && (!parsed.box || typeof parsed.box !== 'object' || Array.isArray(parsed.box))) {
+          throw new Error(currentLang === 'en' ? 'The save box must be an object' : (currentLang === 'ja' ? 'セーブのBoxはオブジェクト形式が必要です' : localizeText('存檔中的 Box 必須是物件')));
+        }
+        if (!hasFullBox && Object.keys(parsed).some(k => !AGENTS[k])) {
+          throw new Error(currentLang === 'en' ? 'Unrecognized object; expected a Box export or full player save' : (currentLang === 'ja' ? 'Box出力または完全なセーブデータではありません' : localizeText('無法辨識的物件；請匯入 Box 匯出檔或完整玩家存檔')));
+        }
+        const boxSource = hasFullBox ? parsed.box : parsed;
         const cleaned = sanitizeBoxData(boxSource);
+        if (Object.keys(boxSource).length > 0 && Object.keys(cleaned).length === 0) {
+          throw new Error(currentLang === 'en' ? 'No recognized Box records were found' : (currentLang === 'ja' ? '認識可能なBoxデータがありません' : localizeText('找不到可辨識的 Box 角色資料')));
+        }
         userBox = cleaned;
-        if (parsed.notes && typeof parsed.notes === 'object') { userNotes = sanitizeNotesData(parsed.notes); saveNotes(); }
-        if (parsed.portraits && typeof parsed.portraits === 'object') { userPortraits = sanitizePortraitsData(parsed.portraits); savePortraits(); }
+        if (parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes)) { userNotes = sanitizeNotesData(parsed.notes); saveNotes(); }
+        if (parsed.portraits && typeof parsed.portraits === 'object' && !Array.isArray(parsed.portraits)) { userPortraits = sanitizePortraitsData(parsed.portraits); savePortraits(); }
         saveStorage();
         renderBoxView();
         if (state.view === 'team') renderTeamView();
