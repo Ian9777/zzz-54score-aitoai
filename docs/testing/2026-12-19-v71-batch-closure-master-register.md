@@ -9,7 +9,7 @@
 ## 1. 本輪重新核對的 Repository 基線
 
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
-- audit HEAD（本文件提交前）：`295e18a3a35836fdfa6b51b479ae339765fae279`
+- audit HEAD（本文件提交前）：`820c7fc20607982706d3595f37cf1d4658e07528`
 - audit 相對 main：ahead 217、behind 2
 - main...audit 差異檔：90（截至本次 compare）；包含本輪產品 HTML 與 Builder 修正，不能再視為純 docs 差異
 - v71 唯一主程式 Blob：`aa35eb6596859d568702870928ca42e8cc2f4d46`
