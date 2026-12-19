@@ -377,3 +377,143 @@ Box-only key、prefs key、notes key、portraits key 必須分別驗證；不能
 候選 A～D 的「不改變政策」是指只實作狀態辨識、保留及阻止破壞性寫入；任何自動復原、來源優先順序、資料合併、清空確認及 schema migration 仍須負責人核定。
 
 **本輪驗證界線：** 本節所有現況是程式靜態確認；測試向量與安全規則是規格推導，尚未執行瀏覽器或 Windows／pywebview 故障注入。沒有修改 HTML、Python Builder、BAT、EXE、v70 FIX8 或 Google Sites。
+
+
+## 12. WP-16 一般 JSON 匯入：格式辨識、整批驗證與空 Box 保護
+
+依目前 `btn-io-confirm`、`sanitizeBoxData()`、`sanitizeNotesData()`、`sanitizePortraitsData()` 與保存函式的靜態追查，現行匯入不是「完整資料驗證後一次套用」，而是「只確認 JSON root 是 object，再猜測資料格式、清理並逐段寫入」。
+
+### 12.1 現行程式路徑（靜態確認）
+
+1. 文字經 `JSON.parse(raw)` 後，只拒絕 null、非 object、array；沒有明確區分 Box-only JSON、完整桌面 payload、分享快照或未知 object。
+2. 若 `parsed.box` 是 object 且非 array，就取 `parsed.box`；否則直接把整個 root 當 Box 資料。
+3. 呼叫 `sanitizeBoxData()`；它只保留已知 AGENTS key 且值為 object 的項目，並用 Boolean／Number coercion、夾限建立新物件。
+4. 無論清理後是否為空物件，都直接執行 `userBox = cleaned`。因此 `{}`、`{"foo":1}`、錯誤格式的完整 payload、未知 key 集合等，都可能把目前 Box 換成空物件。
+5. 若 notes／portraits 存在且 typeof 為 object，分別呼叫寬鬆 sanitizer，並各自立即保存；array 也會進入分支，再由 sanitizer 回傳空物件。
+6. 接著 `saveStorage()` 寫 Box 與 prefs；`saveNotes()`／`savePortraits()` 及 `savePrefs()` 會各自呼叫 `syncDesktopDiskSave()`，linked handle 存在時也會排程 linked JSON 寫入。
+7. 匯入流程沒有先驗證所有欄位、沒有整批暫存結果、沒有合法空 Box 的二次確認，也沒有取消後全目的地不變的保證。
+
+### 12.2 已確認的具體輸入與後果
+
+| 輸入 | 現行處理 | 風險 |
+|---|---|---|
+| `{}` | root object 通過；boxSource=root；cleaned={}；userBox 被替換 | 合法空備份與未知空 object 無法區分，直接清空 Box |
+| `{"foo":1}` | root object 通過；未知 key 被 sanitizer 丟棄；cleaned={} | 未知格式被當成空 Box |
+| 完整 payload 但 `box` 缺失／型別錯誤 | root 被當 Box；version/lang/notes/prefs 等 key 全被忽略 | 可能把現有 Box 清空 |
+| `{"box":[]}` | box array 不符合 boxSource 條件；root 被當 Box | box/version/notes/prefs 等全被當角色 key 忽略，可能清空 Box |
+| `{"box":{}}` | box object 通過；cleaned={}；userBox 被替換 | 可能是合法空 Box，也可能是錯誤或不完整備份；目前沒有確認 |
+| notes 為 array | typeof object 通過；sanitizeNotesData 回傳 {}；saveNotes() | 現有 notes 可能被清空 |
+| portraits 為 array | typeof object 通過；sanitizePortraitsData 回傳 {}；savePortraits() | 現有 portraits 可能被清空 |
+| notes／portraits 含未知角色 key 或錯誤值 | sanitizer 靜默丟棄非法項目後保存 | 原始內容遺失，沒有格式錯誤提示 |
+
+### 12.3 WP-16 建議的兩階段匯入流程（待 WP-15 與空 Box 政策核定）
+
+**階段 A：辨識與驗證，不修改任何狀態**
+
+1. 保留使用者輸入 raw string，計算測試 fixture hash；parse 失敗即拒絕。
+2. 依明確 discriminator／欄位組合辨識 Box-only、完整桌面 payload、分享快照及未知格式；不得只靠「root 是 object」猜格式。
+3. Box-only 僅驗證 Box schema；完整 payload 必須先驗證 root、version/schemaVersion、box、notes、portraits、prefs 及所有必要子欄位。
+4. 嚴格 validator 不可用 sanitizer 的 coercion／clamp／靜默丟棄結果作為通過依據。
+5. 驗證結果放入暫存 candidate；任何一欄失敗都不得改動 userBox、userNotes、userPortraits、state、localStorage、native 或 linked JSON。
+6. 未知 object、未知未來版本、分享快照及不完整 payload 不可默認當作 Box-only；格式不符需說明原因。
+
+**階段 B：確認、套用與保存**
+
+1. 驗證成功後才顯示匯入摘要：格式類型、角色資料筆數、notes／portraits 是否包含、將影響哪些資料範圍。
+2. 若候選 Box 為空且目前 Box 非空，顯示明確清空確認；不得把空 Box 當格式錯誤，也不得未確認就套用。
+3. 使用者取消時，所有記憶體資料及每個持久化目的地 SHA 必須不變。
+4. 使用者確認後，將完整 candidate 一次套用；保存結果須逐目的地回報。WP-18 未核定來源仲裁前，不可因匯入成功就默認允許覆寫所有其他來源。
+5. 保存部分失敗時，不得顯示整批匯入／保存全部成功；必須保留可重試或匯出候選的方式。
+6. 匯入前原始 raw 與既有目的地備份必須保留到成功結果可驗證；不在本工作包擅自定義永久備份保留政策。
+
+### 12.4 WP-16 回歸測試向量（尚未執行）
+
+| ID | 輸入／操作 | 預期 | 不可發生的副作用 |
+|---|---|---|---|
+| I-01 | malformed JSON | parse reject | 記憶體及所有目的地不變 |
+| I-02 | root null／array／scalar | 格式拒絕 | 不可呼叫 sanitizer 後保存 |
+| I-03 | 空 object `{}` | unknown／ambiguous，依格式規格拒絕或要求明確辨識 | 不可直接清空 Box |
+| I-04 | 未知 object `{"foo":1}` | unknown format | 原 Box、notes、portraits、prefs 不變 |
+| I-05 | 合法 Box-only、非空 | Box schema pass | 只改 Box-only 明確涵蓋範圍；其他資料不被預設清空 |
+| I-06 | 合法 Box-only、空 Box | empty Box candidate | 顯示清空確認；取消時全目的地不變 |
+| I-07 | 完整 payload 缺 box／box 型別錯誤 | incompatible | 不可退回把 root 當 Box |
+| I-08 | 完整 payload notes／portraits root 為 array | incompatible 或依正式 optional 欄位規格處理 | 不可 sanitizer 成空物件後保存 |
+| I-09 | notes／portraits 有未知 key／錯誤 value | validator 回報欄位錯誤 | 不可靜默丟棄原始資料後宣告成功 |
+| I-10 | Box 合法但 prefs/teamSlots 非法 | 完整 payload reject | 不可先寫 Box／notes 再報錯 |
+| I-11 | 使用者在清空確認選取消 | cancelled | 記憶體、localStorage、native、linked SHA 均不變 |
+| I-12 | 確認匯入後 localStorage 寫入失敗 | import applied／destination failed，狀態分離 | 不可顯示全部保存成功 |
+| I-13 | 匯入時 linked handle 正在寫入 | 依 WP-18/21 序列化 | 舊匯入 payload 不得晚到覆蓋新資料 |
+| I-14 | 分享快照格式貼入一般 JSON 匯入框 | unsupported format，導向正確用途說明 | 不可把 snapshot root 當 Box |
+
+---
+
+## 13. WP-20 linked JSON 綁定：先讀取、驗證，再啟用寫入 handle
+
+依目前 `btn-bind-local-save` click handler 與 `syncDesktopDiskSave()` 靜態追查，現行流程在讀取及驗證檔案之前就將 `linkedFileHandle` 指向所選檔案；即使檔案讀取、JSON parse 或資料判斷失敗，catch 也會被吞掉，後續仍呼叫 `syncDesktopDiskSave()`。這會讓無效來源進入自動寫入路徑。
+
+### 13.1 現行綁定流程（靜態確認）
+
+1. 使用者透過 `showSaveFilePicker()` 選擇或建立 JSON 檔案。
+2. 程式立即執行 `linkedFileHandle = handle`，此時尚未呼叫 `getFile()`，也尚未檢查來源內容。
+3. 接著才呼叫 `handle.getFile()`、`f.text()` 及 `JSON.parse(txt)`。
+4. 若內容非空，嘗試辨識 `parsed.box` 或把 root 當 Box，呼叫 `sanitizeBoxData()`；若清理後有角色或 `parsed.box` 為 truthy，就套用 Box。
+5. linked bind 只還原部分欄位；目前此路徑沒有還原 portraits，也沒有完整套用所有 prefs 欄位。這與既有 F-225 的 linked prefs／portraits 遺漏紀錄一致，不在此重複計算根因。
+6. 若檔案為空、parse 失敗、讀取失敗、未知 object 或清理後沒有角色，內層 catch 會吞掉錯誤，或略過套用。
+7. 無論上述驗證是否成功，流程都會執行 `syncDesktopDiskSave()`，顯示「已綁定」並開啟設定視窗。
+8. 因為 handle 已經啟用，`syncDesktopDiskSave()` 會排程 250ms 後 `createWritable()`／write／close；選取的空白或無效來源可能被目前畫面資料覆寫。
+
+### 13.2 已確認的輸入與後果
+
+| linked JSON 情境 | 現行結果 | 風險 |
+|---|---|---|
+| 合法且有已知角色的 Box／完整 payload | 清理後套用部分資料；handle 保留 | 未經完整 schema gate；可能遺漏 portraits／prefs |
+| 合法完整 payload 但 Box 為空 | `parsed.box` truthy，套用空 Box | 空 Box 清空政策未核定 |
+| 未知 object，無有效角色且無 `box` | 不套用；內層流程仍繼續 | 原檔可能被目前畫面 payload 覆寫 |
+| malformed JSON | JSON.parse throw 被內層 catch 吞掉 | 原檔可能被目前畫面 payload 覆寫 |
+| 零位元組／空白檔 | 略過讀取套用 | 無法區分新建空檔與既有損壞檔；可能直接初始化覆寫 |
+| getFile／text 讀取失敗 | catch 吞掉 | 無效 handle 仍可觸發後續寫入 |
+| root 為 array／scalar | parse 可成功；sanitize 後多半無有效角色 | handle 仍會啟用並進入寫入路徑 |
+| box 是 object 但內容全無效 | `parsed.box` truthy，清理結果可能是空物件並套用 | 可能清空目前 Box，後續回寫原檔 |
+
+### 13.3 WP-20 建議綁定狀態機（待 WP-15／WP-18 核定）
+
+- `unselected`：尚未選檔。
+- `selected_unverified`：拿到候選 handle，但尚未讀取；不可設定正式 `linkedFileHandle`，不可排程寫入。
+- `read_ok`：取得原始 bytes/text；保留原始內容與來源 hash。
+- `validated`：格式識別及 schema/version gate 通過；完整 candidate 已暫存，尚未套用。
+- `needs_initialize_confirmation`：空白新檔或使用者選定的初始化目標；必須明確確認初始化，不得視為驗證成功的舊存檔。
+- `needs_replace_confirmation`：既有檔案合法但與目前資料不同，若要以目前資料替換，須明確確認；不自動選來源。
+- `bound`：只有完成驗證與必要確認後，才可將 handle 設為正式寫入目標。
+- `rejected／cancelled／read_error／corrupt／incompatible`：正式 handle 保持 null 或沿用先前有效 handle；不得將候選 handle 加入寫入佇列；原始檔 SHA 不變。
+
+狀態機不決定來源權威優先序。若目前已有一個有效 linked handle，使用者改選另一個候選檔時，必須先驗證新 handle；新候選失敗不能清除或替換舊 handle。
+
+### 13.4 WP-20 回歸測試向量（尚未執行）
+
+| ID | 候選檔／操作 | 預期 | 不可發生的副作用 |
+|---|---|---|---|
+| B-01 | 合法且支援版本完整 payload | validated 後才可進入 bound | 驗證前不得 createWritable |
+| B-02 | 合法 Box-only 格式 | 依明確格式用途驗證 | 不得誤稱完整玩家存檔 |
+| B-03 | malformed JSON | rejected/corrupt | handle 不啟用；原檔 SHA 不變 |
+| B-04 | root array／null／scalar | incompatible | 不得把 root 當 Box |
+| B-05 | 未知 object `{"foo":1}` | incompatible | 不得綁定或覆寫 |
+| B-06 | 完整 payload 缺 box／必要欄位 | incompatible | 不得以目前畫面資料修補後覆寫 |
+| B-07 | 合法 JSON 但 schemaVersion 未知 | incompatible | 原始未來版本 bytes 保留 |
+| B-08 | 既有零位元組／空白檔 | corrupt 或 needs explicit initialize confirmation | 無確認不得寫入 |
+| B-09 | 新建立的空白檔 | needs_initialize_confirmation | 未確認不得自動初始化；取消後無寫入 |
+| B-10 | getFile／text 權限或 I/O 失敗 | read_error | 不得吞錯後繼續綁定 |
+| B-11 | 選檔後使用者取消／關閉確認 | cancelled | 候選 handle 不成為正式 handle；原檔不變 |
+| B-12 | 原有有效 handle，再選擇 malformed 新檔 | 新候選 rejected；舊 handle 保留 | 不得以新候選取代舊 handle |
+| B-13 | 驗證成功但套用前使用者取消 | cancelled | 不改記憶體、不寫任何目的地 |
+| B-14 | 驗證通過後綁定，第一次 write 失敗 | bound/write_failed | 顯示目的地失敗；保留來源 bytes／SHA 與可重試能力 |
+| B-15 | 綁定與其他 autosave 同時發生 | 依 WP-18/21 revision 協調 | 不得讓綁定前舊 payload 覆蓋新 revision |
+
+### 13.5 WP-16／WP-20 共用格式辨識邊界
+
+1. 兩個入口應共用 WP-15 的格式辨識器及 validator，不應各自以 `parsed.box` truthy 或 sanitizer 清理結果判斷是否為有效存檔。
+2. Box-only JSON 與完整桌面 payload 必須分開識別；分享快照不應自動升格成完整存檔。
+3. 空 Box 是合法資料的可能情境，不能直接當錯誤；但未知 object 也不能被當成合法空 Box。格式驗證通過後才進入清空／初始化確認。
+4. 所有來源在驗證完成前均為唯讀候選；任何寫入都必須在明確綁定／匯入成功後才可發生。
+5. WP-18 的來源權威政策未決前，不得自動把 linked JSON、localStorage、native 互相合併或以其中一方覆蓋另一方。
+
+**本輪驗證界線：** WP-16、WP-20 現況為產品主程式靜態確認；測試向量、狀態機及安全流程是規格推導，尚未在瀏覽器 File System Access API 或真實檔案上故障注入。未修改產品 HTML、Builder、BAT、EXE、v70 FIX8 或 Google Sites。
