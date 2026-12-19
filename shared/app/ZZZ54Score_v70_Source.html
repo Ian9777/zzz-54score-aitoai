@@ -5171,7 +5171,7 @@
         w0Box.querySelectorAll('.w0-pick').forEach(btn => {
           btn.addEventListener('click', () => {
             state.raterW0Tier = btn.dataset.w0Tier;
-            selectAgent(state.agent, state.variantIdx, 'max');
+            selectAgent(state.agent, state.variantIdx, 'keep');
           });
         });
         const presetSel = document.getElementById('w0-custom-preset');
@@ -5180,7 +5180,7 @@
             const pk = e.target.value;
             const pObj = W0_CUSTOM_PRESETS[pk] || W0_CUSTOM_PRESETS[''];
             state.raterW0Custom = { preset: pk, presetName: pk ? pObj.label : '', deltas: { ...(pObj.deltas || {}) } };
-            selectAgent(state.agent, state.variantIdx, 'max');
+            selectAgent(state.agent, state.variantIdx, 'keep');
           });
         }
         const applyBtn = document.getElementById('btn-w0-custom-apply');
@@ -5192,7 +5192,7 @@
               if (!isNaN(v) && v !== 0) nextDeltas[inp.dataset.customKey] = v;
             });
             state.raterW0Custom = { ...(state.raterW0Custom || {}), deltas: nextDeltas };
-            selectAgent(state.agent, state.variantIdx, 'max');
+            selectAgent(state.agent, state.variantIdx, 'keep');
           });
         }
         w0Box.classList.remove('hidden');
@@ -7107,7 +7107,7 @@
     document.getElementById('rater-w-select').addEventListener('change', (e) => {
       state.raterW = parseInt(e.target.value, 10);
       if (isNaN(state.raterW)) state.raterW = 1;
-      selectAgent(state.agent, state.variantIdx, 'max');
+      selectAgent(state.agent, state.variantIdx, 'keep');
     });
     function getRecommendedVariantIdx(agentId, mVal) {
       if (agentId === 'miyabi') return mVal >= 2 ? 1 : 0;
