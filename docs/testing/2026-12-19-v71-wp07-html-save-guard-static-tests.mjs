@@ -170,7 +170,16 @@ const w0MapValid = validators.isValidW0ByVariant({
 assert.equal(w0MapValid, true);
 assert.equal(validators.isValidW0ByVariant({ 'unknown::m0': { tier: 'custom' } }), false);
 assert.equal(validators.isValidW0ByVariant({ 'miyabi::m0': { tier: 'custom', custom: { deltas: { future: 45 } } } }), false);
-const w0IsolationCases = 6;
+const miyabiM0Keys = new Set(AGENTS.miyabi.variants.find(v => v.id === 'm0').fields.map(field => field.key));
+const foreignVariantKey = Object.values(AGENTS).flatMap(agent =>
+  (agent.variants || []).flatMap(variant => (variant.fields || []).map(field => field.key))
+).find(key => !miyabiM0Keys.has(key));
+if (foreignVariantKey) {
+  assert.equal(validators.isValidW0ByVariant({
+    'miyabi::m0': { tier: 'custom', custom: { deltas: { [foreignVariantKey]: 45 } } },
+  }), false, 'W0 deltas must be valid for the exact agent variant');
+}
+const w0IsolationCases = 7;
 
 const sectionCases = [
   ['valid minimal desktop payload', validators.isValidDesktopPayload({ box: {} }), true],
