@@ -696,15 +696,49 @@ def copy_and_verify_legacy_save(src_path, dst_path, overwrite=False, state_path=
     try:
         dst_hash = _atomic_write_verified_bytes(dst, raw_src, src_hash)
     except IOError as exc:
+        rollback_status = "not_required"
+        quarantine_path = ""
+        if backup_path and Path(backup_path).exists():
+            try:
+                backup_bytes = Path(backup_path).read_bytes()
+                actual_backup_hash = hashlib.sha256(backup_bytes).hexdigest()
+                if actual_backup_hash != backup_sha256:
+                    raise IOError("Backup SHA-256 mismatch; refusing automatic restore")
+                _atomic_write_verified_bytes(dst, backup_bytes, backup_sha256)
+                rollback_status = "restored_previous_destination"
+            except Exception as restore_exc:
+                rollback_status = "restore_failed"
+                log_stage("LEGACY_SAVE_ROLLBACK_ERR", repr(restore_exc), category="error")
+        elif dst.exists():
+            # First migration has no prior destination to restore. Preserve the
+            # unverified replacement under a quarantine name instead of leaving
+            # it at the active save path where the next launch might trust it.
+            ts = datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+            seq = 0
+            while True:
+                candidate = dst.with_name(f"zzz-54score-save.unverified.{ts}-{seq:02d}.json")
+                if not candidate.exists():
+                    quarantine_path = str(candidate)
+                    break
+                seq += 1
+            try:
+                os.replace(dst, quarantine_path)
+                rollback_status = "quarantined_unverified_destination"
+            except Exception as quarantine_exc:
+                rollback_status = "quarantine_failed"
+                log_stage("LEGACY_SAVE_QUARANTINE_ERR", repr(quarantine_exc), category="error")
         return {
             "ok": False,
             "copy_ok": False,
             "status": "sha256_mismatch",
             "reason": "sha256_mismatch",
             "error": str(exc),
+            "rollback_status": rollback_status,
+            "quarantine_path": quarantine_path,
             "backup_path": backup_path,
             "backup_sha256": backup_sha256,
             "source_preserved": src.exists(),
+            "destination_exists": dst.exists(),
         }
 
     completed_at = _now_iso()
