@@ -1146,7 +1146,6 @@
             const maxP = calcP({ atk: cfg.atk, cr: cfg.cr, cd: cfg.cd, er: cfg.erReq || 0, pen: cfg.pen });
             const pct = Math.max(0, (calcP(v) / maxP) * 100);
             const targetCr = Math.max(0, +(100 - cfg.crIn).toFixed(1));
-            const inCombatCr = v.cr + cfg.crIn;
             const notes = [];
             if (cfg.erReq) {
               if ((v.er || 0) < 3.68) notes.push(`能量自動回復 ${(v.er || 0).toFixed(2)} 未滿 3.68 功能閾值，尚未吃滿 +700 攻擊轉化。`);
