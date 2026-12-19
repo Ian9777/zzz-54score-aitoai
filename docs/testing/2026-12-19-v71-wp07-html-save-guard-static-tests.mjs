@@ -32,6 +32,31 @@ assert.ok(helperStart >= 0 && agentEnd > helperStart,
   'Production AGENTS data factories and generated agent configs must be locatable');
 const agentSource = html.slice(helperStart, agentEnd);
 const AGENTS = new Function(agentSource + '\nreturn AGENTS;')();
+const attackFactoryStart = html.indexOf('function makeAttackAgent(');
+const attackFactoryEnd = html.indexOf('function makeAnomalyAgent(', attackFactoryStart);
+assert.ok(attackFactoryStart >= 0 && attackFactoryEnd > attackFactoryStart,
+  'Production attack-agent factory must be locatable');
+const makeAttackAgent = new Function('cfg', 'currentLang',
+  html.slice(attackFactoryStart, attackFactoryEnd) + '\nreturn makeAttackAgent(cfg);');
+const attackFixture = {
+  name: 'Crit fixture', tag: 'fixture', role: '強攻', accent: 'blue', crIn: 15,
+  discs: [], tier: 'T0', label: 'fixture', sub: '', reason: '',
+  atk: 3000, cr: 85, cd: 200, pen: 20, cdIn: 40, isPen5: false,
+};
+const attackScore = makeAttackAgent(attackFixture, 'zh-TW').variants[0].score;
+const critAtCap = attackScore({ atk: 3000, cr: 85, cd: 200, pen: 20 });
+const critUnder = attackScore({ atk: 3000, cr: 84.9, cd: 200, pen: 20 });
+const critOver = attackScore({ atk: 3000, cr: 87, cd: 200, pen: 20 });
+assert.ok(critUnder.notes.some(note => note.includes('尚未達 100%') && note.includes('未暴擊風險')),
+  'Below 100% in-combat CRIT must warn about missed critical hits');
+assert.ok(critAtCap.notes.some(note => note.includes('正好 100%')),
+  'Exactly 100% in-combat CRIT must be described accurately');
+assert.ok(critOver.notes.some(note => note.includes('超出 100%') && note.includes('不會直接扣分')),
+  'CRIT overflow must be disclosed without claiming a direct score penalty');
+assert.equal(critOver.pct, critAtCap.pct,
+  'CRIT above 100% must not score above the capped 100% rate');
+const critTruthCases = 4;
+
 const compatibilityStart = html.indexOf('function canPreserveSameAgentVariantValues(');
 const compatibilityEnd = html.indexOf('\n    }', compatibilityStart) + 6;
 assert.ok(compatibilityStart >= 0 && compatibilityEnd > compatibilityStart,
@@ -258,7 +283,7 @@ for (const token of [
   'canPreserveSameAgentVariantValues',
   'applyPrefsSnapshot(parsed.prefs)',
   'w0ByVariant: typeof state !== \'undefined\' ? state.raterW0ByVariant : {}',
-  'activateW0Variant(key, variantIdx)',
+  'activateW0Variant(key, variantIdx)',\n  '進戰暴率正好 100%，已滿百暴。',
   'window.__ZZZ54_FLUSH_SAVES = flushPendingSaves',
   'await desktopDiskSaveChain',
   'await linkedFileSaveChain',
