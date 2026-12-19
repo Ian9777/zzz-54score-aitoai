@@ -1,7 +1,7 @@
 # v71 AGENTS 完整欄位 Schema Inventory（執行期資料展開）
 
 日期：2026-12-19  
-來源：`shared/app/ZZZ54Score_v70_Source.html`  
+來源：`shared/app/ZZZ54Score_v70_Source.html`（Blob SHA：`1fc5798d0779f4cb13c99719eb4779718acaad34`）  
 方法：讀取 `makeAttackAgent`、`makeAnomalyAgent`、`makeSupportDefenseAgent`、`makeRuptureAgent` 等工廠函式及完整 `AGENTS` 初始化區塊，於隔離 V8 環境執行資料定義，不執行 UI 或評分函式。動態 helper 產生的欄位也納入。
 
 ## 覆蓋統計
