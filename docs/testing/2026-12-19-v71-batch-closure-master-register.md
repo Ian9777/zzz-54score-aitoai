@@ -9,11 +9,11 @@
 ## 1. 本輪重新核對的 Repository 基線
 
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
-- audit HEAD（本文件提交前）：`a8f72bb5c39a4cdae51cd86223062b7d56cb4100`
-- audit 相對 main：ahead 259、behind 2
+- audit HEAD（本文件提交前）：`383cbf9fe6b8557218c124976c6ac4f795e30742`
+- audit 相對 main：ahead 269、behind 2
 - main...audit 差異檔：92（截至本次 compare）；包含本輪產品 HTML 與 Builder 修正，不能再視為純 docs 差異
-- v71 唯一主程式 Blob：`bdd68c504458e0b314320c9d77e0943708a9bd92`
-- Builder Blob：`f564865e5bbf68e3ced55860520abd02db6f0003`
+- v71 唯一主程式 Blob：`d4a01ceae43be18177aaf2e8d2febcbccc1e7e7f`
+- Builder Blob：`6a7bffbd7e2ecb4630e253112a3dbd23766fd0d1`
 - WP-27 C0–C4 政策 Blob：`b6cb906d51d30cf786d96436913ddc5258c2afec`
 - WP-15 執行紀錄 Blob：`6051f2b797a2653bb9cbb9e40fcd08ac318ae0c6`
 - testing 資料夾：78 個檔案（截至本輪查詢）；其中包含 2026-12-18 評分／提示／W0 稽核、2026-12-19 存檔／資料持久性／手動面板稽核與測試工具。
@@ -30,7 +30,7 @@
 | WP-05 W0 custom | 已盤點 tier、preset、apply、delta 與 benchmark 的交互；有跨角色洩漏、零差值範圍及分數／顯示一致性疑點 | 已新增 `w0ByVariant`，以 agentId::variantId 隔離 tier/preset/delta，納入 prefs 完整存檔並驗證 delta key 對應精確 variant；preset delta 也只保存 active variant 支援的欄位，避免角色共用 preset 污染整份 prefs schema。V8隔離／preset相容 fixture 通過。delta基準／音擎個別保存／benchmarks與notes仍待核對 | 進行中 |
 | WP-06 手動面板相容 | `selectAgent` 共 16 命中（含定義），15 個呼叫點；W／W0 同角色也會 max 重設；完整 AGENTS 執行期展開 60 Agent／62 Variant／245 欄位實例；`er` 有 17 個 `/s` 與 3 個空 unit | 解析完整 agent/variant schema；同角色 W/W0 C0 與 Miyabi/Yixuan M variant C1 已實作；跨角色不沿用；ER 單位與其他相容邊界仍需核對及回歸 | 進行中 |
 | WP-07 存檔匯入／匯出 | 已記錄 F-222～F-234：linked JSON 寫入競態、無效來源覆寫、localStorage 損壞覆蓋、schema/version gate 不足、teamSlots 數值污染、分享快照契約差異 | 已實作 Box record / notes / portraits / prefs validators、localStorage 損壞封鎖、native/linked 寫入保護、prefs hydrate/import、teamSlots驗證、close flush與W0 prefs持久化；來源revision仲裁、round-trip／瀏覽器故障注入仍待完成 | 進行中 |
-| WP-08 桌面 Builder／遷移 | Builder 只驗 root dict + box dict；Python JSON 接受 NaN/Infinity；LOCALAPPDATA／portable 搬遷回復不足 | 已實作 strict JSON 拒絕 NaN/Infinity、load error 與 not_found 區分、搬遷 SHA 失敗自動還原／隔離；完整 schema gate 與 Windows writer／搬遷實測仍待完成 | 進行中 |
+| WP-08 桌面 Builder／遷移 | 原 Builder 只驗 root dict + box dict；Python JSON 接受 NaN/Infinity；LOCALAPPDATA／portable 搬遷回復不足 | 已實作 strict JSON、load error/not_found 區分、搬遷 SHA 失敗回復／隔離；新增完整結構 gate（root/version/Box records/notes/portraits/prefs/teamSlots/W0 map），但 agent/variant ID 語意仍由 HTML gate 核對；Windows writer／搬遷實測待完成 | 進行中 |
 | WP-09 既有功能回歸 | v71 全功能尚無完整證據 | 單人／隊伍／Box／備註／頭像／分享／離線／重開／四語逐項回歸 | 未完成 |
 | WP-10 Windows／桌寵 | R3 是診斷 Builder，不是正式 EXE；長時間無響應根因未定；透明／穿透／多螢幕需實機 | 正式建置、產物 SHA、Windows 實機矩陣、長時間與資料安全測試 | 未完成 |
 | WP-11 發布／網站 | Repository 提交不等於 Google Sites 更新；目前無已核實完整穩定版 | 非實作者複核、負責人核准、完整 HTML／嵌入版／SHA／發布後驗收與回退 | 未完成 |
@@ -94,7 +94,7 @@
 - HTML `sanitizeTeamSlots()`：統一驗證 JSON import、localStorage、native hydrate、share restore 的三個 team slots；拒絕非有限數值與非法 m/w 範圍。
 - linked JSON：root／Box 驗證通過才綁定寫入目標；驗證失敗顯示錯誤，不再繼續宣稱成功綁定。
 - linked JSON autosave：新增 Promise chain 序列化實際寫入，降低舊 payload 晚完成覆蓋新 payload 的風險。
-- 新增 AST production-method 測試檔：`docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`。
+- 新增 AST production-method 測試檔：`docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`；已擴充完整存檔結構、未知版本、非法 Box/prefs/teamSlots/W0 map 及拒絕覆寫案例。
 - 新增實作紀錄：`docs/testing/2026-12-19-v71-wp07-wp08-save-guard-first-implementation.md`。
 
 驗證：
@@ -163,7 +163,7 @@
 - 未知 root 欄位或任何已知區塊格式錯誤時，拒絕整份 full payload；避免只還原可辨識部分後把未知資料靜默丟棄。
 - Native hydrate 的 PREFS_KEY finally write 只有在 `prefsStorageReadBlocked === false` 時執行；不再繞過 prefs corruption guard。
 - V8 合成驗證：Box／notes／portraits／prefs／full payload schema 24/24；兩個 inline scripts compile 2/2；prefs direct-write guard 2/2。
-- 最新產品 HTML Blob SHA：`aa35eb6596859d568702870928ca42e8cc2f4d46`；Node regression script Blob SHA：`1da6ad66769f975771fc6c3f681bd5a8964d8cb5`。
+- 最新產品 HTML Blob SHA：`aa35eb6596859d568702870928ca42e8cc2f4d46`；Node regression script Blob SHA：`461fb85b331f91d491f69d303960a186d1921753`。
 
 
 ## 2026-12-19｜WP-07 / WP-10 close-time flush 追加
@@ -190,3 +190,13 @@
 - 本輪尚未完成：真實瀏覽器互動、玩家資料往返、Windows／pywebview實機；W0 delta依據、各角色公式外部依據及其他複合提示仍需整批核對。
 
 - 追加發現並修正：W0 role presets 可能包含當前 agent/variant 不具備的欄位（例如防護 preset 的 imp、支援 preset 的 pen_p、強攻 preset 的 er）。原先全域欄位 allowlist 會把這些 key 寫入 prefs，與精確 variant validator 衝突。現改為保存前只保留 active variant.fields 的 delta keys，並新增「角色 preset 含不支援欄位」回歸案例。
+
+
+## 2026-12-19｜WP-08 Builder 完整結構守門追加
+
+- Builder 的 `_is_valid_player_save_dict()` 已由 root dict + box dict 最小 gate，擴充為結構驗證：root keys、v70 version、Box record欄位與數值、notes、portraits、prefs、teamSlots、W0 context map、delta型別與數值界線。
+- Builder 不持有完整 AGENTS registry，因此只檢查 W0 context key 的結構與 delta 型別；agentId／variantId 是否存在、delta key 是否屬於該 variant，仍由 HTML `isValidDesktopPayload/isValidPrefsData/isValidW0ByVariant` 最後守門。
+- Python regression test 已加入完整合法 payload、未知 root/version、非法 Box record、notes/portraits/prefs/teamSlots/W0 delta、invalid write 不覆蓋原檔等案例。
+- 嚴格 JSON 仍拒絕 NaN／Infinity；`load_save()` 的 missing 與 read error 保持不同結果；atomic replace 流程未改。
+- 本輪 Builder Blob SHA：`6a7bffbd7e2ecb4630e253112a3dbd23766fd0d1`；Python regression test Blob SHA：`b2f1155c02e5821cb5b897c29bd9dce2c09bad6d`。
+- Node V8 regression harness（對最新 HTML）通過；Python AST production-method test 已擴充但尚未在實際 Python／Windows Builder 環境執行；不可把鏡像邏輯檢查當成正式測試通過。
