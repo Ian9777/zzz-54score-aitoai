@@ -455,6 +455,16 @@ def _normalize_path_str(path):
     return os.path.normcase(os.path.normpath(str(Path(path).resolve())))
 
 
+def _reject_nonstandard_json_constant(token):
+    """Reject NaN/Infinity tokens accepted by Python's permissive json.loads default."""
+    raise ValueError(f"Non-standard JSON constant is not permitted: {token}")
+
+
+def _strict_json_loads(payload):
+    """Parse RFC-compliant JSON; do not admit NaN or Infinity into player saves."""
+    return json.loads(payload, parse_constant=_reject_nonstandard_json_constant)
+
+
 def _is_valid_player_save_dict(data):
     """
     符合 HTML buildFullDesktopPayload() 實際結構：
@@ -468,7 +478,7 @@ def _inspect_player_save_file(path):
     if not p.exists():
         return False, False
     try:
-        parsed = json.loads(p.read_bytes().decode("utf-8"))
+        parsed = _strict_json_loads(p.read_bytes().decode("utf-8"))
         return True, _is_valid_player_save_dict(parsed)
     except Exception:
         return True, False
@@ -636,7 +646,7 @@ def copy_and_verify_legacy_save(src_path, dst_path, overwrite=False, state_path=
 
     try:
         raw_src = src.read_bytes()
-        parsed_src = json.loads(raw_src.decode("utf-8"))
+        parsed_src = _strict_json_loads(raw_src.decode("utf-8"))
         if not _is_valid_player_save_dict(parsed_src):
             return {
                 "ok": False,
@@ -1098,17 +1108,20 @@ class ApiController:
                     log_stage("PY_LOAD_SAVE_OK", f"bytes={len(txt)}", category="diag")
                     return txt
         except Exception as exc:
+            # A read failure is not an empty/new save. Propagate the error so the
+            # HTML hydrate path keeps browser data and does not write it over the
+            # unreadable native file.
             log_stage("PY_LOAD_SAVE_ERR", repr(exc), category="error")
-            return ""
-        return ""
+            raise RuntimeError("Native player save could not be read") from exc
+        return None
 
     def write_save(self, payload):
-        """P0-2: 驗證 payload 為合法 JSON 且根節點為 dict、box 為 dict；保留既有原子寫入流程。"""
+        """Reject non-standard JSON constants and require the existing root/box gate; keep atomic write."""
         if not isinstance(payload, str):
             log_stage("PY_WRITE_SAVE_INVALID_TYPE", f"type={type(payload).__name__}", category="error")
             return False
         try:
-            parsed = json.loads(payload)
+            parsed = _strict_json_loads(payload)
         except Exception as exc:
             log_stage("PY_WRITE_SAVE_INVALID_JSON", f"bytes={len(payload)} err={repr(exc)}", category="error")
             return False
