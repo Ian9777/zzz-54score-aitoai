@@ -184,6 +184,8 @@ const w0IsolationCases = 7;
 const sectionCases = [
   ['valid minimal desktop payload', validators.isValidDesktopPayload({ box: {} }), true],
   ['valid full desktop payload', validators.isValidDesktopPayload({ version: 'v70', box: {}, notes: {}, portraits: {}, prefs: {}, lang: 'zh-TW' }), true],
+  ['valid per-variant W0 save', validators.isValidDesktopPayload({ box: {}, prefs: { w0ByVariant: { 'miyabi::m0': { tier: 'custom', custom: { deltas: { ap: 45 } } } } } }), true],
+  ['invalid per-variant W0 save', validators.isValidDesktopPayload({ box: {}, prefs: { w0ByVariant: { 'unknown::m0': { tier: 'custom' } } } }), false],
   ['unknown desktop root field', validators.isValidDesktopPayload({ box: {}, future: true }), false],
   ['invalid desktop notes section', validators.isValidDesktopPayload({ box: {}, notes: [] }), false],
   ['invalid desktop prefs section', validators.isValidDesktopPayload({ box: {}, prefs: { uiFontScale: NaN } }), false],
@@ -255,7 +257,7 @@ for (const token of [
   '目前數值高於此配置的參考上限；已保留原值，不會自動降低。',
   'canPreserveSameAgentVariantValues',
   'applyPrefsSnapshot(parsed.prefs)',
-  'w0ByVariant: typeof state !== \'undefined\' ? state.raterW0ByVariant : {}',
+  'w0ByVariant: typeof state !== \'undefined\' ? state.raterW0ByVariant : {}',\n  'w0ByVariant: typeof state !== \'undefined\' ? state.raterW0ByVariant : {}',
   'activateW0Variant(key, variantIdx)',
   'window.__ZZZ54_FLUSH_SAVES = flushPendingSaves',
   'await desktopDiskSaveChain',
