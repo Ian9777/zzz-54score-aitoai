@@ -30,6 +30,7 @@ def load_production_methods():
         "_reject_nonstandard_json_constant",
         "_strict_json_loads",
         "_is_valid_player_save_dict",
+        "flush_window_saves_before_close",
     }
     helper_nodes = [
         copy.deepcopy(node)
@@ -55,14 +56,29 @@ def load_production_methods():
     )
     module = ast.fix_missing_locations(ast.Module(body=helper_nodes + [harness], type_ignores=[]))
     namespace = {
-        "json": json, "os": os, "tempfile": tempfile,
+        "json": json, "os": os, "tempfile": tempfile, "threading": threading,
         "Path": Path, "log_stage": log_stage,
     }
     exec(compile(module, str(BUILDER), "exec"), namespace)
-    return namespace["Harness"], namespace["_strict_json_loads"]
+    return namespace["Harness"], namespace["_strict_json_loads"], namespace["flush_window_saves_before_close"]
 
 
-Harness, strict_json_loads = load_production_methods()
+Harness, strict_json_loads, flush_window_saves_before_close = load_production_methods()
+
+
+class FakeWindow:
+    def __init__(self, value=True, callback=True, error=None):
+        self.value = value
+        self.callback = callback
+        self.error = error
+        self.script = ""
+
+    def evaluate_js(self, script, callback):
+        self.script = script
+        if self.error:
+            raise self.error
+        if self.callback:
+            callback(self.value)
 
 
 class ProductionSaveGuardTests(unittest.TestCase):
@@ -82,6 +98,20 @@ class ProductionSaveGuardTests(unittest.TestCase):
             with self.subTest(token=token):
                 with self.assertRaises(ValueError):
                     strict_json_loads('{"box": {}, "value": ' + token + '}')
+
+    def test_close_flush_accepts_confirmed_success(self):
+        window = FakeWindow(value=True)
+        self.assertTrue(flush_window_saves_before_close(window, timeout=0.2))
+        self.assertIn("__ZZZ54_FLUSH_SAVES", window.script)
+
+    def test_close_flush_rejects_failed_save(self):
+        self.assertFalse(flush_window_saves_before_close(FakeWindow(value=False), timeout=0.2))
+
+    def test_close_flush_rejects_missing_callback(self):
+        self.assertFalse(flush_window_saves_before_close(FakeWindow(callback=False), timeout=0.1))
+
+    def test_close_flush_rejects_bridge_exception(self):
+        self.assertFalse(flush_window_saves_before_close(FakeWindow(error=RuntimeError("bridge unavailable")), timeout=0.2))
 
     def test_strict_parser_accepts_standard_json_null(self):
         self.assertIsNone(strict_json_loads('{"box": {}, "value": null}')["value"])
