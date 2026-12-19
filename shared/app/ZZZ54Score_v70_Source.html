@@ -4418,6 +4418,22 @@
     }
 
     let isBootstrapping = true;
+    function sanitizeTeamSlots(rawSlots) {
+      if (!Array.isArray(rawSlots) || rawSlots.length !== 3) return null;
+      const cleaned = [];
+      for (const slot of rawSlots) {
+        if (!slot || typeof slot !== 'object' || Array.isArray(slot) || !AGENTS[slot.id]) return null;
+        const pct = slot.pct;
+        const m = slot.m === undefined ? 0 : slot.m;
+        const w = slot.w === undefined ? 1 : slot.w;
+        if (typeof pct !== 'number' || !Number.isFinite(pct) || pct < 0 || pct > 105) return null;
+        if (!Number.isInteger(m) || m < 0 || m > 6) return null;
+        if (!Number.isInteger(w) || w < 0 || w > 5) return null;
+        cleaned.push({ id: slot.id, pct, m, w });
+      }
+      return cleaned;
+    }
+
     function sanitizeBoxData(rawObj) {
       const cleaned = {};
       if (!rawObj || typeof rawObj !== 'object' || Array.isArray(rawObj)) return cleaned;
@@ -5847,13 +5863,13 @@
           }
         });
         const validViews = new Set(['rater', 'team', 'box', 'tier', 'team-tier']);
-        const safeTeam = Array.isArray(data.team) && data.team.length === 3 && data.team.every(s => s && AGENTS[s.id])
-          ? data.team.map(s => ({
-              id: s.id,
-              pct: Number.isFinite(Number(s.pct)) ? Math.max(0, Math.min(105, Number(s.pct))) : 85,
-              m: Number.isFinite(Number(s.m)) ? Math.max(0, Math.min(6, Math.round(Number(s.m)))) : 0,
-              w: Number.isFinite(Number(s.w)) ? Math.max(0, Math.min(5, Math.round(Number(s.w)))) : 1
-            }))
+        const safeTeam = Array.isArray(data.team) && data.team.length === 3
+          ? sanitizeTeamSlots(data.team.map(s => ({
+              id: s?.id,
+              pct: Number.isFinite(Number(s?.pct)) ? Math.max(0, Math.min(105, Number(s.pct))) : 85,
+              m: Number.isFinite(Number(s?.m)) ? Math.max(0, Math.min(6, Math.round(Number(s.m)))) : 0,
+              w: Number.isFinite(Number(s?.w)) ? Math.max(0, Math.min(5, Math.round(Number(s.w)))) : 1
+            })))
           : null;
         return { box: restoredBox, team: safeTeam, view: validViews.has(data.view) ? data.view : 'box' };
       } catch (e) { return null; }
@@ -7327,9 +7343,8 @@
                   if (parsed.prefs.raterM !== undefined) state.raterM = Math.max(0, Math.min(6, Number(parsed.prefs.raterM) || 0));
                   if (parsed.prefs.raterW !== undefined) state.raterW = Math.max(0, Math.min(5, Number(parsed.prefs.raterW) || 1));
                   if (['starter', 'mid', 'extreme'].includes(parsed.prefs.raterStage)) state.raterStage = parsed.prefs.raterStage;
-                  if (Array.isArray(parsed.prefs.teamSlots) && parsed.prefs.teamSlots.length === 3 && parsed.prefs.teamSlots.every(s => s && AGENTS[s.id])) {
-                    state.teamSlots = parsed.prefs.teamSlots;
-                  }
+                  const restoredTeamSlots = sanitizeTeamSlots(parsed.prefs.teamSlots);
+                  if (restoredTeamSlots) state.teamSlots = restoredTeamSlots;
                   if (['localappdata', 'portable'].includes(parsed.prefs.desktopLocMode)) {
                     const locEl = document.getElementById('desktop-loc-mode');
                     if (locEl) locEl.value = parsed.prefs.desktopLocMode;
@@ -8055,9 +8070,8 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
         if (savedPrefs.raterM !== undefined) state.raterM = Math.max(0, Math.min(6, Number(savedPrefs.raterM) || 0));
         if (savedPrefs.raterW !== undefined) state.raterW = Math.max(0, Math.min(5, Number(savedPrefs.raterW) || 1));
         if (['starter', 'mid', 'extreme'].includes(savedPrefs.raterStage)) state.raterStage = savedPrefs.raterStage;
-        if (Array.isArray(savedPrefs.teamSlots) && savedPrefs.teamSlots.length === 3 && savedPrefs.teamSlots.every(s => s && AGENTS[s.id])) {
-          state.teamSlots = savedPrefs.teamSlots;
-        }
+        const restoredTeamSlots = sanitizeTeamSlots(savedPrefs.teamSlots);
+        if (restoredTeamSlots) state.teamSlots = restoredTeamSlots;
         if (['localappdata', 'portable'].includes(savedPrefs.desktopLocMode)) {
           const locEl = document.getElementById('desktop-loc-mode');
           if (locEl) locEl.value = savedPrefs.desktopLocMode;
@@ -8221,9 +8235,8 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
             if (data.prefs.raterM !== undefined) state.raterM = Math.max(0, Math.min(6, Number(data.prefs.raterM) || 0));
             if (data.prefs.raterW !== undefined) state.raterW = Math.max(0, Math.min(5, Number(data.prefs.raterW) || 1));
             if (['starter', 'mid', 'extreme'].includes(data.prefs.raterStage)) state.raterStage = data.prefs.raterStage;
-            if (Array.isArray(data.prefs.teamSlots) && data.prefs.teamSlots.length === 3 && data.prefs.teamSlots.every(s => s && AGENTS[s.id])) {
-              state.teamSlots = data.prefs.teamSlots;
-            }
+            const restoredTeamSlots = sanitizeTeamSlots(data.prefs.teamSlots);
+            if (restoredTeamSlots) state.teamSlots = restoredTeamSlots;
             if (['localappdata', 'portable'].includes(data.prefs.desktopLocMode)) {
               const locEl = document.getElementById('desktop-loc-mode');
               if (locEl) locEl.value = data.prefs.desktopLocMode;
