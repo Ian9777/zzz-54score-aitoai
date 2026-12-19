@@ -1447,7 +1447,7 @@
             };
             const maxP = calcP({ atk: 3053, cr: 50.6, cd: 272.4, pen: 27 });
             const pct = Math.max(0, (calcP(v) / maxP) * 100);
-            const notes = [v.cr > 51.5 ? `局外暴率 ${v.cr.toFixed(1)}% 溢過 50% 百暴線！` : `局外 50.6% 完美壓線進戰百暴！`];
+            const notes = [getCritRateStatusNote(v.cr, 50, 50)];
             return { pct, notes, bars: [
               { name: '攻擊力', cur: v.atk, max: 3053, fmt: (x) => Math.round(x).toLocaleString() },
               { name: '局外暴擊率（目標 50%）', cur: v.cr, max: 50.6, fmt: (x) => x.toFixed(1) + '%', warnOver: 51.5 },
