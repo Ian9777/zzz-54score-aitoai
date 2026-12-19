@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * v71 HTML save-guard static regression checks.
+ * v71 HTML save-guard and manual-input compatibility regression checks.
  * Run from repository root:
  *   node docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs
  *
- * Compiles inline JavaScript and executes the production sanitizeTeamSlots
- * function with synthetic inputs. Not a substitute for browser/Windows tests.
+ * Compiles inline JavaScript and executes production sanitizers / compatibility
+ * helpers with synthetic inputs. Not a substitute for browser or Windows tests.
  */
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
@@ -21,23 +21,20 @@ scripts.forEach((body, index) => {
   assert.doesNotThrow(() => new Function(body), 'Inline script ' + index + ' must parse');
 });
 
-const helperMatch = html.match(/function sanitizeTeamSlots\(rawSlots\) \{[\s\S]*?
-    \}/);
+const helperMatch = html.match(/function sanitizeTeamSlots\(rawSlots\) \{[\s\S]*?\n    \}/);
 assert.ok(helperMatch, 'Production sanitizeTeamSlots function must exist');
 const buildHelper = new Function('AGENTS', 'return (' + helperMatch[0] + ');');
 const sanitizeTeamSlots = buildHelper({ alpha: {}, beta: {}, gamma: {} });
+
 const helperStart = html.indexOf('function makeRuptureAgent(');
 const agentStart = html.indexOf('const AGENTS = {', helperStart);
-const agentEnd = html.indexOf('
-    };', agentStart);
+const agentEnd = html.indexOf('\n    };', agentStart);
 assert.ok(helperStart >= 0 && agentStart > helperStart && agentEnd > agentStart,
   'Production AGENTS data and helper functions must be locatable');
 const agentSource = html.slice(helperStart, agentEnd + 7);
-const AGENTS = new Function(agentSource + '
-return AGENTS;')();
+const AGENTS = new Function(agentSource + '\nreturn AGENTS;')();
 const compatibilityStart = html.indexOf('function canPreserveSameAgentVariantValues(');
-const compatibilityEnd = html.indexOf('
-    }', compatibilityStart) + 6;
+const compatibilityEnd = html.indexOf('\n    }', compatibilityStart) + 6;
 assert.ok(compatibilityStart >= 0 && compatibilityEnd > compatibilityStart,
   'Production variant compatibility helper must exist');
 const canPreserve = new Function('AGENTS',
@@ -55,7 +52,6 @@ const valid = [
   { id: 'beta', pct: 0, m: 0, w: 0 },
   { id: 'gamma', pct: 105, m: 6, w: 5 },
 ];
-
 const cases = [
   ['valid slots', valid, true],
   ['wrong slot count', valid.slice(0, 2), false],
@@ -67,14 +63,13 @@ const cases = [
   ['refinement over cap', [{ ...valid[0], w: 6 }, valid[1], valid[2]], false],
   ['array slot', [valid[0], [], valid[2]], false],
 ];
-
 for (const [name, input, expected] of cases) {
   assert.equal(Boolean(sanitizeTeamSlots(input)), expected, name);
 }
 
 const preservedSameVariantCalls = html.split("selectAgent(state.agent, state.variantIdx, 'keep')").length - 1;
 assert.equal(preservedSameVariantCalls, 5,
-  'W selection, all three W0 same-variant actions, and language refresh must preserve manual panel values');
+  'W selection, three W0 same-variant actions, and language refresh preserve panel values');
 
 for (const token of [
   'notesStorageReadBlocked',
@@ -91,4 +86,5 @@ for (const token of [
 }
 
 console.log('PASS: ' + scripts.length + ' inline scripts parse; ' +
-  cases.length + ' team-slot fixtures pass; ' + compatibleVariantCases + ' C1 variant pairs pass; save guards present.');
+  cases.length + ' team-slot fixtures pass; ' + compatibleVariantCases +
+  ' C1 variant pairs pass; same-variant keep callsites=' + preservedSameVariantCalls + '.');
