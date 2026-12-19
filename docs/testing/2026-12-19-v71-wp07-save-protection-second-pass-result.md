@@ -14,11 +14,11 @@
 6. 確認目前主程式的 native hydrate 已有 root/Box schema 檢查、錯誤時保留瀏覽器資料、以及成功旗標延後設定；本輪補齊其他玩家資料區塊的封鎖與回復流程。
 7. Builder 端已拒絕 NaN / Infinity，並在讀取既有存檔發生 I/O 錯誤時拋出錯誤，而不是回傳空字串；缺少存檔仍以 `None` 表示，與讀取失敗區分。
 
-## 同角色同變體輸入保留（C0）\n\n- 已將 W 選擇、W0 tier、W0 custom preset、W0 custom apply 共四個同角色同變體入口由 `max` 改為 `keep`。這些操作不改變欄位定義，符合 WP-27 C0；不再因切換基準／W0 自訂差值而重設手動面板。\n- 跨角色、跨影畫及跨 variant 的值轉移仍依 C0-C4 待完成欄位 schema 對照，不以無差別 `keep` 冒險。\n\n## 可重現測試
+## 同角色同變體輸入保留（C0）\n\n- 已將 W 選擇、W0 tier、W0 custom preset、W0 custom apply 共四個同角色同變體入口由 `max` 改為 `keep`。這些操作不改變欄位定義，符合 WP-27 C0；不再因切換基準／W0 自訂差值而重設手動面板。\n- 已完成全量 AGENTS 執行期 schema 展開：60 Agent、62 Variant、245 欄位實例；只有 Miyabi m0/m2、Yixuan m0/m1 兩組多 variant，四個方向欄位 key/label/unit/step 完全相同。\n- 已對這兩組 C1 pair 加入明確白名單與欄位定義比對；切換 M 時保留原值重新計分。若原值高於新 variant maxVal，顯示警示並保留原值，不自動降低。\n- 跨角色值轉移仍不允許；`er` 有 17 個 `/s` 與 3 個空 unit，先列待核定，不自動轉換。\n\n## 可重現測試
 
 - 產品主程式內嵌 JavaScript：以 V8 `new Function` 編譯兩個 inline script，2/2 通過。
 - 直接抽取產品主程式 `sanitizeTeamSlots` 執行合成案例，9/9 通過：合法三槽、槽位數、未知角色、NaN、Infinity、超上限 pct、小數影畫、超上限精煉、陣列槽位。
-- 新增 Node 測試檔：`docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs`。在 Repository 根目錄執行：
+- 新增 Node 測試檔：`docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs`（Blob SHA `ed145d42ddf5d41e433e8b2a188cff03263c3c2f`）。在 Repository 根目錄執行：
   `node docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs`
 - Builder 生產方法 AST 測試已新增：`docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`。在 Repository 根目錄執行：
   `python docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`
@@ -27,7 +27,7 @@
 
 ## 版本識別
 
-- 產品 HTML Blob SHA：`7195670cd72c61a9f3a2691c24c820edc83db275`
+- 產品 HTML Blob SHA：`1fc5798d0779f4cb13c99719eb4779718acaad34`
 - Builder Blob SHA：`2227f1a4ff512270fe11127277c336ef99ee4b81`
 - 本紀錄建立時 audit branch HEAD：`219fd1435ad75a815bba7ee610e43635ffd596a8`
 - main HEAD：`8f1a43d76c5a8be6b35e49719de00e7ff359b645`
