@@ -114,3 +114,17 @@
 - linked full payload 匯入補上 portraits 還原。
 - 最新 inline script V8 syntax compile 2/2 成功。
 - 本追加仍未覆蓋 prefs/notes/portraits 各自損壞保護、close/pagehide flush、完整 schema、Windows／pywebview 實機。
+
+
+## 2026-12-19 第二輪執行追加（WP-07 / WP-08）
+
+- 已完成：Builder 對存檔 JSON 使用 strict parser，拒絕 NaN / Infinity；native read I/O error 不再偽裝成空存檔。
+- 已完成：唯一產品 HTML 增加 notes / portraits / prefs 損壞讀取封鎖；任何區塊無法安全讀取時，暫停完整 native / linked payload 寫入。
+- 已完成：完整匯入及 linked JSON 綁定對明確存在但型別錯誤的 notes / portraits / prefs 欄位拒絕處理。
+- 已完成：teamSlots 嚴格數值驗證。
+- 靜態驗證：產品 HTML 兩個 inline script 均可編譯；抽取正式 sanitizeTeamSlots 執行 9 組合成案例，9/9 通過。
+- 已新增可重跑測試：`docs/testing/2026-12-19-v71-wp07-html-save-guard-static-tests.mjs`、`docs/testing/2026-12-19-v71-wp15-production-save-guard-tests.py`。
+- 尚未實測：Node 測試檔在 Repository 工作目錄執行、Builder AST 測試實際執行、瀏覽器 localStorage 故障注入、linked JSON 真實寫入競速、pywebview / Windows、關閉 flush、Google Sites。
+- 執行紀錄：`docs/testing/2026-12-19-v71-wp07-save-protection-second-pass-result.md`。
+- 產品 HTML Blob SHA：`7d80735244fbcf70b67a281dd9737dcc921ea8c7`；Builder Blob SHA：`2227f1a4ff512270fe11127277c336ef99ee4b81`。
+- 本次追加不代表整批結案；其餘 WP 仍依原登錄逐項關閉，不宣稱整體百分比。
