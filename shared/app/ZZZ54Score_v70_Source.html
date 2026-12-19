@@ -7310,7 +7310,6 @@
         boxStorageRecoveryWarned = false;
         if (parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes)) { notesStorageReadBlocked = false; userNotes = sanitizeNotesData(parsed.notes); saveNotes(); }
         if (parsed.portraits && typeof parsed.portraits === 'object' && !Array.isArray(parsed.portraits)) { portraitsStorageReadBlocked = false; userPortraits = sanitizePortraitsData(parsed.portraits); savePortraits(); }
-        if (parsed.prefs && typeof parsed.prefs === 'object' && !Array.isArray(parsed.prefs)) prefsStorageReadBlocked = false;
         saveStorage();
         renderBoxView();
         if (state.view === 'team') renderTeamView();
