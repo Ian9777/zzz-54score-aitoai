@@ -356,6 +356,30 @@ def _now_iso():
     return datetime.datetime.now().isoformat(timespec="milliseconds")
 
 
+def flush_window_saves_before_close(window, timeout=12.0):
+    """Wait for the HTML native/linked save queues before allowing pywebview close."""
+    completed = threading.Event()
+    result = {"ok": False, "error": ""}
+
+    def on_flush_complete(value):
+        result["ok"] = value is True
+        completed.set()
+
+    try:
+        window.evaluate_js(
+            "window.__ZZZ54_FLUSH_SAVES ? window.__ZZZ54_FLUSH_SAVES() : true",
+            on_flush_complete,
+        )
+    except Exception as exc:
+        result["error"] = repr(exc)
+        return False
+
+    if not completed.wait(max(0.1, float(timeout))):
+        result["error"] = "flush callback timed out"
+        return False
+    return result["ok"]
+
+
 def init_log_path(data_dir):
     global _LOG_PATH
     _LOG_PATH = Path(data_dir) / "startup.log"
@@ -1545,9 +1569,22 @@ def main():
             log_stage("EVENT_DOM_LOADED", msg, category="event")
             _diag_emit("EVENT_DOM_LOADED", "OK", msg, category="event")
 
+        def _on_closing():
+            if not diag_state["loaded"]:
+                return True
+            flush_ok = flush_window_saves_before_close(window, timeout=12.0)
+            if not flush_ok:
+                log_stage("EVENT_CLOSE_FLUSH_BLOCKED", "pending native/linked save did not confirm success; close cancelled", category="error")
+                _diag_emit("EVENT_CLOSE_FLUSH_BLOCKED", "FAIL", "close cancelled to protect player data", category="error")
+                return False
+            log_stage("EVENT_CLOSE_FLUSH_OK", "native/linked save queues drained", category="event")
+            _diag_emit("EVENT_CLOSE_FLUSH_OK", "OK", "native/linked save queues drained", category="event")
+            return True
+
         try:
             window.events.shown += _on_shown
             window.events.loaded += _on_loaded
+            window.events.closing += _on_closing
         except Exception:
             pass
 
