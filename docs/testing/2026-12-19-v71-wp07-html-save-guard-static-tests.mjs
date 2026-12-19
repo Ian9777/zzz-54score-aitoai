@@ -63,6 +63,7 @@ const attackFactoryEnd = html.indexOf('function makeAnomalyAgent(', attackFactor
 assert.ok(attackFactoryStart >= 0 && attackFactoryEnd > attackFactoryStart,
   'Production attack-agent factory must be locatable');
 const makeAttackAgent = new Function('cfg', 'currentLang',
+  html.slice(critHelperStart, critHelperEnd) +
   html.slice(attackFactoryStart, attackFactoryEnd) + '\nreturn makeAttackAgent(cfg);');
 const attackFixture = {
   name: 'Crit fixture', tag: 'fixture', role: '強攻', accent: 'blue', crIn: 15,
