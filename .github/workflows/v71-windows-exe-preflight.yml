@@ -1,0 +1,137 @@
+name: v71 Windows EXE toolchain compatibility preflight
+
+on:
+  pull_request:
+    paths:
+      - "desktop/build/**"
+      - "shared/app/ZZZ54Score_v70_Source.html"
+      - ".github/workflows/v71-windows-exe-preflight.yml"
+  push:
+    branches:
+      - 'work/**'
+    paths:
+      - "desktop/build/**"
+      - "shared/app/ZZZ54Score_v70_Source.html"
+      - ".github/workflows/v71-windows-exe-preflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-python-compatibility:
+    name: Windows CPython ${{ matrix.python-version }} x64
+    runs-on: windows-2025
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.14", "3.15.3"]
+    steps:
+      - name: Checkout exact PR source
+        uses: actions/checkout@v4
+
+      - name: Set up CPython x64 (3.14 stable / 3.15.3 compatibility target)
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          architecture: "x64"
+          cache: pip
+          cache-dependency-path: desktop/build/requirements-v71-windows.in
+
+      - name: Install candidate toolchain
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r desktop/build/requirements-v71-windows.in
+
+      - name: Ensure WebView2 Evergreen Runtime is available on CI runner
+        shell: pwsh
+        run: |
+          $runtimeGuid = '{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          $registryPaths = @(
+            "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\$runtimeGuid",
+            "HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\$runtimeGuid",
+            "HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients\$runtimeGuid"
+          )
+          $installed = $false
+          foreach ($key in $registryPaths) {
+            try {
+              $pv = (Get-ItemProperty -Path $key -Name pv -ErrorAction Stop).pv
+              if ($pv -and $pv -ne '0.0.0.0') { $installed = $true; break }
+            } catch {}
+          }
+          if (-not $installed) {
+            $installer = Join-Path $env:RUNNER_TEMP 'MicrosoftEdgeWebview2Setup.exe'
+            Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $installer
+            $process = Start-Process -FilePath $installer -ArgumentList '/silent','/install' -Wait -PassThru
+            if ($process.ExitCode -notin @(0, 3010)) {
+              throw "WebView2 Evergreen Runtime installation failed with exit code $($process.ExitCode)"
+            }
+          }
+          $verified = $false
+          foreach ($key in $registryPaths) {
+            try {
+              $pv = (Get-ItemProperty -Path $key -Name pv -ErrorAction Stop).pv
+              if ($pv -and $pv -ne '0.0.0.0') { $verified = $true; break }
+            } catch {}
+          }
+          if (-not $verified) { throw 'WebView2 Runtime was not detected after installation.' }
+
+      - name: Test v71 artifact verifier (synthetic fixtures only)
+        run: |
+          python -m unittest discover -s tools/qa -p "test_v71_artifact_verifier.py" -v
+
+      - name: Run non-destructive source and Windows environment preflight
+        run: |
+          python desktop/build/python/ZZZ54Score_v71_Preflight.py
+        # A passing result validates this interpreter/toolchain combination only.
+        # It does NOT build or certify a player EXE.
+
+      - name: Upload preflight report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v71-windows-exe-preflight-py${{ matrix.python-version }}
+          path: desktop/build/reports/v71-preflight-*.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  windows-dependency-lock:
+    name: Hashed dependency lock for CPython ${{ matrix.python-version }} x64
+    runs-on: windows-2025
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.14", "3.15.3"]
+    steps:
+      - name: Checkout exact PR source
+        uses: actions/checkout@v4
+      - name: Set up CPython x64
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          architecture: "x64"
+      - name: Install pinned lock generator
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "pip-tools==7.5.2"
+      - name: Resolve complete Windows dependency lock with hashes
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force desktop/build/reports/dependency-lock | Out-Null
+          $pythonTag = "${{ matrix.python-version }}".Replace(".", "")
+          python -m piptools compile --resolver=backtracking --generate-hashes --allow-unsafe --strip-extras --output-file "desktop/build/reports/dependency-lock/requirements-v71-windows-py$pythonTag.lock" desktop/build/requirements-v71-windows.in
+      - name: Validate generated lock using pip hash enforcement
+        shell: pwsh
+        run: |
+          $lock = Get-ChildItem desktop/build/reports/dependency-lock/*.lock | Select-Object -First 1
+          if (-not $lock) { throw "No lock file generated" }
+          python -m pip install --dry-run --require-hashes -r $lock.FullName
+      - name: Upload generated lock
+        uses: actions/upload-artifact@v4
+        with:
+          name: v71-windows-dependency-lock-py${{ matrix.python-version }}
+          path: desktop/build/reports/dependency-lock/*.lock
+          if-no-files-found: error
+          retention-days: 30

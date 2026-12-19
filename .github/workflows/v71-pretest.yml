@@ -1,0 +1,31 @@
+name: v71 pretest
+# Covers v70.15 persistence parity, full JSON merge restore, invalid-import safety and clean-context share rendering.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'shared/app/ZZZ54Score_v70_Source.html'
+      - 'tools/validate_v71.mjs'
+      - '.github/workflows/v71-pretest.yml'
+  push:
+    branches:
+      - 'work/**'
+    paths:
+      - 'shared/app/ZZZ54Score_v70_Source.html'
+      - 'tools/validate_v71.mjs'
+      - '.github/workflows/v71-pretest.yml'
+jobs:
+  html-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependency
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run static and browser pretests
+        run: node tools/validate_v71.mjs

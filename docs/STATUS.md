@@ -847,3 +847,34 @@ v63 當初放在 `mailbox/00-Shared/未整理/`，是因專案負責人不確定
 - 手機寬度下卡片堆疊、四語按鈕換行與導覽選單尚未實測；這是未測項目，不是已發現錯誤。
 - **Repository 對應尚未核實且有明顯版本差異：** 本回報說明已發布頁是「四類狀態盤點」版；當前 main 的 site/versions/index.html Blob 31bbf7f767eccd3beb89d34a505a7a3500ec6047 與 VERSION_REGISTRY.json Blob 8a509998b79448e501b6be8417d50d31c2a42a91 仍保存 D-025 五槽位資料（v63／v70.15／v63／v1）。本次回報未讀取本次更新後的 source/embed，因此不能聲稱線上頁對應這兩份 main 檔案。此差異先記為「線上已發布狀態與 Repository 尚待同步」，不可直接把舊 embed 重貼回線上，也不擅自改寫 D-025。
 - 處理原則：以此回報作為目前已發布頁面之實機觀察；不要求負責人重做已通過的桌面／四語項目，不再建立重複 Ver-P 發布任務。取得本版真正 source/embed 後，再同步 Repository；多語日期格式列低優先修正；手機只補尚未測的項目。
+
+
+## 2026-12-14｜v71 預實測工程推進（PR #5 分支）
+
+- 候選 canonical source：`shared/app/ZZZ54Score_v70_Source.html`，Blob SHA `e46c167d5fb03ecef5fa13595eb3d516da00405d`。仍只在 `work/2026-12-14-pretest-delivery`，PR #5 Draft／Open，未合併 main。
+- 計分核心：40 個 `score(v)` 函式靜態檢查無外層 105% 截斷；105% 顯示上限保留。Box／桌面 payload／分享分離 modelPct 與 displayPct，modelPct 保留完整浮點精度，舊三欄分享格式有回退。
+- BUG-SCORE-01：v71 候選將挽晝 +44 改 +72、克拉蕾 +43 改 +71，提示門檻改精確 200%；第三方攻略與候選 benchmark 支持此推導，但同頁摘要有數值差異，仍待獨立複核及遊戲內驗證。
+- 資料狀態：44 個歷史 ID 不再標示「理論已測定」，改為「已有基準紀錄」；六槽合法性與理論最優性未驗證。60 個角色來源狀態仍全數未核實。
+- 54 詞 QA：新增獨立六槽合法性驗證器及測試，覆蓋 48／51／54 詞、主副詞條衝突、roll 上限、三線 +3 解鎖及惡意輸入；目前只做結構／計數，不驗證 roll 數值檔位或遊戲內歷程。
+- 靜態 QA：新增 `tools/qa/v71-static-audit.mjs`、`tools/qa/v71-formula-inventory.mjs` 與公式／驗收紀錄。候選 HTML 兩個 inline JS 經 V8 編譯通過；靜態檢查不等於瀏覽器測試。
+- 桌面：R3 Python 3.15 Preview Builder 已靜態稽核，確認缺少 canonical SHA 鎖及固定路徑覆寫風險；未執行。新增 CPython 3.14.11 x64 候選工具鏈、唯讀 Preflight 與安全建置規格；pywebview 6.2.1 未明列 Python 3.14 classifier，仍需 Windows 實測。
+- 網站另有獨立 PR #6：草稿超額靜默截斷修正及主要入口四語 aria label；不與 PR #5 混合。
+- 尚未完成：全角色公式卡／來源、46 個歷史配置逐一合法性、完整 dependency lock、Windows EXE／WebView2／桌寵、真實瀏覽器／Box／JSON／分享 round-trip、Google Sites 桌面／手機實測。
+- 不調高整體 v71 百分比；本輪增加的是可追溯工程與靜態證據，尚未跨過人工驗收閘門。
+
+
+### 預實測 HTML 交付方式補充
+- v71 CI 現已將唯一 canonical HTML 作為 GitHub Actions artifact 上傳，名稱含完整 commit SHA，保留 30 天。
+- Artifact 只供預實測下載／人工驗收，不是 stable Release，也不會部署 Google Sites。
+- Artifact 會隨分支最新提交重建；下載時須核對 artifact 對應 SHA 與該提交的 canonical Blob SHA。
+
+
+## 2026-12-14 consolidated v71 candidate update
+
+- Canonical source remains `shared/app/ZZZ54Score_v70_Source.html`; current candidate Blob SHA: `239d95e7244ecfda3f68b6a319d623ab1dd4a45e`.
+- Consolidated prior PR #5 score/model/share/schema/BUG-SCORE-01 candidate work, PR #6 homepage feedback-retention and Google Sites embed draft work, and v70.15 persistence/search behavior into one Draft PR #8.
+- Added LocalStorage single-player save/restore, full JSON backup/merge restore, schema v2 validation, legacy 3-field share compatibility, modelPct 4th share field, and dynamic faction search.
+- Added mobile T-tier card header wrapping to prevent team names collapsing vertically.
+- Windows BAT/EXE and file-picker save controls are hidden in the candidate UI; only candidate HTML download remains available until Windows build and WebView2 save/reopen/update/rollback tests pass.
+- v70 FIX8 remains read-only. main unchanged. PR #8 remains Draft/Open. No Google Sites deployment.
+- CI run #19 passed on earlier combined pretest commit `d08c026089bc395b269203db9b7b832b220e445f`; later additions (invalid JSON/schema rejection, clean-context share and 5-view responsive/T-tier checks, PR5 static QA and PR6 site QA) still need a new run. Do not call the latest branch fully green until those checks run.

@@ -1,0 +1,42 @@
+name: v71 static QA
+
+on:
+  push:
+    branches:
+      - 'work/**'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  v71-static-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.13"
+      - name: Audit canonical v71 HTML
+        run: node tools/qa/v71-static-audit.mjs
+      - name: Inventory formulas and legacy benchmark states
+        run: node tools/qa/v71-formula-inventory.mjs
+      - name: Run 54-roll and BUG-SCORE-01 tests
+        run: python -m unittest tools.qa.test_drive_disc_legality tools.qa.test_bug_score_01 tools.qa.test_v71_windows_sha
+      - name: Compile Python QA and preflight tools
+        run: python -m py_compile tools/qa/drive_disc_legality.py tools/qa/test_drive_disc_legality.py tools/qa/test_bug_score_01.py tools/qa/test_v71_windows_sha.py desktop/build/python/ZZZ54Score_v71_Preflight.py desktop/build/python/ZZZ54Score_v71_Artifact_Verifier.py
+      - name: Upload pre-test canonical HTML candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: v71-pretest-html-${{ github.sha }}
+          path: shared/app/ZZZ54Score_v70_Source.html
+          if-no-files-found: error
+          retention-days: 30
