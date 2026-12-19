@@ -2153,7 +2153,12 @@
           const erS = Math.min(1.0, (v.er || 0) / 2.50);
           const crS = Math.min(1.0, (v.cr || 0) / 50);
           const pct = Math.min(105, (0.52 * atkS + 0.36 * erS + 0.12 * crS) * 100);
-          return { pct, notes: [(v.atk || 0) < 2500 ? '攻擊力未達 2,500 滿拐線，4/5 號先帶攻擊%確保吃滿 +600 全隊加攻。' : '已吃滿 +600 全隊攻擊拐與回能門檻！'], bars: [
+          const notes = [];
+          if ((v.atk || 0) < 2500) notes.push('攻擊力未達 2,500 滿拐線，4/5 號先帶攻擊%確保吃滿 +600 全隊加攻。');
+          else notes.push('攻擊力已達 2,500 滿拐線，吃滿 +600 全隊加攻。');
+          if ((v.er || 0) < 2.50) notes.push(`能量自動回復 ${(v.er || 0).toFixed(2)}，尚未達 2.50 循環參考門檻。`);
+          else notes.push('能量自動回復已達 2.50 循環參考門檻。');
+          return { pct, notes, bars: [
             { name: '局外攻擊力（2,500 滿拐）', cur: v.atk || 0, max: 2750, fmt: x => Math.round(x).toLocaleString() },
             { name: '能量自動回復', cur: v.er || 0, max: 2.50, fmt: x => x.toFixed(2) },
             { name: '暴擊率', cur: v.cr || 0, max: 50, fmt: x => x.toFixed(1) + '%' }
@@ -2219,7 +2224,12 @@
           const crS = Math.min(1.0, (v.cr || 0) / 55);
           const atkS = Math.min(1.0, (v.atk || 0) / 2400);
           const pct = Math.min(105, (0.58 * impS + 0.28 * crS + 0.14 * atkS) * 100);
-          return { pct, notes: [(v.cr || 0) < 50 ? '暴率建議達 50% 以上確保穩定觸發山大王 4 件套全隊暴傷加成。' : '衝擊與山大王觸發條件達標，可順暢擔任後台擊破。'], bars: [
+          const notes = [];
+          if ((v.cr || 0) < 50) notes.push(`暴率 ${(v.cr || 0).toFixed(1)}%，尚未達 50% 山大王 4 件套全隊暴傷觸發門檻。`);
+          else notes.push('暴率已達 50%，符合山大王 4 件套全隊暴傷觸發門檻。');
+          if ((v.imp || 0) < 168) notes.push(`衝擊力 ${Math.round(v.imp || 0)}，尚未達 168 後台擊破參考門檻。`);
+          else notes.push('衝擊力已達 168 後台擊破參考門檻。');
+          return { pct, notes, bars: [
             { name: '衝擊力', cur: v.imp || 0, max: 168, fmt: x => Math.round(x) },
             { name: '暴擊率', cur: v.cr || 0, max: 55, fmt: x => x.toFixed(1) + '%' },
             { name: '局外攻擊力', cur: v.atk || 0, max: 2400, fmt: x => Math.round(x).toLocaleString() }
