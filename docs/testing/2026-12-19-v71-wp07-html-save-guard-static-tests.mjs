@@ -301,7 +301,19 @@ assert.ok(robinHpOnly.some(note => note.includes('尚未達 1.92')));
 const robinErOnly = AGENTS.robin.variants[0].score({ hp: 0, er: 1.92, cr: 0, cd: 0 }).notes;
 assert.ok(robinErOnly.some(note => note.includes('未達 26,000')));
 assert.ok(robinErOnly.some(note => note.includes('能量自動回復已達 1.92')));
-const compoundThresholdCases = 11;
+const lucyAtkOnly = AGENTS.lucy.variants[0].score({ atk: 2500, er: 0, cr: 0 }).notes;
+assert.ok(lucyAtkOnly.some(note => note.includes('攻擊力已達 2,500')));
+assert.ok(lucyAtkOnly.some(note => note.includes('尚未達 2.50')));
+const lucyErOnly = AGENTS.lucy.variants[0].score({ atk: 0, er: 2.5, cr: 0 }).notes;
+assert.ok(lucyErOnly.some(note => note.includes('攻擊力未達 2,500')));
+assert.ok(lucyErOnly.some(note => note.includes('已達 2.50')));
+const pulchraCritOnly = AGENTS.pulchra.variants[0].score({ cr: 50, imp: 0, atk: 0 }).notes;
+assert.ok(pulchraCritOnly.some(note => note.includes('符合山大王')));
+assert.ok(pulchraCritOnly.some(note => note.includes('衝擊力 0')));
+const pulchraImpactOnly = AGENTS.pulchra.variants[0].score({ cr: 0, imp: 168, atk: 0 }).notes;
+assert.ok(pulchraImpactOnly.some(note => note.includes('尚未達 50%')));
+assert.ok(pulchraImpactOnly.some(note => note.includes('衝擊力已達 168')));
+const compoundThresholdCases = 19;
 
 const sectionCases = [
   ['valid minimal desktop payload', validators.isValidDesktopPayload({ box: {} }), true],
