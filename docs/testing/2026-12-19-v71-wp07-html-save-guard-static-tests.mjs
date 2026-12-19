@@ -27,13 +27,13 @@ const buildHelper = new Function('AGENTS', 'return (' + helperMatch[0] + ');');
 const sanitizeTeamSlots = buildHelper({ alpha: {}, beta: {}, gamma: {} });
 const helperStart = html.indexOf('function makeRuptureAgent(');
 const agentStart = html.indexOf('const AGENTS = {', helperStart);
-const agentEnd = html.indexOf('\\n    };', agentStart);
+const agentEnd = html.indexOf('\n    };', agentStart);
 assert.ok(helperStart >= 0 && agentStart > helperStart && agentEnd > agentStart,
   'Production AGENTS data and helper functions must be locatable');
 const agentSource = html.slice(helperStart, agentEnd + 7);
-const AGENTS = new Function(agentSource + '\\nreturn AGENTS;')();
+const AGENTS = new Function(agentSource + '\nreturn AGENTS;')();
 const compatibilityStart = html.indexOf('function canPreserveSameAgentVariantValues(');
-const compatibilityEnd = html.indexOf('\\n    }', compatibilityStart) + 6;
+const compatibilityEnd = html.indexOf('\n    }', compatibilityStart) + 6;
 assert.ok(compatibilityStart >= 0 && compatibilityEnd > compatibilityStart,
   'Production variant compatibility helper must exist');
 const canPreserve = new Function('AGENTS',
