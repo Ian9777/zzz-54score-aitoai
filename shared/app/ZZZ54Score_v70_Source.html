@@ -8355,7 +8355,9 @@ document.getElementById('btn-box-share-url')?.addEventListener('click', () => {
           showShareToast(currentLang === 'en' ? 'Could not read the desktop save file; browser data will be kept.' : (currentLang === 'ja' ? 'デスクトップ保存を読み込めません。ブラウザー内のデータを保持します。' : localizeText('無法讀取桌面存檔，會保留目前瀏覽器資料。')));
         } finally {
           isBootstrapping = false;
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
+          if (!boxStorageReadBlocked) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userBox)); } catch(e) { warnStorageWriteFailure(); }
+          }
           try { localStorage.setItem(PREFS_KEY, JSON.stringify(buildFullDesktopPayload().prefs)); } catch(e) { warnStorageWriteFailure(); }
           if (nativeSaveReadOk) syncDesktopDiskSave();
           try { if (typeof window.pywebview.api.log_client_stage === 'function') window.pywebview.api.log_client_stage('HYDRATE_DONE', 'ok=' + String(nativeSaveReadOk)); } catch (e) {}
