@@ -129,7 +129,7 @@ assert.ok(validatorsStart >= 0 && validatorsEnd > validatorsStart,
   'Production player-data section validators must exist');
 const validatorSource = html.slice(validatorsStart, validatorsEnd);
 const validators = new Function('AGENTS', 'sanitizeTeamSlots',
-  validatorSource + '\nreturn { isValidNotesData, isValidPortraitsData, isValidPrefsData };'
+  validatorSource + '\nreturn { isValidBoxData, isValidNotesData, isValidPortraitsData, isValidPrefsData, isValidDesktopPayload };'
 )(AGENTS, sanitizeTeamSlots);
 const sectionCases = [
   ['valid minimal desktop payload', validators.isValidDesktopPayload({ box: {} }), true],
