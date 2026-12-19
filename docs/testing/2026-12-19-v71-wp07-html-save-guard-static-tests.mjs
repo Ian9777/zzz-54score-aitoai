@@ -116,7 +116,8 @@ for (const match of prefsWrites) {
 }
 
 for (const token of [
-  'isValidBoxData',\n  'isValidDesktopPayload',
+  'isValidBoxData',
+  'isValidDesktopPayload',
   'notesStorageReadBlocked',
   'portraitsStorageReadBlocked',
   'prefsStorageReadBlocked',
